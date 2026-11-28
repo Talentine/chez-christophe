@@ -128,16 +128,14 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
   const connectId = (cmd?.commercants as any)?.stripe_connect_id;
   const connectActif = (cmd?.commercants as any)?.stripe_connect_actif;
 
-  // Find or create Stripe customer
-  // Si Connect actif → customer sur le compte connecté, sinon sur le compte plateforme
-  let customer;
-  if (connectId && connectActif) {
-    const existing = await stripe.customers.list({ email, limit: 1 }, { stripeAccount: connectId });
-    customer = existing.data[0] ?? await stripe.customers.create({ email, name: nom }, { stripeAccount: connectId });
-  } else {
-    const existing = await stripe.customers.list({ email, limit: 1 });
-    customer = existing.data[0] ?? await stripe.customers.create({ email, name: nom });
-  }
+  // Find or create Stripe customer — TOUJOURS sur le compte plateforme.
+  // Le PaymentIntent est une "destination charge" créée sur la plateforme
+  // (on_behalf_of + transfer_data) : le customer doit donc exister sur la
+  // plateforme. Avant, avec Connect actif, le customer était créé sur le compte
+  // connecté → Stripe répondait "No such customer" et toutes les commandes
+  // étaient annulées.
+  const existing = email ? await stripe.customers.list({ email, limit: 1 }) : { data: [] as any[] };
+  const customer = existing.data[0] ?? await stripe.customers.create({ email, name: nom });
 
   // PaymentIntent with manual capture
   // Si le commerçant a un compte Connect actif → on_behalf_of pour router les fonds
@@ -197,6 +195,7 @@ async function actionFinalize({ commande_id }: any) {
     await supabase.from('commandes').update({
       statut: 'annulee',
       empreinte_status: 'failed',
+      annulee_le: new Date().toISOString(),
     }).eq('id', commande_id);
     return json({ ok: false, statut: 'annulee', raison: 'empreinte jamais créée' });
   }
@@ -215,6 +214,7 @@ async function actionFinalize({ commande_id }: any) {
   await supabase.from('commandes').update({
     statut: 'annulee',
     empreinte_status: 'failed',
+    annulee_le: new Date().toISOString(),
   }).eq('id', commande_id);
   return json({ ok: false, statut: 'annulee', pi_status: pi.status });
 }
