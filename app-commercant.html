@@ -7360,12 +7360,14 @@ async function toggleProduitActif(catalogueId, actif) {
 
 // ── ÉDITION PRODUIT ──────────────────────────────────
 let produitEnEdition = null;
+let uniteOrigineEdit = ''; // unité au moment de l'ouverture (le conditionnement modifié doit être enregistré)
 let photoFileEdit = null;
 
 function ouvrirEditionProduit(catalogueId) {
   const p = catalogueCache.find(x => x.catalogue_id === catalogueId);
   if (!p) return;
   produitEnEdition = p;
+  uniteOrigineEdit = p.unite || '';
   photoFileEdit = null;
   ['editPhotoCamera','editPhotoGalerie'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
 
@@ -7404,6 +7406,8 @@ function ouvrirEditionProduit(catalogueId) {
 
 function fermerEditionProduit() {
   document.getElementById('modalEditProduit').style.display = 'none';
+  // Annulation : ne pas laisser un conditionnement non enregistré dans la liste
+  if (produitEnEdition && uniteOrigineEdit) produitEnEdition.unite = uniteOrigineEdit;
   produitEnEdition = null;
   photoFileEdit = null;
 }
@@ -7482,6 +7486,7 @@ async function sauvegarderEdition() {
     // boutiques gardent la fiche d'origine).
     const fiche = {
       nom,
+      unite: produitEnEdition.unite || '',
       photo_url: photoUrl || '',
       categorie_id: document.getElementById('editCategorie')?.value || null,
       description: document.getElementById('editDescription')?.value.trim() || '',
@@ -7493,6 +7498,7 @@ async function sauvegarderEdition() {
     };
     const avant = {
       nom: produitEnEdition.nom,
+      unite: uniteOrigineEdit,
       photo_url: produitEnEdition.photo_url || '',
       categorie_id: produitEnEdition.categorie_id || null,
       description: produitEnEdition.description || '',
