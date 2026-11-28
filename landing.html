@@ -1816,6 +1816,24 @@ function afficherPlusDeSites() {
 .tx .tx-tile svg{width:24px;height:24px}
 .tx .tx-tile h3{margin:0 0 6px;font-size:18px;font-weight:800;color:var(--brand);letter-spacing:-.01em}
 .tx .tx-tile p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
+.tx .tx-all,.tx .tx-off{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 24px}
+.tx .tx-all{max-width:1000px;margin:36px auto 0}
+.tx .tx-all h3,.tx .tx-off h3{margin:0;font-size:20px;font-weight:800;color:var(--brand);letter-spacing:-.01em;line-height:1.2}
+.tx .tx-il{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.tx .tx-il2{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.tx .tx-il li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px;line-height:1.4;color:var(--ink)}
+.tx .tx-ck{width:22px;height:22px;padding:4px;border-radius:50%;background:#EAF6E4;color:#3f9a22}
+.tx .tx-dash{width:22px;height:22px;border-radius:50%;background:#F1EEE7;position:relative}
+.tx .tx-dash::after{content:"";position:absolute;left:6px;right:6px;top:10px;height:2px;border-radius:2px;background:#A9AFBA}
+.tx .tx-ino{color:var(--muted)}
+.tx .tx-offs{max-width:1000px;margin:16px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.tx .tx-off{position:relative}
+.tx .tx-offpop{border:2px solid var(--navy)}
+.tx .tx-obadge{position:absolute;top:-13px;left:24px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:50px}
+.tx .tx-on{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.tx .tx-op{margin:6px 0 0;font-size:15px;color:var(--muted)}.tx .tx-op b{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.tx .tx-plus{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--brand)}
+@media(max-width:880px){.tx .tx-il2{grid-template-columns:minmax(0,1fr)}.tx .tx-offs{grid-template-columns:minmax(0,1fr);gap:22px}.tx .tx-all{margin-top:24px}.tx .tx-all,.tx .tx-off{padding:22px 18px;border-radius:22px}}
 .tx .tx-det{margin:36px auto 0;max-width:900px;background:#fff;border-radius:28px;border:1px solid var(--line);padding:6px 22px 14px}
 .tx .tx-dh{position:sticky;top:76px;z-index:2;background:#fff;display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:6px;padding:16px 0 12px;border-bottom:1px solid var(--line);font-size:14px;text-align:center}
 .tx .tx-dh b{font-weight:800;color:var(--brand)}
@@ -2016,41 +2034,40 @@ function afficherPlusDeSites() {
 <div class="tx-wrap">
 <div class="tx-center">
 <p class="tx-label">Le détail</p>
-<h2 id="tx-detail-title">Tout ce qui est inclus, offre par offre</h2>
+<h2 id="tx-detail-title">Ce que comprend chaque offre</h2>
 </div>
-<div class="tx-det">
-<div class="tx-dh"><span></span><b>Vitrine</b><b class="tx-hl">Click &amp; Collect</b><b>Tout-en-un</b></div>
-<div id="txGroups"></div>
+<div class="tx-all">
+<h3>Dans les 3 offres</h3>
+<ul class="tx-il tx-il2"><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Votre site personnalisé à votre nom</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Référencement Google local</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Assistance humaine 24h/24, 7j/7</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Aide à la mise en ligne</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Retouche de vos photos</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Ajout et modification de vos produits</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Photos, horaires, adresse, téléphone</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Page « Notre histoire »</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>QR code à imprimer</span></li></ul>
+</div>
+<div class="tx-offs">
+<article class="tx-off">
+<p class="tx-on">Offre 1</p>
+<h3>Vitrine</h3>
+<p class="tx-op"><b>19€</b>/mois</p>
+<p class="tx-plus">Les bases ci-dessus, plus :</p>
+<ul class="tx-il"><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Jusqu'à 20 produits présentés</span></li><li class="tx-ino"><span class="tx-dash" aria-hidden="true"></span><span>Pas de vente en ligne</span></li></ul>
+</article>
+<article class="tx-off tx-offpop">
+<span class="tx-obadge">Le plus choisi</span>
+<p class="tx-on">Offre 2</p>
+<h3>Click &amp; Collect + Réservation</h3>
+<p class="tx-op"><b>39€</b>/mois</p>
+<p class="tx-plus">Tout ce qu'il y a dans Vitrine, plus :</p>
+<ul class="tx-il"><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Catalogue illimité</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Commandes et paiement en ligne</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Réservation de table</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Garantie anti no-show réglable</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Notifications et calendrier des commandes</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Carnet client et 50 SMS par mois</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>3 comptes salariés</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>0% de commission sur vos ventes</span></li></ul>
+</article>
+<article class="tx-off">
+<p class="tx-on">Offre 3</p>
+<h3>Tout-en-un + Livraison</h3>
+<p class="tx-op"><b>59€</b>/mois</p>
+<p class="tx-plus">Tout ce qu'il y a dans Click &amp; Collect, plus :</p>
+<ul class="tx-il"><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Livraison à domicile dans votre zone</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>100 SMS par mois et packs en plus</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Comptes salariés illimités</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Assistance prioritaire, réponse en moins de 2 h</span></li></ul>
+</article>
 </div>
 </div>
 </section>
 <script>
 (function(){
-const Y='<svg class="tx-y"><use href="#tx-chk"/></svg>',N='<span class="tx-d">—</span>';
-const G=[
-['Inclus partout',[
-['Site personnalisé à votre nom',Y,Y,Y],
-['Référencement Google local',Y,Y,Y],
-['Assistance humaine 24h/24, 7j/7',Y,Y,Y],
-['Aide à la mise en ligne',Y,Y,Y],
-['Retouche de vos photos',Y,Y,Y],
-['Photos, horaires, adresse, téléphone',Y,Y,Y],
-['Page « Notre histoire »',Y,Y,Y],
-['QR code à imprimer',Y,Y,Y]]],
-['Vendre en ligne',[
-['Produits présentés','20','Illimité','Illimité'],
-['Commandes et paiement en ligne','Pas de vente',Y,Y],
-['Réservation de table',N,Y,Y],
-['Garantie anti no-show',N,Y,Y],
-['Notifications et calendrier',N,Y,Y],
-['Commission sur les ventes','Pas de vente','0%','0%']]],
-['Fidéliser et grandir',[
-['Carnet client et SMS',N,'50/mois','100/mois'],
-['Comptes salariés',N,'3','Illimités'],
-['Livraison à domicile',N,N,Y],
-['Ligne prioritaire',N,N,Y]]]
-];
-document.getElementById('txGroups').innerHTML=G.map(g=>'<h3 class="tx-gt">'+g[0]+'</h3>'+g[1].map(r=>'<div class="tx-row"><div class="tx-fn">'+r[0]+'</div><div class="tx-v">'+r[1]+'</div><div class="tx-v tx-hl">'+r[2]+'</div><div class="tx-v">'+r[3]+'</div></div>').join('')).join('');
 const bm=document.getElementById('txMensuel'),ba=document.getElementById('txAnnuel');
 function setP(a){
 bm.setAttribute('aria-pressed',String(!a));ba.setAttribute('aria-pressed',String(a));
