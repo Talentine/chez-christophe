@@ -3675,6 +3675,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
   .m-eng-btn.on{background:#fff;box-shadow:0 2px 6px rgba(10,20,40,.14)}
   .m-eng-btn[data-eng="annuel"]{color:#5A6478}.m-eng-btn[data-eng="annuel"].on{color:#0F2C52}
   .m-eng-pill{display:inline-block;font-size:11px;font-weight:800;background:#1f5fbf;color:#fff;border-radius:50px;padding:2px 7px;margin-left:4px}
+  .m-offre-promo-annuel{margin-top:8px;padding:10px 12px;border-radius:10px;background:#FFF6E0;border:1px solid #F0D58A;color:#6B4E00;font-size:13px;line-height:1.45}
   .m-offre-pricebox-an{display:none}
   #m-offre-modal.eng-annuel .m-offre-pricebox:not(.m-offre-pricebox-an){display:none}
   #m-offre-modal.eng-annuel .m-offre-pricebox-an{display:block}
@@ -3785,6 +3786,14 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
     var sub = modal.querySelector('.m-offre-sub');
     if (sub) { if (sub.dataset.base == null) sub.dataset.base = sub.textContent; sub.textContent = annuel ? 'Engagement 1 an : tu paies une seule fois, 2 mois offerts.' : sub.dataset.base; }
     var foot = document.getElementById('mOffreFoot'); if (foot) foot.textContent = annuel ? foot.dataset.annuel : foot.dataset.mensuel;
+    // Code promo avec des mois offerts : en engagement 1 an ils ne s'ajoutent pas (l'année en contient déjà 2)
+    var zonePromo = document.getElementById('mOffrePromo');
+    var note = document.getElementById('mOffrePromoAnnuel');
+    var moisCode = p ? Math.max(parseInt(p.mois_offerts, 10) || 0, p.type === 'mois_offert' ? (parseInt(p.valeur, 10) || 0) : 0) : 0;
+    if (zonePromo && annuel && moisCode > 0) {
+      if (!note) { note = document.createElement('div'); note.id = 'mOffrePromoAnnuel'; note.className = 'm-offre-promo-annuel'; zonePromo.appendChild(note); }
+      note.textContent = 'Avec l\'engagement 1 an, les ' + moisCode + ' mois offerts de ce code ne s\'ajoutent pas : l\'année comprend déjà 2 mois offerts.' + (pct ? ' La remise de ' + pct + ' % sur l\'installation reste appliquée.' : '');
+    } else if (note) { note.remove(); }
     modal.querySelectorAll('.m-eng-btn').forEach(function(b){ var on = b.dataset.eng === window.__marcheoEngagement; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   };
   function init(){
