@@ -57,7 +57,7 @@ async function getAuthUser(req: Request) {
   return data.user;
 }
 
-// ── Ownership : l'utilisateur est-il le commerçant propriétaire (ou admin) de la commande ?
+// ── Ownership : l'utilisateur est-il propriétaire, membre de la boutique (commercant/salarie) ou admin ?
 async function ownsCommande(userId: string, commande_id: string): Promise<boolean> {
   if (!commande_id) return false;
   const { data: cmd } = await supabase.from('commandes').select('commercant_id').eq('id', commande_id).single();
@@ -66,7 +66,11 @@ async function ownsCommande(userId: string, commande_id: string): Promise<boolea
     .select('id').eq('id', cmd.commercant_id).eq('auth_user_id', userId).maybeSingle();
   if (owner) return true;
   const { data: admin } = await supabase.from('roles_utilisateurs')
-    .select('user_id').eq('user_id', userId).eq('role', 'admin').maybeSingle();
+    .select('user_id').eq('user_id', userId)
+    // Admin, ou membre de la boutique (patron, co-gérant, salarié) : le salarié qui
+    // remet une commande doit pouvoir libérer l'empreinte du client.
+    .or('role.eq.admin,and(commercant_id.eq.' + cmd.commercant_id + ',role.in.(commercant,salarie))')
+    .limit(1).maybeSingle();
   return !!admin;
 }
 

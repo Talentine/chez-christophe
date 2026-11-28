@@ -40,7 +40,7 @@ async function getAuthUser(req: Request) {
   return data.user;
 }
 
-// ── Ownership : l'utilisateur est-il le commerçant propriétaire (ou admin) de la réservation ?
+// ── Ownership : l'utilisateur est-il propriétaire, membre de la boutique ou admin de la réservation ?
 async function ownsReservation(userId: string, reservation_id: string): Promise<boolean> {
   if (!reservation_id) return false;
   const { data: r } = await supabase.from('reservations').select('commercant_id').eq('id', reservation_id).single();
@@ -49,7 +49,10 @@ async function ownsReservation(userId: string, reservation_id: string): Promise<
     .select('id').eq('id', r.commercant_id).eq('auth_user_id', userId).maybeSingle();
   if (owner) return true;
   const { data: admin } = await supabase.from('roles_utilisateurs')
-    .select('user_id').eq('user_id', userId).eq('role', 'admin').maybeSingle();
+    .select('user_id').eq('user_id', userId)
+    // Admin, ou membre de la boutique (patron, co-gérant, salarié)
+    .or('role.eq.admin,and(commercant_id.eq.' + r.commercant_id + ',role.in.(commercant,salarie))')
+    .limit(1).maybeSingle();
   return !!admin;
 }
 

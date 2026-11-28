@@ -2797,9 +2797,14 @@ async function libererEmpreinteAuto(id) {
     if (r.ok) {
       cmd.empreinte_status = 'released';
       renderCommandes();
+    } else {
+      // Ne jamais laisser l'argent du client bloqué sans prévenir
+      console.warn('[libererEmpreinteAuto] refus', r.status, await r.text().catch(() => ''));
+      afficherToast('⚠️ Empreinte bancaire non libérée — réessayez depuis la commande');
     }
   } catch (e) {
-    console.warn('[libererEmpreinteAuto] échec silencieux', e);
+    console.warn('[libererEmpreinteAuto] échec', e);
+    afficherToast('⚠️ Empreinte bancaire non libérée (réseau) — réessayez depuis la commande');
   }
 }
 
@@ -3627,6 +3632,8 @@ document.addEventListener('keydown', function(e) {
 });
 
 function allerOnglet(id) {
+  // Compte salarié : onglets limités à ses permissions
+  if (typeof ongletsAutorisesRole !== 'undefined' && ongletsAutorisesRole && !ongletsAutorisesRole.includes(id)) id = 'commandes';
   ongletActif = id;
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -10588,19 +10595,53 @@ window.chargerReglages = async function() {
 // ====================================================================
 // RESTRICTIONS PAR RÔLE (salarié = commandes + produits seulement)
 // ====================================================================
-function appliquerRestrictionsRole(role) {
+// Onglets accessibles par permission salarié (table salaries.permissions)
+const ONGLETS_PAR_PERMISSION = {
+  commandes: ['commandes', 'planning', 'reservations'],
+  produits:  ['produits'],
+  creneaux:  ['creneaux'],
+};
+var ongletsAutorisesRole = null; // null = accès complet (patron, gérant, admin)
+
+async function appliquerRestrictionsRole(role) {
+  document.getElementById('styleRestrictionRole')?.remove();
+  ongletsAutorisesRole = null;
   if (role !== 'salarie') return; // commerçant + admin = accès complet
-  // Masquer les onglets nav non autorisés (créneaux, planning, réglages, galerie)
-  const ongletsAutorises = ['commandes', 'produits'];
-  document.querySelectorAll('.bottom-nav button[onclick*="allerOnglet"]').forEach(btn => {
-    const m = btn.getAttribute('onclick')?.match(/allerOnglet\('(\w+)'/);
-    const onglet = m?.[1];
-    if (onglet && !ongletsAutorises.includes(onglet)) {
-      btn.style.display = 'none';
+
+  // Permissions du salarié (cochées par le patron). Par défaut : commandes + produits.
+  let permissions = ['commandes', 'produits'];
+  try {
+    const s = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+    const token = await getValidToken();
+    if (s.user_id && s.commercant_id && token && token !== SUPABASE_KEY) {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/salaries?user_id=eq.' + s.user_id + '&commercant_id=eq.' + s.commercant_id + '&select=permissions,actif&limit=1', {
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + token }
+      });
+      const rows = r.ok ? await r.json() : [];
+      if (Array.isArray(rows) && rows[0] && Array.isArray(rows[0].permissions) && rows[0].permissions.length) {
+        permissions = rows[0].permissions;
+      }
     }
-  });
-  // Cacher aussi les sections/cartes premium (Stripe Connect, Réglages avancés…)
-  document.querySelectorAll('#stripeConnectCard, #businessTypeSection').forEach(el => el && (el.style.display = 'none'));
+  } catch (e) { console.warn('[restrictions] permissions salarié non lues', e); }
+
+  const autorises = new Set();
+  permissions.forEach(p => (ONGLETS_PAR_PERMISSION[p] || []).forEach(o => autorises.add(o)));
+  autorises.add('commandes');
+  ongletsAutorisesRole = Array.from(autorises);
+
+  // Masque tout onglet non autorisé (barre du bas + menu), même si un autre
+  // script le ré-affiche plus tard (planning, réservations selon le métier).
+  const tous = ['commandes','planning','creneaux','produits','reservations','crm','avis','reglages','galerie'];
+  const caches = tous.filter(o => !autorises.has(o));
+  const css = caches.map(o => '#tab-' + o + ',#nav-' + o + ',.m-menu-item[data-onglet="' + o + '"]').join(',')
+    + (caches.length ? '{display:none!important}' : '')
+    + '#stripeConnectCard,#businessTypeSection{display:none!important}';
+  const st = document.createElement('style');
+  st.id = 'styleRestrictionRole';
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  if (typeof ongletActif !== 'undefined' && ongletActif && !autorises.has(ongletActif)) allerOnglet('commandes');
 }
 </script>
 

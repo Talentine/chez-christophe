@@ -7,7 +7,7 @@
 // le numéro Twilio de Marchéo, aux frais de Marchéo (spam, phishing, facture).
 //
 // Désormais, deux chemins seulement :
-//   1. Commerçant connecté : JWT utilisateur + propriétaire de la commande ciblée.
+//   1. Commerçant connecté : JWT utilisateur + propriétaire ou membre (gérant, salarié) de la boutique.
 //   2. Client anonyme au checkout : commande_id obligatoire, le numéro doit
 //      correspondre à celui du client de cette commande, et la commande doit avoir
 //      été créée il y a moins de 30 minutes.
@@ -109,7 +109,10 @@ Deno.serve(async (req) => {
         if (proprio) autorise = true
         if (!autorise) {
           const { data: admin } = await supabase.from('roles_utilisateurs')
-            .select('user_id').eq('user_id', user.id).eq('role', 'admin').maybeSingle()
+            .select('user_id').eq('user_id', user.id)
+            // Admin, ou membre de la boutique (patron, co-gérant, salarié)
+            .or('role.eq.admin,and(commercant_id.eq.' + cmd.commercant_id + ',role.in.(commercant,salarie))')
+            .limit(1).maybeSingle()
           autorise = !!admin
         }
       }
