@@ -5151,7 +5151,7 @@ async function abonnerAuxNotifications(reg) {
 
     if (commercantId) {
       const subJson = sub.toJSON();
-      await fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
+      await fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?on_conflict=commercant_id,endpoint', {
         method: 'POST',
         headers: await mWriteAuth({
           'Content-Type': 'application/json',
@@ -10904,7 +10904,7 @@ async function appliquerRestrictionsRole(role) {
                 var commercantId=s.commercant_id||s.id;
                 if(!commercantId){console.warn('Push: pas de commercant_id en session');return;}
                 var subJson=sub.toJSON();
-                fetch('https://epvdzhzwfmtnioedyfgm.supabase.co/rest/v1/push_subscriptions?on_conflict=endpoint',{
+                fetch('https://epvdzhzwfmtnioedyfgm.supabase.co/rest/v1/push_subscriptions?on_conflict=commercant_id,endpoint',{
                   method:'POST',
                   headers:{
                     'Content-Type':'application/json',
