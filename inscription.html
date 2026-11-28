@@ -187,6 +187,45 @@
   .tips-toggle{background:#FBF9F5;border:1px solid #ECE7DD;color:#0A1428;font-weight:600;}.tips-content{background:#FBF9F5;border-color:#ECE7DD;}
   .tips-list li{font-size:13.5px;color:#5A6478;}
   .recap{background:#FBF9F5;border:1px solid #ECE7DD;}
+
+  /* tuiles métier en photo */
+  .metiers{gap:10px;}
+  .metier{position:relative;display:block;padding:0;min-height:0;aspect-ratio:4/3;border:0;border-radius:18px;overflow:hidden;background:#EDE8DE;box-shadow:none;}
+  .metier:hover{transform:none;background:#EDE8DE;}
+  .metier-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease;}
+  .metier:hover .metier-ph{transform:scale(1.04);}
+  .metier::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,0) 38%,rgba(10,20,40,.72) 100%);}
+  .metier-txt{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;text-align:left;}
+  .metier-nom{color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.01em;}
+  .metier-tag{display:block;margin:1px 0 0;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85);flex-basis:auto;}
+  .metier-ok{position:absolute;top:9px;right:9px;z-index:1;width:26px;height:26px;border-radius:50%;background:#fff;color:#0F2C52;display:none;align-items:center;justify-content:center;}
+  .metier.actif{background:#EDE8DE;box-shadow:0 0 0 3px #fff,0 0 0 5.5px #0F2C52;border:0;}
+  .metier.actif .metier-ok{display:flex;}
+  .metier:focus-visible{outline:3px solid #5BBE3A;outline-offset:3px;}
+  /* horaires : liste façon réglages */
+  #horairesBlock{gap:0!important;border:1px solid #ECE7DD;border-radius:16px;overflow:hidden;background:#fff;}
+  .hr-row{padding:13px 14px;border-bottom:1px solid #F1EDE5;}.hr-row:last-child{border-bottom:0;}
+  .hr-top{display:flex;align-items:center;gap:10px;}
+  .hr-top label{flex:1;margin:0;font-size:15.5px;font-weight:700;color:#0A1428;cursor:pointer;}
+  .hr-etat{font-size:13.5px;color:#7B8494;font-weight:600;}
+  .hr-sw{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:46px!important;min-width:46px;height:28px!important;min-height:28px;padding:0!important;border:0!important;border-radius:28px!important;background:#DDD8CD!important;position:relative;cursor:pointer;transition:background .2s;box-shadow:none!important;}
+  .hr-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(10,20,40,.25);transition:transform .2s;}
+  .hr-sw:checked{background:#5BBE3A!important;}.hr-sw:checked::after{transform:translateX(18px);}
+  .hr-sw:focus-visible{outline:3px solid #0F2C52;outline-offset:2px;}
+  .hr-times{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+  .hr-plage{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .hr-plage input[type=time]{flex:1;min-width:0;padding:10px 8px;border-radius:12px;border:1px solid #E3DDD1;background:#FBF9F5;font-size:16px;font-weight:600;text-align:center;color:#0A1428;}
+  .hr-sep{color:#A9AFBA;font-size:14px;}
+  .hr-puis{flex:none;width:34px;font-size:13.5px;color:#7B8494;font-weight:600;}
+  .hr-plage::before{content:"de";flex:none;width:34px;font-size:13.5px;color:#7B8494;font-weight:600;}
+  .hr-plage[id$="-pause"]::before{content:none;}
+  .hr-pause{margin-left:42px;}
+  body.suite .sub,body.suite .prive-note,body.suite .eyebrow{display:none;}
+  body.suite h1{font-size:24px;margin-bottom:18px;}body.suite .logo{margin-bottom:22px;}
+  .offre-banner{padding:14px 16px;gap:4px;margin-bottom:22px;}.offre-change{margin-top:2px;}
+  #btnCodePromo{background:#F5F1E8!important;border:0!important;color:#0F2C52!important;font-weight:700!important;border-radius:14px!important;}
+  .hr-pause{align-self:flex-start;background:none;border:0;padding:2px 0;font-family:inherit;font-size:13.5px;font-weight:700;color:#0F2C52;cursor:pointer;}
+  .hr-row.ferme .hr-top label{color:#7B8494;}
   #btnTogglePwd{font-size:13px!important;font-weight:700;color:#0F2C52!important;font-family:inherit;}
 </style>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
@@ -235,17 +274,17 @@
       <div class="step-title">Quel est votre métier ?</div>
       <div class="step-sub">On adapte automatiquement design, couleurs et fonctionnalités.</div>
       <div class="metiers" id="metiersList">
-        <div class="metier" data-type="primeur"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c.5 -4.5 2.5 -8 7 -10" /> <path d="M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0" /></svg></div><div class="metier-nom">Primeur</div></div>
-        <div class="metier" data-type="epicerie"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M5.001 8h13.999a2 2 0 0 1 1.977 2.304l-1.255 7.152a3 3 0 0 1 -2.966 2.544h-9.512a3 3 0 0 1 -2.965 -2.544l-1.255 -7.152a2 2 0 0 1 1.977 -2.304" /> <path d="M17 10l-2 -6" /> <path d="M7 10l2 -6" /></svg></div><div class="metier-nom">Épicerie</div></div>
-        <div class="metier" data-type="boucherie"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.62 8.382l1.966 -1.967a2 2 0 1 1 3.414 -1.415a2 2 0 1 1 -1.413 3.414l-1.82 1.821" /> <path d="M5.904 18.596c2.733 2.734 5.9 4 7.07 2.829c1.172 -1.172 -.094 -4.338 -2.828 -7.071c-2.733 -2.734 -5.9 -4 -7.07 -2.829c-1.172 1.172 .094 4.338 2.828 7.071" /> <path d="M7.5 16l1 1" /> <path d="M12.975 21.425c3.905 -3.906 4.855 -9.288 2.121 -12.021c-2.733 -2.734 -8.115 -1.784 -12.02 2.121" /></svg></div><div class="metier-nom">Boucherie</div></div>
-        <div class="metier" data-type="boulangerie"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.628 11.283l5.644 -5.637c2.665 -2.663 5.924 -3.747 8.663 -1.205l.188 .181a2.987 2.987 0 0 1 0 4.228l-11.287 11.274a3 3 0 0 1 -4.089 .135l-.143 -.135c-2.728 -2.724 -1.704 -6.117 1.024 -8.841" /> <path d="M9.5 7.5l1.5 3.5" /> <path d="M6.5 10.5l1.5 3.5" /> <path d="M12.5 4.5l1.5 3.5" /></svg></div><div class="metier-nom">Boulangerie</div></div>
-        <div class="metier" data-type="poissonnerie"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.69 7.44a6.973 6.973 0 0 0 -1.69 4.56c0 1.747 .64 3.345 1.699 4.571" /> <path d="M2 9.504c7.715 8.647 14.75 10.265 20 2.498c-5.25 -7.761 -12.285 -6.142 -20 2.504" /> <path d="M18 11v.01" /> <path d="M11.5 10.5c-.667 1 -.667 2 0 3" /></svg></div><div class="metier-nom">Poissonnerie</div></div>
-        <div class="metier" data-type="traiteur"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151" /> <path d="M6.161 17.009l11.839 -.009" /></svg></div><div class="metier-nom">Traiteur</div></div>
-        <div class="metier" data-type="fromagerie"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.519 20.008l16.481 -.008v-3.5a2 2 0 1 1 0 -4v-3.5h-16.722" /> <path d="M21 9l-9.385 -4.992c-2.512 .12 -4.758 1.42 -6.327 3.425c-1.423 1.82 -2.288 4.221 -2.288 6.854c0 2.117 .56 4.085 1.519 5.721" /> <path d="M15 13v.01" /> <path d="M8 13v.01" /> <path d="M11 16v.01" /></svg></div><div class="metier-nom">Fromagerie</div></div>
-        <div class="metier" data-type="fleuriste"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M12 2a3 3 0 0 1 3 3c0 .562 -.259 1.442 -.776 2.64l-.724 1.36l1.76 -1.893c.499 -.6 .922 -1 1.27 -1.205a2.968 2.968 0 0 1 4.07 1.099a3.011 3.011 0 0 1 -1.09 4.098c-.374 .217 -.99 .396 -1.846 .535l-2.664 .366l2.4 .326c1 .145 1.698 .337 2.11 .576a3.011 3.011 0 0 1 1.09 4.098a2.968 2.968 0 0 1 -4.07 1.098c-.348 -.202 -.771 -.604 -1.27 -1.205l-1.76 -1.893l.724 1.36c.516 1.199 .776 2.079 .776 2.64a3 3 0 0 1 -6 0c0 -.562 .259 -1.442 .776 -2.64l.724 -1.36l-1.76 1.893c-.499 .601 -.922 1 -1.27 1.205a2.968 2.968 0 0 1 -4.07 -1.098a3.011 3.011 0 0 1 1.09 -4.098c.374 -.218 .99 -.396 1.846 -.536l2.664 -.366l-2.4 -.325c-1 -.145 -1.698 -.337 -2.11 -.576a3.011 3.011 0 0 1 -1.09 -4.099a2.968 2.968 0 0 1 4.07 -1.099c.348 .203 .771 .604 1.27 1.205l1.76 1.894c-1 -2.292 -1.5 -3.625 -1.5 -4a3 3 0 0 1 3 -3" /></svg></div><div class="metier-nom">Fleuriste</div></div>
-        <div class="metier" data-type="pizzeria"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5c-3.04 0 -5.952 -.714 -8.5 -1.983l8.5 -16.517l8.5 16.517a19.09 19.09 0 0 1 -8.5 1.983" /> <path d="M5.38 15.866a14.94 14.94 0 0 0 6.815 1.634a14.944 14.944 0 0 0 6.502 -1.479" /> <path d="M13 11.01v-.01" /> <path d="M11 14v-.01" /></svg></div><div class="metier-nom">Pizzeria</div><div class="metier-tag">Réservation de table</div></div>
-        <div class="metier" data-type="restaurant"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3" /></svg></div><div class="metier-nom">Restaurant</div><div class="metier-tag">Réservation de table</div></div>
-        <div class="metier" data-type="fastfood"><div class="metier-emoji"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h16a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4" /> <path d="M12 4c3.783 0 6.953 2.133 7.786 5h-15.572c.833 -2.867 4.003 -5 7.786 -5" /> <path d="M5 12h14" /></svg></div><div class="metier-nom">Fast-food</div></div>
+        <div class="metier" data-type="primeur" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/primeur.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Primeur</div></div></div>
+        <div class="metier" data-type="epicerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/epicerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Épicerie</div></div></div>
+        <div class="metier" data-type="boucherie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/boucherie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Boucherie</div></div></div>
+        <div class="metier" data-type="boulangerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/boulangerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Boulangerie</div></div></div>
+        <div class="metier" data-type="poissonnerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/poissonnerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Poissonnerie</div></div></div>
+        <div class="metier" data-type="traiteur" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/traiteur.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Traiteur</div></div></div>
+        <div class="metier" data-type="fromagerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/fromagerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Fromagerie</div></div></div>
+        <div class="metier" data-type="fleuriste" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/fleuriste.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Fleuriste</div></div></div>
+        <div class="metier" data-type="pizzeria" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/pizzeria.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Pizzeria</div><span class="metier-tag">Réservation de table</span></div></div>
+        <div class="metier" data-type="restaurant" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/restaurant.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Restaurant</div><span class="metier-tag">Réservation de table</span></div></div>
+        <div class="metier" data-type="fastfood" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/fastfood.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Fast-food</div></div></div>
       </div>
       <div class="actions">
         <button class="btn btn-primary" onclick="etape(2)" id="btnNext1" disabled>Continuer</button>
@@ -305,7 +344,7 @@
       <!-- HORAIRES D'OUVERTURE -->
       <div class="field">
         <label>Horaires d'ouverture</label>
-        <div class="hint" style="margin-bottom:8px;">Cochez vos jours d'ouverture et précisez les horaires.</div>
+        <div class="hint" style="margin-bottom:8px;">Activez vos jours d'ouverture, puis réglez les heures.</div>
         <div id="horairesBlock" style="display:flex;flex-direction:column;gap:6px;"></div>
         <div style="margin-top:10px;font-size:12px;color:rgba(10,20,40,0.4);line-height:1.5;">
           Astuce : indiquez vos vrais horaires — ils s'afficheront sur votre site et vos clients sauront quand venir chercher leur commande.
@@ -538,22 +577,25 @@ function genererHorairesUI(horairesPreset) {
     const h = (horairesPreset && horairesPreset[j.key]) || { ouvert: ['mardi','mercredi','jeudi','vendredi','samedi'].indexOf(j.key) >= 0, debut:'09:00', fin:'19:00' };
     const hasPause = !!(h.debut2 && h.fin2);
     return `
-    <div style="background:#FBF8F3;border:1px solid #EFE7DB;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <input type="checkbox" id="hr-${j.key}" ${h.ouvert ? 'checked' : ''} onchange="majActifJour('${j.key}')" style="width:18px;height:18px;padding:0;flex:none;accent-color:#0F2C52;cursor:pointer;">
-        <label for="hr-${j.key}" style="flex:1;margin:0;font-size:14px;font-weight:600;color:#0A1428;cursor:pointer;">${j.label}</label>
-        <button type="button" id="hr-${j.key}-togglepause" onclick="togglePauseDejeuner('${j.key}')" title="Ajouter une pause déjeuner" style="flex:none;background:transparent;border:1px dashed #D9C7B2;color:#7A5C3E;border-radius:50px;padding:5px 11px;font-size:11.5px;cursor:pointer;font-family:inherit;">${hasPause ? '− pause' : '+ pause'}</button>
+    <div class="hr-row" id="hr-${j.key}-row">
+      <div class="hr-top">
+        <label for="hr-${j.key}">${j.label}</label>
+        <span class="hr-etat" id="hr-${j.key}-etat"></span>
+        <input type="checkbox" class="hr-sw" role="switch" id="hr-${j.key}" ${h.ouvert ? 'checked' : ''} onchange="majActifJour('${j.key}')" aria-label="${j.label} ouvert">
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <input type="time" id="hr-${j.key}-debut" value="${h.debut || '09:00'}" style="${_HR_INPUT_STYLE}">
-        <span style="${_HR_ARROW_STYLE}">→</span>
-        <input type="time" id="hr-${j.key}-fin" value="${h.fin || '19:00'}" style="${_HR_INPUT_STYLE}">
-      </div>
-      <div id="hr-${j.key}-pause" style="display:${hasPause ? 'flex' : 'none'};align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="width:100%;font-size:11.5px;color:rgba(10,20,40,0.55);">Après-midi</span>
-        <input type="time" id="hr-${j.key}-debut2" value="${h.debut2 || '15:00'}" style="${_HR_INPUT_STYLE}">
-        <span style="${_HR_ARROW_STYLE}">→</span>
-        <input type="time" id="hr-${j.key}-fin2" value="${h.fin2 || '19:00'}" style="${_HR_INPUT_STYLE}">
+      <div class="hr-times" id="hr-${j.key}-times">
+        <div class="hr-plage">
+          <input type="time" id="hr-${j.key}-debut" value="${h.debut || '09:00'}" aria-label="${j.label}, ouverture">
+          <span class="hr-sep">à</span>
+          <input type="time" id="hr-${j.key}-fin" value="${h.fin || '19:00'}" aria-label="${j.label}, fermeture">
+        </div>
+        <div class="hr-plage" id="hr-${j.key}-pause" style="display:${hasPause ? 'flex' : 'none'};">
+          <span class="hr-puis">puis</span>
+          <input type="time" id="hr-${j.key}-debut2" value="${h.debut2 || '15:00'}" aria-label="${j.label}, réouverture">
+          <span class="hr-sep">à</span>
+          <input type="time" id="hr-${j.key}-fin2" value="${h.fin2 || '19:00'}" aria-label="${j.label}, fermeture du soir">
+        </div>
+        <button type="button" class="hr-pause" id="hr-${j.key}-togglepause" onclick="togglePauseDejeuner('${j.key}')">${hasPause ? 'Retirer la coupure du midi' : 'Ajouter une coupure le midi'}</button>
       </div>
     </div>
   `;
@@ -567,10 +609,14 @@ function majActifJour(key) {
   const ouvert = cb?.checked;
   ['debut','fin','debut2','fin2'].forEach(suf => {
     const el = document.getElementById('hr-' + key + '-' + suf);
-    if (el) { el.disabled = !ouvert; el.style.opacity = ouvert ? '1' : '0.3'; }
+    if (el) el.disabled = !ouvert;
   });
-  const tog = document.getElementById('hr-' + key + '-togglepause');
-  if (tog) { tog.disabled = !ouvert; tog.style.opacity = ouvert ? '1' : '0.3'; }
+  const times = document.getElementById('hr-' + key + '-times');
+  if (times) times.style.display = ouvert ? '' : 'none';
+  const etat = document.getElementById('hr-' + key + '-etat');
+  if (etat) etat.textContent = ouvert ? '' : 'Fermé';
+  const row = document.getElementById('hr-' + key + '-row');
+  if (row) row.classList.toggle('ferme', !ouvert);
 }
 
 function togglePauseDejeuner(key) {
@@ -579,7 +625,7 @@ function togglePauseDejeuner(key) {
   if (!pauseEl || !tog) return;
   const isVisible = pauseEl.style.display !== 'none';
   pauseEl.style.display = isVisible ? 'none' : 'flex';
-  tog.textContent = isVisible ? '+ pause' : '− pause';
+  tog.textContent = isVisible ? 'Ajouter une coupure le midi' : 'Retirer la coupure du midi';
 }
 
 function lireHoraires() {
@@ -809,6 +855,7 @@ function etape(n) {
   document.querySelectorAll('.step').forEach(s => s.classList.remove('actif'));
   document.getElementById('step' + n).classList.add('actif');
   for (let i=1;i<=4;i++) document.querySelector('.bar'+i)?.classList.toggle('actif', i <= n);
+  document.body.classList.toggle('suite', n > 1);
   { const sl = document.getElementById('stepLabel'); if (sl) { sl.textContent = n <= 4 ? 'Étape ' + n + ' sur 4' : ''; sl.style.display = n <= 4 ? '' : 'none'; } }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track('inscription_etape', { etape: n }); } catch (e) {}
