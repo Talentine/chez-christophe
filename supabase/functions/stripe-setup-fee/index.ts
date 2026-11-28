@@ -1,5 +1,6 @@
-// stripe-setup-fee v14 - engagement 1 an : installation + 12 mois payes en une fois (2 mois offerts), sans renouvellement automatique
-// stripe-setup-fee v13 - codes promo appliques au paiement (remise sur l'installation + mois offerts), verifies cote serveur
+// stripe-setup-fee v15 - engagement 1 an : installation + 12 mois payes en une fois (2 mois offerts), sans renouvellement automatique
+// v14 - mail de bienvenue au commercant apres paiement (merci, recap + promo, activation Stripe, diffusion)
+// v13 - codes promo appliques au paiement (remise sur l'installation + mois offerts), verifies cote serveur
 // v12 : lien d'activation direct (slug) + checkout adapte Belgique (TVA BE obligatoire, adresse de facturation, locale fr)
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import Stripe from 'https://esm.sh/stripe@14.0.0?target=denonext';
