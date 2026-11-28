@@ -3,6 +3,7 @@ title: "Click and collect ou livraison à domicile : que choisir ?"
 titre_court: "Click and collect ou livraison ?"
 description: "Click and collect ou livraison à domicile pour votre commerce de bouche : coût, temps, froid, clients visés, et quand proposer les deux. Comparatif honnête."
 date: 2026-11-06
+modified: 2026-11-28
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -24,11 +25,13 @@ faq:
     r: "Pas pour gérer les commandes : avec Marchéo, tout se fait depuis le téléphone ou l'ordinateur que vous avez déjà, sans tablette, imprimante ni caisse à acheter. Pour livrer, il vous faut en revanche un véhicule et, pour les produits frais, des caisses isothermes."
   - q: "Par quoi commencer : click and collect ou livraison ?"
     r: "Dans la plupart des commerces de bouche, par le click and collect. Il ne demande ni véhicule ni tournée, il protège mieux la chaîne du froid et il se lance en une journée. Ajoutez la livraison ensuite, sur un ou deux créneaux par semaine, quand vous savez quels clients la demandent."
+  - q: "Click and collect ou livraison : lequel coûte le moins cher à un commerçant ?"
+    r: "Le click and collect coûte le moins cher : le client fait le trajet, vous ne payez que l'outil de commande. La livraison ajoute votre temps de tournée, le carburant et les emballages, soit quelques euros par commande, à couvrir par des frais de livraison et un minimum de commande. Avec Marchéo, l'outil coûte 39 € par mois pour le click and collect et 59 € par mois avec la livraison, sans engagement et avec 0 % de commission, plus 399 ou 549 € de frais d'installation uniques."
   - q: "La livraison à domicile est-elle rentable pour un petit commerce ?"
     r: "Oui, si elle est cadrée : une zone courte, des créneaux fixes, un minimum de commande et des frais qui couvrent le coût réel de la tournée. Livrer à la demande, partout et sans minimum coûte en général plus qu'elle ne rapporte."
 ---
 
-Pour un commerce de bouche, le click and collect est le meilleur point de départ : il ne coûte que l'outil de commande, ne demande ni véhicule ni tournée et garde le froid sous votre contrôle. La livraison à domicile vient ensuite, pour les clients qui ne peuvent pas passer en boutique, à condition d'avoir une zone courte, des créneaux fixes et un minimum de commande. Avec Marchéo, le click and collect coûte 39 € par mois et le click and collect avec livraison 59 € par mois, sans engagement et sans commission.
+Entre click and collect et livraison à domicile, un commerce de bouche a intérêt à commencer par le click and collect : le client fait le trajet, il n'y a ni véhicule ni tournée à prévoir, et le froid reste sous votre contrôle jusqu'au comptoir. La livraison à domicile s'ajoute ensuite pour les clients qui ne peuvent pas passer en boutique, avec une zone courte, des créneaux fixes et un minimum de commande. Avec Marchéo, logiciel français sans commission, le click and collect coûte 39 € par mois et le click and collect avec livraison 59 € par mois, sans engagement, plus 399 ou 549 € de frais d'installation uniques.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Pour aller plus loin sur chaque mode, lisez notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser) et notre [guide du click and collect](/blog/click-and-collect-commercant-guide-complet).
 
@@ -72,7 +75,7 @@ Il faut ajouter la livraison quand des clients fidèles ne peuvent plus venir, o
 2. **Des bureaux ou des entreprises proches** veulent commander pour midi ou pour un événement.
 3. **Vous vendez des paniers lourds** : colis de viande, cagettes de fruits et légumes, plateaux pour dix.
 
-La livraison n'est rentable que cadrée. Une zone que vous couvrez en une heure, deux ou trois créneaux fixes par semaine, un minimum de commande et des frais qui couvrent le coût réel. Pour fixer ces frais, suivez la méthode de notre article pour [calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant).
+La livraison n'est rentable que cadrée. Une zone que vous couvrez en une heure, deux ou trois créneaux fixes par semaine, un minimum de commande et des frais qui couvrent le coût réel. Pour fixer ces frais, suivez la méthode de notre article pour [calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant). Pour l'ordre de passage et le chargement, voyez notre guide pour [organiser une tournée de livraison](/blog/comment-organiser-une-tournee-de-livraison-commercant).
 
 ## Combien coûte chaque mode, sur un exemple ?
 
@@ -114,7 +117,7 @@ Pour une boucherie, les réglages propres au métier sont dans nos articles sur 
 
 ## Comment Marchéo gère-t-il le click and collect et la livraison ?
 
-Marchéo réunit les deux modes dans une seule boutique en ligne, et c'est le client qui choisit au moment de commander. Vous réglez vos créneaux de retrait, votre zone de livraison, vos créneaux de tournée, votre minimum et vos frais. Le client commande en 30 secondes, sans créer de compte.
+Marchéo réunit les deux modes dans une seule boutique en ligne, et c'est le client qui choisit au moment de commander. Vous réglez vos créneaux de retrait, votre zone de livraison, vos créneaux de tournée, votre minimum et vos frais. Le client commande en 30 secondes, sans créer de compte. Les créneaux s'ouvrent sur deux semaines au maximum : pour une commande prise plus longtemps à l'avance, gardez le carnet et un acompte en boutique.
 
 Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas non plus une place de marché, ni un outil d'expédition de colis dans toute la France. Pour vendre par colis partout, une solution comme Shopify convient mieux.
 
