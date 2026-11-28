@@ -27,6 +27,9 @@ export interface DonneesBienvenue {
   promo_description?: string | null;
   promo_mois?: number;              // mois offerts apportes par le code (hors 1er mois standard)
   stripe_connect_actif?: boolean;
+  engagement?: string;              // 'annuel' = installation + 12 mois payes en une fois
+  annuel_cents?: number;            // montant paye pour les 12 mois
+  engagement_fin?: string | null;   // AAAA-MM-JJ
 }
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -63,6 +66,12 @@ export function construireMailBienvenue(d: DonneesBienvenue) {
     abonnement = `${d.mois_offerts > 1 ? d.mois_offerts + ' mois offerts' : '1er mois offert'}, puis ${mensuel} € / mois à partir du ${dateFr(debut)}`;
   }
 
+  const estAnnuel = d.engagement === 'annuel';
+  if (estAnnuel) {
+    const fin = d.engagement_fin ? dateFr(new Date(d.engagement_fin + 'T12:00:00Z')) : '';
+    abonnement = `12 mois payés en une fois : ${euros(d.annuel_cents || 0)} (2 mois offerts)${fin ? `, jusqu'au ${fin}` : ''}. Aucun prélèvement automatique ensuite.`;
+  }
+
   const normal = d.frais_normal_cents || d.frais_installation_cents;
   const remise = Math.max(normal - d.frais_installation_cents, 0);
   const pct = d.promo_pct || (remise && normal ? Math.round(remise * 100 / normal) : 0);
@@ -88,7 +97,8 @@ export function construireMailBienvenue(d: DonneesBienvenue) {
   const recap = [
     ligneRecap('Offre', esc(offre)),
     ligneRecap('Frais d\'installation payés', fraisAffiches),
-    ligneRecap('Abonnement', esc(abonnement)),
+    ligneRecap(estAnnuel ? 'Abonnement (engagement 1 an)' : 'Abonnement', esc(abonnement)),
+    ...(estAnnuel ? [ligneRecap('Total payé aujourd\'hui', euros(d.frais_installation_cents + (d.annuel_cents || 0)))] : []),
     ligneRecap('Commission sur vos ventes', '0 %'),
     ligneRecap('Votre page', `<a href="${urlBoutique}" style="color:#2A4535;">${urlAffichee}</a>`),
   ].join('');

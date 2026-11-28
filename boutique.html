@@ -3568,6 +3568,11 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       <button class="m-offre-close" onclick="fermerChoixOffre()" aria-label="Fermer">✕</button>
     </div>
 
+    <div class="m-eng" id="mEngagement" role="group" aria-label="Engagement">
+      <button type="button" class="m-eng-btn on" data-eng="mensuel" aria-pressed="true">✓ Sans engagement</button>
+      <button type="button" class="m-eng-btn" data-eng="annuel" aria-pressed="false">Engagement 1 an <span class="m-eng-pill">2 mois offerts</span></button>
+    </div>
+
     <div class="m-offre-grid">
       <!-- VITRINE -->
       <div class="m-offre-item" onclick="choisirOffre('vitrine')">
@@ -3650,7 +3655,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       <div class="m-offre-promo-msg" id="mOffrePromoMsg" aria-live="polite"></div>
     </div>
 
-    <p class="m-offre-foot">
+    <p class="m-offre-foot" id="mOffreFoot" data-mensuel="💳 Paiement sécurisé via Stripe · Sans engagement · Résiliation à tout moment" data-annuel="💳 Paiement sécurisé via Stripe · Engagement 1 an payé en une fois · Aucun prélèvement automatique ensuite">
       💳 Paiement sécurisé via Stripe · Sans engagement · Résiliation à tout moment
     </p>
   </div>
@@ -3665,6 +3670,17 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
   .m-offre-promo-msg{font-size:13px;margin-top:6px;min-height:18px}
   .m-offre-promo-msg.ok{color:#2D6E17}
   .m-offre-promo-msg.ko{color:#B3261E}
+  .m-eng{display:flex;gap:4px;padding:4px;border-radius:50px;background:#F5F1E8;margin:0 auto 18px;max-width:440px}
+  .m-eng-btn{flex:1;min-height:44px;border:0;border-radius:50px;background:transparent;font-family:inherit;font-weight:700;font-size:14px;color:#0F2C52;cursor:pointer;padding:0 10px;white-space:nowrap}
+  .m-eng-btn.on{background:#fff;box-shadow:0 2px 6px rgba(10,20,40,.14)}
+  .m-eng-btn[data-eng="annuel"]{color:#5A6478}.m-eng-btn[data-eng="annuel"].on{color:#0F2C52}
+  .m-eng-pill{display:inline-block;font-size:11px;font-weight:800;background:#1f5fbf;color:#fff;border-radius:50px;padding:2px 7px;margin-left:4px}
+  .m-offre-pricebox-an{display:none}
+  #m-offre-modal.eng-annuel .m-offre-pricebox:not(.m-offre-pricebox-an){display:none}
+  #m-offre-modal.eng-annuel .m-offre-pricebox-an{display:block}
+  #m-offre-modal.eng-annuel .m-eng-hide{display:none}
+  .m-offre-an-detail{font-size:12px;line-height:1.5;margin-top:2px;opacity:.85}
+  @media(max-width:420px){.m-eng-btn{font-size:12.5px;padding:0 6px}.m-eng-pill{font-size:10px;padding:2px 5px}}
   .m-offre-amount .m-prix-barre{font-size:.55em;text-decoration:line-through;opacity:.55;margin-right:6px;font-weight:600}
 </style>
 <script>
@@ -3676,6 +3692,8 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
   function cle(){ return (window.__CONFIG__ && window.__CONFIG__.supabase_key) || (typeof SUPABASE_KEY !== 'undefined' ? SUPABASE_KEY : ''); }
   function msg(t, ok){ var m = document.getElementById('mOffrePromoMsg'); if (!m) return; m.textContent = t; m.className = 'm-offre-promo-msg ' + (ok ? 'ok' : (t ? 'ko' : '')); }
   function majPrix(p){
+    window.__marcheoPromoRes = p || null;
+    if (window.__majEngagement) window.__majEngagement();
     var items = document.querySelectorAll('#m-offre-modal .m-offre-item');
     items.forEach(function(it, i){
       var offre = ORDRE[i]; var a = it.querySelector('.m-offre-amount'); if (!a || !PRIX[offre]) return;
@@ -3722,6 +3740,67 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
     try { code = (new URLSearchParams(location.search).get('code') || '').toUpperCase(); } catch(e) {}
     if (!code) { try { code = (localStorage.getItem('marcheo_code_promo') || '').toUpperCase(); } catch(e) {} }
     if (code && /^[A-Z0-9_-]{3,30}$/.test(code)) { inp.value = code; setTimeout(function(){ appliquerCodePromoOffre(true); }, 600); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<script>
+// ── Engagement : « Sans engagement » (par défaut) ou « Engagement 1 an » (installation + 12 mois payés en une fois, 2 mois offerts)
+(function(){
+  var INSTALL = { vitrine: 249, clickcollect: 399, livraison: 549 };
+  var MOIS = { vitrine: 19, clickcollect: 39, livraison: 59 };
+  var ORDRE = ['vitrine','clickcollect','livraison'];
+  window.__marcheoEngagement = 'mensuel';
+  function fr(n){ return String(n).replace('.', ','); }
+  window.__majEngagement = function(){
+    var modal = document.getElementById('m-offre-modal'); if (!modal) return;
+    var annuel = window.__marcheoEngagement === 'annuel';
+    modal.classList.toggle('eng-annuel', annuel);
+    var p = window.__marcheoPromoRes;
+    var pct = (p && p.valeur && p.type === 'frais_acquisition_pct') ? Number(p.valeur) : 0;
+    modal.querySelectorAll('.m-offre-item').forEach(function(it, i){
+      var offre = ORDRE[i]; if (!INSTALL[offre]) return;
+      var box = it.querySelector('.m-offre-pricebox-an');
+      if (!box) {
+        box = document.createElement('div'); box.className = 'm-offre-pricebox m-offre-pricebox-an';
+        var ref = it.querySelector('.m-offre-pricebox'); if (!ref) return;
+        ref.parentNode.insertBefore(box, ref.nextSibling);
+        it.querySelectorAll('.m-offre-features li').forEach(function(li){ if (/mois OFFERT/i.test(li.textContent)) li.classList.add('m-eng-hide'); });
+      }
+      var install = pct ? Math.floor(INSTALL[offre] * (100 - pct) / 100) : INSTALL[offre];
+      var an = MOIS[offre] * 10;
+      box.innerHTML = '<div class="m-offre-amount-label">À payer aujourd\'hui, en une fois</div>'
+        + '<div class="m-offre-amount">' + (install + an) + '€</div>'
+        + '<div class="m-offre-amount-note">installation ' + install + '€ + 12 mois ' + an + '€</div>'
+        + '<div class="m-offre-divider"></div>'
+        + '<div class="m-offre-monthly"><strong>' + fr(Math.round(an / 12 * 100) / 100) + '€</strong> /mois au lieu de ' + MOIS[offre] + '€</div>'
+        + '<div class="m-offre-monthly m-offre-an-detail">2 mois offerts · aucun prélèvement ensuite</div>';
+      ['.m-offre-badge', '.m-offre-name'].forEach(function(sel){
+        var el = it.querySelector(sel); if (!el) return;
+        if (el.dataset.base == null) el.dataset.base = el.textContent;
+        el.textContent = annuel ? el.dataset.base.replace(/\s*·\s*1er mois offert/i, '') : el.dataset.base;
+      });
+    });
+    var sub = modal.querySelector('.m-offre-sub');
+    if (sub) { if (sub.dataset.base == null) sub.dataset.base = sub.textContent; sub.textContent = annuel ? 'Engagement 1 an : tu paies une seule fois, 2 mois offerts.' : sub.dataset.base; }
+    var foot = document.getElementById('mOffreFoot'); if (foot) foot.textContent = annuel ? foot.dataset.annuel : foot.dataset.mensuel;
+    modal.querySelectorAll('.m-eng-btn').forEach(function(b){ var on = b.dataset.eng === window.__marcheoEngagement; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  };
+  function init(){
+    var zone = document.getElementById('mEngagement'); if (!zone) return;
+    zone.addEventListener('click', function(e){
+      e.stopPropagation();
+      var b = e.target.closest ? e.target.closest('.m-eng-btn') : null; if (!b) return;
+      window.__marcheoEngagement = b.dataset.eng === 'annuel' ? 'annuel' : 'mensuel';
+      try { localStorage.setItem('marcheo_engagement', window.__marcheoEngagement); } catch(_) {}
+      window.__majEngagement();
+    });
+    // Choix fait sur la page tarifs (?engagement=annuel) ou lors d'une visite précédente
+    var e = '';
+    try { e = new URLSearchParams(location.search).get('engagement') || localStorage.getItem('marcheo_engagement') || ''; } catch(_) {}
+    if (e === 'annuel') window.__marcheoEngagement = 'annuel';
+    window.__majEngagement();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
@@ -4039,6 +4118,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
         cancel_url: window.toAsciiUrl(location.href),
         referral_code: referralCode || undefined,
         code_promo: window.__marcheoCodePromo || undefined,
+        engagement: window.__marcheoEngagement === 'annuel' ? 'annuel' : undefined,
         fingerprint: simpleFingerprint || undefined,
         user_agent: (navigator.userAgent || '').slice(0, 200)
       })

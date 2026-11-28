@@ -1,3 +1,4 @@
+// stripe-setup-fee v14 - engagement 1 an : installation + 12 mois payes en une fois (2 mois offerts), sans renouvellement automatique
 // stripe-setup-fee v13 - codes promo appliques au paiement (remise sur l'installation + mois offerts), verifies cote serveur
 // v12 : lien d'activation direct (slug) + checkout adapte Belgique (TVA BE obligatoire, adresse de facturation, locale fr)
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
@@ -15,6 +16,9 @@ const OFFRES = {
   clickcollect: { name: 'Marcheo Click and Collect', setup_fee: 39900, monthly_fee: 3900, setup_description: 'Frais installation - Catalogue, commandes, anti no-show 75%.', monthly_description: 'Abonnement Marcheo Click and Collect - 1er mois offert puis 39 EUR/mois.', first_month_free: true },
   livraison: { name: 'Marcheo Click and Collect + Livraison', setup_fee: 54900, monthly_fee: 5900, setup_description: 'Frais installation - Click and Collect + livraison + assistance VIP.', monthly_description: 'Abonnement Marcheo Livraison - 1er mois offert puis 59 EUR/mois.', first_month_free: true },
 };
+// Engagement 1 an : 12 mois pour le prix de 10, payes en une fois avec l'installation. Pas d'abonnement Stripe, donc aucun prelevement ensuite.
+const MOIS_FACTURES_ANNUEL = 10;
+const finEngagement = (debut = new Date()) => { const d = new Date(Date.UTC(debut.getUTCFullYear() + 1, debut.getUTCMonth(), debut.getUTCDate())); return d.toISOString().slice(0, 10); };
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, stripe-signature', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
@@ -57,30 +61,35 @@ serve(async (req) => {
   if (path === 'webhook') return handleWebhook(req);
   try {
     const body = await req.json();
-    const { commercant_id: idIn, slug: slugIn, offre, return_url, cancel_url, referral_code, client_ip, fingerprint, user_agent, code_promo, simulation } = body || {};
+    const { commercant_id: idIn, slug: slugIn, offre, return_url, cancel_url, referral_code, client_ip, fingerprint, user_agent, code_promo, simulation, engagement } = body || {};
+    const annuel = engagement === 'annuel';
     if ((!idIn && !slugIn) || !offre) return json({ error: 'commercant_id (ou slug) et offre requis' }, 400);
     const config = OFFRES[offre];
     if (!config) return json({ error: 'Offre invalide' }, 400);
-    let q = supabase.from('commercants').select('id, slug, nom_boutique, email, pays, stripe_customer_id, stripe_subscription_id, abonnement_actif, code_promo_id, created_at');
+    let q = supabase.from('commercants').select('id, slug, nom_boutique, email, pays, stripe_customer_id, stripe_subscription_id, abonnement_actif, code_promo_id, created_at, engagement, engagement_fin');
     q = idIn ? q.eq('id', idIn) : q.eq('slug', String(slugIn).toLowerCase());
     const { data: commercant, error: errC } = await q.single();
     if (errC || !commercant) return json({ error: 'Commercant introuvable' }, 404);
     const commercant_id = commercant.id;
     if (commercant.abonnement_actif === true && commercant.stripe_subscription_id) return json({ error: 'Abonnement deja actif', deja_actif: true, slug: commercant.slug }, 409);
+    // Annee deja payee et encore en cours : on ne fait pas payer deux fois
+    if (commercant.abonnement_actif === true && commercant.engagement === 'annuel' && commercant.engagement_fin && String(commercant.engagement_fin) >= new Date().toISOString().slice(0, 10)) return json({ error: 'Abonnement deja actif', deja_actif: true, slug: commercant.slug }, 409);
 
     // ── Code promo (remise installation + mois offerts)
     const promo = await resoudreCodePromo(code_promo, commercant);
     if (promo && promo.erreur) return json({ error: promo.erreur, code_promo_invalide: true }, 400);
     // Prix remise arrondi a l'euro inferieur (ex. 399 EUR -30 % = 279 EUR)
     const setupFee = promo && promo.pct ? Math.floor(config.setup_fee * (100 - promo.pct) / 100 / 100) * 100 : config.setup_fee;
-    const moisOfferts = promo && promo.mois ? promo.mois : (config.first_month_free ? 1 : 0);
+    // Engagement 1 an : les 2 mois offerts sont deja dans le prix de l'annee, ils ne se cumulent pas avec le 1er mois offert ni avec les mois d'un code promo.
+    const annuelFee = config.monthly_fee * MOIS_FACTURES_ANNUEL;
+    const moisOfferts = annuel ? 0 : (promo && promo.mois ? promo.mois : (config.first_month_free ? 1 : 0));
     const trialDays = moisOfferts * 30;
     const avecEssai = trialDays > 0;
     const libelleMois = moisOfferts > 1 ? moisOfferts + ' mois d abonnement OFFERTS' : '1er mois d abonnement OFFERT';
     const libellePromo = promo ? (' - Code ' + promo.code + (promo.pct ? ' (-' + promo.pct + ' %)' : '')) : '';
 
     // Simulation (verification sans creer de paiement)
-    if (simulation === true) return json({ simulation: true, offre, setup_fee: setupFee, setup_fee_normal: config.setup_fee, mois_offerts: moisOfferts, trial_days: trialDays, code: promo ? promo.code : null });
+    if (simulation === true) return json({ simulation: true, offre, engagement: annuel ? 'annuel' : 'mensuel', setup_fee: setupFee, setup_fee_normal: config.setup_fee, mois_offerts: moisOfferts, trial_days: trialDays, code: promo ? promo.code : null, annuel_fee: annuel ? annuelFee : null, total: annuel ? setupFee + annuelFee : null, engagement_fin: annuel ? finEngagement() : null });
 
     let resolved_referral_code = null;
     if (referral_code && typeof referral_code === 'string') {
@@ -121,7 +130,25 @@ serve(async (req) => {
 
     const prixMensuel = (config.monthly_fee / 100) + ' EUR/mois';
     let session;
-    if (avecEssai) {
+    if (annuel) {
+      // Engagement 1 an : un seul paiement aujourd'hui (installation + 12 mois). Aucun abonnement Stripe n'est cree, donc rien n'est preleve ensuite.
+      const fin = finEngagement();
+      const totalEuros = ((setupFee + annuelFee) / 100) + ' EUR';
+      session = await stripe.checkout.sessions.create({
+        mode: 'payment', customer: customerId, payment_method_types: ['card'],
+        ...facturation,
+        line_items: [
+          { price_data: { currency: 'eur', product_data: { name: config.name + ' - Frais d installation' + libellePromo, description: config.setup_description }, unit_amount: setupFee }, quantity: 1 },
+          { price_data: { currency: 'eur', product_data: { name: config.name + ' - Abonnement 12 mois (engagement 1 an)', description: '12 mois pour le prix de 10 (2 mois offerts). Valable jusqu au ' + fin + '.' }, unit_amount: annuelFee }, quantity: 1 },
+        ],
+        success_url: successUrl, cancel_url: cancelUrl,
+        metadata: { ...baseMeta, type: 'setup_and_annual', engagement: 'annuel', engagement_fin: fin, annuel_fee: String(annuelFee) },
+        payment_intent_data: { metadata: { commercant_id, offre, type: 'setup_and_annual' } },
+        invoice_creation: { enabled: true },
+        consent_collection: { terms_of_service: 'required' },
+        custom_text: { terms_of_service_acceptance: { message: 'J accepte les [CGV Marcheo](https://www.xn--marcho-fva.fr/cgv). Engagement 1 an : je paie aujourd hui ' + totalEuros + ' en une seule fois (frais d installation + 12 mois d abonnement, 2 mois offerts). Aucun prelevement automatique ensuite.' } },
+      });
+    } else if (avecEssai) {
       // Frais d'installation payes aujourd'hui, abonnement cree par le webhook avec la periode offerte
       session = await stripe.checkout.sessions.create({
         mode: 'payment', customer: customerId, payment_method_types: ['card'],
@@ -147,7 +174,7 @@ serve(async (req) => {
         custom_text: { terms_of_service_acceptance: { message: 'J accepte les [CGV Marcheo](https://www.xn--marcho-fva.fr/cgv). 1er paiement = frais d installation + 1er mois. Ensuite, abonnement preleve chaque mois et resiliable a tout moment.' } },
       });
     }
-    return json({ url: session.url, session_id: session.id, referral_attached: !!resolved_referral_code, code_promo: promo ? promo.code : null, setup_fee: setupFee, mois_offerts: moisOfferts });
+    return json({ url: session.url, session_id: session.id, referral_attached: !!resolved_referral_code, code_promo: promo ? promo.code : null, setup_fee: setupFee, mois_offerts: moisOfferts, engagement: annuel ? 'annuel' : 'mensuel', total: annuel ? setupFee + annuelFee : null });
   } catch (e) { await dbg('checkout_create_error', { msg: e.message, stack: e.stack }); return json({ error: e.message || 'Erreur serveur' }, 500); }
 });
 
@@ -238,6 +265,9 @@ async function mailBienvenue(meta, session) {
       promo_description: (promo && promo.description) || null,
       promo_mois: promo ? Math.max(promo.type === 'mois_offert' ? parseInt(promo.valeur || 0, 10) || 0 : 0, parseInt(promo.mois_offerts || 0, 10) || 0) : 0,
       stripe_connect_actif: !!(c && c.stripe_connect_actif),
+      engagement: meta.type === 'setup_and_annual' ? 'annuel' : 'mensuel',
+      annuel_cents: meta.annuel_fee ? parseInt(meta.annuel_fee, 10) : 0,
+      engagement_fin: meta.engagement_fin || null,
     });
     await dbg('mail_bienvenue_envoye', { commercant_id: meta.commercant_id, email, resend_id: res && res.id });
   } catch (e) { await dbg('mail_bienvenue_erreur', { commercant_id: meta.commercant_id, msg: e.message }); }
@@ -260,14 +290,18 @@ async function handleWebhook(req) {
       const today = new Date().toISOString().slice(0, 10);
       await dbg('checkout_completed', { meta, session_id: session.id, customer: session.customer, payment_intent: session.payment_intent, subscription: session.subscription });
 
-      if ((meta.type === 'setup_and_subscription' || meta.type === 'setup_then_trial') && meta.commercant_id) {
+      if ((meta.type === 'setup_and_subscription' || meta.type === 'setup_then_trial' || meta.type === 'setup_and_annual') && meta.commercant_id) {
+        const estAnnuel = meta.type === 'setup_and_annual';
+        // Paiement unique : on n'active que si Stripe confirme que l'argent est bien encaisse
+        if (estAnnuel && session.payment_status !== 'paid') { await dbg('annuel_non_paye', { session_id: session.id, payment_status: session.payment_status }); return json({ ok: true, ignored: 'paiement non confirme' }); }
         const subscriptionIdFromSession = typeof session.subscription === 'string' ? session.subscription : (session.subscription && session.subscription.id);
         const { error: updErr } = await supabase.from('commercants').update({
           abonnement_actif: true, offre: meta.offre, abonnement_debut: today, abonnement_fin: null,
           stripe_setup_session_id: session.id, stripe_subscription_id: subscriptionIdFromSession || null,
+          engagement: estAnnuel ? 'annuel' : 'mensuel', engagement_fin: estAnnuel ? (meta.engagement_fin || finEngagement()) : null,
         }).eq('id', meta.commercant_id);
         if (updErr) { await dbg('db_update_failed', { commercant_id: meta.commercant_id, error: updErr.message }); return json({ error: 'DB update failed: ' + updErr.message }, 500); }
-        await dbg('boutique_activee', { commercant_id: meta.commercant_id, slug: meta.slug, tax_ids: (session.customer_details && session.customer_details.tax_ids) || [] });
+        await dbg('boutique_activee', { commercant_id: meta.commercant_id, slug: meta.slug, engagement: estAnnuel ? 'annuel' : 'mensuel', engagement_fin: estAnnuel ? meta.engagement_fin : null, tax_ids: (session.customer_details && session.customer_details.tax_ids) || [] });
         await enregistrerCodePromoPaye(meta);
         await mailBienvenue(meta, session);
       }

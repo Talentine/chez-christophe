@@ -1726,111 +1726,349 @@ function afficherPlusDeSites() {
 </style>
 
 <!-- PRICING -->
-<section class="section section-center" id="tarifs" aria-labelledby="tarifs-title">
-  <div class="container">
-    <p class="section-label reveal">Tarifs</p>
-    <h2 id="tarifs-title" class="reveal reveal-delay-1">Transparent, sans commission</h2>
-    <p class="section-sub reveal reveal-delay-2">Démo gratuite d'abord · frais d'installation payés seulement à la mise en ligne · abonnement sans engagement · <a href="/sans-commission" style="color:var(--brand);font-weight:700;text-decoration:underline;">0% de commission</a> sur vos ventes.</p>
+<!-- ══ TARIFS v2 (engagement 1 an) ══ -->
+<style>
+.tx .tx-wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.tx .tx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:50px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tx .tx-b-out{border-color:var(--brand);color:var(--brand);background:transparent}
+.tx .tx-b-navy{background:var(--navy);color:#fff}
+.tx .tx-b-green{background:var(--green);color:#0A1428}
+.tx .tx-btn:focus-visible,.tx .tx-tg button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.tx .tx-btn svg{width:20px;height:20px}
+.tx{padding:clamp(52px,7vw,96px) 0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);line-height:1.55;text-align:initial;--bg:#fff;--cream:#F5F1E8;--ink:#0A1428;--muted:#5A6478;--line:#E5E2D8;--navy:#0F2C52;--brand:#0F2C52;--green:#5BBE3A;--greenInk:#3f9a22;--blue:#1f5fbf;--card:#fff}
+.tx *{box-sizing:border-box;min-width:0}
+.tx a{color:inherit}
+.tx .tx-center{text-align:center}
+.tx .tx-label{font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0 0 14px}
+.tx .tx-h1{font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:800;color:var(--brand);margin:0 0 18px;text-wrap:balance;letter-spacing:-.02em}
+.tx .tx-sub{color:var(--muted);font-size:clamp(17px,2vw,20px);line-height:1.6;max-width:720px;margin:0 auto}
+.tx .tx-sub a{color:var(--brand);font-weight:700}
+.tx .tx-tg{display:inline-flex;gap:4px;padding:5px;border-radius:50px;background:var(--cream);margin-top:30px}
+.tx .tx-tg button{border:0;background:transparent;color:var(--muted);font:700 16px Manrope,sans-serif;padding:0 22px;min-height:46px;border-radius:50px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tx .tx-tg button[aria-pressed=true]{background:var(--card);color:var(--brand);box-shadow:0 2px 6px rgba(10,20,40,.12)}
+.tx .tx-tk{width:16px;height:16px;color:var(--green)}
+.tx .tx-tg button#txMensuel{color:var(--brand)}
+.tx .tx-pill{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:50px;background:var(--blue);color:#fff}
+.tx .tx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:52px;align-items:start}
+.tx .tx-card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:32px;padding:38px 26px 30px;text-align:center;display:flex;flex-direction:column}
+.tx .tx-card.tx-pop{background:#0F2C52;border-color:#0F2C52;color:#fff;box-shadow:0 30px 60px -30px rgba(15,44,82,.6)}
+.tx .tx-badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--green);color:#0A1428;font-weight:800;font-size:14px;padding:7px 16px;border-radius:50px;white-space:nowrap}
+.tx .tx-num{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tx .tx-pop .tx-num{color:rgba(255,255,255,.6)}
+.tx .tx-name{font-weight:800;font-size:28px;line-height:1.2;color:var(--brand);margin:10px 0 22px}
+.tx .tx-pop .tx-name{color:#fff}
+.tx .tx-box{background:var(--cream);border-radius:24px;padding:24px 20px}
+.tx .tx-pop .tx-box{background:rgba(255,255,255,.09)}
+.tx .tx-price{display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tx .tx-old{font-size:20px;font-weight:700;color:var(--muted);text-decoration:line-through;display:none}
+.tx .tx-pop .tx-old{color:rgba(255,255,255,.5)}
+.tx .tx-amt{font-weight:800;font-size:clamp(52px,6vw,66px);line-height:1;letter-spacing:-.03em;color:var(--brand);white-space:nowrap}
+.tx .tx-pop .tx-amt{color:#fff}
+.tx .tx-per{font-size:18px;color:var(--muted)}
+.tx .tx-pop .tx-per{color:rgba(255,255,255,.65)}
+.tx .tx-line2{min-height:26px;margin-top:10px;font-weight:700;font-size:16px;color:var(--greenInk);display:flex;justify-content:center;align-items:center;gap:7px}
+.tx .tx-pop .tx-line2{color:#7fd65e}
+.tx .tx-line2 svg{width:20px;height:20px}
+.tx .tx-save{color:var(--greenInk)}
+.tx .tx-pop .tx-save{color:#7fd65e}
+.tx .tx-save.tx-bl{color:var(--blue)}
+.tx .tx-pop .tx-save.tx-bl{color:#9cc4ff}
+.tx .tx-small{font-size:14px;color:var(--muted);margin-top:4px}
+.tx .tx-pop .tx-small{color:rgba(255,255,255,.65)}
+.tx .tx-div{height:1px;background:var(--line);margin:18px 0 14px}
+.tx .tx-pop .tx-div{background:rgba(255,255,255,.15)}
+.tx .tx-setup{font-size:16px;color:var(--muted)}
+.tx .tx-setup b{color:var(--ink);font-weight:800}
+.tx .tx-pop .tx-setup{color:rgba(255,255,255,.7)}
+.tx .tx-pop .tx-setup b{color:#fff}
+.tx .tx-for{font-size:16px;color:var(--muted);margin:22px 4px 18px}
+.tx .tx-pop .tx-for{color:rgba(255,255,255,.75)}
+.tx ul.tx-f{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px;text-align:left;font-size:17px}
+.tx ul.tx-f li{display:flex;gap:12px;align-items:flex-start}
+.tx ul.tx-f svg{flex:none;width:26px;height:26px}
+.tx .tx-ok{color:light-dark(#0F2C52,#cfe0ff)}
+.tx .tx-pop .tx-ok{color:#fff}
+.tx .tx-no{color:var(--muted)}
+.tx li.tx-neg{color:var(--muted)}
+.tx .tx-card .tx-btn{width:100%;margin-top:auto}
+.tx .tx-phone{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+.tx .tx-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;margin-top:46px;font-size:15.5px;font-weight:600;color:var(--brand)}
+.tx .tx-trust span{display:flex;align-items:center;gap:9px}
+.tx .tx-trust i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:light-dark(#e8f0fb,#163660);color:var(--blue)}
+.tx .tx-trust svg{width:16px;height:16px}
+.tx .tx-cmp{background:var(--cream)}
+.tx h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;color:var(--brand);margin:0;text-wrap:balance;letter-spacing:-.02em}
+.tx .tx-scroll{overflow-x:auto;margin-top:34px;border-radius:24px;background:var(--card);border:2px solid var(--line)}
+.tx table{width:100%;border-collapse:collapse;min-width:600px;font-size:15.5px}
+.tx th,.tx td{padding:15px 18px;border-bottom:1px solid var(--line);text-align:center}
+.tx th:first-child,.tx td:first-child{text-align:left}
+.tx thead th{font-weight:800;color:var(--brand)}
+.tx thead th.tx-hl{background:#0F2C52;color:#fff}
+.tx td.tx-hl{background:light-dark(#eef3fa,#123158);font-weight:700}
+.tx tbody tr:last-child td{border-bottom:0}
+.tx .tx-y{color:var(--green);font-weight:800;font-size:18px}
+.tx .tx-d{color:var(--muted)}
+.tx .tx-sh,.tx .tx-note{display:none}
+.tx .tx-inc h2,.tx .tx-cmp h2{max-width:640px;margin-inline:auto}
+.tx .tx-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.tx .tx-tile{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 22px}
+.tx .tx-tile i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#eef3fa;color:var(--navy);margin-bottom:16px}
+.tx .tx-tile svg{width:24px;height:24px}
+.tx .tx-tile h3{margin:0 0 6px;font-size:18px;font-weight:800;color:var(--brand);letter-spacing:-.01em}
+.tx .tx-tile p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
+.tx .tx-det{margin:36px auto 0;max-width:900px;background:#fff;border-radius:28px;border:1px solid var(--line);padding:6px 22px 14px}
+.tx .tx-dh{position:sticky;top:76px;z-index:2;background:#fff;display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:6px;padding:16px 0 12px;border-bottom:1px solid var(--line);font-size:14px;text-align:center}
+.tx .tx-dh b{font-weight:800;color:var(--brand)}
+.tx .tx-dh b.tx-hl{background:var(--navy);color:#fff;border-radius:50px;padding:4px 6px}
+.tx .tx-gt{margin:22px 0 4px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.tx .tx-row{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:6px;align-items:center;padding:13px 0;border-bottom:1px solid #f0ede5;font-size:15.5px}
+.tx .tx-row:last-child{border-bottom:0}
+.tx .tx-fn{color:var(--ink);font-weight:600}
+.tx .tx-v{text-align:center;color:var(--ink);font-weight:600;font-size:14px}
+.tx .tx-v.tx-hl{background:#f3f6fb;border-radius:10px;padding:4px 0}
+.tx .tx-y{width:20px;height:20px;color:var(--green);vertical-align:middle}
+.tx .tx-d{color:#c4c8d0}
+.tx .tx-tot{font-size:13px;font-weight:700;color:var(--brand);margin-top:6px}
+.tx .tx-pop .tx-tot{color:#fff}
+.tx .tx-tot:empty{display:none}
+@media(max-width:1020px){.tx .tx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:880px){.tx .tx-tg button{font-size:14px!important;padding:0 14px!important;white-space:nowrap}
+.tx .tx-tg .tx-sh{display:inline}
+.tx .tx-tg .tx-lg{display:none}
+.tx .tx-pill{font-size:11px;padding:2px 7px}
+.tx .tx-tiles{gap:10px;margin-top:24px}
+.tx .tx-tile{padding:18px 16px;border-radius:20px}
+.tx .tx-tile i{width:38px;height:38px;border-radius:12px;margin-bottom:12px}
+.tx .tx-tile svg{width:20px;height:20px}
+.tx .tx-tile h3{font-size:15px}
+.tx .tx-tile p{font-size:13px}
+.tx .tx-det{padding:0 12px 6px;border-radius:22px;margin-top:24px}
+.tx .tx-dh{top:76px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;padding:12px 0 10px}
+.tx .tx-dh span{display:none}
+.tx .tx-row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px;padding:12px 0}
+.tx .tx-fn{grid-column:1/-1;font-size:14px;text-align:center;color:var(--muted);font-weight:600}
+.tx .tx-v{font-size:12.5px}
+.tx .tx-gt{text-align:center;font-size:12px;margin-top:18px}
+.tx.tx-inc,.tx.tx-cmp{padding:44px 0}
+.tx#tarifs{padding:28px 0 40px}
+.tx .tx-h1{font-size:28px;margin-bottom:10px}
+.tx .tx-sub{font-size:15px}
+.tx .tx-label{font-size:13px;margin-bottom:8px}
+.tx .tx-panel{margin:22px -6px 0;background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px 8px 16px;box-shadow:0 18px 40px -22px rgba(15,44,82,.35)}
+.tx .tx-tg{margin-top:0}
+.tx .tx-tg button{min-height:40px;font-size:14px;padding:0 14px}
+.tx .tx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:22px;align-items:stretch}
+.tx .tx-card,.tx .tx-card.tx-pop{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:16px 8px 12px;text-align:left;box-shadow:none}
+.tx .tx-card.tx-pop{border:2px solid var(--navy)}
+.tx .tx-badge{top:-11px;font-size:10.5px;padding:3px 9px;background:var(--navy);color:#fff}
+.tx .tx-num,.tx .tx-for,.tx .tx-xm,.tx .tx-lg,.tx .tx-tot,.tx .tx-phone,.tx .tx-div,.tx .tx-small,.tx .tx-gift{display:none!important}
+.tx .tx-sh{display:inline}
+.tx .tx-name,.tx .tx-pop .tx-name{font-size:clamp(11.5px,3.4vw,14px);font-weight:700;color:var(--muted);margin:0 0 6px;white-space:nowrap;letter-spacing:-.02em}
+.tx .tx-name br{display:none}
+.tx .tx-box,.tx .tx-pop .tx-box{background:none;padding:0;border-radius:0}
+.tx .tx-price{justify-content:flex-start;gap:3px;align-items:baseline}
+.tx .tx-old,.tx .tx-pop .tx-old{font-size:11px;color:var(--muted);order:-1;width:100%}
+.tx .tx-amt,.tx .tx-pop .tx-amt{font-size:clamp(19px,6vw,25px);color:var(--ink);letter-spacing:-.04em}
+.tx .tx-per,.tx .tx-pop .tx-per{font-size:10.5px;color:var(--muted)}
+.tx .tx-line2{justify-content:flex-start;min-height:16px;margin-top:4px;font-size:10.5px;white-space:nowrap;letter-spacing:-.01em}
+.tx .tx-save,.tx .tx-pop .tx-save{color:var(--greenInk)}
+.tx .tx-save.tx-bl,.tx .tx-pop .tx-save.tx-bl{color:var(--blue)}
+.tx .tx-pop .tx-line2{color:var(--greenInk)}
+.tx .tx-setup,.tx .tx-pop .tx-setup{font-size:11px;color:var(--muted);margin-top:2px}
+.tx .tx-pop .tx-setup b{color:var(--ink)}
+.tx .tx-card .tx-btn{order:5;min-height:36px;font-size:12px;padding:0 6px;margin:12px 0 10px;border-width:1.5px;gap:4px}
+.tx .tx-card .tx-btn svg{display:none}
+.tx .tx-card.tx-pop .tx-btn{background:var(--navy);color:#fff}
+.tx .tx-card .tx-b-out{border-color:var(--line);color:var(--ink)}
+.tx ul.tx-f,.tx .tx-pop ul.tx-f{order:6;font-size:11.5px;gap:6px;margin:0;color:var(--ink)}
+.tx ul.tx-f svg{width:14px;height:14px}
+.tx .tx-ok,.tx .tx-pop .tx-ok{color:var(--muted)}
+.tx ul.tx-f li{gap:5px;align-items:flex-start;line-height:1.3}
+.tx ul.tx-f svg{margin-top:1px}
+.tx .tx-trust{margin-top:16px;gap:8px 14px;font-size:12px}
+.tx .tx-trust i{width:22px;height:22px}
+.tx .tx-trust svg{width:12px;height:12px}
+.tx .tx-note{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 0}}
+@media(prefers-reduced-motion:no-preference){.tx .tx-amt{transition:opacity .18s}
+.tx .tx-amt.tx-fade{opacity:0}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tx-ck" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="currentColor" opacity=".12"/><path d="M8 13.4l3.3 3.3L18 9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="tx-mn" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="currentColor" opacity=".12"/><path d="M8.5 13h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="tx-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1"/></g></symbol>
+<symbol id="tx-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+<symbol id="tx-chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="tx-pct" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/></g></symbol>
+<symbol id="tx-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g></symbol>
+<symbol id="tx-g" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+<symbol id="tx-h" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></g></symbol>
+<symbol id="tx-r" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-4 2-9 9-14 1 6-1 11-5 13"/><path d="M9 15l-4 4"/></g></symbol>
+<symbol id="tx-c" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+<symbol id="tx-p" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></g></symbol>
+<symbol id="tx-e" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></g></symbol>
+<symbol id="tx-arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<section class="tx" id="tarifs" aria-labelledby="tarifs-title">
+<div class="tx-wrap tx-center">
+<p class="tx-label">Tarifs</p>
+<h2 class="tx-h1" id="tarifs-title">Transparent, sans commission</h2>
+<p class="tx-sub">Démo gratuite d'abord · frais d'installation payés seulement à la mise en ligne · abonnement sans engagement · <a href="/sans-commission">0% de commission</a> sur vos ventes.</p>
+<div class="tx-panel"><div class="tx-tg" role="group" aria-label="Engagement">
+<button id="txMensuel" type="button" aria-pressed="true"><svg class="tx-tk"><use href="#tx-chk"/></svg>Sans engagement</button>
+<button id="txAnnuel" type="button" aria-pressed="false"><span class="tx-lg">Engagement 1 an</span><span class="tx-sh">1 an</span> <span class="tx-pill">-2 mois</span></button>
+</div>
 
-    <div class="pricing-grid">
+<div class="tx-grid">
+<article class="tx-card">
+<div class="tx-num">Offre 1</div>
+<h3 class="tx-name">Vitrine</h3>
+<div class="tx-box">
+<div class="tx-price"><span class="tx-old">19€</span><span class="tx-amt" data-m="19€" data-a="15,83€">19€</span><span class="tx-per">/mois</span></div>
+<div class="tx-line2"><span class="tx-save" data-a="Économie 38€/an"></span></div>
+<div class="tx-small" data-m="sans engagement · résiliable à tout moment" data-a="190 € l'année, payés en une fois">sans engagement · résiliable à tout moment</div>
+<div class="tx-tot" data-a="À la mise en ligne : 249 € + 190 € = 439 €"></div>
+<div class="tx-div"></div>
+<div class="tx-setup"><span class="tx-lg">+ <b>249€</b> d'installation<br>payés une seule fois, à la mise en ligne</span><span class="tx-sh tx-su" data-m="+ &lt;b&gt;249€&lt;/b&gt; install." data-a="&lt;b&gt;439€&lt;/b&gt; en une fois">+ <b>249€</b> install.</span></div>
+</div>
+<p class="tx-for">Pour être visible sur Google, sans gérer de commandes en ligne.</p>
+<ul class="tx-f">
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Votre site personnalisé</b> à votre nom</span><span class="tx-sh">Site à votre nom</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Visible sur Google</b> (référencement local)</span><span class="tx-sh">Visible Google</span></li>
+<li class="tx-xm"><svg class="tx-ok"><use href="#tx-ck"/></svg><span>QR code à imprimer pour la boutique</span></li>
+<li class="tx-neg"><svg class="tx-no"><use href="#tx-mn"/></svg><span class="tx-lg">Pas de vente en ligne</span><span class="tx-sh">Pas de vente</span></li>
+</ul>
+<a class="tx-btn tx-b-out" href="inscription.html?offre=vitrine" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_vitrine"}'><span class="tx-lg">Voir ma vitrine en démo</span><span class="tx-sh">Voir la démo</span></a>
+</article>
 
-      <!-- VITRINE -->
-      <div class="pricing-card reveal">
-        <div class="pricing-name">Offre 1</div>
-        <div class="pricing-headline">Vitrine</div>
-        <div class="pricing-price-block">
-          <div class="pricing-setup-label">Frais d'installation</div>
-          <div class="pricing-setup-amount">249€</div>
-          <div class="pricing-setup-note">payés une seule fois, à la mise en ligne</div>
-          <div class="pricing-divider"></div>
-          <div class="pricing-monthly">
-            <span class="pricing-monthly-amount">19€</span>
-            <span class="pricing-monthly-label">/mois</span>
-          </div>
-          <div class="pricing-no-commit">sans engagement · résiliable à tout moment</div>
-        </div>
-        <div style="font-size:12.5px;color:var(--text-muted);margin:0 0 14px;">Pour être visible sur Google, sans gérer de commandes en ligne.</div>
-        <ul class="pricing-features" aria-label="Inclus">
-          <li><strong>Votre site personnalisé</strong> avec votre nom</li>
-          <li>Photos, horaires, adresse, téléphone</li>
-          <li><strong>Jusqu'à 20 produits</strong> présentés (sans vente)</li>
-          <li>Page "Notre histoire" rédigée par vous</li>
-          <li>QR code à imprimer pour la boutique</li>
-          <li><strong>Visible sur Google</strong> (référencement local)</li>
-        </ul>
-        <a href="inscription.html?offre=vitrine" class="btn-pricing" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_vitrine"}'>Créer ma démo gratuite</a>
-      </div>
+<article class="tx-card tx-pop">
+<div class="tx-badge">Le plus choisi</div>
+<div class="tx-num">Offre 2</div>
+<h3 class="tx-name"><span class="tx-lg">Click &amp; Collect<br>+ Réservation</span><span class="tx-sh">Click &amp; Collect</span></h3>
+<div class="tx-box">
+<div class="tx-price"><span class="tx-old">39€</span><span class="tx-amt" data-m="39€" data-a="32,50€">39€</span><span class="tx-per">/mois</span></div>
+<div class="tx-line2"><span class="tx-gift"><svg><use href="#tx-gift"/></svg></span><span class="tx-save" data-a="Économie 78€/an" data-m="1er mois OFFERT">1er mois OFFERT</span></div>
+<div class="tx-small" data-m="sans engagement · résiliable à tout moment" data-a="390 € l'année, payés en une fois">sans engagement · résiliable à tout moment</div>
+<div class="tx-tot" data-a="À la mise en ligne : 399 € + 390 € = 789 €"></div>
+<div class="tx-div"></div>
+<div class="tx-setup"><span class="tx-lg">+ <b>399€</b> d'installation<br>payés une seule fois, à la mise en ligne</span><span class="tx-sh tx-su" data-m="+ &lt;b&gt;399€&lt;/b&gt; install." data-a="&lt;b&gt;789€&lt;/b&gt; en une fois">+ <b>399€</b> install.</span></div>
+</div>
+<p class="tx-for">Pour vendre en ligne, accepter les réservations et fidéliser vos clients.</p>
+<ul class="tx-f">
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Commandes et paiement en ligne</b> (retrait boutique)</span><span class="tx-sh">Commandes en ligne</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Garantie anti no-show</b> (réglable)</span><span class="tx-sh">Anti no-show</span></li>
+<li class="tx-xm"><svg class="tx-ok"><use href="#tx-ck"/></svg><span><b>Carnet client</b> + 50 SMS/mois inclus</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>0% commission</b> sur vos ventes</span><span class="tx-sh">0% commission</span></li>
+</ul>
+<a class="tx-btn tx-b-green" href="inscription.html?offre=clickcollect" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_clickcollect"}'><svg><use href="#tx-arr"/></svg><span class="tx-lg">Créer ma démo gratuite</span><span class="tx-sh">Démo gratuite</span></a>
+</article>
 
-      <!-- CLICK & COLLECT -->
-      <div class="pricing-card popular reveal reveal-delay-1">
-        <div class="pricing-badge">★ Le plus populaire</div>
-        <div class="pricing-name">Offre 2</div>
-        <div class="pricing-headline">Click &amp; Collect<br>+ Réservation</div>
-        <div class="pricing-price-block">
-          <div class="pricing-setup-label">Frais d'installation</div>
-          <div class="pricing-setup-amount">399€</div>
-          <div class="pricing-setup-note">payés une seule fois, à la mise en ligne</div>
-          <div class="pricing-divider"></div>
-          <div class="pricing-monthly">
-            <span class="pricing-monthly-amount" style="color:var(--gold,#F4B942)">🎁 1er mois OFFERT</span>
-          </div>
-          <div class="pricing-no-commit" style="margin-top:6px"><strong>39€</strong>/mois à partir du 2e mois · sans engagement</div>
-        </div>
-        <div style="font-size:12.5px;color:rgba(255,255,255,.72);margin:0 0 14px;">Pour vendre en ligne, accepter les réservations et fidéliser vos clients.</div>
-        <ul class="pricing-features" aria-label="Inclus">
-          <li>✨ <strong>Toute l'offre Vitrine</strong> +</li>
-          <li><strong>Catalogue illimité</strong> (35 produits prêts à l'emploi)</li>
-          <li><strong>Commandes &amp; paiement en ligne</strong> (retrait boutique)</li>
-          <li>🍽 <strong>Réservation de table</strong> (restos, pizzerias)</li>
-          <li><strong>Garantie anti no-show</strong> (réglable)</li>
-          <li><strong>Carnet client</strong> + 50 SMS/mois inclus</li>
-          <li>Notifications gratuites (vous + vos clients)</li>
-          <li>Calendrier de vos commandes</li>
-          <li>Comptes salariés (3 max)</li>
-          <li>🎁 <strong>1er mois OFFERT</strong> · <strong>0% commission</strong></li>
-        </ul>
-        <a href="inscription.html?offre=clickcollect" class="btn-pricing" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_clickcollect"}'>Créer ma démo gratuite</a>
-      </div>
+<article class="tx-card">
+<div class="tx-num">Offre 3</div>
+<h3 class="tx-name"><span class="tx-lg">Tout-en-un<br>+ Livraison</span><span class="tx-sh">Tout-en-un</span></h3>
+<div class="tx-box">
+<div class="tx-price"><span class="tx-old">59€</span><span class="tx-amt" data-m="59€" data-a="49,17€">59€</span><span class="tx-per">/mois</span></div>
+<div class="tx-line2"><span class="tx-gift"><svg><use href="#tx-gift"/></svg></span><span class="tx-save" data-a="Économie 118€/an" data-m="1er mois OFFERT">1er mois OFFERT</span></div>
+<div class="tx-small" data-m="sans engagement · résiliable à tout moment" data-a="590 € l'année, payés en une fois">sans engagement · résiliable à tout moment</div>
+<div class="tx-tot" data-a="À la mise en ligne : 549 € + 590 € = 1 139 €"></div>
+<div class="tx-div"></div>
+<div class="tx-setup"><span class="tx-lg">+ <b>549€</b> d'installation<br>payés une seule fois, à la mise en ligne</span><span class="tx-sh tx-su" data-m="+ &lt;b&gt;549€&lt;/b&gt; install." data-a="&lt;b&gt;1 139€&lt;/b&gt; en une fois">+ <b>549€</b> install.</span></div>
+</div>
+<p class="tx-for">Toute l'offre 2 + la livraison à domicile dans votre zone.</p>
+<ul class="tx-f">
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Toute l'offre Click &amp; Collect</b></span><span class="tx-sh">Toute l'offre 2</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Livraison à domicile</b> dans votre zone</span><span class="tx-sh">Livraison</span></li>
+<li class="tx-xm"><svg class="tx-ok"><use href="#tx-ck"/></svg><span><b>100 SMS/mois</b>, comptes salariés illimités</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Assistance VIP</b> (téléphone, moins de 2 h)</span><span class="tx-sh">Assistance VIP</span></li>
+</ul>
+<a class="tx-btn tx-b-out" href="inscription.html?offre=livraison" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_livraison"}'><span class="tx-lg">Créer ma démo livraison</span><span class="tx-sh">Démo livraison</span></a>
+</article>
+</div>
 
-      <!-- LIVRAISON -->
-      <div class="pricing-card reveal reveal-delay-2">
-        <div class="pricing-name">Offre 3</div>
-        <div class="pricing-headline">Tout-en-un<br>+ Livraison</div>
-        <div class="pricing-price-block">
-          <div class="pricing-setup-label">Frais d'installation</div>
-          <div class="pricing-setup-amount">549€</div>
-          <div class="pricing-setup-note">payés une seule fois, à la mise en ligne</div>
-          <div class="pricing-divider"></div>
-          <div class="pricing-monthly">
-            <span class="pricing-monthly-amount" style="color:#5BBE3A">🎁 1er mois OFFERT</span>
-          </div>
-          <div class="pricing-no-commit" style="margin-top:6px"><strong>59€</strong>/mois à partir du 2e mois · sans engagement</div>
-        </div>
-        <div style="font-size:12.5px;color:var(--text-muted);margin:0 0 14px;">Toute l'offre 2 + livraison à domicile dans votre zone.</div>
-        <ul class="pricing-features" aria-label="Inclus">
-          <li>✨ <strong>Toute l'offre Click &amp; Collect + Réservation</strong> +</li>
-          <li>🚚 <strong>Livraison à domicile</strong> dans votre zone</li>
-          <li>Garantie par couvert (réglable)</li>
-          <li><strong>100 SMS/mois</strong> + packs illimités</li>
-          <li>Comptes salariés illimités</li>
-          <li>Assistance VIP (téléphone, &lt; 2h)</li>
-          <li>🎁 <strong>1er mois OFFERT</strong> · <strong>0% commission</strong></li>
-        </ul>
-        <a href="inscription.html?offre=livraison" class="btn-pricing" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_livraison"}'>Créer ma démo gratuite</a>
-      </div>
-
-    </div>
-
-    <!-- Réassurance sous les cartes -->
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:48px;font-size:13.5px;color:var(--text-muted);">
-      <span>✓ Aucune commission sur vos ventes</span>
-      <span>✓ Sans engagement, résiliable à tout moment</span>
-      <span>✓ Paiements sécurisés via Stripe</span>
-      <span>✓ Support humain inclus</span>
-    </div>
-
-  </div>
+<div class="tx-trust">
+<span><i><svg><use href="#tx-lock"/></svg></i>Paiement sécurisé via Stripe</span>
+<span><i><svg><use href="#tx-chk"/></svg></i>Sans engagement</span>
+<span><i><svg><use href="#tx-pct"/></svg></i>0% de commission</span>
+<span><i><svg><use href="#tx-user"/></svg></i>Support humain inclus</span>
+</div>
+<p class="tx-note">Installation payée une seule fois, à la mise en ligne.</p>
+</div>
+</div>
 </section>
+
+<section class="tx tx-inc" aria-labelledby="tx-inc-title">
+<div class="tx-wrap">
+<div class="tx-center">
+<p class="tx-label">Inclus dans les 3 offres</p>
+<h2 id="tx-inc-title">On s'occupe de tout, avec vous</h2>
+</div>
+<div class="tx-tiles">
+<div class="tx-tile"><i><svg><use href="#tx-g"/></svg></i><h3>Visible sur Google</h3><p>Référencement local inclus : vos clients vous trouvent quand ils cherchent près de chez eux.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-h"/></svg></i><h3>Assistance 24h/24, 7j/7</h3><p>Un humain vous répond, pas un robot. Même le dimanche.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-r"/></svg></i><h3>Mise en ligne accompagnée</h3><p>On crée votre site, on ajoute vos produits et on vous aide jusqu'au premier client.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-c"/></svg></i><h3>Retouche photo</h3><p>Vos photos retouchées pour donner envie, comme dans une belle vitrine.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-p"/></svg></i><h3>Vos produits ajoutés pour vous</h3><p>Nouveau produit, prix qui change, rupture : envoyez un message, on le met à jour.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-e"/></svg></i><h3>Aide pour tout modifier</h3><p>Vous préférez le faire vous-même ? On vous montre, pas à pas, au téléphone.</p></div>
+</div>
+</div>
+</section>
+
+<section class="tx tx-cmp" id="detail" aria-labelledby="tx-detail-title">
+<div class="tx-wrap">
+<div class="tx-center">
+<p class="tx-label">Le détail</p>
+<h2 id="tx-detail-title">Tout ce qui est inclus, offre par offre</h2>
+</div>
+<div class="tx-det">
+<div class="tx-dh"><span></span><b>Vitrine</b><b class="tx-hl">Click &amp; Collect</b><b>Tout-en-un</b></div>
+<div id="txGroups"></div>
+</div>
+</div>
+</section>
+<script>
+(function(){
+const Y='<svg class="tx-y"><use href="#tx-chk"/></svg>',N='<span class="tx-d">—</span>';
+const G=[
+['Inclus partout',[
+['Site personnalisé à votre nom',Y,Y,Y],
+['Référencement Google local',Y,Y,Y],
+['Assistance humaine 24h/24, 7j/7',Y,Y,Y],
+['Aide à la mise en ligne',Y,Y,Y],
+['Retouche de vos photos',Y,Y,Y],
+['Photos, horaires, adresse, téléphone',Y,Y,Y],
+['Page « Notre histoire »',Y,Y,Y],
+['QR code à imprimer',Y,Y,Y]]],
+['Vendre en ligne',[
+['Produits présentés','20','Illimité','Illimité'],
+['Commandes et paiement en ligne','Pas de vente',Y,Y],
+['Réservation de table',N,Y,Y],
+['Garantie anti no-show',N,Y,Y],
+['Notifications et calendrier',N,Y,Y],
+['Commission sur les ventes','Pas de vente','0%','0%']]],
+['Fidéliser et grandir',[
+['Carnet client et SMS',N,'50/mois','100/mois'],
+['Comptes salariés',N,'3','Illimités'],
+['Livraison à domicile',N,N,Y],
+['Ligne prioritaire',N,N,Y]]]
+];
+document.getElementById('txGroups').innerHTML=G.map(g=>'<h3 class="tx-gt">'+g[0]+'</h3>'+g[1].map(r=>'<div class="tx-row"><div class="tx-fn">'+r[0]+'</div><div class="tx-v">'+r[1]+'</div><div class="tx-v tx-hl">'+r[2]+'</div><div class="tx-v">'+r[3]+'</div></div>').join('')).join('');
+const bm=document.getElementById('txMensuel'),ba=document.getElementById('txAnnuel');
+function setP(a){
+bm.setAttribute('aria-pressed',String(!a));ba.setAttribute('aria-pressed',String(a));
+document.querySelectorAll('#tarifs .tx-amt').forEach(e=>{e.classList.add('tx-fade');setTimeout(()=>{e.textContent=a?e.dataset.a:e.dataset.m;e.classList.remove('tx-fade')},140)});
+document.querySelectorAll('#tarifs .tx-old').forEach(e=>{e.style.display=a?'inline':'none'});
+document.querySelectorAll('#tarifs .tx-save').forEach(e=>{e.textContent=a?e.dataset.a:(e.dataset.m||'');e.classList.toggle('tx-bl',a)});
+document.querySelectorAll('#tarifs .tx-gift').forEach(e=>{e.style.display=a?'none':'inline-flex'});
+document.querySelectorAll('#tarifs .tx-tot').forEach(e=>{e.textContent=a?e.dataset.a:''});
+document.querySelectorAll('#tarifs .tx-su').forEach(e=>{e.innerHTML=a?e.dataset.a:e.dataset.m});
+document.querySelectorAll('#tarifs a[href^="inscription.html"]').forEach(e=>{e.href=e.getAttribute('href').replace(/&engagement=annuel$/,'')+(a?'&engagement=annuel':'')});
+try{localStorage.setItem('marcheo_engagement',a?'annuel':'mensuel')}catch(_){}
+document.querySelectorAll('#tarifs .tx-small').forEach(e=>{e.textContent=a?e.dataset.a:e.dataset.m});
+}
+bm.addEventListener('click',()=>setP(false));
+ba.addEventListener('click',()=>setP(true));
+})();
+</script>
+<!-- ══ /TARIFS v2 ══ -->
 
 <!-- ── NOUS CONTACTER — demandes particulières / devis / fonctionnalités sur mesure ── -->
 <section class="section section-center" id="contact" aria-labelledby="contact-title" style="background:var(--cream);">
