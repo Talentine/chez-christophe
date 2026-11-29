@@ -392,13 +392,13 @@
       flex-shrink:0;
     }
     /* Si pas de data-label, fallback : prendre le th correspondant */
-    tr td:nth-child(1)::before { content:"Boutique"; }
-    tr td:nth-child(2)::before { content:"Ville"; }
-    tr td:nth-child(3)::before { content:"Plan"; }
-    tr td:nth-child(4)::before { content:"Statut"; }
-    tr td:nth-child(5)::before { content:"Activité"; }
-    tr td:nth-child(6)::before { content:"Santé"; }
-    tr td:nth-child(7)::before { content:""; }
+    tr td:not([data-label]):nth-child(1)::before { content:"Boutique"; }
+    tr td:not([data-label]):nth-child(2)::before { content:"Ville"; }
+    tr td:not([data-label]):nth-child(3)::before { content:"Plan"; }
+    tr td:not([data-label]):nth-child(4)::before { content:"Statut"; }
+    tr td:not([data-label]):nth-child(5)::before { content:"Activité"; }
+    tr td:not([data-label]):nth-child(6)::before { content:"Santé"; }
+    tr td:not([data-label]):nth-child(7)::before { content:""; }
     /* Tableaux d'analytics : restent des tableaux (défilement horizontal) */
     table.table-brute { display:table; }
     table.table-brute tbody { display:table-row-group; padding:0; }
@@ -2830,7 +2830,9 @@ window.creerProduitBase = async function() {
 
 // ── COMMANDES GLOBALES ────────────────────────────────
 async function chargerCommandes() {
-  const commandes = await sb('commandes', '?select=*,commercants(nom_boutique)&order=created_at.desc&limit=50') || [];
+  let commandes = await sb('commandes', '?select=*,commercants(nom_boutique),clients(prenom,nom,telephone)&order=created_at.desc&limit=50');
+  if (!Array.isArray(commandes)) commandes = await sb('commandes', '?select=*,commercants(nom_boutique)&order=created_at.desc&limit=50');
+  if (!Array.isArray(commandes)) commandes = [];
 
   const tbody = document.getElementById('tableCommandes');
   const statutLabels = { nouvelle:'En attente', en_preparation:'En prépa', prete:'Prête', remise:'Récupérée', annulee:'Annulée' };
@@ -2840,14 +2842,17 @@ async function chargerCommandes() {
     const date = new Date(c.created_at).toLocaleDateString('fr-FR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
     const statut = c.statut || 'nouvelle';
     const color = statutColors[statut] || 'var(--a-gris-t)';
+    const cl = c.clients || {};
+    const client = [cl.prenom, cl.nom].filter(Boolean).join(' ').trim() || c.client_nom || '—';
+    const tel = cl.telephone || c.client_telephone || c.telephone_client || '';
     return `
       <tr>
-        <td style="font-weight:500;">${escHtml(c.numero || '—')}</td>
-        <td style="color:var(--a-t70);">${escHtml(c.commercants?.nom_boutique || '—')}</td>
-        <td style="color:var(--a-t50);">—</td>
-        <td style="color:var(--or-t);">${(c.total_ttc||0).toFixed(2)} €</td>
-        <td><span style="color:${color};font-size:12px;">${statutLabels[statut]||escHtml(statut)}</span></td>
-        <td style="color:var(--a-t40);font-size:12px;">${date}</td>
+        <td data-label="Numéro" style="font-weight:500;">${escHtml(c.numero || '—')}</td>
+        <td data-label="Boutique" style="color:var(--a-t70);">${escHtml(c.commercants?.nom_boutique || '—')}</td>
+        <td data-label="Client" style="color:var(--a-t90, inherit);font-weight:500;"><span style="text-align:right;">${escHtml(client)}${tel ? `<br><span style="color:var(--a-t40);font-size:11px;font-weight:400;">${escHtml(tel)}</span>` : ''}</span></td>
+        <td data-label="Montant" style="color:var(--or-t);">${(c.total_ttc||0).toFixed(2)} €</td>
+        <td data-label="Statut"><span style="color:${color};font-size:12px;">${statutLabels[statut]||escHtml(statut)}</span></td>
+        <td data-label="Date" style="color:var(--a-t40);font-size:12px;">${date}</td>
       </tr>
     `;
   }).join('');
