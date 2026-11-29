@@ -5,7 +5,7 @@ description: "Mettre en place un service de livraison à domicile : zone, créne
 meta_title: "Mettre en place la livraison à domicile : le guide"
 meta_description: "Comment mettre en place un service de livraison à domicile dans votre commerce : zone, créneaux, frais, paiement, tournée, sans plateforme et sans commission."
 date: 2026-08-28
-modified: 2026-11-27
+modified: 2026-11-29
 rubrique: Guide complet
 emoji: 🚚
 keywords:
@@ -51,7 +51,7 @@ Pour un commerce de bouche, c'est aussi un moyen de garder ses habitués quand i
 
 ## Livrer soi-même ou passer par une plateforme ?
 
-Livrer soi-même revient moins cher dès que les commandes sont régulières, alors qu'une plateforme vous fait découvrir mais prend une commission sur chaque vente. Les plateformes comme Uber Eats ou Deliveroo prélèvent en général entre 14 et 30 % du montant de la commande, selon l'offre choisie.
+Livrer soi-même revient moins cher dès que les commandes sont régulières, alors qu'une plateforme vous fait découvrir mais prend une commission sur chaque vente. Les plateformes comme Uber Eats ou Deliveroo prélèvent en général entre 14 et 30 % du montant de la commande, selon l'offre choisie. Notre [calcul de la commission d'une plateforme de livraison](/blog/commission-plateforme-de-livraison-calcul) montre ce que cela représente par commande, par mois et par an sur un exemple chiffré.
 
 | | Vous livrez vous-même | Plateforme de livraison |
 |---|---|---|

@@ -3,6 +3,7 @@ title: "Site internet fromagerie : pages, plateaux, commandes et prix"
 titre_court: "Créer le site internet de sa fromagerie"
 description: "Site internet pour fromagerie : quelles pages créer, comment montrer affinages et plateaux, prendre les commandes de fêtes en ligne et combien ça coûte."
 date: 2026-11-06
+modified: 2026-11-29
 rubrique: Métier
 emoji: 🧀
 keywords:
@@ -15,8 +16,8 @@ keywords:
 metiers:
   - fromagerie
 faq:
-  - q: "Quel outil pour créer le site internet d'une fromagerie de quartier ?"
-    r: "Trois familles existent : les constructeurs généralistes (Wix, WordPress, Shopify), à configurer soi-même pour la vente au poids, les plateaux et les créneaux de retrait ; les agences et freelances, qui font du sur-mesure facturé à chaque modification ; et les logiciels métier comme Marchéo, pensés pour les commerces de bouche. Marchéo coûte 19 € par mois pour un site vitrine, 39 € avec le click & collect et la réservation, 59 € avec la livraison, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €."
+  - q: "Quel est le meilleur logiciel pour créer le site internet d'une fromagerie ?"
+    r: "Cela dépend de ce que le site doit faire. Trois familles existent : les constructeurs généralistes (Wix, WordPress, Shopify), à configurer soi-même pour la vente au poids, les plateaux et les créneaux de retrait ; les agences et freelances, qui font du sur-mesure facturé à chaque modification ; et les logiciels métier comme Marchéo, pensés pour les commerces de bouche. Marchéo coûte 19 € par mois pour un site vitrine, 39 € avec le click & collect et la réservation, 59 € avec la livraison, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €. Pour expédier des fromages en colis dans toute la France, un outil comme Shopify convient mieux."
   - q: "Faut-il acheter du matériel pour prendre les commandes du site d'une fromagerie ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client n'a pas payé en ligne, vous encaissez au retrait avec votre caisse et votre terminal habituels."
   - q: "Combien coûte un site internet pour une fromagerie ?"
@@ -25,7 +26,7 @@ faq:
     r: "Oui. Le client choisit un poids indicatif, par exemple 250 g de comté, et vous ajustez le prix au moment de la coupe. Pour les plateaux et la raclette, une formule par nombre de personnes est plus simple pour le client qu'un prix au kilo."
 ---
 
-Un site internet de fromagerie sert à trois choses : être trouvé quand un client cherche une fromagerie près de chez lui, montrer vos fromages, vos affinages et vos plateaux, et prendre les commandes à l'avance, surtout pour les fêtes et la saison de la raclette. Le bon site tient en quelques pages, se modifie depuis votre téléphone et ne prend aucune commission sur vos ventes.
+Le site internet d'une fromagerie tient en quatre ou cinq pages : l'accueil avec horaires et adresse, les fromages par famille, les plateaux et formules par nombre de personnes, votre histoire et les infos pratiques. Il sert à être trouvé sur Google, à montrer vos affinages et à prendre les commandes de plateaux à l'avance. Avec Marchéo, un tel site coûte 19 € par mois en vitrine, 39 € avec le click & collect ou 59 € avec la livraison, sans engagement et sans commission, plus 249, 399 ou 549 € de frais d'installation uniques.
 
 Ce guide s'adresse au fromager ou au crémier indépendant. La méthode générale, valable pour tous les commerces, est détaillée dans notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Ici, on parle de ce qui change quand on vend du fromage : la coupe au poids, les plateaux composés, les producteurs et une saison de fin d'année très chargée.
 
@@ -41,7 +42,7 @@ Un site à vous change trois choses :
 
 ## Site vitrine ou site de commande : que choisir pour une fromagerie ?
 
-Un site vitrine suffit si vos clients viennent surtout au comptoir et commandent peu à l'avance. Dès que vous prenez des commandes de plateaux ou de fêtes par téléphone, un site de commande avec créneaux de retrait vous fera gagner du temps.
+Un site vitrine suffit si vos clients viennent surtout au comptoir et commandent peu à l'avance. Dès que vous prenez des commandes de plateaux ou de fêtes par téléphone, un site de commande avec créneaux de retrait vous fera gagner du temps. Si vous hésitez encore, notre comparatif [site vitrine ou site marchand](/blog/site-vitrine-ou-site-marchand-commerce) pose les questions à se poser avant de choisir.
 
 | Votre situation | Le site qu'il vous faut |
 | --- | --- |
@@ -83,9 +84,9 @@ La méthode pour afficher un prix au kilo et ajuster le montant final est expliq
 
 ## Comment préparer Noël avec le site de sa fromagerie ?
 
-En ouvrant les commandes de fêtes dès le début du mois de novembre, avec une date limite ferme vers la mi-décembre. Vous connaissez vos quantités à l'avance, vous commandez juste ce qu'il faut à vos producteurs, et le 24 décembre se passe en retraits au lieu d'une file d'attente.
+En annonçant vos plateaux de fêtes dès novembre et en fixant une date limite de commande ferme. Vous connaissez vos quantités à l'avance, vous commandez juste ce qu'il faut à vos producteurs, et le 24 décembre se passe en retraits au lieu d'une file d'attente.
 
-Sur le site, créez une rubrique « Fêtes » avec vos plateaux de fin d'année, vos pièces d'exception et vos créneaux de retrait des 23, 24 et 31 décembre. Pour éviter les plateaux jamais récupérés, Marchéo propose une empreinte bancaire optionnelle de 75 % du panier, libérée 24 h après le retrait. Les autres idées de saison sont réunies dans notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche).
+Sur le site, créez une rubrique « Fêtes » avec vos plateaux de fin d'année, vos pièces d'exception et vos créneaux de retrait des 23, 24 et 31 décembre. Pour éviter les plateaux jamais récupérés, Marchéo propose une empreinte bancaire optionnelle, jusqu'à 75 % du panier, libérée 24 h après le retrait. Une limite à connaître : sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir. Le retrait du 24 décembre devient donc réservable en ligne vers le 10 décembre. Avant cette date, présentez vos plateaux sur le site et notez les premières demandes en boutique, avec un acompte si besoin. Les autres idées de saison sont réunies dans notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche).
 
 ## Combien coûte un site internet pour une fromagerie ?
 
@@ -101,7 +102,7 @@ Chez Marchéo, les frais d'installation sont uniques : 249 € pour la Vitrine, 
 
 ## Peut-on livrer ses clients avec le site d'une fromagerie ?
 
-Oui, si vous organisez vous-même la livraison. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour fixer votre zone, vos créneaux, votre minimum de commande et vos frais. Le fromage supporte bien une courte tournée en sac isotherme, à condition de livrer dans la journée et de garder les plateaux au frais jusqu'au départ.
+Oui, si vous organisez vous-même la livraison. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour fixer votre zone, vos créneaux, votre minimum de commande et vos frais. Le fromage supporte bien une courte tournée en sac isotherme, à condition de livrer dans la journée et de garder les plateaux au frais jusqu'au départ. La zone, les frais et le matériel sont détaillés dans notre guide de la [livraison à domicile en fromagerie](/blog/fromagerie-livraison-a-domicile).
 
 ## Que faut-il pour démarrer, et que ne faut-il pas ?
 

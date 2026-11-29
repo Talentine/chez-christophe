@@ -3,6 +3,7 @@ export default [
   "/blog/arnaud-givry-primeur-marche-cristal-toulouse",
   "/blog/boucherie-pantalacci-propriano-commande-en-ligne",
   "/blog/commande-plateau-de-fruits-de-mer-poissonnerie",
+  "/blog/commission-plateforme-de-livraison-calcul",
   "/blog/site-vitrine-ou-site-marchand-commerce",
   "/blog/vendre-sur-instagram-sans-site-internet-commerce",
   "/blog/acompte-arrhes-ou-empreinte-bancaire-commande",

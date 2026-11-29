@@ -3,6 +3,7 @@ title: "Alternative à Uber Eats : comment garder vos clients en direct"
 titre_court: "Alternative à Uber Eats : garder ses clients"
 description: "Quelle alternative à Uber Eats pour garder ses clients ? Les cinq solutions de commande en direct, leurs coûts, et la méthode pour faire revenir les habitués."
 date: 2026-11-13
+modified: 2026-11-29
 rubrique: Comparatif
 emoji: 🤝
 keywords:
@@ -86,7 +87,7 @@ Sur un exemple de 2 000 € de commandes d'habitués par mois, une commission de
 
 Il reste les frais bancaires du paiement par carte en ligne, qui existent avec tous les outils. Notre page [commission ou frais bancaires](/blog/commission-ou-frais-bancaires-vente-en-ligne) explique la différence.
 
-Le calcul n'est honnête que si l'on compte la livraison. Livrer vous-même prend du temps. Si vous n'avez personne pour livrer, commencez par le retrait sur place, qui ne coûte rien de plus.
+Le calcul n'est honnête que si l'on compte la livraison. Livrer vous-même prend du temps. Si vous n'avez personne pour livrer, commencez par le retrait sur place, qui ne coûte rien de plus. Le détail par commande, avec le coût d'une tournée, est dans notre article sur [la commission des plateformes de livraison et son vrai calcul](/blog/commission-plateforme-de-livraison-calcul).
 
 ## Comment faire passer vos clients de la plateforme à votre boutique ?
 
