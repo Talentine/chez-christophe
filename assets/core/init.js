@@ -130,7 +130,8 @@ window.toAsciiUrl = function(url) {
 
     // Titre page + favicon
     var nom = (cfg.business && cfg.business.nom) || 'Boutique';
-    document.title = nom + ' · ' + cfg.label;
+    // Sur les pages boutique rendues par le serveur (api/page-boutique.js), le titre SEO fait foi
+    if (!document.querySelector('title[data-ssr]')) document.title = nom + ' · ' + cfg.label;
     if (cfg.business && cfg.business.favicon_url) {
       var lk = document.querySelector('link[rel="icon"]') || document.createElement('link');
       lk.rel = 'icon'; lk.href = cfg.business.favicon_url;

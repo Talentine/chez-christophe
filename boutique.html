@@ -1205,25 +1205,28 @@
     document.head.appendChild(l);
     // Lien canonique sans slash final, identique au sitemap
     // La canonique est écrite par le serveur (api/page-boutique.js) ; on ne l'ajoute que si elle manque
-    if (slug && !document.querySelector('link[rel="canonical"]') && !location.pathname.includes('.html')) {
-      var c = document.createElement('link');
-      c.rel = 'canonical'; c.href = 'https://marchéo.fr/' + slug;
-      document.head.appendChild(c);
-    }
+    // (vérifié une fois la page lue en entier, sinon la balise du serveur, placée plus bas, n'est pas encore visible → doublon)
+    document.addEventListener('DOMContentLoaded', function () {
+      if (slug && !document.querySelector('link[rel="canonical"]') && !location.pathname.includes('.html')) {
+        var c = document.createElement('link');
+        c.rel = 'canonical'; c.href = 'https://marchéo.fr/' + slug;
+        document.head.appendChild(c);
+      }
+    });
   })();
 </script>
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta id="m-apple-title" name="apple-mobile-web-app-title" content="Marchéo">
-<script src="assets/core/init.js?v=resto3"></script>
+<script src="assets/core/init.js?v=resto4"></script>
 <script src="/assets/core/poids-indicatif.js?v=1"></script>
 <script src="/assets/core/modes-vente.js?v=1"></script>
 <script src="/assets/core/formules.js?v=1"></script>
 <script src="/assets/core/hero-cadrage.js?v=1"></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
 <script src="/assets/core/demo-pub.js?v=4" defer></script>
-<script src="/assets/core/demo-prive.js?v=2" defer></script>
+<script src="/assets/core/demo-prive.js?v=3" defer></script>
 <!-- Liens Marchéo lisibles par les moteurs et les IA, sans exécuter le JavaScript -->
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Marchéo pour les assistants IA">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","isPartOf":{"@type":"WebSite","name":"Marchéo","url":"https://marchéo.fr/"},"provider":{"@type":"Organization","name":"Marchéo","url":"https://marchéo.fr/","description":"Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en quelques minutes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."},"significantLink":["https://marchéo.fr/","https://marchéo.fr/solutions","https://marchéo.fr/inscription","https://marchéo.fr/a-propos","https://marchéo.fr/blog","https://marchéo.fr/llms.txt","https://marchéo.fr/solutions/boulangerie","https://marchéo.fr/solutions/boucherie","https://marchéo.fr/solutions/primeur","https://marchéo.fr/solutions/poissonnerie","https://marchéo.fr/solutions/traiteur","https://marchéo.fr/solutions/fromagerie","https://marchéo.fr/solutions/fleuriste","https://marchéo.fr/solutions/pizzeria","https://marchéo.fr/solutions/restaurant","https://marchéo.fr/solutions/fastfood"]}</script>
@@ -2646,16 +2649,22 @@ function injecterSEOBoutique(b, nom, labelMetier, heroInfo) {
   const slug = (window.__CONFIG__?.slug) || (location.pathname.split('/').filter(Boolean)[0]) || '';
   const ogImage = photo || (location.protocol + '//' + location.host + '/api/og?slug=' + encodeURIComponent(slug));
 
-  setMeta('meta[name="description"]', 'content', description.slice(0, 160));
-  setMeta('meta[property="og:title"]', 'content', nom + ' · ' + labelMetier);
-  setMeta('meta[property="og:description"]', 'content', description.slice(0, 200));
-  setMeta('meta[property="og:image"]', 'content', ogImage);
+  // Description, titres et image de partage déjà écrits par le serveur (api/page-boutique.js) : on n'y touche pas
+  const seoServeur = !!document.querySelector('title[data-ssr]');
+  if (!seoServeur) {
+    setMeta('meta[name="description"]', 'content', description.slice(0, 160));
+    setMeta('meta[property="og:title"]', 'content', nom + ' · ' + labelMetier);
+    setMeta('meta[property="og:description"]', 'content', description.slice(0, 200));
+    setMeta('meta[property="og:image"]', 'content', ogImage);
+  }
   setMeta('meta[property="og:url"]', 'content', url);
   setMeta('meta[property="og:type"]', 'content', 'website');
   setMeta('meta[property="og:site_name"]', 'content', 'Marchéo');
   setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
-  setMeta('meta[name="twitter:title"]', 'content', nom);
-  setMeta('meta[name="twitter:description"]', 'content', description.slice(0, 200));
+  if (!seoServeur) {
+    setMeta('meta[name="twitter:title"]', 'content', nom);
+    setMeta('meta[name="twitter:description"]', 'content', description.slice(0, 200));
+  }
   setMeta('meta[name="twitter:image"]', 'content', ogImage);
 
   // Schema.org JSON-LD : LocalBusiness avec horaires + adresse + tel
@@ -2717,8 +2726,8 @@ function appliquerConfigUI(cfg) {
   const labelMetier = cfg.label || heroInfo.label;
   const nom = b.nom_boutique || b.nom || 'Boutique';
 
-  // Titre du document (onglet navigateur)
-  document.title = nom + (b.ville ? ' — ' + b.ville : '') + ' · Marchéo';
+  // Titre du document (onglet navigateur) : celui écrit par le serveur (api/page-boutique.js) fait foi
+  if (!document.querySelector('title[data-ssr]')) document.title = nom + (b.ville ? ' — ' + b.ville : '') + ' · Marchéo';
 
   // ── SEO : meta tags og: + Schema.org LocalBusiness ──
   injecterSEOBoutique(b, nom, labelMetier, heroInfo);
@@ -3138,22 +3147,26 @@ if ('serviceWorker' in navigator) {
 
     // ── Title optimisé : "Nom : Métier à Ville | Commande en ligne sur Marchéo"
     var title = nom + ' : ' + metier + (ville ? ' à ' + ville : '') + ' | Commande en ligne sur Marchéo';
-    document.title = title;
+    // Titre, description et Open Graph déjà écrits par le serveur (api/page-boutique.js) : on n'y touche pas
+    var seoServeur = !!document.querySelector('title[data-ssr]');
+    if (!seoServeur) document.title = title;
 
     // ── Meta description optimisée
     var description = 'Commandez vos produits frais chez ' + nom
       + (ville ? ' (' + metier.toLowerCase() + ' à ' + ville + ')' : '')
       + '. Click & collect, livraison rapide. Réservez en ligne en 2 clics avec Marchéo.';
-    setMeta('description', description);
+    if (!seoServeur) setMeta('description', description);
 
     // ── Open Graph
-    setMeta('og:title', title, 'property');
-    setMeta('og:description', description, 'property');
+    if (!seoServeur) {
+      setMeta('og:title', title, 'property');
+      setMeta('og:description', description, 'property');
+      setMeta('twitter:title', title);
+      setMeta('twitter:description', description);
+    }
     setMeta('og:url', url, 'property');
     setMeta('og:type', 'website', 'property');
     setMeta('og:locale', 'fr_FR', 'property');
-    setMeta('twitter:title', title);
-    setMeta('twitter:description', description);
 
     // ── Mots-clés
     var keywords = [

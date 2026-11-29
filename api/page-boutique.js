@@ -166,7 +166,7 @@ ${produits.length ? `<h2>Produits</h2><ul>${produits.slice(0, 40).map(p => `<li>
 
   const robots = indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow';
 
-  html = poser(html, /<title[^>]*>[\s\S]*?<\/title>/i, `<title id="docTitle">${esc(titre)}</title>`);
+  html = poser(html, /<title[^>]*>[\s\S]*?<\/title>/i, `<title id="docTitle" data-ssr="1">${esc(titre)}</title>`);
   html = poser(html, /<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${esc(description)}">`);
   html = poser(html, /<meta\s+name="robots"[^>]*>/i, `<meta name="robots" content="${robots}">`);
   html = poser(html, /<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${esc(url)}">`);
