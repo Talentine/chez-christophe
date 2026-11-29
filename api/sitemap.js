@@ -1,7 +1,10 @@
 // ============================================================
 // /sitemap.xml — généré dynamiquement depuis Supabase
-// Liste les boutiques en ligne (abonnement actif) et les boutiques d'exemple + pages publiques.
-// Les démos non mises en ligne restent privées : elles n'y figurent pas.
+// Liste les pages publiques + les boutiques payées (actif + abonnement actif, non supprimées).
+// Démos, boutiques d'exemple (is_fixture) et démos ambassadeur n'y figurent pas :
+// elles restent accessibles mais en noindex (voir api/page-boutique.js).
+// Une boutique activée apparaît ici en moins d'une heure (cache), et IndexNow est
+// prévenu à l'activation par le trigger Supabase commercants_indexnow_activation.
 // Cache 1h sur Vercel Edge
 // ============================================================
 
@@ -39,7 +42,7 @@ export default async function handler(req, res) {
   let boutiques = [];
   try {
     const r = await fetch(
-      SUPABASE_URL + '/rest/v1/commercants?actif=eq.true&or=(abonnement_actif.is.true,is_fixture.is.true)&select=slug,created_at',
+      SUPABASE_URL + '/rest/v1/commercants?actif=eq.true&abonnement_actif=is.true&is_fixture=not.is.true&est_demo_ambassadeur=not.is.true&supprime_at=is.null&select=slug,created_at,abonnement_debut',
       { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } }
     );
     if (r.ok) boutiques = await r.json();
@@ -58,7 +61,7 @@ export default async function handler(req, res) {
     <priority>${p.priority}</priority>
   </url>`),
     ...boutiques.map(b => {
-      const lastmod = (b.created_at || today).split('T')[0];
+      const lastmod = [b.abonnement_debut, (b.created_at || '').split('T')[0]].filter(Boolean).sort().pop() || today;
       return `
   <url>
     <loc>${HOST}/${b.slug}</loc>

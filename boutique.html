@@ -1203,10 +1203,11 @@
     var l = document.createElement('link');
     l.id = 'm-manifest-link'; l.rel = 'manifest'; l.href = href;
     document.head.appendChild(l);
-    // Lien canonique avec slash final (pour que start_url="./" = la racine boutique)
-    if (slug && !location.pathname.endsWith('/' + slug + '/') && !location.pathname.includes('.html')) {
+    // Lien canonique sans slash final, identique au sitemap
+    // La canonique est écrite par le serveur (api/page-boutique.js) ; on ne l'ajoute que si elle manque
+    if (slug && !document.querySelector('link[rel="canonical"]') && !location.pathname.includes('.html')) {
       var c = document.createElement('link');
-      c.rel = 'canonical'; c.href = location.origin + '/' + slug + '/';
+      c.rel = 'canonical'; c.href = 'https://marchéo.fr/' + slug;
       document.head.appendChild(c);
     }
   })();
@@ -3129,7 +3130,7 @@ if ('serviceWorker' in navigator) {
     var cp = business.code_postal || business.cp || '';
     var tel = business.telephone || '';
     var slug = business.slug || '';
-    var url = 'https://marchéo.fr/' + slug + '/';
+    var url = 'https://marchéo.fr/' + slug;
 
     // ── Apple PWA
     var apple = document.getElementById('m-apple-title');

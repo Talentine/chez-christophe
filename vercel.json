@@ -1,5 +1,8 @@
 {
   "cleanUrls": false,
+  "functions": {
+    "api/page-boutique.js": { "includeFiles": "{boutique,catalogue,notre-histoire}.html" }
+  },
   "trailingSlash": false,
   "redirects": [
     {
@@ -46,13 +49,13 @@
     { "source": "/ambassadeur/dashboard", "destination": "/ambassadeur-dashboard.html" },
     { "source": "/ambassadeur/conditions", "destination": "/ambassadeur-conditions.html" },
 
-    { "source": "/:slug", "destination": "/boutique.html?slug=:slug" },
-    { "source": "/:slug/", "destination": "/boutique.html?slug=:slug" },
+    { "source": "/:slug", "destination": "/api/page-boutique?slug=:slug&page=boutique" },
+    { "source": "/:slug/", "destination": "/api/page-boutique?slug=:slug&page=boutique" },
     { "source": "/:slug/manifest.json", "destination": "/manifest-client.json" },
-    { "source": "/:slug/catalogue", "destination": "/catalogue.html?slug=:slug" },
+    { "source": "/:slug/catalogue", "destination": "/api/page-boutique?slug=:slug&page=catalogue" },
     { "source": "/:slug/panier", "destination": "/panier.html?slug=:slug" },
     { "source": "/:slug/compte", "destination": "/compte.html?slug=:slug" },
-    { "source": "/:slug/notre-histoire", "destination": "/notre-histoire.html?slug=:slug" }
+    { "source": "/:slug/notre-histoire", "destination": "/api/page-boutique?slug=:slug&page=notre-histoire" }
   ],
   "headers": [
     {
