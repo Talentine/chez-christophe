@@ -1,5 +1,11 @@
 # Suivi des mots-clés Marchéo
 
+## À faire en premier à chaque passage : les vitrines des boutiques payées
+
+Consigne prioritaire (demandée par Paul le 29/11/2026) : avant de choisir le sujet du jour dans le tableau ci-dessous, publier la vitrine « Nos commerçants » de chaque boutique payée et activée la veille ou avant qui n'a pas encore la sienne. Suivre la procédure `seo/vitrines.md` (repérage dans Supabase, faits autorisés, modèle d'article, publication). La vitrine s'ajoute à l'article du jour, elle ne le remplace pas. S'il n'y a aucune boutique à présenter, passer directement à l'article du jour.
+
+Déjà publiées : Boucherie Pantalacci (`boutique: boucherie-pantalacci`), Arnaud Givry Primeur (`boutique: arnaud-givry-primeur`). Les vitrines n'ont pas de ligne dans ce tableau.
+
 Sources : GSC = Search Console (impressions et position sur 28 jours au moment de la saisie), GS = saisie semi-automatique Google, WS = recherche web (concurrence observée).
 
 | Mot-clé | Thème | Métier | Source | Priorité | Statut |
