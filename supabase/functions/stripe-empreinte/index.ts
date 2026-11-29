@@ -44,6 +44,12 @@ const cors = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
+// Journal des échecs d'empreinte (lu par la surveillance des commandes).
+// Ne bloque jamais le flux si l'insert échoue.
+async function logEchec(step: string, data: Record<string, unknown>) {
+  try { await supabase.from('webhook_debug_logs').insert({ source: 'stripe-empreinte', step, data }); } catch (_) {}
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
@@ -176,10 +182,12 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
 // Appelé par le panier après la confirmation de la carte côté navigateur.
 // Bascule le statut de la commande d'après le VRAI statut du PaymentIntent
 // (le PATCH commandes en anon est bloqué par RLS owner-only).
-async function actionFinalize({ commande_id }: any) {
+async function actionFinalize({ commande_id, client_error }: any) {
   if (!commande_id) return json({ error: 'Missing commande_id' }, 400);
+  // Message d'erreur affiché au client par Stripe.js (texte libre, borné)
+  const msgClient = typeof client_error === 'string' ? client_error.slice(0, 500) : null;
   const { data: cmd, error } = await supabase
-    .from('commandes').select('stripe_payment_intent_id, statut, empreinte_status').eq('id', commande_id).single();
+    .from('commandes').select('numero, stripe_payment_intent_id, statut, empreinte_status').eq('id', commande_id).single();
   if (error || !cmd) return json({ error: 'Commande introuvable' }, 404);
 
   // Idempotent : n'agir que sur une commande encore en attente d'empreinte
@@ -197,6 +205,9 @@ async function actionFinalize({ commande_id }: any) {
       empreinte_status: 'failed',
       annulee_le: new Date().toISOString(),
     }).eq('id', commande_id);
+    await logEchec('empreinte_echec', {
+      commande_id, numero: cmd.numero, raison: 'empreinte jamais créée', message_client: msgClient,
+    });
     return json({ ok: false, statut: 'annulee', raison: 'empreinte jamais créée' });
   }
 
@@ -216,6 +227,14 @@ async function actionFinalize({ commande_id }: any) {
     empreinte_status: 'failed',
     annulee_le: new Date().toISOString(),
   }).eq('id', commande_id);
+  const lpe: any = pi.last_payment_error || null;
+  await logEchec('empreinte_echec', {
+    commande_id, numero: cmd.numero, payment_intent: pi.id, pi_status: pi.status,
+    message_client: msgClient,
+    stripe_code: lpe?.code ?? null,
+    stripe_decline_code: lpe?.decline_code ?? null,
+    stripe_message: lpe?.message ?? null,
+  });
   return json({ ok: false, statut: 'annulee', pi_status: pi.status });
 }
 

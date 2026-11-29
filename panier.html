@@ -1544,7 +1544,7 @@ async function confirmerCommande() {
         const fin = await fetch(SUPABASE_URL + '/functions/v1/stripe-empreinte', {
           method: 'POST',
           headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'finalize', commande_id: commandeId })
+          body: JSON.stringify({ action: 'finalize', commande_id: commandeId, client_error: res.ok ? null : (res.error || null) })
         }).then(r => r.json()).catch(() => null);
 
         if (!res.ok || !fin || fin.statut !== 'nouvelle') {
