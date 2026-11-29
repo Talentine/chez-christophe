@@ -5,6 +5,7 @@ titre_court: "Boucherie Pantalacci, Propriano"
 description: "La Boucherie Pantalacci, rue Bonaparte à Propriano, prend désormais les commandes en ligne : viande, figatellu, lonzo, plats cuisinés, en retrait ou en livraison."
 date: 2026-11-29
 rubrique: Nos commerçants
+boutique: boucherie-pantalacci
 emoji: 🥩
 keywords:
   - boucherie propriano

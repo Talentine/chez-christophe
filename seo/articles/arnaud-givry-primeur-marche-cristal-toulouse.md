@@ -5,6 +5,7 @@ titre_court: "Arnaud Givry Primeur, Toulouse"
 description: "Arnaud Givry, primeur au Marché Cristal (boulevard de Strasbourg, Toulouse), prend les commandes en ligne : fruits et légumes de saison à récupérer à l'étal."
 date: 2026-11-29
 rubrique: Nos commerçants
+boutique: arnaud-givry-primeur
 emoji: 🍊
 keywords:
   - primeur toulouse
