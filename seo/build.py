@@ -27,6 +27,7 @@ LOGO = f"{HOST}/assets/brand/logo.svg"
 OG_IMAGE = f"{HOST}/assets/brand/logo-marcheo.png"
 CONTACT = "marcheo.contact@gmail.com"
 FONDATEUR = "Paul Merieult"
+VITRINE = "Nos commerçants"   # rubrique des articles qui présentent une boutique Marchéo payée
 
 MD = markdown.Markdown(extensions=["tables", "sane_lists", "smarty"], output_format="html5")
 
@@ -404,7 +405,15 @@ def build_articles(arts: list[dict], metiers: list[dict]) -> list[str]:
     urls = []
     for a in arts:
         path = f"/blog/{a['slug']}"
-        autres = [x for x in arts if x["slug"] != a["slug"]][:4]
+        # Les vitrines « Nos commerçants » ne prennent pas la place des guides dans « À lire aussi » :
+        # elles sont reliées depuis la liste du blog et depuis les pages et guides de leur métier.
+        guides = [x for x in arts if x["slug"] != a["slug"] and x.get("rubrique") != VITRINE]
+        if a.get("rubrique") == VITRINE:
+            meme = [x for x in guides if set(x.get("metiers", [])) & set(a.get("metiers", []))]
+            meme.sort(key=lambda x: len(x.get("metiers", [])) > 1)   # guides propres au métier d'abord
+            autres = (meme + [x for x in guides if x not in meme])[:4]
+        else:
+            autres = guides[:4]
         liens = [(x["titre_court"] if x.get("titre_court") else x["title"], f"/blog/{x['slug']}") for x in autres]
         for m in metiers:
             if m["slug"] in a.get("metiers", []):
@@ -603,7 +612,8 @@ def build_metiers(metiers: list[dict], arts: list[dict]) -> list[str]:
         path = f"/solutions/{m['slug']}"
         corps = corps_metier(m)
         liens = [(f"Site et click & collect pour {x['pluriel']}", f"/solutions/{x['slug']}") for x in metiers if x["slug"] != m["slug"]][:5]
-        liens += [(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in arts if m["slug"] in a.get("metiers", [])][:3]
+        liens += [(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in arts if m["slug"] in a.get("metiers", []) and a.get("rubrique") != VITRINE][:3]
+        liens += [(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in arts if m["slug"] in a.get("metiers", []) and a.get("rubrique") == VITRINE][:3]
         ld = [{
             "@type": "Service", "name": f"Marchéo pour {m['pluriel']}", "serviceType": "Boutique en ligne click & collect et livraison locale",
             "provider": {"@id": f"{HOST}/#org"}, "areaServed": "FR", "audience": {"@type": "Audience", "audienceType": m["pluriel"]},
@@ -625,7 +635,7 @@ def build_metiers(metiers: list[dict], arts: list[dict]) -> list[str]:
                 description="Une boutique en ligne par métier de bouche : catalogue pré-rempli, thème et options adaptés. Choisissez le vôtre et voyez votre démo gratuite.",
                 path="/solutions", h1="Une boutique en ligne pensée pour votre métier", lead="Dix métiers, dix catalogues déjà remplis, dix thèmes. Le click & collect d'un boucher n'est pas celui d'un fleuriste : Marchéo le sait.",
                 corps=f'<div class="cards">{tuiles}</div>' + md_to_html(SOLUTIONS_INTRO), eyebrow="Par métier", crumbs=[("Accueil", "/"), ("Par métier", "/solutions")],
-                ld=ld, aside=aside_block([(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in arts[:6]]), og_type="website")
+                ld=ld, aside=aside_block([(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in [x for x in arts if x.get("rubrique") != VITRINE][:6]]), og_type="website")
     (out_dir / "index.html").write_text(html, encoding="utf-8")
     urls.append("/solutions")
     return urls
@@ -651,7 +661,7 @@ def build_pages(arts: list[dict]) -> list[str]:
         html = page(titre=seo_titre(meta, meta["title"]), description=seo_desc(meta), path=path, h1=meta["h1"], lead=meta["lead"],
                     corps=md_to_html(body) + faq_html([x for x in meta.get("faq", []) if isinstance(x, dict)]), eyebrow=meta.get("eyebrow", BRAND),
                     crumbs=[("Accueil", "/"), (meta["h1"], path)], ld=ld,
-                    aside=aside_block([(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in arts[:5]]), og_type="website")
+                    aside=aside_block([(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in [x for x in arts if x.get("rubrique") != VITRINE][:5]]), og_type="website")
         (ROOT / f"{f.stem}.html").write_text(html, encoding="utf-8")
         urls.append(path)
     return urls
