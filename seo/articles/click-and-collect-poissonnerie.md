@@ -5,13 +5,12 @@ description: "Mettre en place le click and collect dans une poissonnerie : maré
 meta_title: "Click and collect poissonnerie : plateaux et Noël"
 meta_description: "Click and collect poissonnerie : prendre en ligne le poisson du week-end et les plateaux de Noël, régler les créneaux et éviter les plateaux non retirés."
 date: 2026-11-01
-modified: 2026-11-16
+modified: 2026-11-29
 rubrique: Métier
 emoji: 🦞
 keywords:
   - click and collect poissonnerie
   - poissonnerie commande en ligne
-  - commande plateau de fruits de mer en ligne
   - prendre les commandes de plateaux de fruits de mer
   - précommande plateau de fruits de mer noël
   - logiciel commande poissonnerie
@@ -91,7 +90,7 @@ Fixez votre carte début novembre, annoncez-la mi-novembre et ouvrez les command
 | 27 au 28 décembre | Vous clôturez les commandes pour le 31 |
 | 24 et 31 décembre | Vous remettez les plateaux selon les créneaux |
 
-Un point à connaître sur Marchéo : les créneaux de retrait s'ouvrent sur les deux semaines à venir. Ceux du 24 décembre sont réservables à partir du 11 décembre environ, et ceux du 31 à partir du 18 décembre environ. Annoncez ces dates à vos clients. Pour les réservations plus précoces, gardez le téléphone ou un formulaire jusque-là. Le reste de la saison se prépare avec notre guide des [précommandes de fêtes](/blog/precommandes-fetes-noel-commerce-bouche).
+Un point à connaître sur Marchéo : les créneaux de retrait s'ouvrent sur les deux semaines à venir. Ceux du 24 décembre sont réservables à partir du 11 décembre environ, et ceux du 31 à partir du 18 décembre environ. Annoncez ces dates à vos clients. Pour les réservations plus précoces, gardez le téléphone ou un formulaire jusque-là. Les formats, le prix par personne et les huîtres à la douzaine sont détaillés dans notre guide de la [commande de plateau de fruits de mer](/blog/commande-plateau-de-fruits-de-mer-poissonnerie) pour les fêtes. Le reste de la saison se prépare avec notre guide des [précommandes de fêtes](/blog/precommandes-fetes-noel-commerce-bouche).
 
 ## Comment éviter les plateaux commandés et jamais retirés ?
 

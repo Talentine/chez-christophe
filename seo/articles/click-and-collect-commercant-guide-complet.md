@@ -5,7 +5,7 @@ description: "Click and collect, ça veut dire quoi pour un commerçant ? Défin
 meta_title: "Click and collect, c'est quoi ? Définition et mise en place"
 meta_description: "Click and collect : définition simple, fonctionnement étape par étape, créneaux, paiement, no-show et prix réels pour un commerce, sans matériel ni commission."
 date: 2026-10-21
-modified: 2026-11-27
+modified: 2026-11-29
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -188,6 +188,7 @@ Les autres guides du blog sur le click & collect :
 - [Click and collect primeur](/blog/click-and-collect-primeur)
 - [Click and collect fromagerie](/blog/click-and-collect-fromagerie)
 - [Click and collect poissonnerie](/blog/click-and-collect-poissonnerie)
+- [Commande de plateau de fruits de mer : prendre les commandes en ligne](/blog/commande-plateau-de-fruits-de-mer-poissonnerie)
 - [Click and collect épicerie](/blog/click-and-collect-epicerie)
 - [Coffret épicerie fine Noël : vendre en précommande](/blog/coffret-epicerie-fine-noel-precommande)
 - [Click & collect pour food-truck](/blog/click-and-collect-food-truck)

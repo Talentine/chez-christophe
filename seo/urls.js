@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/commande-plateau-de-fruits-de-mer-poissonnerie",
   "/blog/site-vitrine-ou-site-marchand-commerce",
   "/blog/vendre-sur-instagram-sans-site-internet-commerce",
   "/blog/acompte-arrhes-ou-empreinte-bancaire-commande",
