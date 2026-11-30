@@ -674,7 +674,9 @@ function appliquerHistoire() {
   // Horaires
   const h = b.horaires || {};
   const jours = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
-  setHTML('histoireHoraires', jours.map(j => {
+  const aucunHoraire = !jours.some(j => h[j]?.ouvert && h[j]?.debut && h[j]?.fin);
+  if (aucunHoraire) setHTML('histoireHoraires', '<div style="padding:14px;color:var(--texte-doux);font-size:13px;">Horaires à venir</div>');
+  else setHTML('histoireHoraires', jours.map(j => {
     const d = h[j];
     const ouvert = d?.ouvert && d.debut && d.fin;
     return `<div class="info-row">

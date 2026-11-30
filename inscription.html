@@ -202,6 +202,9 @@
   .metier.actif{background:#EDE8DE;box-shadow:0 0 0 3px #fff,0 0 0 5.5px #0F2C52;border:0;}
   .metier.actif .metier-ok{display:flex;}
   .metier:focus-visible{outline:3px solid #5BBE3A;outline-offset:3px;}
+  .hr-choix{display:flex;gap:4px;padding:4px;background:#F5F1E8;border-radius:12px;}
+  .hr-choix-btn{flex:1;border:none;background:transparent;border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;color:#5A6478;cursor:pointer;}
+  .hr-choix-btn.actif{background:#fff;color:#0F2C52;box-shadow:0 1px 3px rgba(10,20,40,.12);}
   /* horaires : liste façon réglages */
   #horairesBlock{gap:0!important;border:1px solid #ECE7DD;border-radius:16px;overflow:hidden;background:#fff;}
   .hr-row{padding:13px 14px;border-bottom:1px solid #F1EDE5;}.hr-row:last-child{border-bottom:0;}
@@ -344,10 +347,17 @@
       <!-- HORAIRES D'OUVERTURE -->
       <div class="field">
         <label>Horaires d'ouverture</label>
-        <div class="hint" style="margin-bottom:8px;">Activez vos jours d'ouverture, puis réglez les heures.</div>
-        <div id="horairesBlock" style="display:flex;flex-direction:column;gap:6px;"></div>
-        <div style="margin-top:10px;font-size:12px;color:rgba(10,20,40,0.4);line-height:1.5;">
-          Astuce : indiquez vos vrais horaires — ils s'afficheront sur votre site et vos clients sauront quand venir chercher leur commande.
+        <div class="hr-choix" role="radiogroup">
+          <button type="button" class="hr-choix-btn actif" id="hrPlusTard" onclick="choixHoraires(false)">Plus tard</button>
+          <button type="button" class="hr-choix-btn" id="hrMaintenant" onclick="choixHoraires(true)">Maintenant</button>
+        </div>
+        <div id="hrPlusTardTxt" class="hint" style="margin-top:8px;">Vous pourrez les ajouter à tout moment depuis votre espace.</div>
+        <div id="hrConfig" style="display:none;margin-top:12px;">
+          <div class="hint" style="margin-bottom:8px;">Activez vos jours d'ouverture, puis réglez les heures.</div>
+          <div id="horairesBlock" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div style="margin-top:10px;font-size:12px;color:rgba(10,20,40,0.4);line-height:1.5;">
+            Astuce : indiquez vos vrais horaires — ils s'afficheront sur votre site et vos clients sauront quand venir chercher leur commande.
+          </div>
         </div>
       </div>
 
@@ -628,6 +638,16 @@ function togglePauseDejeuner(key) {
   tog.textContent = isVisible ? 'Ajouter une coupure le midi' : 'Retirer la coupure du midi';
 }
 
+let horairesMaintenant = false;
+function choixHoraires(maintenant) {
+  horairesMaintenant = !!maintenant;
+  document.getElementById('hrConfig').style.display = maintenant ? 'block' : 'none';
+  document.getElementById('hrPlusTardTxt').style.display = maintenant ? 'none' : 'block';
+  document.getElementById('hrMaintenant').classList.toggle('actif', horairesMaintenant);
+  document.getElementById('hrPlusTard').classList.toggle('actif', !horairesMaintenant);
+}
+window.choixHoraires = choixHoraires;
+
 function lireHoraires() {
   const out = {};
   JOURS.forEach(j => {
@@ -773,7 +793,7 @@ async function verifierCodePromo() {
     const o = OFFRES[offre];
     const banner = document.getElementById('offreBanner');
     banner.classList.add(o.cls);
-    banner.style.display = 'flex';
+    // Bannière offre/prix volontairement masquée pendant l'inscription (le prix fait peur)
     document.getElementById('offreBadge').textContent = o.label;
     document.getElementById('offreNom').textContent = o.nom;
     document.getElementById('offreSetup').textContent = o.setup;
@@ -847,8 +867,7 @@ function etape(n) {
     document.getElementById('recap').innerHTML =
       `<div class="recap-label">Métier</div><div>${state.type}</div>` +
       `<div class="recap-label" style="margin-top:8px;">Boutique</div><div>${state.nom}</div>` +
-      `<div class="recap-label" style="margin-top:8px;">Site</div><div style="font-family:monospace;">marchéo.fr/${state.slug}</div>` +
-      `<div class="recap-label" style="margin-top:8px;">Offre</div><div>${OFFRES[state.offre] ? OFFRES[state.offre].nom + ' — ' + OFFRES[state.offre].setup + ' + ' + OFFRES[state.offre].mensuel + '/mois' : 'À choisir plus tard (démo gratuite)'}</div>`;
+      `<div class="recap-label" style="margin-top:8px;">Site</div><div style="font-family:monospace;">marchéo.fr/${state.slug}</div>`;
     // Le champ email reste vide : on ne propose jamais l'email d'une session ouverte sur l'appareil
     majBlocMotDePasse();
   }
@@ -1484,8 +1503,8 @@ async function creerBoutique() {
       }
     }
 
-    // Lire les horaires depuis l'UI
-    state.horaires = lireHoraires();
+    // Lire les horaires depuis l'UI (« Plus tard » = boutique créée sans horaires)
+    state.horaires = horairesMaintenant ? lireHoraires() : null;
 
     if (!state.commercantId) {
       const corpsBoutique = JSON.stringify({
