@@ -115,14 +115,14 @@ $$;
 -- Nouveaux produits du catalogue général des fromageries (rayon Paniers)
 insert into public.produits_base (categorie_id, nom, slug, unite, description, photo_url, prix_marche_indicatif, tva_pct, actif, global)
 select '228ddce7-bfa8-4163-a45a-ab6417816a38', v.nom, v.slug, v.unite, v.descr,
-       (select photo_url from public.produits_base where slug = v.photo limit 1), v.prix, 5.50, true, true
+       (select photo_url from public.produits_base where slug = v.photo or (v.photo = 'beaufort-d-ete' and nom = 'Beaufort d''été' and global) limit 1), v.prix, 5.50, true, true
   from (values
     ('Plateau de fromages à composer', 'plateau-fromages-a-composer', 'le plateau',
      'Choisissez la taille, vos fromages et vos accompagnements : on dresse le plateau pour vous.', 'plateau-aop', 32.00),
     ('Raclette pour votre soirée', 'raclette-soiree', 'pour 2 personnes',
      'Raclette de Savoie tranchée, 200 g par personne, avec ou sans accompagnements.', 'raclette-de-savoie', 12.00),
     ('Fondue savoyarde', 'fondue-savoyarde', 'pour 2 personnes',
-     'Mélange de fromages de Savoie râpé, prêt à fondre, 200 g par personne.', 'charnel-h12', 14.00)
+     'Mélange de fromages de Savoie râpé, prêt à fondre, 200 g par personne.', 'beaufort-d-ete', 14.00)
   ) as v(nom, slug, unite, descr, photo, prix)
  where not exists (select 1 from public.produits_base p where p.slug = v.slug);
 
