@@ -132,7 +132,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="/assets/core/init.js?v=brandv2"></script>
 <script src="/assets/core/modes-vente.js?v=1"></script>
-<script src="/assets/core/formules.js?v=1"></script>
+<script src="/assets/core/formules.js?v=2"></script>
 <script src="/assets/core/poids-indicatif.js?v=1"></script>
 <script src="/assets/core/vitrine-mode.js?v=1" defer></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
@@ -1500,6 +1500,8 @@ async function confirmerCommande() {
         prix_unitaire: p.prix_marche_indicatif || 0,
         tva_pct: 5.50,
         total_ligne: calcTotalLignePanier(p),
+        // Options choisies (préparation, suppléments…) : revérifiées et tarifées côté serveur
+        options: Array.isArray(p.options) && p.options.length ? p.options : null,
       })),
     });
 

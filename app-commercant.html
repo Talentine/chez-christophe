@@ -458,6 +458,8 @@
 
 <script src="assets/core/init.js?v=brandv2"></script>
 <script src="/assets/core/poids-indicatif.js?v=1"></script>
+<script src="/assets/core/formules.js?v=2"></script>
+<script src="/assets/core/options-editeur.js?v=1"></script>
 <script src="/assets/core/hero-cadrage.js?v=1"></script>
 <!-- Balise Google (Google Ads · conversion « Inscription ») : chargée uniquement si le commerçant
      a déjà accepté les traceurs publicitaires dans le bandeau (aucun bandeau ici). -->
@@ -7126,7 +7128,7 @@ async function chargerProduitsAdmin() {
 
   try {
     const token = await getValidToken();
-    const r = await fetch(SUPABASE_URL + '/rest/v1/catalogue?commercant_id=eq.' + commercantId + '&select=id,prix_vente,prix_lot,prix_lot_qte,actif,en_stock,rupture_jusquau,stock_qte,stock_alerte_seuil,produit_base_id,poids_indicatif,poids_piece_g,prix_kg,poids_ecart_pct&limit=200&order=id.desc', {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/catalogue?commercant_id=eq.' + commercantId + '&select=id,prix_vente,prix_lot,prix_lot_qte,actif,en_stock,rupture_jusquau,stock_qte,stock_alerte_seuil,produit_base_id,poids_indicatif,poids_piece_g,prix_kg,poids_ecart_pct,custom_fields&limit=200&order=id.desc', {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_KEY) }
     });
     const catalogue = await r.json();
@@ -7173,6 +7175,8 @@ async function chargerProduitsAdmin() {
         poids_piece_g: c.poids_piece_g ?? null,
         prix_kg: c.prix_kg != null ? Number(c.prix_kg) : null,
         poids_ecart_pct: c.poids_ecart_pct ?? 15,
+        // Choix proposés au client (préparation, suppléments, composition…)
+        custom_fields: c.custom_fields || {},
       };
     }).filter(p => p.nom !== '—');
 
@@ -7410,6 +7414,11 @@ function ouvrirEditionProduit(catalogueId) {
   // Poids indicatif : pré-remplit et affiche l'option si active sur ce produit
   if (window.PoidsIndicatif) PoidsIndicatif.charger('edit', p);
 
+  // Choix proposés au client (préparation, suppléments, composition…)
+  if (window.OptionsEditeur) OptionsEditeur.monter('editOptionsConteneur', (p.custom_fields || {}).formule || null, {
+    metier: window.__CONFIG__?.business?.business_type || '', produit: p, champPrix: 'editPrix', champNom: 'editNom',
+  });
+
   document.getElementById('modalEditProduit').style.display = 'flex';
 }
 
@@ -7462,6 +7471,8 @@ async function sauvegarderEdition() {
   const piEdit = window.PoidsIndicatif ? PoidsIndicatif.lire('edit') : { ok: true, data: {} };
   if (!piEdit.ok) { erreur.textContent = piEdit.erreur; erreur.style.display = 'block'; return; }
   if (!prix || prix <= 0) { erreur.textContent = '⚠️ Prix invalide'; erreur.style.display = 'block'; return; }
+  const errOptionsEdit = window.OptionsEditeur ? OptionsEditeur.verifier('editOptionsConteneur') : null;
+  if (errOptionsEdit) { erreur.textContent = '⚠️ ' + errOptionsEdit; erreur.style.display = 'block'; return; }
 
   erreur.style.display = 'none';
   btn.textContent = 'Enregistrement...';
@@ -7551,6 +7562,13 @@ async function sauvegarderEdition() {
         // Stock quantifié : champ vide → NULL (illimité). Sinon nombre.
         stock_qte: (function(){ const v = document.getElementById('editStockQte')?.value; return (v === '' || v === undefined || v === null) ? null : Number(v); })(),
         stock_alerte_seuil: parseInt(document.getElementById('editStockSeuil')?.value) || 5,
+        // Choix proposés au client : on garde les autres réglages du produit
+        ...(window.OptionsEditeur ? { custom_fields: (function () {
+          const cf = Object.assign({}, produitEnEdition.custom_fields || {});
+          const f = OptionsEditeur.lire('editOptionsConteneur');
+          if (f) cf.formule = f; else delete cf.formule;
+          return cf;
+        })() } : {}),
         // Poids indicatif — prix_vente est recalculé côté base (prix_kg × poids moyen)
         ...piEdit.data,
       })
@@ -7652,6 +7670,9 @@ function ajouterProduit() {
   photoFile = null;
   document.querySelectorAll('.btn-unite').forEach(b => b.classList.remove('actif'));
   if (window.PoidsIndicatif) PoidsIndicatif.charger('produit', {});
+  if (window.OptionsEditeur) OptionsEditeur.monter('produitOptionsConteneur', null, {
+    metier: window.__CONFIG__?.business?.business_type || '', produit: {}, champPrix: 'produitPrix', champNom: 'produitNom',
+  });
 }
 
 function fermerAjoutProduit() {
@@ -7719,6 +7740,9 @@ async function sauvegarderProduit() {
   if (piAjout.data.poids_indicatif && !uniteSelectionnee) selectionnerUnite('pièce');
   if (!prix || prix <= 0) { erreur.textContent = '⚠️ Entrez un prix valide'; erreur.style.display = 'block'; return; }
   if (!uniteSelectionnee) { erreur.textContent = '⚠️ Choisissez un conditionnement'; erreur.style.display = 'block'; return; }
+  const errOptionsAjout = window.OptionsEditeur ? OptionsEditeur.verifier('produitOptionsConteneur') : null;
+  if (errOptionsAjout) { erreur.textContent = '⚠️ ' + errOptionsAjout; erreur.style.display = 'block'; return; }
+  const formuleAjout = window.OptionsEditeur ? OptionsEditeur.lire('produitOptionsConteneur') : null;
 
   erreur.style.display = 'none';
   btn.textContent = 'Enregistrement...';
@@ -7819,6 +7843,8 @@ async function sauvegarderProduit() {
         stock_qte: (function(){ const v = document.getElementById('produitStockQte')?.value; return (v === '' || v === undefined || v === null) ? null : Number(v); })(),
         stock_alerte_seuil: parseInt(document.getElementById('produitStockSeuil')?.value) || 5,
         actif: true,
+        // Choix proposés au client (sinon la base pose les choix par défaut du métier)
+        ...(formuleAjout ? { custom_fields: { formule: formuleAjout } } : {}),
         // Poids indicatif — prix_vente est recalculé côté base (prix_kg × poids moyen)
         ...piAjout.data,
       })
@@ -9813,6 +9839,9 @@ verifierSessionCommercant().then(function(ok) {
         style="width:100%;padding:12px 14px;border:1.5px solid var(--creme-fonce);border-radius:12px;font-size:14px;font-family:'Manrope', system-ui, sans-serif;background:var(--creme);outline:none;resize:vertical;"></textarea>
     </div>
 
+    <!-- CHOIX PROPOSÉS AU CLIENT (optionnel) — rempli par assets/core/options-editeur.js -->
+    <div id="produitOptionsConteneur"></div>
+
     <!-- OFFRE LOT / PRIX PROMO (optionnel) -->
     <div style="margin-bottom:14px;background:#fff8e7;border:1px dashed #f0c060;border-radius:12px;padding:14px;">
       <label style="font-size:13px;color:#8a6020;display:block;margin-bottom:6px;font-weight:600;">🏷️ Offre lot / promo <span style="color:#a98030;font-weight:400;font-size:11px;">(optionnel)</span></label>
@@ -9966,6 +9995,9 @@ verifierSessionCommercant().then(function(ok) {
       <textarea id="editDescription" rows="3"
         style="width:100%;padding:12px 14px;border:1.5px solid var(--creme-fonce);border-radius:12px;font-size:14px;font-family:'Manrope', system-ui, sans-serif;background:var(--creme);outline:none;resize:vertical;"></textarea>
     </div>
+
+    <!-- CHOIX PROPOSÉS AU CLIENT (optionnel) — rempli par assets/core/options-editeur.js -->
+    <div id="editOptionsConteneur"></div>
 
     <!-- OFFRE LOT / PRIX PROMO (optionnel) -->
     <div style="margin-bottom:14px;background:#fff8e7;border:1px dashed #f0c060;border-radius:12px;padding:14px;">

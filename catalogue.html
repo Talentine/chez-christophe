@@ -709,7 +709,7 @@
 <script src="/assets/core/init.js?v=brandv3"></script>
 <script src="/assets/core/poids-indicatif.js?v=1"></script>
 <script src="/assets/core/modes-vente.js?v=1"></script>
-<script src="/assets/core/formules.js?v=1"></script>
+<script src="/assets/core/formules.js?v=2"></script>
 <script src="/assets/core/vitrine-mode.js?v=1" defer></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
 <script src="/assets/core/demo-pub.js?v=4" defer></script>
@@ -1067,7 +1067,7 @@ function appliquerFiltres() {
     if (triActif === 'prix_asc') return (a.prix_marche_indicatif || 0) - (b.prix_marche_indicatif || 0);
     if (triActif === 'prix_desc') return (b.prix_marche_indicatif || 0) - (a.prix_marche_indicatif || 0);
     // Formules : ordre choisi par le commerçant (petit-déj → midi → goûter)
-    const fa = !!(window.Formules && Formules.est(a)), fb = !!(window.Formules && Formules.est(b));
+    const fa = !!(window.Formules && Formules.estMenu(a)), fb = !!(window.Formules && Formules.estMenu(b));
     if (fa && fb) return (a.ordre_affichage ?? 999) - (b.ordre_affichage ?? 999);
     if (fa !== fb) return fa ? -1 : 1;
     return a.nom.localeCompare(b.nom, 'fr');
@@ -1154,8 +1154,8 @@ function renderProduits() {
 // ── FICHE PRODUIT ─────────────────────────────────────
 // Formule : choix des options avant l'ajout (une ligne par combinaison)
 function ajouterFormuleCatalogue(p) {
-  Formules.ouvrir(p, function (choix) {
-    Formules.ajouterLigne(panier, p, choix);
+  Formules.ouvrir(p, function (choix, detail) {
+    Formules.ajouterLigne(panier, p, choix, detail);
     localStorage.setItem('panier', JSON.stringify(panier));
     mettreAJourPanier();
     afficherConfirmation(p.nom, 1);
@@ -1305,7 +1305,7 @@ function ajouterDepuisFiche() {
 function ajouterRapide(produitId) {
   const p = tousProduits.find(x => x.id === produitId);
   if (!p) return;
-  if (window.Formules && Formules.est(p)) { ajouterFormuleCatalogue(p); return; }
+  if (window.Formules && Formules.est(p) && p.disponible !== false && !(p.stock_qte != null && p.stock_qte <= 0)) { ajouterFormuleCatalogue(p); return; }
   // Produits au kilo → ouvrir la fiche pour choisir 250g / 500g / 1kg / etc.
   if (estProduitAuPoids(p)) {
     ouvrirFiche(produitId);

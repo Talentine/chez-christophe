@@ -1222,7 +1222,7 @@
 <script src="assets/core/init.js?v=resto4"></script>
 <script src="/assets/core/poids-indicatif.js?v=1"></script>
 <script src="/assets/core/modes-vente.js?v=1"></script>
-<script src="/assets/core/formules.js?v=1"></script>
+<script src="/assets/core/formules.js?v=2"></script>
 <script src="/assets/core/hero-cadrage.js?v=1"></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
 <script src="/assets/core/demo-pub.js?v=4" defer></script>
@@ -1594,7 +1594,7 @@ function renderProduitCard(p) {
   if (epuise && !ep) actionHtml = '<span style="font-size:12px;font-weight:700;color:#9F1B1F;">' + (indispo ? 'Indisponible' : 'Épuisé') + '</span>';
   // Restaurant / pizzeria : plat servi sur place uniquement → pas d'ajout
   if (!ep && window.ModesVente && !ModesVente.commandable(p)) actionHtml = ModesVente.actionSurPlace();
-  if (window.Formules && Formules.est(p)) actionHtml = '<button class="btn-add" onclick="event.stopPropagation();ajouterAuPanierDepuisCard(\'' + p.id + '\')">+</button>';
+  if (window.Formules && Formules.est(p) && !epuise) actionHtml = '<button class="btn-add" onclick="event.stopPropagation();ajouterAuPanierDepuisCard(\'' + p.id + '\')">+</button>';
   const btnHtml = `<div class="produit-action" id="action-${p.id}" data-prod="${dataStr}">${actionHtml}</div>`;
   const provHtml = p.provenance
     ? `<div class="produit-provenance"><svg class="produit-provenance-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${p.provenance}</div>`
@@ -1804,6 +1804,8 @@ async function chargerPaniers(commercantId) {
         prix_lot_qte: row.prix_lot_qte || null,
         prix_lot: row.prix_lot || null,
         en_stock: row.en_stock !== false,
+        // Options (plateau composé, suppléments…) : ouvre la fenêtre de choix
+        custom_fields: row.custom_fields || {},
       };
     }).filter(p => p.nom);
     if (!produits.length) {
@@ -2218,8 +2220,8 @@ function rafraichirBoutonsCartes() {
 
 // Formule : choix des options avant l'ajout (une ligne par combinaison)
 function ajouterFormuleBoutique(produit) {
-  Formules.ouvrir(produit, function (choix) {
-    Formules.ajouterLigne(panier, produit, choix);
+  Formules.ouvrir(produit, function (choix, detail) {
+    Formules.ajouterLigne(panier, produit, choix, detail);
     localStorage.setItem('panier', JSON.stringify(panier));
     mettreAJourBadge();
     rafraichirBoutonsCartes();
@@ -2228,7 +2230,7 @@ function ajouterFormuleBoutique(produit) {
 }
 
 function ajouterAuPanier(produit) {
-  if (window.Formules && produit && !produit.choix && Formules.est(produit)) { ajouterFormuleBoutique(produit); return; }
+  if (window.Formules && produit && !produit.choix && !produit.formule_ok && Formules.est(produit)) { ajouterFormuleBoutique(produit); return; }
   if (window.ModesVente && produit && !ModesVente.commandable(produit)) {
     afficherToastPanierBoutique('🍽️ Ce plat est servi sur place uniquement', 'remove');
     return;
