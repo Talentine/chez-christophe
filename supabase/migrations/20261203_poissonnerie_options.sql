@@ -33,7 +33,7 @@ begin
       'type', 'plateau',
       'composition_titre', 'La base',
       'composition', jsonb_build_array('Plateau dressé sur glace pilée et algues', 'Citrons, vinaigre à l''échalote'),
-      'info', 'Composez votre plateau : ajoutez les produits de votre choix, le prix se met à jour. ' || info_plateau,
+      'info', info_plateau,
       'groupes', jsonb_build_array(
         jsonb_build_object('label', 'Huîtres', 'multiple', true, 'choix', '[
           {"label":"6 fines de claire n°3 ouvertes","prix":9},
