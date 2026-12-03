@@ -3,7 +3,7 @@ title: "Prendre les commandes de bûches de Noël en ligne en boulangerie"
 titre_court: "Commandes de bûches de Noël en ligne"
 description: "Boulangerie ou pâtisserie : prendre les commandes de bûches de Noël en ligne, avec stock par parfum, créneaux du 24 et du 31, paiement et prix des outils."
 date: 2026-10-30
-modified: 2026-11-24
+modified: 2026-12-03
 rubrique: Guide
 emoji: 🎄
 keywords:
@@ -104,7 +104,7 @@ Préparez aussi le jour même :
 
 ## Combien coûte une boutique pour vendre ses bûches en ligne ?
 
-Une boutique Marchéo coûte 39 € par mois pour le retrait, avec 399 € de frais d'installation uniques et 0 % de commission. La formule à 59 € par mois, avec 549 € d'installation, ajoute la livraison que vous organisez vous-même. Elle est sans engagement, et la boutique reste utile le reste de l'année pour les gâteaux, les pains spéciaux et la galette.
+Une boutique Marchéo coûte 39 € par mois pour le retrait, avec 399 € de frais d'installation uniques et 0 % de commission. La formule à 59 € par mois, avec 549 € d'installation, ajoute la livraison que vous organisez vous-même. Elle est sans engagement, et la boutique reste utile le reste de l'année pour les gâteaux, les pains spéciaux et, dès janvier, la [commande de galette des rois en ligne](/blog/commande-galette-des-rois-en-ligne).
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 

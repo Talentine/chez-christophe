@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/commande-galette-des-rois-en-ligne",
   "/blog/commande-par-telephone-ou-commande-en-ligne-commerce",
   "/blog/arnaud-givry-primeur-marche-cristal-toulouse",
   "/blog/boucherie-pantalacci-propriano-commande-en-ligne",

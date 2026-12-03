@@ -185,6 +185,7 @@ Les autres guides du blog sur le click & collect :
 - [Vendre au poids en ligne](/blog/vendre-au-poids-en-ligne)
 - [Précommandes des fêtes de fin d'année](/blog/precommandes-fetes-noel-commerce-bouche)
 - [Commandes de bûches de Noël en ligne](/blog/commande-buche-de-noel-en-ligne)
+- [Commande de galette des rois en ligne](/blog/commande-galette-des-rois-en-ligne)
 - [Click and collect primeur](/blog/click-and-collect-primeur)
 - [Click and collect fromagerie](/blog/click-and-collect-fromagerie)
 - [Click and collect poissonnerie](/blog/click-and-collect-poissonnerie)
