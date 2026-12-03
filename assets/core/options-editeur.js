@@ -26,12 +26,6 @@
         choix: [{ label: 'Mayonnaise maison', prix: 3.5 }, { label: 'Aïoli maison', prix: 3.5 }, { label: 'Pain de seigle et beurre demi-sel', prix: 3.9 }] } },
       { cle: 'compo', titre: 'Composition du plateau', composition: true },
     ],
-    boucherie: [
-      { cle: 'decoupe', titre: 'Découpe', groupe: { label: 'Découpe', choix: ['Entier', 'En tranches', 'En morceaux', 'Haché'] } },
-      { cle: 'epaisseur', titre: 'Épaisseur', groupe: { label: 'Épaisseur', choix: ['Fine', 'Normale', 'Épaisse'] } },
-      { cle: 'sauces', titre: 'Suppléments', groupe: { label: 'Suppléments', multiple: true, choix: [{ label: 'Marinade', prix: 1.5 }] } },
-      { cle: 'compo', titre: 'Composition', composition: true },
-    ],
     _defaut: [
       { cle: 'choix', titre: 'Un choix à faire', groupe: { label: 'Votre choix', choix: ['Option 1', 'Option 2'] } },
       { cle: 'supp', titre: 'Suppléments payants', groupe: { label: 'Suppléments', multiple: true, choix: [{ label: 'Supplément', prix: 1 }] } },
@@ -258,5 +252,6 @@
     rendre(id);
   }
 
-  window.OptionsEditeur = { monter: monter, lire: lire, verifier: verifier };
+  function actif(id) { return !!etats[id] && !!document.getElementById(id) && document.getElementById(id).innerHTML !== ''; }
+  window.OptionsEditeur = { monter: monter, lire: lire, verifier: verifier, actif: actif };
 })();

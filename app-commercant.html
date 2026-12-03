@@ -459,7 +459,7 @@
 <script src="assets/core/init.js?v=brandv2"></script>
 <script src="/assets/core/poids-indicatif.js?v=1"></script>
 <script src="/assets/core/formules.js?v=2"></script>
-<script src="/assets/core/options-editeur.js?v=1"></script>
+<script src="/assets/core/options-editeur.js?v=2"></script>
 <script src="/assets/core/hero-cadrage.js?v=1"></script>
 <!-- Balise Google (Google Ads · conversion « Inscription ») : chargée uniquement si le commerçant
      a déjà accepté les traceurs publicitaires dans le bandeau (aucun bandeau ici). -->
@@ -7415,8 +7415,12 @@ function ouvrirEditionProduit(catalogueId) {
   if (window.PoidsIndicatif) PoidsIndicatif.charger('edit', p);
 
   // Choix proposés au client (préparation, suppléments, composition…)
-  if (window.OptionsEditeur) OptionsEditeur.monter('editOptionsConteneur', (p.custom_fields || {}).formule || null, {
-    metier: window.__CONFIG__?.business?.business_type || '', produit: p, champPrix: 'editPrix', champNom: 'editNom',
+  // Réservé aux poissonneries pour l'instant (les autres métiers ne changent pas)
+  const metierEdit = window.__CONFIG__?.business?.business_type || '';
+  const boxOptEdit = document.getElementById('editOptionsConteneur');
+  if (boxOptEdit) boxOptEdit.innerHTML = '';
+  if (window.OptionsEditeur && metierEdit === 'poissonnerie') OptionsEditeur.monter('editOptionsConteneur', (p.custom_fields || {}).formule || null, {
+    metier: metierEdit, produit: p, champPrix: 'editPrix', champNom: 'editNom',
   });
 
   document.getElementById('modalEditProduit').style.display = 'flex';
@@ -7563,7 +7567,7 @@ async function sauvegarderEdition() {
         stock_qte: (function(){ const v = document.getElementById('editStockQte')?.value; return (v === '' || v === undefined || v === null) ? null : Number(v); })(),
         stock_alerte_seuil: parseInt(document.getElementById('editStockSeuil')?.value) || 5,
         // Choix proposés au client : on garde les autres réglages du produit
-        ...(window.OptionsEditeur ? { custom_fields: (function () {
+        ...(window.OptionsEditeur && OptionsEditeur.actif('editOptionsConteneur') ? { custom_fields: (function () {
           const cf = Object.assign({}, produitEnEdition.custom_fields || {});
           const f = OptionsEditeur.lire('editOptionsConteneur');
           if (f) cf.formule = f; else delete cf.formule;
@@ -7670,8 +7674,9 @@ function ajouterProduit() {
   photoFile = null;
   document.querySelectorAll('.btn-unite').forEach(b => b.classList.remove('actif'));
   if (window.PoidsIndicatif) PoidsIndicatif.charger('produit', {});
-  if (window.OptionsEditeur) OptionsEditeur.monter('produitOptionsConteneur', null, {
-    metier: window.__CONFIG__?.business?.business_type || '', produit: {}, champPrix: 'produitPrix', champNom: 'produitNom',
+  const metierAjout = window.__CONFIG__?.business?.business_type || '';
+  if (window.OptionsEditeur && metierAjout === 'poissonnerie') OptionsEditeur.monter('produitOptionsConteneur', null, {
+    metier: metierAjout, produit: {}, champPrix: 'produitPrix', champNom: 'produitNom',
   });
 }
 
