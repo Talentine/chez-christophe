@@ -3,7 +3,7 @@ title: "WhatsApp ou boutique en ligne : que choisir pour son commerce ?"
 titre_court: "WhatsApp ou boutique en ligne ?"
 description: "WhatsApp Business ou boutique en ligne pour vos commandes ? Comparatif honnête : coût, temps passé, erreurs, paiement, et quand passer de l'un à l'autre."
 date: 2026-10-29
-modified: 2026-11-28
+modified: 2026-12-03
 rubrique: Comparatif
 emoji: 💬
 keywords:
@@ -108,3 +108,5 @@ Ajoutez le lien de votre boutique dans votre profil WhatsApp Business et dans vo
 ## Par où commencer ?
 
 Le plus simple est de comparer sur pièce. Sur [la page d'inscription de Marchéo](/inscription), choisissez votre métier, tapez le nom de votre commerce, et l'aperçu de votre boutique s'affiche en 30 secondes, gratuitement, avec un catalogue déjà rempli. Pour voir ce qui est prévu pour un métier précis, regardez par exemple [la solution pour boucherie](/solutions/boucherie), puis envoyez le lien de votre aperçu à deux ou trois habitués sur WhatsApp pour avoir leur avis.
+
+Si vos commandes arrivent surtout par appel plutôt que par message, lisez aussi notre comparatif [commande par téléphone ou commande en ligne](/blog/commande-par-telephone-ou-commande-en-ligne-commerce).

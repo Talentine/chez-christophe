@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/commande-par-telephone-ou-commande-en-ligne-commerce",
   "/blog/arnaud-givry-primeur-marche-cristal-toulouse",
   "/blog/boucherie-pantalacci-propriano-commande-en-ligne",
   "/blog/commande-plateau-de-fruits-de-mer-poissonnerie",

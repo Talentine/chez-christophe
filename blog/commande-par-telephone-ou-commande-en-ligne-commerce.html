@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commande par téléphone ou en ligne : que choisir ? · Marchéo</title>
+<meta name="description" content="Commande par téléphone ou commande en ligne pour un commerce de bouche ? Comparatif honnête : temps passé, erreurs, paiement, coût, et comment garder les deux.">
+<link rel="canonical" href="https://marchéo.fr/blog/commande-par-telephone-ou-commande-en-ligne-commerce">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="Commande par téléphone ou en ligne : que choisir ? · Marchéo"><meta property="og:description" content="Commande par téléphone ou commande en ligne pour un commerce de bouche ? Comparatif honnête : temps passé, erreurs, paiement, coût, et comment garder les deux.">
+<meta property="og:url" content="https://marchéo.fr/blog/commande-par-telephone-ou-commande-en-ligne-commerce"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Commande par téléphone ou en ligne ?",
+     "item": "https://marchéo.fr/blog/commande-par-telephone-ou-commande-en-ligne-commerce"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Commande par téléphone ou en ligne : que choisir ?",
+   "description": "Commande par téléphone ou commande en ligne pour un commerce de bouche ? Comparatif honnête : temps passé, erreurs, paiement, coût, et comment garder les deux.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-12-03",
+   "dateModified": "2026-12-03",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos"
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/commande-par-telephone-ou-commande-en-ligne-commerce",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "commande par téléphone ou commande en ligne, prise de commande par téléphone commerce, remplacer les commandes par téléphone, commande en ligne pizzeria sans plateforme, trop d'appels pendant le service, commande en ligne ou téléphone restaurant",
+   "articleSection": "Comparatif"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Faut-il arrêter de prendre les commandes par téléphone ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Le téléphone reste utile pour les clients qui n'achètent pas en ligne, pour les demandes sur mesure et pour les questions. L'objectif est de faire passer en ligne les commandes simples et répétitives, celles qui sonnent en plein service, et de garder le téléphone pour le reste."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quel logiciel pour remplacer les commandes par téléphone dans une pizzeria ou une boucherie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Plusieurs familles de solutions existent : une messagerie comme WhatsApp Business pour démarrer, un créateur de site généraliste comme Wix ou Shopify, le module de commande d'un logiciel de caisse, ou un logiciel de commande pensé pour les commerces de bouche. Marchéo fait partie de cette dernière famille : 39 € par mois pour Click & Collect + Réservation, 59 € par mois avec la livraison, sans engagement et avec 0 % de commission, plus 399 ou 549 € de frais d'installation uniques. Les plateformes de livraison prennent aussi les commandes en ligne, mais avec une commission de 14 à 30 % en général."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour prendre les commandes en ligne ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte la commande en ligne par rapport au téléphone ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le téléphone ne coûte que votre forfait, mais il prend du temps en plein service. Une boutique de commande en ligne coûte un abonnement fixe : avec Marchéo, 39 ou 59 € par mois selon la formule, sans commission sur les ventes, plus des frais d'installation uniques de 399 ou 549 €. Les frais bancaires du paiement par carte en ligne s'ajoutent, comme pour tout paiement par carte."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+article{max-width:720px}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › Commande par téléphone ou en ligne ?</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Comparatif</p>
+<h1>Commande par téléphone ou en ligne : que choisir ?</h1>
+<p class="lead">Commande par téléphone ou commande en ligne pour un commerce de bouche ? Comparatif honnête : temps passé, erreurs, paiement, coût, et comment garder les deux.</p>
+<p class="meta">Par Paul Merieult · 03/12/2026 · 6 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Vos clients commandent à toute heure, même boutique fermée, et passent récupérer. L'empreinte bancaire sécurise chaque commande et vous ne payez aucune commission : chaque euro vendu reste dans votre caisse.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre commerce a son propre site, trouvé sur Google avec votre nom et votre ville. Un lien à mettre sur Instagram, Facebook et votre fiche Google, et des SMS pour annoncer vos nouveautés à vos clients.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Fini les commandes au téléphone pendant le rush : elles arrivent par écrit, avec le créneau de retrait. Vous préparez au calme, le client passe en deux minutes.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription">Voir ma démo gratuite</a></section>
+<p>Le téléphone suffit tant que les commandes sont peu nombreuses et arrivent en dehors du service. La commande en ligne devient plus intéressante dès que le téléphone sonne pendant que vous servez, que des commandes sont mal notées ou que des clients ne viennent pas les chercher. La plupart des commerces de bouche gardent les deux : les commandes simples passent en ligne, le téléphone reste pour les demandes particulières.</p>
+<p>Ce comparatif complète notre <a href="/blog/click-and-collect-commercant-guide-complet">guide complet du click &amp; collect pour commerçant</a>, qui explique la mise en place du retrait en boutique. Il s&rsquo;adresse aux pizzaiolos, bouchers, boulangers et restaurateurs qui prennent aujourd&rsquo;hui leurs commandes au téléphone. Pour voir à quoi ressemble une boutique de <a href="/solutions/pizzeria">click and collect pour pizzeria</a>, essayez la <a href="/inscription">démo gratuite en 30 secondes</a>.</p>
+<h2>Quelle est la différence entre une commande par téléphone et une commande en ligne ?</h2>
+<p>Au téléphone, c&rsquo;est vous qui notez la commande pendant que le client parle. En ligne, c&rsquo;est le client qui l&rsquo;écrit lui-même, à l&rsquo;heure qui lui convient, et vous la recevez déjà complète.</p>
+<p>Cette différence change trois choses au quotidien. Vous n&rsquo;êtes plus interrompu au moment de la commande. Le client choisit un créneau de retrait parmi ceux que vous avez ouverts. Et la commande est écrite noir sur blanc, avec le nom, le téléphone et le détail des produits.</p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Commande par téléphone</th>
+<th>Commande en ligne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qui note la commande</td>
+<td>Vous, pendant l&rsquo;appel</td>
+<td>Le client, sur son téléphone</td>
+</tr>
+<tr>
+<td>Heures de commande</td>
+<td>Vos heures d&rsquo;ouverture</td>
+<td>À toute heure, même boutique fermée</td>
+</tr>
+<tr>
+<td>Pendant le service</td>
+<td>Le téléphone sonne, il faut décrocher</td>
+<td>La commande arrive sans vous interrompre</td>
+</tr>
+<tr>
+<td>Risque d&rsquo;erreur</td>
+<td>Nom, quantité ou heure mal compris</td>
+<td>La commande est écrite par le client</td>
+</tr>
+<tr>
+<td>Paiement</td>
+<td>Au retrait</td>
+<td>En ligne ou au retrait, selon votre choix</td>
+</tr>
+<tr>
+<td>Commande non récupérée</td>
+<td>Aucune garantie</td>
+<td>Paiement en ligne ou empreinte bancaire possible</td>
+</tr>
+<tr>
+<td>Conseil et sur mesure</td>
+<td>Très bon, vous discutez avec le client</td>
+<td>Limité à ce que la boutique propose</td>
+</tr>
+<tr>
+<td>Coût</td>
+<td>Votre forfait et votre temps</td>
+<td>Un abonnement fixe</td>
+</tr>
+</tbody>
+</table>
+<h2>Quand le téléphone suffit-il ?</h2>
+<p>Le téléphone suffit quand vous recevez quelques commandes par jour, à des heures calmes, de clients que vous connaissez. Dans ce cas, un outil de plus ne vous ferait rien gagner.</p>
+<p>Il reste aussi le meilleur canal dans trois situations :</p>
+<ul>
+<li><strong>Les demandes sur mesure</strong> : une pièce montée, un buffet pour quarante personnes, une découpe particulière. Il faut se parler.</li>
+<li><strong>Les clients qui n&rsquo;achètent pas en ligne</strong>, souvent les plus âgés et les plus fidèles.</li>
+<li><strong>Les questions avant commande</strong> : un allergène, une cuisson, un délai.</li>
+</ul>
+<p>Un conseil simple si vous restez au téléphone : notez toujours les mêmes informations, dans le même ordre, sur le même carnet. Nom, numéro, produits, quantité, jour et heure de retrait.</p>
+<h2>Quand la commande en ligne devient-elle plus intéressante ?</h2>
+<p>La commande en ligne devient plus intéressante dès que le téléphone vous coûte des ventes ou des erreurs. Quatre signes ne trompent pas.</p>
+<ol>
+<li><strong>Le téléphone sonne en plein service.</strong> Vous laissez un client au comptoir pour décrocher, ou vous ne décrochez pas et la commande est perdue.</li>
+<li><strong>Des commandes sont mal notées.</strong> Un prénom à la place d&rsquo;un nom, 18 h comprises 8 h, six parts au lieu de huit.</li>
+<li><strong>Des clients ne viennent pas.</strong> Une commande passée au téléphone n&rsquo;engage à rien.</li>
+<li><strong>Les clients veulent commander le soir ou le dimanche</strong>, quand la boutique est fermée.</li>
+</ol>
+<p>Prenons un exemple, donné seulement pour fixer les idées : une pizzeria qui reçoit 30 appels un vendredi soir, à 2 minutes par appel, passe une heure au téléphone pendant le coup de feu. C&rsquo;est une heure où une personne ne prépare pas et n&rsquo;encaisse pas. Faites le même calcul avec vos propres chiffres, sur une semaine normale.</p>
+<h2>Combien coûte chaque solution ?</h2>
+<p>Le téléphone ne coûte que votre forfait, mais il prend votre temps au pire moment. La commande en ligne coûte un abonnement, ou une commission si vous passez par une plateforme.</p>
+<table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Ce que vous payez</th>
+<th>À savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Téléphone</td>
+<td>Votre forfait</td>
+<td>Du temps pris sur le service, aucune garantie sur le retrait</td>
+</tr>
+<tr>
+<td>Messagerie (WhatsApp Business)</td>
+<td>Gratuit</td>
+<td>Vous recopiez encore les commandes, pas de créneaux ni de paiement intégré</td>
+</tr>
+<tr>
+<td>Plateforme de livraison</td>
+<td>Une commission, en général 14 à 30 % par commande</td>
+<td>Elle apporte des clients nouveaux, mais ce sont ses clients</td>
+</tr>
+<tr>
+<td>Logiciel de commande à abonnement fixe</td>
+<td>Quelques dizaines d&rsquo;euros par mois</td>
+<td>Le montant ne change pas avec vos ventes</td>
+</tr>
+</tbody>
+</table>
+<p>Avec Marchéo, la formule Click &amp; Collect + Réservation coûte 39 € par mois, et la formule Click &amp; Collect + Livraison 59 € par mois, sans engagement et avec 0 % de commission. Les frais d&rsquo;installation uniques sont de 399 ou 549 €. La formule Vitrine à 19 € par mois présente votre commerce mais ne prend pas de commande. Si vous hésitez encore avec une messagerie, notre comparatif <a href="/blog/whatsapp-ou-boutique-en-ligne-commerce">WhatsApp ou boutique en ligne</a> détaille ce cas.</p>
+<h2>Comment éviter les commandes non récupérées ?</h2>
+<p>Une commande en ligne peut être payée à l&rsquo;avance ou garantie par une empreinte bancaire, ce qui est impossible au téléphone. C&rsquo;est la différence qui compte le plus pour les produits frais et les grosses commandes.</p>
+<p>L&rsquo;empreinte bancaire bloque une somme sur la carte du client sans la débiter. Avec Marchéo, elle est optionnelle, va jusqu&rsquo;à 75 % du panier, et elle est libérée 24 h après le retrait. Notre guide sur <a href="/blog/empreinte-bancaire-no-show-commerce-restaurant">l&rsquo;empreinte bancaire contre les commandes non retirées</a> explique quand l&rsquo;activer.</p>
+<h2>Comment passer du téléphone à la commande en ligne sans perdre ses habitués ?</h2>
+<p>Vous n&rsquo;avez pas à choisir : gardez le téléphone et ajoutez la commande en ligne à côté. Le passage se fait en douceur, sur quelques semaines.</p>
+<ul>
+<li><strong>Mettez en ligne d&rsquo;abord ce qui se commande déjà par téléphone</strong> : pizzas du soir, colis de viande, gâteaux du week-end, plateaux.</li>
+<li><strong>Affichez le lien partout</strong> où figure votre numéro : fiche Google, vitrine, sacs, boîtes à pizza. Un <a href="/blog/qr-code-commande-en-ligne-commerce">QR code pour commander en ligne</a> au comptoir suffit pour commencer.</li>
+<li><strong>Dites-le au téléphone</strong> : « la prochaine fois, vous pouvez aussi commander sur notre site, c&rsquo;est ouvert à toute heure ».</li>
+<li><strong>Limitez le nombre de commandes par créneau</strong>, pour que le rush reste tenable.</li>
+<li><strong>Gardez le téléphone</strong> pour le sur mesure et pour les clients qui le préfèrent.</li>
+</ul>
+<p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, et les commandes arrivent sur le téléphone ou l&rsquo;ordinateur que vous avez déjà.</p>
+<h2>Quelles sont les limites de la commande en ligne avec Marchéo ?</h2>
+<p>Marchéo prend les commandes en ligne, il ne répond pas au téléphone à votre place. Les appels qui restent, vous continuez à les noter comme aujourd&rsquo;hui.</p>
+<p>Marchéo ne livre pas et n&rsquo;a pas de coursiers : il fournit l&rsquo;outil pour organiser votre propre livraison. Ce n&rsquo;est pas une place de marché, il ne vous apporte donc pas de clients nouveaux comme le fait une plateforme. Les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance. Et si vous expédiez surtout des colis dans toute la France, Shopify vous conviendra mieux.</p>
+<h2>Par où commencer ?</h2>
+<p>Comptez pendant une semaine vos appels de commande et l&rsquo;heure à laquelle ils arrivent. S&rsquo;ils tombent surtout pendant le service, ou si vous en manquez, la commande en ligne vaut l&rsquo;essai. Créez la <a href="/inscription">démo gratuite de Marchéo</a> en choisissant votre métier : vous voyez votre boutique en 30 secondes, avant toute décision.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Faut-il arrêter de prendre les commandes par téléphone ?</summary><p>Non. Le téléphone reste utile pour les clients qui n'achètent pas en ligne, pour les demandes sur mesure et pour les questions. L'objectif est de faire passer en ligne les commandes simples et répétitives, celles qui sonnent en plein service, et de garder le téléphone pour le reste.</p></details><details><summary>Quel logiciel pour remplacer les commandes par téléphone dans une pizzeria ou une boucherie ?</summary><p>Plusieurs familles de solutions existent : une messagerie comme WhatsApp Business pour démarrer, un créateur de site généraliste comme Wix ou Shopify, le module de commande d'un logiciel de caisse, ou un logiciel de commande pensé pour les commerces de bouche. Marchéo fait partie de cette dernière famille : 39 € par mois pour Click &amp; Collect + Réservation, 59 € par mois avec la livraison, sans engagement et avec 0 % de commission, plus 399 ou 549 € de frais d'installation uniques. Les plateformes de livraison prennent aussi les commandes en ligne, mais avec une commission de 14 à 30 % en général.</p></details><details><summary>Faut-il acheter du matériel pour prendre les commandes en ligne ?</summary><p>Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels.</p></details><details><summary>Combien coûte la commande en ligne par rapport au téléphone ?</summary><p>Le téléphone ne coûte que votre forfait, mais il prend du temps en plein service. Une boutique de commande en ligne coûte un abonnement fixe : avec Marchéo, 39 ou 59 € par mois selon la formule, sans commission sur les ventes, plus des frais d'installation uniques de 399 ou 549 €. Les frais bancaires du paiement par carte en ligne s'ajoutent, comme pour tout paiement par carte.</p></details></div>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/commande-plateau-de-fruits-de-mer-poissonnerie">Commandes de plateaux de fruits de mer</a><a href="/blog/commission-plateforme-de-livraison-calcul">Commission des plateformes de livraison : le calcul</a><a href="/blog/site-vitrine-ou-site-marchand-commerce">Site vitrine ou site marchand ?</a><a href="/blog/vendre-sur-instagram-sans-site-internet-commerce">Vendre sur Instagram sans site ?</a><a href="/solutions/boulangerie">Site et click &amp; collect pour boulangeries et pâtisseries</a><a href="/solutions/boucherie">Site et click &amp; collect pour boucheries et charcuteries</a><a href="/solutions/pizzeria">Site et click &amp; collect pour pizzerias</a><a href="/solutions/restaurant">Site et click &amp; collect pour restaurants</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>
