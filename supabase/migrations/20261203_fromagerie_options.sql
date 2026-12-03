@@ -120,9 +120,7 @@ select '228ddce7-bfa8-4163-a45a-ab6417816a38', v.nom, v.slug, v.unite, v.descr,
     ('Plateau de fromages à composer', 'plateau-fromages-a-composer', 'le plateau',
      'Choisissez la taille, vos fromages et vos accompagnements : on dresse le plateau pour vous.', 'plateau-aop', 32.00),
     ('Raclette pour votre soirée', 'raclette-soiree', 'pour 2 personnes',
-     'Raclette de Savoie tranchée, 200 g par personne, avec ou sans accompagnements.', 'raclette-de-savoie', 12.00),
-    ('Fondue savoyarde', 'fondue-savoyarde', 'pour 2 personnes',
-     'Mélange de fromages de Savoie râpé, prêt à fondre, 200 g par personne.', 'beaufort-d-ete', 14.00)
+     'Raclette de Savoie tranchée, 200 g par personne, avec ou sans accompagnements.', 'raclette-de-savoie', 12.00)
   ) as v(nom, slug, unite, descr, photo, prix)
  where not exists (select 1 from public.produits_base p where p.slug = v.slug);
 
@@ -130,7 +128,7 @@ select '228ddce7-bfa8-4163-a45a-ab6417816a38', v.nom, v.slug, v.unite, v.descr,
 insert into public.catalogue (commercant_id, produit_base_id, prix_vente, actif, en_stock, ordre_affichage)
 select m.id, pb.id, pb.prix_marche_indicatif, true, true, 0
   from public.commercants m
-  join public.produits_base pb on pb.slug in ('plateau-fromages-a-composer', 'raclette-soiree', 'fondue-savoyarde')
+  join public.produits_base pb on pb.slug in ('plateau-fromages-a-composer', 'raclette-soiree')
  where m.business_type = 'fromagerie'
    and m.supprime_at is null
    and not exists (select 1 from public.catalogue c where c.commercant_id = m.id and c.produit_base_id = pb.id);
@@ -150,3 +148,8 @@ update public.catalogue c
    set custom_fields = coalesce(c.custom_fields, '{}'::jsonb) || jsonb_build_object('formule', t.f)
   from cibles t
  where t.id = c.id and t.f is not null;
+
+-- Fondue savoyarde retirée (pas de photo de fondue au catalogue) : désactivée et sortie du rayon
+update public.catalogue set actif = false, en_stock = false
+ where produit_base_id in (select id from public.produits_base where slug = 'fondue-savoyarde');
+update public.produits_base set actif = false, global = false, categorie_id = null where slug = 'fondue-savoyarde';
