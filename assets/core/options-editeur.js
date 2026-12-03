@@ -26,6 +26,15 @@
         choix: [{ label: 'Mayonnaise maison', prix: 3.5 }, { label: 'Aïoli maison', prix: 3.5 }, { label: 'Pain de seigle et beurre demi-sel', prix: 3.9 }] } },
       { cle: 'compo', titre: 'Composition du plateau', composition: true },
     ],
+    fromagerie: [
+      { cle: 'coupe', titre: 'Coupe du fromage', groupe: { label: 'Coupe',
+        choix: ['En morceau', 'En tranches fines', 'En tranches épaisses', 'Râpé'] } },
+      { cle: 'pers', titre: 'Nombre de personnes', groupe: { label: 'Nombre de personnes',
+        choix: [{ label: '2 personnes', prix: 0 }, { label: '4 personnes', prix: 12 }, { label: '6 personnes', prix: 24 }, { label: '8 personnes', prix: 36 }] } },
+      { cle: 'acc', titre: 'Accompagnements', groupe: { label: 'Accompagnements', multiple: true,
+        choix: [{ label: 'Confiture de cerises noires', prix: 4.5 }, { label: 'Cerneaux de noix', prix: 3 }, { label: 'Pain aux figues', prix: 4.9 }] } },
+      { cle: 'compo', titre: 'Composition du plateau', composition: true },
+    ],
     _defaut: [
       { cle: 'choix', titre: 'Un choix à faire', groupe: { label: 'Votre choix', choix: ['Option 1', 'Option 2'] } },
       { cle: 'supp', titre: 'Suppléments payants', groupe: { label: 'Suppléments', multiple: true, choix: [{ label: 'Supplément', prix: 1 }] } },

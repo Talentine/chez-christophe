@@ -709,7 +709,7 @@
 <script src="/assets/core/init.js?v=brandv3"></script>
 <script src="/assets/core/poids-indicatif.js?v=1"></script>
 <script src="/assets/core/modes-vente.js?v=1"></script>
-<script src="/assets/core/formules.js?v=2"></script>
+<script src="/assets/core/formules.js?v=3"></script>
 <script src="/assets/core/vitrine-mode.js?v=1" defer></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
 <script src="/assets/core/demo-pub.js?v=4" defer></script>
@@ -1273,6 +1273,20 @@ function ajouterDepuisFiche() {
   if (window.ModesVente && !ModesVente.commandable(produitEnCours)) { afficherConfirmationSurPlace(); return; }
 
   const auPoids = estProduitAuPoids(produitEnCours);
+  // Produit au poids avec des choix (coupe du fromage, préparation…) : on demande le choix après le poids
+  if (auPoids && window.Formules && Formules.aOptions && Formules.aOptions(produitEnCours)) {
+    const base = { ...produitEnCours }, kg = poidsKgFiche;
+    Formules.ouvrir({ ...base, poids_indicatif: true, prix_marche_indicatif: Math.round(base.prix_marche_indicatif * kg * 100) / 100 }, function (choix, detail) {
+      const l = Formules.lignePoids(base, kg, choix, detail);
+      const j = panier.findIndex(x => x.id === base.id && (x.choix || '') === (l.choix || ''));
+      if (j >= 0) panier[j] = { ...panier[j], ...l }; else panier.push(l);
+      localStorage.setItem('panier', JSON.stringify(panier));
+      mettreAJourPanier();
+      fermerFiche();
+      afficherConfirmation(base.nom, 1);
+    });
+    return;
+  }
   const idx = panier.findIndex(x => x.id === produitEnCours.id);
   const ligne = { ...produitEnCours };
   if (auPoids) {

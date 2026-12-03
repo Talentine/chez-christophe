@@ -56,6 +56,18 @@
     return /\b(kg|kilo|kilos|kilogramme|gramme|grammes|livre|au\s*kilo)\b|\/\s*kg/.test(u);
   }
   function est(p) { return !auPoids(p) && (groupes(p).length > 0 || composition(p).length > 0); }
+  // Produit au poids qui propose quand même des choix (coupe…) : la fenêtre
+  // s'ouvre après le choix du poids (voir les fiches produit).
+  function aOptions(p) { return auPoids(p) && groupes(p).length > 0; }
+  // Ligne panier d'un produit au poids avec ses choix (prix au kg inchangé)
+  function lignePoids(p, kg, choix, detail) {
+    var base = p.nom_formule || p.nom;
+    return Object.assign({}, p, {
+      qte: kg, poids_kg: kg, au_poids: true, choix: choix || '', formule_ok: true, nom_formule: base,
+      nom: choix ? base + ' (' + choix + ')' : base,
+      options: detail && detail.options && detail.options.length ? detail.options : null,
+    });
+  }
   // Formule « menu » (petit-déj, midi…) : mise en tête du rayon. Une simple
   // préparation (poisson écaillé, huîtres ouvertes…) garde l'ordre habituel.
   function estMenu(p) { var f = formule(p); return est(p) && !(f && f.type === 'preparation'); }
@@ -219,6 +231,6 @@
     return (panier || []).reduce(function (n, x) { return n + (x.id === id ? (x.qte || 0) : 0); }, 0);
   }
 
-  window.Formules = { est: est, estMenu: estMenu, groupes: groupes, composition: composition, ouvrir: ouvrir,
+  window.Formules = { est: est, estMenu: estMenu, aOptions: aOptions, lignePoids: lignePoids, groupes: groupes, composition: composition, ouvrir: ouvrir,
                       ajouterLigne: ajouterLigne, recap: recap, nbEnPanier: nbEnPanier };
 })();
