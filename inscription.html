@@ -230,6 +230,12 @@
   .hr-pause{align-self:flex-start;background:none;border:0;padding:2px 0;font-family:inherit;font-size:13.5px;font-weight:700;color:#0F2C52;cursor:pointer;}
   .hr-row.ferme .hr-top label{color:#7B8494;}
   #btnTogglePwd{font-size:13px!important;font-weight:700;color:#0F2C52!important;font-family:inherit;}
+  /* bouton « Demander à Paul » → DM Instagram */
+  .paul-cree{margin-top:22px;text-align:center;}
+  .paul-cree-txt{font-size:14px;color:#5A6478;margin-bottom:10px;line-height:1.45;}
+  .paul-cree-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;padding:16px;border-radius:50px;border:1px solid #E3DDD1;background:#fff;color:#0F2C52;font-size:16px;font-weight:700;text-decoration:none;transition:border-color .2s,background .2s;}
+  .paul-cree-btn:hover{border-color:#0F2C52;background:#FBF9F5;}
+  .paul-cree-btn:focus-visible{outline:3px solid #5BBE3A;outline-offset:3px;}
 </style>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
 <script src="/assets/core/meta-pixel.js?v=4" defer></script>
@@ -544,6 +550,15 @@
       </div>
     </div>
 
+  </div>
+
+  <div class="paul-cree">
+    <div class="paul-cree-txt">Pas le temps ? Paul prépare votre démo pour vous, gratuitement.</div>
+    <a class="paul-cree-btn" href="https://ig.me/m/marcheo.fr" target="_blank" rel="noopener"
+       onclick="try{window.MarcheoAnalytics&&window.MarcheoAnalytics.track('inscription_demande_paul',{etape:(document.querySelector('.step.actif')||{}).id||''})}catch(e){}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Demander à Paul de vous la créer
+    </a>
   </div>
 
   <div class="footer-link">
