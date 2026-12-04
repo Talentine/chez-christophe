@@ -724,6 +724,14 @@ def build_urls_js(urls: list[str]) -> None:
     (SEO / "urls.js").write_text("// Généré par seo/build.py, ne pas éditer à la main\nexport default " + json.dumps(urls, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 
 
+def build_admin_articles(arts: list[dict]) -> None:
+    """Liste des articles (slug, titre, date de publication) lue par l'onglet Blog des analytics admin."""
+    liste = [{"slug": a["slug"], "titre": a.get("titre_court") or a.get("title") or a["slug"],
+              "date": str(a.get("date", "")), "rubrique": a.get("rubrique", "")} for a in arts]
+    (ROOT / "assets" / "admin" / "blog-articles.json").write_text(
+        json.dumps(liste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     metiers = json.loads((SEO / "metiers.json").read_text(encoding="utf-8"))
     arts = load_articles()
@@ -731,6 +739,7 @@ def main() -> None:
     build_blog_index(arts)
     build_llms(arts, metiers)
     build_urls_js(urls)
+    build_admin_articles(arts)
     print(f"{len(arts)} articles, {len(metiers)} pages métier, {len(urls)} URL(s) générées")
 
 
