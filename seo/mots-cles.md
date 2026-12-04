@@ -6,6 +6,11 @@ Consigne prioritaire (demandée par Paul le 29/11/2026) : avant de choisir le su
 
 Déjà publiées : Boucherie Pantalacci (`boutique: boucherie-pantalacci`), Arnaud Givry Primeur (`boutique: arnaud-givry-primeur`). Les vitrines n'ont pas de ligne dans ce tableau.
 
+## Les 100 principes SEO : obligatoires pour chaque article (04/12/2026, demandé par Paul)
+
+Chaque article publié ou rafraîchi suit `seo/regles-articles.md` (100 principes, structure imposée). Avant de publier : `python seo/audit_articles.py <slug>` doit afficher **PUBLIABLE** (au moins 90/100, aucun point bloquant), puis relire un par un les principes marqués [relire]. Sinon, corriger et relancer : ne jamais publier un article « À CORRIGER ».
+Chaque jour, en plus de l'article du jour : lancer `python seo/audit_articles.py` (sans argument) et corriger l'article qui a le plus petit score dans `seo/rapports/audit-articles.md`, jusqu'à ce que les 89 articles soient conformes. Priorités de correction les plus fréquentes au 04/12 : lien vers une source officielle (aucun article n'en a), une image avec texte alternatif (aucun article n'en a : photo Unsplash libre de droits ou capture de Marchéo, compressée, dans `assets/blog/<slug>/`), paragraphes trop longs, réponses de FAQ hors 25 à 90 mots, question de FAQ sur le prix. Les deux vitrines (Arnaud Givry, Pantalacci) sont sous 600 mots : les compléter en premier avec les vrais produits de leur catalogue.
+
 ## Méthode « comme Sorank » (04/12/2026 au soir, demandée par Paul : « on doit être les meilleurs, augmenter notre score d'autorité »)
 
 S'applique en plus du plan ci-dessous. Trois fichiers nouveaux à lire au début de chaque passage : `seo/concurrents.md` (mots-clés des concurrents), `seo/revisions-geo.md` (pages à réécrire d'après les réponses des IA), et la partie « Score d'autorité » de `seo/backlinks.md`.

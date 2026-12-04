@@ -2,6 +2,11 @@
 
 Chaque jour : 4 questions (les 2 suivantes de la rotation, celle du mot-clé du matin, une question de marque n°23/24 en alternance), posées d'abord à ChatGPT sans compte, puis à Perplexity (sans compte) et à Google (aperçu IA s'il s'affiche). Depuis le 28/10 : ChatGPT et Perplexity sont interrogés dans le navigateur intégré de l'app (isolé, déconnecté), car Chrome est connecté au compte ChatGPT de Paul, ce qui fausserait la mesure. Perplexity sans compte n'accepte qu'une ou deux questions par session (« Inscrivez-vous et répétez votre demande »). Pas de connexion, pas de compte, cookies non essentiels refusés.
 
+## Les 100 principes SEO : obligatoires pour chaque article (04/12/2026, demandé par Paul)
+
+Chaque article publié ou rafraîchi suit `seo/regles-articles.md` (100 principes, structure imposée). Avant de publier : `python seo/audit_articles.py <slug>` doit afficher **PUBLIABLE** (au moins 90/100, aucun point bloquant), puis relire un par un les principes marqués [relire]. Sinon, corriger et relancer : ne jamais publier un article « À CORRIGER ».
+Chaque jour, en plus de l'article du jour : lancer `python seo/audit_articles.py` (sans argument) et corriger l'article qui a le plus petit score dans `seo/rapports/audit-articles.md`, jusqu'à ce que les 89 articles soient conformes. Priorités de correction les plus fréquentes au 04/12 : lien vers une source officielle (aucun article n'en a), une image avec texte alternatif (aucun article n'en a : photo Unsplash libre de droits ou capture de Marchéo, compressée, dans `assets/blog/<slug>/`), paragraphes trop longs, réponses de FAQ hors 25 à 90 mots, question de FAQ sur le prix. Les deux vitrines (Arnaud Givry, Pantalacci) sont sous 600 mots : les compléter en premier avec les vrais produits de leur catalogue.
+
 ## Méthode « comme Sorank » (04/12/2026 au soir, demandée par Paul), prioritaire sur le reste
 
 1. **Révision GEO d'abord, chaque passage** : avant l'article IA du jour, faire au moins une révision de `seo/revisions-geo.md` (procédure complète dans ce fichier : extraire de la réponse de l'IA les sous-questions, les outils cités avec leur prix, les sources et la question de tri, puis réécrire la page cible pour répondre à chacun, mieux). Si le temps manque, la révision passe avant l'article.

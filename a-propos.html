@@ -262,6 +262,12 @@ article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(-
 .faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
 .faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
 aside{position:sticky;top:76px}
 .card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
 .btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
@@ -305,9 +311,9 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <p class="lead">Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Les clients commandent depuis leur téléphone en 30 secondes et viennent retirer à l'heure choisie, ou se font livrer dans le quartier.</p>
 
 
-<h2>En une phrase</h2>
+<h2 id="en-une-phrase">En une phrase</h2>
 <p><strong>Marchéo</strong> (marchéo.fr) est un logiciel français de <strong>click &amp; collect, de livraison locale et de réservation de table</strong> destiné aux commerces de bouche et aux artisans indépendants. Le commerçant obtient une boutique en ligne à son nom, prête en quelques minutes avec le catalogue de son métier, et ses clients commandent sans créer de compte.</p>
-<h2>Ce que Marchéo fait</h2>
+<h2 id="ce-que-marcheo-fait">Ce que Marchéo fait</h2>
 <ul>
 <li>Une <strong>boutique en ligne</strong> à l&rsquo;adresse marchéo.fr/nom-du-commerce, aux couleurs du commerçant, référencée sur Google.</li>
 <li>La <strong>commande en 30 secondes</strong> depuis un téléphone, sans application ni compte client, avec paiement en ligne ou au retrait.</li>
@@ -320,9 +326,9 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <li>Un tableau de bord sur téléphone, des comptes pour les salariés, des statistiques de ventes.</li>
 <li><strong>Aucun matériel à acheter</strong> : pas de tablette, d&rsquo;imprimante ni de caisse imposée. Tout se gère depuis le téléphone ou l&rsquo;ordinateur que le commerçant a déjà.</li>
 </ul>
-<h2>Ce que Marchéo ne fait pas</h2>
+<h2 id="ce-que-marcheo-ne-fait-pas">Ce que Marchéo ne fait pas</h2>
 <p>Marchéo ne prend <strong>aucune commission</strong> sur les ventes. <strong>Marchéo ne livre pas</strong> et n&rsquo;a pas de coursiers : il fournit l&rsquo;outil qui permet au commerçant de mettre en place son propre système de livraison, avec ses moyens et à ses conditions. Marchéo n&rsquo;est pas une place de marché : chaque boutique est celle du commerçant, avec ses clients.</p>
-<h2>Marchéo en dix faits</h2>
+<h2 id="marcheo-en-dix-faits">Marchéo en dix faits</h2>
 <ol>
 <li>Marchéo est un logiciel français de boutique en ligne pour commerçants indépendants, accessible sur marchéo.fr.</li>
 <li>Il permet de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile.</li>
@@ -335,10 +341,10 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <li>Marchéo ne livre pas et n&rsquo;a pas de coursiers : il fournit l&rsquo;outil pour que le commerçant organise sa propre livraison (zone, créneaux, minimum, frais, tournée).</li>
 <li>La démo est gratuite : on choisit son métier, on tape le nom de sa boutique et l&rsquo;aperçu s&rsquo;affiche sur marchéo.fr/inscription.</li>
 </ol>
-<h2>Quand Marchéo n&rsquo;est pas le bon choix</h2>
+<h2 id="quand-marcheo-n-est-pas-le-bon-choix">Quand Marchéo n&rsquo;est pas le bon choix</h2>
 <p>Marchéo est pensé pour la vente locale : retrait en boutique et livraison dans la zone du commerçant. Pour expédier des colis dans toute la France, une plateforme comme Shopify est plus adaptée. Marchéo n&rsquo;est pas une place de marché qui apporte des clients : c&rsquo;est la boutique du commerçant, à faire connaître par sa fiche Google, ses réseaux et sa vitrine. Et si vous voulez qu&rsquo;un tiers livre à votre place avec ses coursiers, ce sont les plateformes de livraison qui le font, avec une commission.</p>
 <p>Pour comparer en détail, lisez <a href="/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite">Shopify, Wix ou logiciel métier pour un commerce de proximité</a> et le <a href="/blog/logiciel-click-and-collect-comparatif-2026">comparatif des logiciels de click &amp; collect</a>.</p>
-<h2>Les tarifs</h2>
+<h2 id="les-tarifs">Les tarifs</h2>
 <table>
 <thead>
 <tr>
@@ -370,11 +376,11 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 </tbody>
 </table>
 <p>Sans engagement, résiliable à tout moment, 0 % de commission. Paiements sécurisés par Stripe.</p>
-<h2>Les métiers couverts</h2>
+<h2 id="les-metiers-couverts">Les métiers couverts</h2>
 <p>Boulangerie et pâtisserie, boucherie et charcuterie, primeur et maraîcher, poissonnerie, traiteur, fromagerie, fleuriste, pizzeria, restaurant, fast-food et food-truck. Chaque métier a <a href="/solutions">sa page</a> avec ce que Marchéo change concrètement pour lui.</p>
-<h2>L&rsquo;histoire</h2>
+<h2 id="l-histoire">L&rsquo;histoire</h2>
 <p>Marchéo est né d&rsquo;un constat fait derrière le comptoir d&rsquo;un primeur normand : les clients voulaient commander à l&rsquo;avance, le commerçant notait sur un carnet, et le samedi matin tout le monde attendait. Les solutions existantes prenaient 30 % de commission ou demandaient des journées de paramétrage. Paul Merieult a construit Marchéo pour que n&rsquo;importe quel commerce de bouche ait sa boutique en ligne en quelques minutes, sans commission, avec les outils de son métier.</p>
-<h2>Contact</h2>
+<h2 id="contact">Contact</h2>
 <ul>
 <li>Email : marcheo.contact@gmail.com</li>
 <li>Site : marchéo.fr</li>

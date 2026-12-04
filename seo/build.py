@@ -29,7 +29,14 @@ CONTACT = "marcheo.contact@gmail.com"
 FONDATEUR = "Paul Merieult"
 VITRINE = "Nos commerçants"   # rubrique des articles qui présentent une boutique Marchéo payée
 
-MD = markdown.Markdown(extensions=["tables", "sane_lists", "smarty"], output_format="html5")
+def _ancre(valeur: str, sep: str) -> str:
+    import unicodedata
+    v = "".join(c for c in unicodedata.normalize("NFD", valeur) if unicodedata.category(c) != "Mn").lower()
+    return re.sub(r"[^a-z0-9]+", sep, v).strip(sep)[:60]
+
+
+MD = markdown.Markdown(extensions=["tables", "sane_lists", "smarty", "toc"],
+                       extension_configs={"toc": {"slugify": _ancre, "toc_depth": "2"}}, output_format="html5")
 
 
 # ─────────────────────────────────────────────────────────────
@@ -117,6 +124,12 @@ article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(-
 .faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
 .faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
 aside{position:sticky;top:76px}
 .card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
 .btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
@@ -386,6 +399,37 @@ def page(*, titre: str, description: str, path: str, h1: str, lead: str, corps: 
 # ─────────────────────────────────────────────────────────────
 # Articles de blog
 # ─────────────────────────────────────────────────────────────
+AUTEUR_BIO = ("Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, "
+              "le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. "
+              "Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.")
+
+
+def sommaire_html(body_html: str) -> str:
+    """Sommaire cliquable des H2 (affiché à partir de 4 intertitres)."""
+    h2 = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
+    if len(h2) < 4:
+        return ""
+    items = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in h2)
+    return f'<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol>{items}</ol></nav>'
+
+
+def auteur_html() -> str:
+    return (f'<aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>{FONDATEUR}</strong>, '
+            f'fondateur de Marchéo. {AUTEUR_BIO} <a href="/a-propos">En savoir plus</a></p></aside>')
+
+
+def articles_lies(a: dict, guides: list[dict], n: int = 4) -> list[dict]:
+    """Articles du même métier d'abord, puis de la même rubrique, puis les plus récents."""
+    mets = set(a.get("metiers", []))
+    kw = set(w for k in a.get("keywords", [])[:3] for w in re.findall(r"\w{5,}", k.lower()))
+
+    def note(x: dict) -> tuple:
+        commun = len(mets & set(x.get("metiers", [])))
+        mots = len(kw & set(w for k in x.get("keywords", [])[:3] for w in re.findall(r"\w{5,}", k.lower())))
+        return (commun > 0 and len(x.get("metiers", [])) <= 2, commun, mots, x.get("rubrique") == a.get("rubrique"), x.get("date", ""))
+    return sorted(guides, key=note, reverse=True)[:n]
+
+
 def load_articles() -> list[dict]:
     arts = []
     for f in sorted((SEO / "articles").glob("*.md")):
@@ -413,7 +457,7 @@ def build_articles(arts: list[dict], metiers: list[dict]) -> list[str]:
             meme.sort(key=lambda x: len(x.get("metiers", [])) > 1)   # guides propres au métier d'abord
             autres = (meme + [x for x in guides if x not in meme])[:4]
         else:
-            autres = guides[:4]
+            autres = articles_lies(a, guides)
         liens = [(x["titre_court"] if x.get("titre_court") else x["title"], f"/blog/{x['slug']}") for x in autres]
         for m in metiers:
             if m["slug"] in a.get("metiers", []):
@@ -421,7 +465,7 @@ def build_articles(arts: list[dict], metiers: list[dict]) -> list[str]:
         ld = [{
             "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": "fr-FR",
             "datePublished": a["date"], "dateModified": a.get("modified", a["date"]),
-            "author": {"@type": "Person", "name": FONDATEUR, "jobTitle": "Fondateur de Marchéo", "url": f"{HOST}/a-propos"},
+            "author": {"@type": "Person", "name": FONDATEUR, "jobTitle": "Fondateur de Marchéo", "url": f"{HOST}/a-propos", "description": AUTEUR_BIO, "knowsAbout": ["commerce de bouche", "primeur", "click and collect", "vente en ligne pour commerçants"]},
             "publisher": {"@id": f"{HOST}/#org"}, "mainEntityOfPage": HOST + path, "image": OG_IMAGE,
             "keywords": ", ".join(a.get("keywords", [])), "articleSection": a.get("rubrique", "Guides"),
         }, faq_ld(a["faq"])]
@@ -433,7 +477,7 @@ def build_articles(arts: list[dict], metiers: list[dict]) -> list[str]:
         gm_label = next((x["label"] for x in metiers if x["slug"] == gm), None)
         html = page(titre=seo_titre(a, a["title"]), description=seo_desc(a), path=path, h1=a["title"], lead=a["description"],
                     gains=gains_html(gm if gm_label else None, gm_label),
-                    corps=a["body_html"] + faq_html(a["faq"]), eyebrow=a.get("rubrique", "Guide"),
+                    corps=sommaire_html(a["body_html"]) + a["body_html"] + faq_html(a["faq"]) + auteur_html(), eyebrow=a.get("rubrique", "Guide"),
                     crumbs=[("Accueil", "/"), ("Blog", "/blog"), (a.get("titre_court") or a["title"], path)],
                     ld=ld, aside=aside_block(liens), meta_line=f"Par {FONDATEUR} · {d} · {a['minutes']} min de lecture")
         (out_dir / f"{a['slug']}.html").write_text(html, encoding="utf-8")
