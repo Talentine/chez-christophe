@@ -5,7 +5,7 @@ description: "Création du site internet de votre commerce : site vitrine ou de 
 meta_title: "Création site internet commerce : le guide complet 2026"
 meta_description: "Créer le site internet de son commerce : vitrine ou commande en ligne, pages utiles, nom de domaine, mentions légales et prix réels. Sans matériel à acheter."
 date: 2026-10-22
-modified: 2026-11-28
+modified: 2026-12-04
 rubrique: Guide complet
 emoji: 🌐
 keywords:
@@ -163,7 +163,7 @@ Chaque métier a ses priorités en ligne, et un logiciel métier les prévoit da
 - **Fromagerie.** Coupes au poids et plateaux pour recevoir. Voir [la solution pour fromagerie](/solutions/fromagerie) le guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie) et notre article dédié au [site internet d'une fromagerie](/blog/site-internet-fromagerie).
 - **Fleuriste.** Bouquets par budget, commandes pour une date précise. Voir [la solution pour fleuriste](/solutions/fleuriste) et notre guide de [création de site internet pour fleuriste](/blog/creation-site-internet-fleuriste).
 - **Pizzeria.** Commandes du soir à heure fixe, options et suppléments. Voir [la solution pour pizzeria](/solutions/pizzeria) et notre guide du [site internet pour pizzeria](/blog/site-internet-pizzeria).
-- **Restaurant.** Carte, vente à emporter et réservation de table. Voir [la solution pour restaurant](/solutions/restaurant) et notre article sur le [prix d'un site internet de restaurant](/blog/prix-site-internet-restaurant). Pour la prise de réservation, notre guide du [meilleur logiciel de réservation pour restaurant](/blog/meilleur-logiciel-reservation-restaurant) compare les plateformes facturées au couvert et les abonnements fixes.
+- **Restaurant.** Carte, vente à emporter et réservation de table. Voir [la solution pour restaurant](/solutions/restaurant), notre guide pour [créer un site internet pour son restaurant](/blog/creer-site-internet-restaurant) en 7 étapes et notre article sur le [prix d'un site internet de restaurant](/blog/prix-site-internet-restaurant). Pour la prise de réservation, notre guide du [meilleur logiciel de réservation pour restaurant](/blog/meilleur-logiciel-reservation-restaurant) compare les plateformes facturées au couvert et les abonnements fixes.
 - **Fast-food et food-truck.** Emplacements de la semaine et commandes prêtes à l'arrivée. Voir [la solution pour fast-food](/solutions/fastfood) le guide du [click & collect pour food-truck](/blog/click-and-collect-food-truck) et notre article dédié au [site internet d'un food truck](/blog/site-internet-food-truck).
 
 ## Les erreurs à éviter lors de la création du site
@@ -194,6 +194,7 @@ Pour aller plus loin, voici les guides du blog liés à la création du site de 
 - [Site internet pour boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne)
 - [Création de site internet pour traiteur](/blog/creation-site-internet-traiteur)
 - [Site internet pour pizzeria : menu, commande et prix réels](/blog/site-internet-pizzeria)
+- [Créer un site internet pour son restaurant : les 7 étapes](/blog/creer-site-internet-restaurant)
 - [Site internet fromagerie : pages, plateaux, commandes et prix](/blog/site-internet-fromagerie)
 - [Site internet food truck : emplacements, menu, commandes et prix](/blog/site-internet-food-truck)
 - [Fiche Google Business pour un commerce de bouche](/blog/fiche-google-business-commerce-bouche)

@@ -43,6 +43,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 - [Marchéo pour fast-foods et food-trucks](https://marchéo.fr/solutions/fastfood) : Commandes en ligne sans commission, menu du jour, clients prévenus par SMS et push de votre emplacement.
 
 ## Guides et articles
+- [Créer un site internet pour son restaurant : les 7 étapes](https://marchéo.fr/blog/creer-site-internet-restaurant) : Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission.
 - [Commande galette des rois en ligne : le guide du boulanger](https://marchéo.fr/blog/commande-galette-des-rois-en-ligne) : Boulangerie ou pâtisserie : prendre la commande de galette des rois en ligne, avec tailles, stock, créneaux de retrait, commandes d'entreprises et prix.
 - [Commande par téléphone ou en ligne : que choisir ?](https://marchéo.fr/blog/commande-par-telephone-ou-commande-en-ligne-commerce) : Commande par téléphone ou commande en ligne pour un commerce de bouche ? Comparatif honnête : temps passé, erreurs, paiement, coût, et comment garder les deux.
 - [Arnaud Givry Primeur, Marché Cristal à Toulouse : vos fruits et légumes commandés en ligne](https://marchéo.fr/blog/arnaud-givry-primeur-marche-cristal-toulouse) : Arnaud Givry, primeur au Marché Cristal (boulevard de Strasbourg, Toulouse), prend les commandes en ligne : fruits et légumes de saison à récupérer à l'étal.
@@ -134,7 +135,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 ## Contact
 - Email : marcheo.contact@gmail.com
 - Pays : France
-- Dernière mise à jour : 2026-12-03
+- Dernière mise à jour : 2026-12-04
 
 
 ---
@@ -605,6 +606,121 @@ Q : Combien de commandes à l'avance puis-je accepter sans bloquer le comptoir ?
 R : Comptez ce que vous produisez réellement en 15 minutes et n'en ouvrez que la moitié à la réservation. Sur un poste qui sort 20 plats par quart d'heure, 8 à 10 commandes en ligne par créneau sont tenables, et la file du comptoir avance quand même.
 Q : Marchéo livre-t-il les commandes ?
 R : Non. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison, avec vos moyens. Vous fixez votre zone, vos créneaux, votre minimum de commande et vos frais, et la tournée est organisée par créneau. Aucune commission.
+
+# Créer un site internet pour son restaurant : les 7 étapes
+
+Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission.
+
+Créer un site internet pour son restaurant demande sept étapes : décider ce que le site doit faire, choisir l&rsquo;outil, mettre la carte en ligne, ouvrir la réservation, ajouter la vente à emporter si vous en faites, soigner les photos et les mentions obligatoires, puis relier le site à votre fiche Google. Un restaurateur peut le faire seul, sans développeur, en une à deux soirées avec un outil pensé pour son métier.
+Cet article suit ces étapes une par une. La méthode valable pour tous les commerces est dans notre guide de la création du site internet d&rsquo;un commerce, et le détail des budgets dans notre article sur le prix d&rsquo;un site internet de restaurant. Ici, on parle de la marche à suivre.
+Étape 1 : que doit faire le site de votre restaurant ?
+Il doit répondre à trois questions en quelques secondes : êtes-vous ouvert, qu&rsquo;est-ce qu&rsquo;on mange, comment réserver. Avant de choisir un outil, notez ce que vous attendez du site, car c&rsquo;est ce qui fixe le budget et le temps à y passer.
+
+
+
+Votre objectif
+Ce que le site doit contenir
+
+
+
+
+Être trouvé et rassurer
+Adresse, horaires de service, carte avec les prix, photos
+
+
+Ne plus décrocher pendant le service
+Réservation en ligne, ouverte jour et nuit
+
+
+Ne plus garder des tables pour des absents
+Réservation avec empreinte bancaire
+
+
+Vendre des plats à emporter
+Commande en ligne avec créneaux de retrait
+
+
+Livrer autour du restaurant
+Commande en ligne, zone et frais de livraison
+
+
+
+Commencez petit. Un site simple et à jour vaut mieux qu&rsquo;un site complet que personne n&rsquo;entretient.
+Étape 2 : quel outil choisir pour créer le site ?
+Choisissez l&rsquo;outil que vous saurez mettre à jour vous-même, un mardi à 11 h, depuis votre téléphone. La carte d&rsquo;un restaurant change souvent : c&rsquo;est le premier critère.
+
+Constructeur généraliste (Wix, WordPress, Hostinger) : quelques dizaines d&rsquo;euros par mois, un grand choix de modèles. La réservation et la commande s&rsquo;ajoutent en modules, parfois payants, et le montage vous revient.
+Agence ou freelance : un site sur mesure, de quelques centaines à plusieurs milliers d&rsquo;euros. Vérifiez qui modifie la carte ensuite, et à quel prix.
+Logiciel métier : la carte, la réservation et la vente à emporter sont déjà prévues, pour un abonnement fixe.
+
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Pour un restaurant, la formule Click &amp; Collect + Réservation ajoute la réservation de table. Le comparatif des familles d&rsquo;outils est dans notre article Shopify, Wix ou logiciel métier.
+Étape 3 : comment mettre la carte du restaurant en ligne ?
+Saisissez la carte en texte, plat par plat, et jamais en PDF. Un PDF se lit mal sur un téléphone, Google le comprend mal, et il faut le refaire à chaque changement de prix.
+
+Classez la carte en rubriques courtes : entrées, plats, desserts, menus, boissons.
+Pour chaque plat, écrivez le nom, une ligne de description et le prix TTC.
+Indiquez les allergènes, plat par plat. C&rsquo;est une obligation, en salle comme en ligne.
+Mettez le menu du jour ou la suggestion en tête, et changez-le le matin.
+Retirez un plat épuisé dès qu&rsquo;il n&rsquo;y en a plus, au lieu de décevoir à table.
+
+Étape 4 : comment ouvrir la réservation en ligne ?
+Ajoutez un bouton « Réserver » en haut de la page d&rsquo;accueil, qui demande le jour, l&rsquo;heure et le nombre de couverts. Le client réserve à minuit comme à midi, et vous ne décrochez plus en plein coup de feu.
+Réglez trois choses avant d&rsquo;ouvrir : vos services et vos horaires, le nombre de couverts que vous acceptez en ligne, et ce qui se passe en cas d&rsquo;absence. Sur Marchéo, vous pouvez demander une empreinte bancaire à la réservation : vous fixez le montant par couvert et le délai d&rsquo;annulation gratuite, et rien n&rsquo;est prélevé si le client vient. Le principe est expliqué dans notre article sur l&rsquo;empreinte bancaire et le no-show, et les outils sont comparés dans notre guide du meilleur logiciel de réservation pour restaurant.
+Étape 5 : faut-il ajouter la vente à emporter ?
+Oui si vos clients vous le demandent déjà par téléphone, non si votre cuisine est pleine à chaque service. La vente à emporter sur votre propre site ne coûte aucune commission, alors que les plateformes de livraison retiennent en général 14 à 30 % de chaque commande.
+Ne mettez pas toute la carte : gardez les plats qui voyagent bien. Fixez des créneaux de retrait et un nombre de commandes par créneau, pour que la salle ne soit pas pénalisée. Sur Marchéo, le client commande en 30 secondes, sans créer de compte. Si vous voulez livrer, sachez que Marchéo ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour fixer votre zone, vos créneaux, votre minimum et vos frais. Notre guide de l&rsquo;application click and collect pour restaurant détaille le fonctionnement.
+Étape 6 : quelles photos et quelles mentions prévoir ?
+Prévoyez cinq à dix vraies photos et une page d&rsquo;informations légales. Les photos vendent la table, les mentions vous mettent en règle.
+
+Photos : la salle, la terrasse, la devanture pour être reconnu de la rue, trois ou quatre plats signature pris à la lumière du jour, et l&rsquo;équipe si elle est d&rsquo;accord.
+Mentions légales : nom de la société, adresse, numéro SIRET, contact, hébergeur du site.
+Si vous vendez en ligne : conditions générales de vente, prix TTC et allergènes avant la commande.
+
+Le détail est dans notre article sur les obligations légales d&rsquo;une boutique en ligne. Pour l&rsquo;adresse du site, un nom de domaine à vous est un plus, pas une obligation : sur Marchéo, le site a son adresse dès la création, de la forme marchéo.fr/nom-du-restaurant.
+Étape 7 : comment faire connaître le site ?
+Reliez-le d&rsquo;abord à votre fiche Google Business, car c&rsquo;est elle qui s&rsquo;affiche quand quelqu&rsquo;un cherche un restaurant près de lui. Ajoutez-y le lien du site, celui de la réservation et celui de la carte. Le réglage est expliqué dans notre guide de la fiche Google Business.
+Mettez ensuite le lien dans vos profils Instagram et Facebook, et un QR code sur l&rsquo;addition, la vitrine et les sacs à emporter. Vérifiez enfin que les horaires sont les mêmes partout : un client qui trouve porte close ne revient pas.
+Que faut-il pour démarrer, et que ne faut-il pas ?
+Il vous faut votre carte, vos horaires et quelques photos, et rien de nouveau à acheter.
+
+
+
+Ce qu&rsquo;il vous faut
+Ce qu&rsquo;il ne vous faut pas
+
+
+
+
+Votre carte avec les prix et les allergènes
+Une tablette, une imprimante ou une caisse en plus
+
+
+Vos horaires de service et vos jours de fermeture
+Un développeur ou une agence
+
+
+Cinq à dix photos de la salle et des plats
+Une commission sur chaque commande
+
+
+Le téléphone ou l&rsquo;ordinateur que vous avez déjà
+Un engagement de longue durée
+
+
+
+Combien ça coûte, en résumé ?
+De quelques dizaines d&rsquo;euros par mois avec un constructeur à plusieurs milliers d&rsquo;euros avec une agence. Chez Marchéo, l&rsquo;abonnement est de 19 € par mois pour la Vitrine, 39 € pour le Click &amp; Collect + Réservation et 59 € pour le Click &amp; Collect + Livraison, sans engagement et avec 0 % de commission. Les frais d&rsquo;installation sont uniques : 249, 399 ou 549 €.
+Par où commencer cette semaine ?
+Commencez par voir le résultat avant de décider. Sur la page d&rsquo;inscription, choisissez « restaurant », tapez le nom de votre établissement, et l&rsquo;aperçu de votre site s&rsquo;affiche en 30 secondes, gratuitement. Vous saisissez ensuite votre carte et vos horaires à votre rythme. Toutes les fonctions prévues pour votre métier sont présentées sur la solution pour restaurant.
+
+Q : Quel outil choisir pour créer le site internet de son restaurant ?
+R : Trois familles existent : les constructeurs généralistes (Wix, WordPress, Hostinger), peu chers mais à monter soi-même, avec la réservation et la commande à ajouter en modules ; les agences et freelances, qui font du sur-mesure facturé à la création puis à chaque modification ; et les logiciels métier comme Marchéo, où la carte, la réservation de table et la vente à emporter sont déjà prévues. Marchéo coûte 19 € par mois pour un site vitrine, 39 € avec le click & collect et la réservation, 59 € avec la livraison, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €.
+Q : Peut-on créer un site internet de restaurant gratuitement ?
+R : Oui pour une simple page avec l'adresse, les horaires et la carte : plusieurs constructeurs ont une formule gratuite, et la fiche Google Business ne coûte rien. La formule gratuite impose en général la publicité de l'outil et une adresse peu lisible, et la réservation ou la commande en ligne sont presque toujours payantes. Marchéo n'a pas de formule gratuite : la démo est gratuite, puis l'abonnement va de 19 à 59 € par mois.
+Q : Faut-il acheter du matériel pour créer le site de son restaurant ?
+R : Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Vous modifiez la carte et recevez les réservations et les commandes à emporter sur le téléphone ou l'ordinateur que vous avez déjà. Votre caisse et votre terminal de paiement ne changent pas.
+Q : Combien de temps faut-il pour créer le site d'un restaurant ?
+R : Avec un logiciel métier, l'aperçu du site s'affiche en 30 secondes, et il faut compter une à deux soirées pour saisir la carte, les horaires et les photos. Avec un constructeur généraliste, prévoyez plusieurs jours pour choisir un modèle et brancher la réservation. Avec une agence, le délai se compte plutôt en semaines.
 
 # Commande galette des rois en ligne : le guide du boulanger
 
@@ -9821,7 +9937,7 @@ R : Non. Aucune obligation légale n'impose de matériel. Avec Marchéo, aucune 
 Prix site internet restaurant : agence, Wix, plateformes ou logiciel métier. Les vrais coûts d'un site avec carte, réservation et vente à emporter.
 
 Le prix d&rsquo;un site internet de restaurant va de quelques dizaines d&rsquo;euros par mois avec un constructeur à plusieurs milliers d&rsquo;euros avec une agence. Pour un restaurant indépendant qui veut afficher sa carte, prendre des réservations et vendre à emporter, un logiciel métier comme Marchéo coûte 19 à 59 € par mois, sans engagement et sans commission. Ce qui fait vraiment varier la facture, ce sont les fonctions, pas le design.
-Cet article détaille les coûts propres à la restauration. La méthode générale, valable pour tous les commerces, se trouve dans notre guide de la création du site internet d&rsquo;un commerce. Ici, on parle de carte, de couverts et de vente à emporter. Pour la partie commandes à emporter, voyez aussi notre guide pour choisir une application click and collect pour restaurant.
+Cet article détaille les coûts propres à la restauration. La méthode générale, valable pour tous les commerces, se trouve dans notre guide de la création du site internet d&rsquo;un commerce. Ici, on parle de carte, de couverts et de vente à emporter. Pour la marche à suivre, étape par étape, lisez notre guide pour créer un site internet pour son restaurant. Pour la partie commandes à emporter, voyez aussi notre guide pour choisir une application click and collect pour restaurant.
 Combien coûte un site internet pour un restaurant ?
 Le coût dépend de qui fabrique le site et de ce qu&rsquo;il doit faire. Un site qui montre la carte et les horaires coûte peu. Un site qui prend des réservations et des commandes coûte plus, sauf si ces fonctions sont incluses dans l&rsquo;abonnement.
 
@@ -10761,7 +10877,7 @@ Traiteur. Plateaux, buffets, devis pour les événements. Voir la solution pour 
 Fromagerie. Coupes au poids et plateaux pour recevoir. Voir la solution pour fromagerie le guide du click and collect en fromagerie et notre article dédié au site internet d&rsquo;une fromagerie.
 Fleuriste. Bouquets par budget, commandes pour une date précise. Voir la solution pour fleuriste et notre guide de création de site internet pour fleuriste.
 Pizzeria. Commandes du soir à heure fixe, options et suppléments. Voir la solution pour pizzeria et notre guide du site internet pour pizzeria.
-Restaurant. Carte, vente à emporter et réservation de table. Voir la solution pour restaurant et notre article sur le prix d&rsquo;un site internet de restaurant. Pour la prise de réservation, notre guide du meilleur logiciel de réservation pour restaurant compare les plateformes facturées au couvert et les abonnements fixes.
+Restaurant. Carte, vente à emporter et réservation de table. Voir la solution pour restaurant, notre guide pour créer un site internet pour son restaurant en 7 étapes et notre article sur le prix d&rsquo;un site internet de restaurant. Pour la prise de réservation, notre guide du meilleur logiciel de réservation pour restaurant compare les plateformes facturées au couvert et les abonnements fixes.
 Fast-food et food-truck. Emplacements de la semaine et commandes prêtes à l&rsquo;arrivée. Voir la solution pour fast-food le guide du click &amp; collect pour food-truck et notre article dédié au site internet d&rsquo;un food truck.
 
 Les erreurs à éviter lors de la création du site
@@ -10783,6 +10899,7 @@ Digitaliser son commerce de bouche : par où commencer
 Site internet pour boulangerie
 Création de site internet pour traiteur
 Site internet pour pizzeria : menu, commande et prix réels
+Créer un site internet pour son restaurant : les 7 étapes
 Site internet fromagerie : pages, plateaux, commandes et prix
 Site internet food truck : emplacements, menu, commandes et prix
 Fiche Google Business pour un commerce de bouche
