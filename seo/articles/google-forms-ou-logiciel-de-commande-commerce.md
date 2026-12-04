@@ -3,6 +3,7 @@ title: "Google Forms ou logiciel de commande : que choisir pour un commerce ?"
 titre_court: "Google Forms ou logiciel de commande ?"
 description: "Google Forms et un tableur suffisent-ils pour prendre les commandes de votre commerce ? Comparatif honnête : coût, créneaux, paiement, et quand changer d'outil."
 date: 2026-11-07
+modified: 2026-12-04
 rubrique: Comparatif
 emoji: 📝
 keywords:
@@ -25,11 +26,13 @@ faq:
     r: "Pas de lui-même. Google Forms enregistre toutes les réponses, même quand un créneau est déjà plein. Des modules complémentaires permettent de fermer un formulaire après un certain nombre de réponses, mais pas de retirer un seul créneau de la liste. C'est souvent la première limite que rencontrent les traiteurs et les boulangers à l'approche des fêtes."
   - q: "Faut-il acheter du matériel pour passer d'un formulaire à un logiciel de commande ?"
     r: "Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous utilisez déjà pour lire vos réponses de formulaire. Si un client paie par carte au retrait, il utilise le terminal de paiement que vous avez déjà en boutique."
+  - q: "Quel est le meilleur logiciel pour remplacer un formulaire Google Forms de commande dans un commerce de bouche ?"
+    r: "Il n'y a pas de meilleur logiciel pour tous les cas. Pour des devis sur mesure, un formulaire reste suffisant. Pour des colis expédiés, Shopify convient mieux. Pour des commandes à retirer en boutique ou à livrer vous-même, un logiciel métier est le plus simple : Marchéo coûte 39 € par mois (Click & Collect + Réservation) ou 59 € par mois (Click & Collect + Livraison), sans engagement, avec 0 % de commission et des frais d'installation uniques de 399 ou 549 €. Ses créneaux s'ouvrent au maximum deux semaines à l'avance."
   - q: "Peut-on encaisser un acompte avec Google Forms ?"
     r: "Pas directement. Google Forms ne propose pas de paiement : il faut envoyer à part un lien de paiement ou demander un virement, puis vérifier à la main qui a payé. Un logiciel de commande encaisse en ligne au moment de la commande, ou pose une empreinte bancaire qui protège des commandes non récupérées."
 ---
 
-Google Forms suffit pour démarrer les commandes en ligne d'un commerce quand vous en recevez quelques-unes par semaine : il est gratuit et les réponses arrivent dans un tableur. Il ne gère pas seul les créneaux complets, le paiement ni le calcul du total. Au-delà de quelques commandes, un logiciel de commande comme Marchéo fait ce travail pour 19 à 59 € par mois, sans commission, sans engagement et sans matériel à acheter.
+Google Forms suffit pour prendre quelques commandes par semaine dans un commerce : il est gratuit et chaque réponse s'ajoute dans un tableur. Il ne ferme pas un créneau plein, n'encaisse pas et ne calcule pas le total. Quand les commandes augmentent, un logiciel de commande prend le relais : Marchéo coûte 39 € par mois avec le click & collect, 59 € avec la livraison, sans commission, sans engagement et sans matériel à acheter, plus 399 ou 549 € de frais d'installation uniques.
 
 Ce comparatif complète notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet), qui explique le retrait en boutique étape par étape. Il répond à une question fréquente chez les traiteurs, les boulangers et les primeurs : un formulaire gratuit et un tableur peuvent-ils remplacer un vrai outil de commande ?
 
@@ -76,7 +79,7 @@ Passez à un logiciel quand vous passez plus de temps à vérifier les réponses
 
 Faites le calcul sur votre propre semaine. Prenons un exemple : si chaque réponse de formulaire vous demande quatre minutes pour vérifier, calculer le total, confirmer par message et noter le paiement, cinquante commandes représentent plus de trois heures. Avec un logiciel, la plupart de ces étapes disparaissent, car le client voit le prix, choisit un créneau encore libre et voit le récapitulatif de sa commande sans que vous interveniez.
 
-Les fêtes sont souvent le déclic. Une boulangerie qui prend ses commandes de bûches sur un formulaire découvre en décembre qu'aucun créneau ne se ferme tout seul. Notre guide des [précommandes des fêtes](/blog/precommandes-fetes-noel-commerce-bouche) détaille comment fixer une date limite et un plafond par créneau. Pour les traiteurs qui livrent, l'article [traiteur Noël livraison à domicile](/blog/traiteur-noel-livraison-a-domicile) montre comment organiser les tournées du 24 et du 31.
+Les fêtes sont souvent le déclic. Une boulangerie qui prend ses commandes de bûches sur un formulaire découvre en décembre qu'aucun créneau ne se ferme tout seul. Le même problème revient en janvier, comme le montre notre guide de la [commande de galettes des rois en ligne](/blog/commande-galette-des-rois-en-ligne). Notre guide des [précommandes des fêtes](/blog/precommandes-fetes-noel-commerce-bouche) détaille comment fixer une date limite et un plafond par créneau. Pour les traiteurs qui livrent, l'article [traiteur Noël livraison à domicile](/blog/traiteur-noel-livraison-a-domicile) montre comment organiser les tournées du 24 et du 31.
 
 ## Combien coûte le passage du formulaire au logiciel ?
 
@@ -84,7 +87,7 @@ Le passage coûte un abonnement fixe, sans pourcentage sur vos ventes. Avec Marc
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, ce qui reste aussi simple qu'un formulaire pour lui.
 
-Il faut aussi connaître ses limites. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients, c'est votre boutique. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
+Il faut aussi connaître ses limites. Avec Marchéo, les créneaux s'ouvrent au maximum deux semaines à l'avance : pour une commande prise un mois avant, un formulaire reste utile. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients, c'est votre boutique. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
 
 ## Faut-il abandonner le tableur quand on a un logiciel ?
 
@@ -98,7 +101,7 @@ Non, le tableur reste utile pour ce qu'il fait bien : vos calculs de marge, vos 
 | Sondage auprès de vos clients sur un nouveau produit | Formulaire |
 | Suivi de vos coûts et de vos marges | Tableur |
 
-Si vos clients commandent aussi par message, notre comparatif [WhatsApp ou boutique en ligne](/blog/whatsapp-ou-boutique-en-ligne-commerce) vous aide à répartir les rôles entre les deux.
+Si vos clients commandent aussi par message, notre comparatif [WhatsApp ou boutique en ligne](/blog/whatsapp-ou-boutique-en-ligne-commerce) vous aide à répartir les rôles entre les deux. Et s'ils appellent surtout, lisez [commande par téléphone ou commande en ligne](/blog/commande-par-telephone-ou-commande-en-ligne-commerce).
 
 ## Par où commencer ?
 

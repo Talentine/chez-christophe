@@ -3,6 +3,7 @@ title: "WooCommerce click and collect : adapté à un commerce de bouche ?"
 titre_court: "WooCommerce ou logiciel métier ?"
 description: "WooCommerce pour le click and collect d'un commerce de bouche : ce qui est inclus, ce qu'il faut ajouter, le coût réel et quand préférer un logiciel métier."
 date: 2026-11-26
+modified: 2026-12-04
 rubrique: Comparatif
 emoji: 🧩
 keywords:
@@ -96,7 +97,7 @@ WooCommerce est le bon choix si vous voulez un site entièrement à vous et que 
 - vous voulez un blog, des pages sur mesure et un design très personnel ;
 - vous aimez régler les choses vous-même et vous avez du temps hors saison.
 
-Dans ces situations, WooCommerce est une solution solide et reconnue. Si vous hésitez plutôt entre deux constructeurs de sites, lisez notre comparatif [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite).
+Dans ces situations, WooCommerce est une solution solide et reconnue. Si vous hésitez plutôt entre deux constructeurs de sites, lisez notre comparatif [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Et si l'on vous a plutôt conseillé l'autre grand logiciel libre, voyez notre article sur les [alternatives à PrestaShop pour un commerce de bouche](/blog/alternative-prestashop-commerce-de-bouche).
 
 ## Quand un logiciel métier est-il plus simple ?
 

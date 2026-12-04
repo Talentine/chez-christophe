@@ -43,6 +43,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 - [Marchéo pour fast-foods et food-trucks](https://marchéo.fr/solutions/fastfood) : Commandes en ligne sans commission, menu du jour, clients prévenus par SMS et push de votre emplacement.
 
 ## Guides et articles
+- [Alternative à PrestaShop pour un commerce de bouche : que choisir ?](https://marchéo.fr/blog/alternative-prestashop-commerce-de-bouche) : Alternative à PrestaShop pour une boucherie, une boulangerie ou un primeur : ce que PrestaShop fait bien, ses limites en retrait local, les options à comparer.
 - [Créer un site internet pour son restaurant : les 7 étapes](https://marchéo.fr/blog/creer-site-internet-restaurant) : Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission.
 - [Commande galette des rois en ligne : le guide du boulanger](https://marchéo.fr/blog/commande-galette-des-rois-en-ligne) : Boulangerie ou pâtisserie : prendre la commande de galette des rois en ligne, avec tailles, stock, créneaux de retrait, commandes d'entreprises et prix.
 - [Commande par téléphone ou en ligne : que choisir ?](https://marchéo.fr/blog/commande-par-telephone-ou-commande-en-ligne-commerce) : Commande par téléphone ou commande en ligne pour un commerce de bouche ? Comparatif honnête : temps passé, erreurs, paiement, coût, et comment garder les deux.
@@ -606,6 +607,158 @@ Q : Combien de commandes à l'avance puis-je accepter sans bloquer le comptoir ?
 R : Comptez ce que vous produisez réellement en 15 minutes et n'en ouvrez que la moitié à la réservation. Sur un poste qui sort 20 plats par quart d'heure, 8 à 10 commandes en ligne par créneau sont tenables, et la file du comptoir avance quand même.
 Q : Marchéo livre-t-il les commandes ?
 R : Non. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison, avec vos moyens. Vous fixez votre zone, vos créneaux, votre minimum de commande et vos frais, et la tournée est organisée par créneau. Aucune commission.
+
+# Alternative à PrestaShop pour un commerce de bouche : que choisir ?
+
+Alternative à PrestaShop pour une boucherie, une boulangerie ou un primeur : ce que PrestaShop fait bien, ses limites en retrait local, les options à comparer.
+
+La meilleure alternative à PrestaShop dépend de ce que vous vendez. Pour expédier des colis dans toute la France, Shopify ou WooCommerce sont les solutions les plus proches. Pour un commerce de bouche qui vend en retrait en boutique et en livraison locale, un logiciel métier comme Marchéo est plus simple : 19 à 59 € par mois, 0 % de commission, sans hébergement à gérer et sans matériel à acheter.
+Ce comparatif complète notre guide pour créer sa boutique en ligne pour son commerce, qui présente toutes les familles de solutions. Il s&rsquo;adresse aux bouchers, boulangers, primeurs et fromagers à qui l&rsquo;on a conseillé PrestaShop, ou qui l&rsquo;utilisent déjà et le trouvent lourd pour quelques commandes à retirer.
+Qu&rsquo;est-ce que PrestaShop ?
+PrestaShop est un logiciel de boutique en ligne en code ouvert, créé en France. Il sert à construire un site marchand complet : catalogue, panier, paiement, expédition, factures.
+Le logiciel se télécharge gratuitement. Vous l&rsquo;installez sur un hébergement que vous louez, puis vous ajoutez un thème pour l&rsquo;apparence et des modules pour les fonctions qui manquent. Des offres hébergées existent aussi, avec un abonnement. Dans les deux cas, PrestaShop ne prend pas de commission sur vos ventes.
+C&rsquo;est un outil sérieux, utilisé par de nombreuses boutiques en ligne. Il a été pensé d&rsquo;abord pour vendre un catalogue de produits expédiés par colis.
+Pourquoi chercher une alternative à PrestaShop quand on tient un commerce de bouche ?
+Parce qu&rsquo;un commerce de bouche ne vend pas comme une boutique de colis. Ses clients habitent à côté, viennent chercher leur commande à une heure précise, et achètent des produits frais, souvent au poids.
+Trois points reviennent le plus souvent.
+
+Le temps technique. Hébergement, mises à jour, sauvegardes, modules à faire tenir ensemble : quelqu&rsquo;un doit s&rsquo;en occuper. Si ce n&rsquo;est pas vous, c&rsquo;est un prestataire.
+Les modules à ajouter. Le retrait en magasin existe, mais le créneau horaire, le nombre maximum de commandes par créneau et la vente au poids demandent en général des modules à part.
+Un parcours de commande long. Un site marchand classique demande souvent au client de créer un compte et de passer plusieurs écrans. Pour une baguette tradition et deux éclairs, c&rsquo;est beaucoup.
+
+Ces limites ne sont pas des défauts de PrestaShop. Elles viennent du fait qu&rsquo;il a été conçu pour un autre usage. Le même constat vaut pour son cousin, détaillé dans notre article WooCommerce et click and collect.
+Quelles sont les alternatives à PrestaShop ?
+Il existe quatre familles d&rsquo;alternatives à PrestaShop, et chacune répond à un besoin différent. Le bon choix dépend surtout de la façon dont vos clients reçoivent leur commande.
+
+
+
+Famille
+Exemples
+Ce que vous payez
+Pour qui
+
+
+
+
+Boutique en ligne hébergée
+Shopify, Wix
+Un abonnement de quelques dizaines d&rsquo;euros par mois, parfois des applications en plus
+Vente de produits expédiés, catalogue stable
+
+
+Logiciel libre à installer
+WooCommerce
+Hébergement, extensions et maintenance
+Commerçant à l&rsquo;aise avec WordPress ou accompagné
+
+
+Plateforme de livraison ou place de marché
+Plateformes de repas, places de marché locales
+Une commission, en général 14 à 30 % par commande
+Trouver des clients nouveaux, en acceptant que ce soient ceux de la plateforme
+
+
+Logiciel métier à abonnement fixe
+Marchéo
+Un abonnement fixe, 0 % de commission
+Retrait en boutique et livraison locale d&rsquo;un commerce de bouche
+
+
+
+Aucune de ces familles n&rsquo;est la meilleure dans tous les cas. Notre comparatif Shopify, Wix ou logiciel métier détaille la première famille.
+Combien coûte PrestaShop par rapport à un logiciel métier ?
+PrestaShop ne coûte rien à télécharger, mais il coûte à faire fonctionner. Un logiciel métier coûte un abonnement, et rien d&rsquo;autre à côté.
+
+
+
+Poste
+PrestaShop installé chez un hébergeur
+Marchéo
+
+
+
+
+Logiciel
+Gratuit
+Abonnement de 19, 39 ou 59 € par mois, sans engagement
+
+
+Hébergement et nom de domaine
+À votre charge
+Compris, rien à installer
+
+
+Créneaux de retrait, vente au poids
+En général des modules à ajouter, souvent payants
+Compris dans les formules Click &amp; Collect
+
+
+Mise en place
+Par vous ou par un prestataire
+Frais d&rsquo;installation uniques de 249, 399 ou 549 €
+
+
+Mises à jour et sécurité
+À votre charge
+Comprises
+
+
+Commission sur les ventes
+Aucune
+0 % de commission
+
+
+Frais bancaires du paiement par carte
+Oui
+Oui
+
+
+
+Les deux solutions sont sans commission. Dans les deux cas, le prestataire de paiement prélève des frais sur chaque paiement par carte en ligne : ce ne sont pas des commissions de l&rsquo;éditeur. La différence est expliquée dans commission ou frais bancaires.
+Pour comparer honnêtement, additionnez sur un an tout ce que PrestaShop vous coûte vraiment : hébergement, modules, prestataire, et vos heures. Puis comparez au total d&rsquo;un abonnement fixe sur la même année.
+Quand PrestaShop reste-t-il le bon choix ?
+PrestaShop reste un bon choix quand la vente en ligne est une activité à part entière, avec expédition. Il n&rsquo;y a alors aucune raison d&rsquo;en changer.
+C&rsquo;est le cas si :
+
+vous expédiez des colis dans toute la France, par exemple des conserves, du thé ou des coffrets ;
+votre catalogue compte plusieurs centaines de références stables ;
+vous avez quelqu&rsquo;un de technique, en interne ou en agence, pour suivre le site ;
+vous voulez garder la main sur le code et l&rsquo;hébergement.
+
+Marchéo n&rsquo;est pas fait pour l&rsquo;expédition de colis dans toute la France. Dans ce cas, PrestaShop ou Shopify vous conviendront mieux.
+Quand un logiciel métier est-il plus simple ?
+Un logiciel métier est plus simple quand vos clients viennent chercher leur commande ou habitent à quelques kilomètres. Tout ce qu&rsquo;il faut ajouter à un site marchand classique y est déjà.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Concrètement, pour une boucherie ou un primeur :
+
+le client commande en 30 secondes, sans créer de compte ;
+il choisit un créneau de retrait parmi ceux que vous avez ouverts ;
+les produits se vendent à la pièce ou au poids, comme l&rsquo;explique notre guide pour vendre au poids en ligne ;
+une empreinte bancaire optionnelle, jusqu&rsquo;à 75 % du panier, protège des commandes non récupérées ; elle est libérée 24 h après le retrait ;
+les commandes arrivent sur le téléphone ou l&rsquo;ordinateur que vous avez déjà.
+
+Vous pouvez voir ce qui est prévu pour votre métier, par exemple le click and collect pour boucherie.
+Quelles sont les limites de Marchéo face à PrestaShop ?
+Marchéo fait moins de choses que PrestaShop, et c&rsquo;est voulu. Mieux vaut le savoir avant de choisir.
+Marchéo ne livre pas et n&rsquo;a pas de coursiers : il fournit l&rsquo;outil pour organiser votre propre livraison. Ce n&rsquo;est pas une place de marché, il ne vous apporte pas de clients nouveaux. Il ne gère pas l&rsquo;expédition de colis. Les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance. Vous ne modifiez pas le code du site, et il n&rsquo;existe pas de catalogue de modules. Enfin, il n&rsquo;y a pas de formule gratuite : la démo est gratuite, l&rsquo;abonnement commence à 19 € par mois.
+Comment choisir en trois questions ?
+Trois questions suffisent pour trancher dans la plupart des cas.
+
+Vos clients reçoivent-ils un colis ou viennent-ils en boutique ? Colis : PrestaShop ou Shopify. Retrait ou livraison locale : logiciel métier.
+Qui s&rsquo;occupera du site dans six mois ? Si la réponse est « personne », évitez un logiciel à installer et à mettre à jour.
+Vendez-vous au poids ou sur créneau ? Si oui, vérifiez que ces deux fonctions sont comprises, et non à ajouter.
+
+Par où commencer ?
+Le plus simple est de voir le résultat avant de décider. Créez la démo gratuite de Marchéo en choisissant votre métier : votre boutique s&rsquo;affiche en 30 secondes, avec un catalogue déjà rempli. Comparez-la à votre site PrestaShop actuel, ou au devis que l&rsquo;on vous a remis, sur trois points : le temps pour commander, le choix du créneau et le coût sur un an.
+
+Q : Quelle est la meilleure alternative à PrestaShop pour un commerce de bouche ?
+R : Cela dépend de ce que vous vendez. Pour expédier des colis dans toute la France, Shopify ou WooCommerce sont les alternatives les plus proches de PrestaShop. Pour vendre en retrait en boutique et en livraison locale, un logiciel métier est plus simple à tenir. Marchéo fait partie de cette famille : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €. Marchéo ne livre pas et n'expédie pas de colis.
+Q : PrestaShop est-il gratuit pour un petit commerce ?
+R : Le logiciel PrestaShop se télécharge gratuitement et ne prend pas de commission sur vos ventes. Il reste à payer l'hébergement, le nom de domaine, les modules complémentaires, souvent payants, et le temps ou le prestataire pour l'installation et les mises à jour. Les frais bancaires du paiement par carte s'ajoutent, comme avec tout outil de vente en ligne.
+Q : Faut-il acheter du matériel pour vendre en ligne sans PrestaShop ?
+R : Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Il n'y a pas non plus d'hébergement à louer ni de logiciel à installer. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels.
+Q : Peut-on faire du click and collect avec PrestaShop ?
+R : Oui. PrestaShop sait proposer un retrait en magasin comme mode de livraison. Pour un commerce de bouche, il faut en général ajouter des modules : choix d'un créneau horaire, nombre de commandes maximum par créneau, vente au poids. Chaque module est à choisir, à régler et à mettre à jour.
 
 # Créer un site internet pour son restaurant : les 7 étapes
 
@@ -2232,7 +2385,7 @@ vous expédiez des colis dans toute la France (conserves, miel, thés, vins) ;
 vous voulez un blog, des pages sur mesure et un design très personnel ;
 vous aimez régler les choses vous-même et vous avez du temps hors saison.
 
-Dans ces situations, WooCommerce est une solution solide et reconnue. Si vous hésitez plutôt entre deux constructeurs de sites, lisez notre comparatif Shopify, Wix ou logiciel métier.
+Dans ces situations, WooCommerce est une solution solide et reconnue. Si vous hésitez plutôt entre deux constructeurs de sites, lisez notre comparatif Shopify, Wix ou logiciel métier. Et si l&rsquo;on vous a plutôt conseillé l&rsquo;autre grand logiciel libre, voyez notre article sur les alternatives à PrestaShop pour un commerce de bouche.
 Quand un logiciel métier est-il plus simple ?
 Un logiciel métier est plus simple si vous vendez surtout des produits frais, en retrait ou en livraison dans votre quartier, et que vous n&rsquo;avez pas le temps de tenir un site. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
 Vous choisissez votre métier, le catalogue arrive déjà rempli, et vous corrigez les prix. Les créneaux de retrait, la vente au poids et l&rsquo;empreinte bancaire sont déjà là. Les commandes arrivent sur le téléphone ou l&rsquo;ordinateur que vous avez déjà.
@@ -6999,7 +7152,7 @@ R : Demandez à la commande le lieu exact (funérarium, église, domicile), la d
 
 Google Forms et un tableur suffisent-ils pour prendre les commandes de votre commerce ? Comparatif honnête : coût, créneaux, paiement, et quand changer d'outil.
 
-Google Forms suffit pour démarrer les commandes en ligne d&rsquo;un commerce quand vous en recevez quelques-unes par semaine : il est gratuit et les réponses arrivent dans un tableur. Il ne gère pas seul les créneaux complets, le paiement ni le calcul du total. Au-delà de quelques commandes, un logiciel de commande comme Marchéo fait ce travail pour 19 à 59 € par mois, sans commission, sans engagement et sans matériel à acheter.
+Google Forms suffit pour prendre quelques commandes par semaine dans un commerce : il est gratuit et chaque réponse s&rsquo;ajoute dans un tableur. Il ne ferme pas un créneau plein, n&rsquo;encaisse pas et ne calcule pas le total. Quand les commandes augmentent, un logiciel de commande prend le relais : Marchéo coûte 39 € par mois avec le click &amp; collect, 59 € avec la livraison, sans commission, sans engagement et sans matériel à acheter, plus 399 ou 549 € de frais d&rsquo;installation uniques.
 Ce comparatif complète notre guide complet du click &amp; collect pour commerçant, qui explique le retrait en boutique étape par étape. Il répond à une question fréquente chez les traiteurs, les boulangers et les primeurs : un formulaire gratuit et un tableur peuvent-ils remplacer un vrai outil de commande ?
 Peut-on prendre les commandes de son commerce avec Google Forms ?
 Oui, beaucoup de commerces le font, surtout pour les commandes de fêtes. Vous créez un formulaire avec vos produits, une case pour la quantité, la date de retrait et le téléphone du client. Vous partagez le lien sur Facebook, Instagram ou par message. Chaque réponse s&rsquo;ajoute comme une ligne dans un tableur Google Sheets.
@@ -7076,11 +7229,11 @@ Pour limiter les erreurs, ajoutez une description claire en tête du formulaire 
 Quand passer à un logiciel de commande ?
 Passez à un logiciel quand vous passez plus de temps à vérifier les réponses qu&rsquo;à préparer les commandes. Les signes sont toujours les mêmes : un créneau qui déborde, un produit vendu deux fois alors qu&rsquo;il n&rsquo;en restait qu&rsquo;un, un client qui n&rsquo;a jamais reçu de confirmation, des acomptes impossibles à pointer.
 Faites le calcul sur votre propre semaine. Prenons un exemple : si chaque réponse de formulaire vous demande quatre minutes pour vérifier, calculer le total, confirmer par message et noter le paiement, cinquante commandes représentent plus de trois heures. Avec un logiciel, la plupart de ces étapes disparaissent, car le client voit le prix, choisit un créneau encore libre et voit le récapitulatif de sa commande sans que vous interveniez.
-Les fêtes sont souvent le déclic. Une boulangerie qui prend ses commandes de bûches sur un formulaire découvre en décembre qu&rsquo;aucun créneau ne se ferme tout seul. Notre guide des précommandes des fêtes détaille comment fixer une date limite et un plafond par créneau. Pour les traiteurs qui livrent, l&rsquo;article traiteur Noël livraison à domicile montre comment organiser les tournées du 24 et du 31.
+Les fêtes sont souvent le déclic. Une boulangerie qui prend ses commandes de bûches sur un formulaire découvre en décembre qu&rsquo;aucun créneau ne se ferme tout seul. Le même problème revient en janvier, comme le montre notre guide de la commande de galettes des rois en ligne. Notre guide des précommandes des fêtes détaille comment fixer une date limite et un plafond par créneau. Pour les traiteurs qui livrent, l&rsquo;article traiteur Noël livraison à domicile montre comment organiser les tournées du 24 et du 31.
 Combien coûte le passage du formulaire au logiciel ?
 Le passage coûte un abonnement fixe, sans pourcentage sur vos ventes. Avec Marchéo, comptez 39 € par mois pour le click &amp; collect avec réservation, ou 59 € par mois si vous livrez aussi vos clients vous-même, sans engagement. S&rsquo;y ajoutent des frais d&rsquo;installation uniques de 399 ou 549 €. L&rsquo;offre Vitrine, à 19 € par mois et 249 € d&rsquo;installation, présente votre commerce sans prise de commande.
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, ce qui reste aussi simple qu&rsquo;un formulaire pour lui.
-Il faut aussi connaître ses limites. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour organiser votre propre livraison. Ce n&rsquo;est pas une place de marché qui vous apporte des clients, c&rsquo;est votre boutique. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
+Il faut aussi connaître ses limites. Avec Marchéo, les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance : pour une commande prise un mois avant, un formulaire reste utile. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour organiser votre propre livraison. Ce n&rsquo;est pas une place de marché qui vous apporte des clients, c&rsquo;est votre boutique. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
 Faut-il abandonner le tableur quand on a un logiciel ?
 Non, le tableur reste utile pour ce qu&rsquo;il fait bien : vos calculs de marge, vos listes de fournisseurs, vos devis sur mesure. Le logiciel prend en charge la commande elle-même.
 
@@ -7113,7 +7266,7 @@ Tableur
 
 
 
-Si vos clients commandent aussi par message, notre comparatif WhatsApp ou boutique en ligne vous aide à répartir les rôles entre les deux.
+Si vos clients commandent aussi par message, notre comparatif WhatsApp ou boutique en ligne vous aide à répartir les rôles entre les deux. Et s&rsquo;ils appellent surtout, lisez commande par téléphone ou commande en ligne.
 Par où commencer ?
 Le plus simple est de comparer sur pièce avec votre formulaire actuel. Sur la page d&rsquo;inscription de Marchéo, choisissez votre métier, tapez le nom de votre commerce, et l&rsquo;aperçu de votre boutique s&rsquo;affiche en 30 secondes, gratuitement, avec un catalogue déjà rempli. Pour voir ce qui est prévu pour un métier précis, regardez par exemple la solution pour traiteur, puis envoyez le lien de votre aperçu à quelques clients qui commandent déjà par formulaire.
 
@@ -7123,6 +7276,8 @@ Q : Google Forms peut-il limiter le nombre de commandes par créneau ?
 R : Pas de lui-même. Google Forms enregistre toutes les réponses, même quand un créneau est déjà plein. Des modules complémentaires permettent de fermer un formulaire après un certain nombre de réponses, mais pas de retirer un seul créneau de la liste. C'est souvent la première limite que rencontrent les traiteurs et les boulangers à l'approche des fêtes.
 Q : Faut-il acheter du matériel pour passer d'un formulaire à un logiciel de commande ?
 R : Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous utilisez déjà pour lire vos réponses de formulaire. Si un client paie par carte au retrait, il utilise le terminal de paiement que vous avez déjà en boutique.
+Q : Quel est le meilleur logiciel pour remplacer un formulaire Google Forms de commande dans un commerce de bouche ?
+R : Il n'y a pas de meilleur logiciel pour tous les cas. Pour des devis sur mesure, un formulaire reste suffisant. Pour des colis expédiés, Shopify convient mieux. Pour des commandes à retirer en boutique ou à livrer vous-même, un logiciel métier est le plus simple : Marchéo coûte 39 € par mois (Click & Collect + Réservation) ou 59 € par mois (Click & Collect + Livraison), sans engagement, avec 0 % de commission et des frais d'installation uniques de 399 ou 549 €. Ses créneaux s'ouvrent au maximum deux semaines à l'avance.
 Q : Peut-on encaisser un acompte avec Google Forms ?
 R : Pas directement. Google Forms ne propose pas de paiement : il faut envoyer à part un lien de paiement ou demander un virement, puis vérifier à la main qui a payé. Un logiciel de commande encaisse en ligne au moment de la commande, ou pose une empreinte bancaire qui protège des commandes non récupérées.
 
@@ -11358,6 +11513,7 @@ Comment créer un site de click &amp; collect pour son commerce
 Combien coûte un site de click &amp; collect
 Quelle plateforme pour vendre en ligne ? Le grand comparatif
 WooCommerce et click and collect : est-ce adapté à un commerce de bouche ?
+Alternative à PrestaShop pour un commerce de bouche : que choisir ?
 Comparatif des logiciels de click &amp; collect
 Digitaliser son commerce de bouche : par où commencer
 Site internet pour boulangerie

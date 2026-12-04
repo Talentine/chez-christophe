@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/alternative-prestashop-commerce-de-bouche",
   "/blog/creer-site-internet-restaurant",
   "/blog/commande-galette-des-rois-en-ligne",
   "/blog/commande-par-telephone-ou-commande-en-ligne-commerce",
