@@ -1070,7 +1070,11 @@ function enregistrerAcquisition(commercantId, headers) {
   var utm = null, consent = null;
   try { utm = JSON.parse(sessionStorage.getItem('marcheo_utm') || 'null'); } catch (e) {}
   try { consent = (JSON.parse(localStorage.getItem('marcheo_consent_pub') || 'null') || {}).choix || null; } catch (e) {}
-  var acquisition = { utm: utm, consent_pub: consent, page: location.pathname, at: new Date().toISOString() };
+  // sid : identifiant anonyme de la visite (le même que dans les statistiques) — permet de savoir, dans l'admin,
+  // si cette boutique a été créée pendant une visite passée par le blog, une publicité, etc.
+  var sid = null;
+  try { sid = state.sidOrigine || sessionStorage.getItem('marcheo_sid'); } catch (e) {}
+  var acquisition = { utm: utm, consent_pub: consent, page: location.pathname, at: new Date().toISOString(), sid: sid };
   try {
     fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + encodeURIComponent(commercantId), {
       method: 'PATCH',
@@ -1205,6 +1209,8 @@ function sauverEtatPending() {
     tel: state.tel,
     offre: state.offre,
     horaires: state.horaires,
+    // visite d'origine : la confirmation d'e-mail s'ouvre souvent dans un autre onglet (nouvelle visite)
+    sid: (function () { try { return sessionStorage.getItem('marcheo_sid'); } catch (e) { return null; } })(),
     codePromo: state.codePromo,
     userId: state.userId || null,
     avaitPhotos: !!(mediaFiles && mediaFiles.some(Boolean)),
@@ -1841,6 +1847,7 @@ async function reprendreInscriptionDepuisCallback() {
   state.tel = pending.tel;
   state.offre = pending.offre;
   state.horaires = pending.horaires;
+  state.sidOrigine = pending.sid || null;
   state.codePromo = pending.codePromo;
   state.accessToken = accessToken;
   state.refreshToken = refreshToken;

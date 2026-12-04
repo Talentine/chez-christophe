@@ -1202,7 +1202,7 @@
         .ana-mini { width:100%; font-size:12.5px; border-collapse:collapse; }
         .ana-mini th { text-align:left; font-weight:500; color:var(--a-t50); padding:6px 10px 6px 0; }
         .ana-mini td { padding:7px 10px 7px 0; border-top:1px solid var(--a-l05); }
-        .ana-blocs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0 0 18px; }
+        .ana-blocs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 18px; }
         .ana-bloc { position:relative; text-align:left; background:var(--a-v06); border:1.5px solid var(--a-l12); border-radius:14px; padding:14px 84px 14px 16px; cursor:pointer; font-family:inherit; color:var(--a-blanc); }
         .ana-bloc strong { display:block; font-size:15px; font-weight:700; }
         .ana-bloc span { display:block; font-size:12px; color:var(--a-t50); margin-top:2px; }
@@ -1218,7 +1218,7 @@
         .ana-etape { padding:7px 0; }
         .ana-etape-h { display:flex; justify-content:space-between; gap:12px; font-size:13px; }
         .ana-etape-h span { color:var(--a-ink-2); }
-        .ana-etape-h strong { font-variant-numeric:tabular-nums; }
+        .ana-etape-h strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
         .ana-etape-h strong small { font-weight:500; color:var(--a-ink-3); font-size:11.5px; margin-left:4px; }
         .ana-etape-b { height:10px; background:var(--a-v06); border-radius:5px; margin-top:6px; overflow:hidden; }
         .ana-etape-b i { display:block; height:10px; background:var(--a-data); border-radius:5px; min-width:3px; }
@@ -1234,6 +1234,23 @@
         .ana-pub #anaPubCout { margin-top:10px !important; }
         .ana-aide { margin-top:12px; font-size:12.5px; }
         .ana-aide summary { cursor:pointer; color:var(--a-ink-3); font-weight:600; margin-bottom:8px; }
+        .blog-sem { display:flex; align-items:flex-end; gap:6px; height:150px; padding-top:18px; }
+        .blog-sem-col { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+        .blog-sem-n { font-size:11px; font-weight:700; color:var(--a-ink-2); margin-bottom:3px; font-variant-numeric:tabular-nums; }
+        .blog-sem-b { width:100%; max-width:38px; background:var(--a-data); border-radius:5px 5px 2px 2px; min-height:2px; }
+        .blog-sem-l { display:flex; gap:6px; margin-top:6px; }
+        .blog-sem-l > div { flex:1; min-width:0; text-align:center; font-size:10.5px; color:var(--a-ink-3); line-height:1.3; }
+        .blog-sem-l b { display:block; color:var(--or-t); font-weight:700; }
+        .blog-tab { width:100%; border-collapse:collapse; }
+        .blog-tab th { text-align:right; font-size:11px; font-weight:600; color:var(--a-ink-3); padding:6px 8px; border-bottom:1px solid var(--a-line); white-space:nowrap; }
+        .blog-tab th:first-child, .blog-tab td:first-child { text-align:left; padding-left:0; }
+        .blog-tab td { text-align:right; padding:9px 8px; border-bottom:1px solid var(--a-line); font-variant-numeric:tabular-nums; vertical-align:top; }
+        .blog-tab td:first-child { max-width:340px; }
+        .blog-tab td small { display:block; color:var(--a-ink-3); font-size:11px; margin-top:2px; }
+        .blog-tab tr.zero td { color:var(--a-ink-3); }
+        .blog-tab .ok { color:var(--a-vert-clair); font-weight:700; }
+        .blog-tab-wrap { overflow-x:auto; }
+        @media (max-width:640px) { .blog-tab .m-cache { display:none; } }
         .ana-recos-zone { margin-top:34px; padding-top:4px; border-top:1px solid var(--a-line); }
         .ana-reco { display:flex; gap:14px; align-items:flex-start; background:var(--a-surface); border:1px solid var(--a-line); border-radius:14px; padding:16px 18px; margin-bottom:10px; }
         .ana-reco-n { flex:0 0 32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; background:var(--a-surface-2); color:var(--a-ink-2); }
@@ -1254,7 +1271,7 @@
         .ana-reco-info { font-size:12.5px; color:var(--a-ink-3); margin:0 0 12px; }
       </style>
 
-      <!-- DEUX BLOCS : landing marchéo.fr / sites des commerçants -->
+      <!-- TROIS BLOCS : landing marchéo.fr / sites des commerçants / blog -->
       <div class="ana-blocs" role="tablist" aria-label="Type de trafic">
         <button class="ana-bloc actif" role="tab" data-bloc="landing" onclick="changerBlocAnalytics('landing')">
           <strong>Landing marchéo.fr</strong>
@@ -1265,6 +1282,11 @@
           <strong>Sites commerçants</strong>
           <span>Visiteurs des boutiques</span>
           <em id="anaBlocBoutiquesNb">—</em>
+        </button>
+        <button class="ana-bloc" role="tab" data-bloc="blog" onclick="changerBlocAnalytics('blog')">
+          <strong>Blog</strong>
+          <span>Articles et lecteurs, depuis le début</span>
+          <em id="anaBlocBlogNb">—</em>
         </button>
       </div>
 
@@ -1496,6 +1518,55 @@
           </div>
         </div>
       </div><!-- /anaBlocBoutiques -->
+
+      <!-- BLOC 3 : BLOG (toujours depuis le premier article suivi, quelle que soit la période choisie) -->
+      <div id="anaBlocBlog" style="display:none;">
+      <div class="ana-phrase" id="blogPhrase">Chargement…</div>
+      <div class="stats-grid ana-essentiel">
+        <div class="stat-card">
+          <div class="stat-card-val" id="blogLectures">—</div>
+          <div class="stat-card-lbl">Lectures d'articles</div>
+          <div class="stat-card-delta" id="blogLecturesSub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-val" style="color:var(--a-data)" id="blogRecherche">—</div>
+          <div class="stat-card-lbl">Arrivés par une recherche</div>
+          <div class="stat-card-delta" id="blogRechercheSub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-val" style="color:var(--or-t)" id="blogSuite">—</div>
+          <div class="stat-card-lbl">Ont continué vers Marchéo</div>
+          <div class="stat-card-delta" id="blogSuiteSub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-val" style="color:var(--a-vert-clair)" id="blogDemos">—</div>
+          <div class="stat-card-lbl">Démos créées</div>
+          <div class="stat-card-delta" id="blogClients"></div>
+        </div>
+      </div>
+
+      <div class="mrr-section ana-deux">
+        <div class="mrr-card">
+          <div class="mrr-titre">Comment ils arrivent sur le blog <small>D'où vient chaque lecteur, au moment où il ouvre son premier article</small></div>
+          <div id="blogArrivees" style="font-size:13px;">Chargement…</div>
+        </div>
+        <div class="mrr-card">
+          <div class="mrr-titre">Ce qu'ils font après avoir lu <small>Du simple lecteur à la démo créée</small></div>
+          <div id="blogApres" style="font-size:13px;">Chargement…</div>
+        </div>
+      </div>
+
+      <div class="mrr-card" style="margin-bottom:16px;">
+        <div class="mrr-titre">Lectures par semaine <small>Barres : lectures · sous chaque semaine : articles publiés</small></div>
+        <div id="blogSemaines">Chargement…</div>
+      </div>
+
+      <div class="mrr-card" style="margin-bottom:8px;">
+        <div class="mrr-titre">Article par article <small>Du plus lu au moins lu. « Lu jusqu'à » : jusqu'où la page est descendue en moyenne</small></div>
+        <div id="blogArticles" style="font-size:13px;">Chargement…</div>
+      </div>
+      <div class="a-att" id="blogNote" style="font-size:12px;margin:6px 2px 0;line-height:1.5;"></div>
+      </div><!-- /anaBlocBlog -->
 
       <!-- RECOMMANDATIONS (calculées à partir des chiffres de la période) -->
       <div class="ana-recos-zone">
@@ -2911,6 +2982,10 @@ function changerBlocAnalytics(bloc) {
   });
   document.getElementById('anaBlocLanding').style.display = bloc === 'landing' ? '' : 'none';
   document.getElementById('anaBlocBoutiques').style.display = bloc === 'boutiques' ? '' : 'none';
+  document.getElementById('anaBlocBlog').style.display = bloc === 'blog' ? '' : 'none';
+  // Le blog se lit toujours depuis le début : le choix de période ne le concerne pas
+  const pills = document.querySelector('.ana-pill') && document.querySelector('.ana-pill').parentElement;
+  if (pills) pills.style.display = bloc === 'blog' ? 'none' : '';
 }
 // Premiers segments d'URL qui ne sont pas des boutiques (le tracker a longtemps pris /blog, /solutions… pour des slugs)
 const ANA_PAS_BOUTIQUE = new Set(['blog','solutions','a-propos','faq','sans-commission','ambassadeur','avis','litige','contester','unsubscribe','inscription','admin','app','catalogue','panier','compte','notre-histoire','cgv','confidentialite','charte','mentions-legales','legal','seo','marketing','docs','assets','api']);
@@ -3056,6 +3131,8 @@ async function chargerAnalytics() {
       eventsBoutiques.filter(e => new Date(e.created_at) >= debutPeriode),
       eventsBoutiques.filter(e => new Date(e.created_at) < debutPeriode),
       debutPeriode, normaliserSource);
+    try { await chargerBlog(); }
+    catch (e) { console.error(e); document.getElementById('blogPhrase').textContent = 'Les statistiques du blog n\'ont pas pu être chargées. Cliquez sur « Actualiser ».'; }
     afficherRecommandations();
   } catch (e) {
     console.error(e);
@@ -3688,6 +3765,24 @@ function afficherRecommandations() {
       'Vérifiez que les produits ont des photos, des prix, et que le bouton « Ajouter » marche sur téléphone.'));
   }
 
+  // 8. Blog (depuis le début du suivi, quelle que soit la période)
+  const blog = c.blog;
+  if (blog && blog.n) {
+    const depuis = blog.depuis ? ' depuis le ' + new Date(blog.depuis).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : '';
+    if (blog.n >= 20 && !blog.demos) ajoute('moyenne', 62, 'Le blog est lu, mais n\'amène pas encore de démo',
+      pl(blog.n, 'lecture') + depuis + ' : ' + blog.suite + ' lecteurs ont continué vers le site, ' + blog.insc + (blog.insc > 1 ? ' ont' : ' a') + ' ouvert l\'inscription, aucune démo.',
+      'Dans chaque article, ajoutez en haut et au milieu un encadré « Voir à quoi ressemblerait votre boutique » qui ouvre l\'inscription avec le métier déjà choisi (par exemple /inscription?metier=poissonnerie pour un article sur les poissonneries).');
+    if (blog.demos) ajoute('bien', 44, 'Le blog vous a amené ' + pl(blog.demos, 'démo'),
+      pl(blog.n, 'lecture') + depuis + (blog.clients ? ', dont ' + pl(blog.clients, 'client payant', 'clients payants') + ' au bout.' : '.'),
+      'Rappelez ces démos comme les autres, et continuez à publier sur les mêmes sujets.');
+    if (blog.top) ajoute('bien', 36, '« ' + escHtml(blog.top.titre) + ' » est votre article le plus lu',
+      pl(blog.top.n, 'lecture') + ', dont ' + blog.top.recherche + ' depuis une recherche Google.',
+      'Écrivez 2 ou 3 articles sur des questions proches, et ajoutez des liens vers eux depuis celui-ci.');
+    if (blog.sansLecture >= 5) ajoute('moyenne', 33, blog.sansLecture + ' articles n\'ont eu aucun lecteur',
+      'Publiés depuis plus de 3 semaines, aucune lecture enregistrée (voir l\'onglet Blog).',
+      'Avant d\'en écrire de nouveaux, retravaillez leur titre pour qu\'il reprenne la question exacte que tape un commerçant, et ajoutez des liens vers eux depuis vos articles les plus lus.');
+  }
+
   // Affichage : le plus important d'abord, 7 au maximum
   const ordre = { haute: 0, moyenne: 1, bien: 2 };
   recos.sort((a, b) => ordre[a.niveau] - ordre[b.niveau] || b.poids - a.poids);
@@ -3702,6 +3797,204 @@ function afficherRecommandations() {
         + (r.bouton ? '<div class="ana-reco-btn"><button class="btn-ghost" onclick="allerPage(' + jsArg(r.bouton.page) + ')">' + r.bouton.txt + ' →</button></div>' : '')
         + '</div></div>').join('')
     : '<div class="ana-reco bien"><div class="ana-reco-n">✓</div><div class="ana-reco-corps"><div class="ana-reco-t">Rien d\'urgent sur cette période</div><div class="ana-reco-c">Les chiffres ne montrent pas de problème particulier. Continuez à amener du monde et à rappeler chaque démo.</div></div></div>');
+}
+
+// ── BLOG : impact des articles, depuis le début du suivi (indépendant de la période choisie) ──
+const BLOG_RX = {
+  pub: /syndicatedsearch|googleadservices|doubleclick/i,
+  recherche: /(^|\.)(google|bing|duckduckgo|yahoo|qwant|ecosia|startpage|brave|lilo|yandex|baidu)\.|search\./i,
+  ia: /chatgpt|openai|perplexity|claude\.ai|gemini|copilot|mistral|you\.com|phind/i,
+  reseaux: /instagram|facebook|fb\.|linkedin|lnkd|(^|\.)t\.co$|twitter|x\.com|tiktok|youtube|pinterest|whatsapp|snapchat|threads/i,
+};
+const BLOG_ARRIVEES = [
+  { id: 'recherche', nom: 'Recherche Google (et autres moteurs)', aide: 'Quelqu\'un a tapé une question et est tombé sur votre article' },
+  { id: 'site', nom: 'Depuis marchéo.fr', aide: 'Était déjà sur le site, puis a ouvert un article' },
+  { id: 'ia', nom: 'Assistants IA', aide: 'ChatGPT, Perplexity, Gemini…' },
+  { id: 'reseaux', nom: 'Réseaux sociaux', aide: 'Instagram, Facebook, LinkedIn…' },
+  { id: 'pub', nom: 'Publicité', aide: 'Lien sponsorisé ou campagne payante' },
+  { id: 'autre', nom: 'Un autre site', aide: 'Lien depuis un annuaire, un article, un partenaire…' },
+  { id: 'direct', nom: 'Lien direct', aide: 'Adresse tapée, favori, lien envoyé par message ou e-mail' },
+];
+const blogEstBlog = p => /^\/blog(\.html)?(\/|$)/.test(p || '');
+const blogSlug = p => { const m = /^\/blog\/([^/?#]+?)(\.html)?\/?$/.exec(p || ''); return m ? m[1] : null; };
+
+async function chargerBlog() {
+  const H = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + (sessionAdmin || SUPABASE_KEY) };
+  const paginer = async url => {
+    const tout = [];
+    for (let debut = 0; debut < 50000; debut += 1000) {
+      const r = await fetch(url, { headers: Object.assign({ Range: debut + '-' + (debut + 999) }, H) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const lot = await r.json();
+      tout.push(...lot);
+      if (lot.length < 1000) break;
+    }
+    return tout;
+  };
+  // 1. Toutes les visites qui ont ouvert une page du blog, puis tous leurs événements (pour suivre la suite du parcours)
+  const vues = await paginer(SUPABASE_URL + '/rest/v1/analytics_events?event=eq.page_view&page=like.' + encodeURIComponent('/blog*') + '&select=meta&order=created_at.asc');
+  const sids = [...new Set(vues.map(e => e.meta && e.meta.sid).filter(Boolean))];
+  const events = [];
+  for (let i = 0; i < sids.length; i += 60) {
+    const lot = sids.slice(i, i + 60).map(x => '"' + String(x).replace(/"/g, '') + '"').join(',');
+    events.push(...await paginer(SUPABASE_URL + '/rest/v1/analytics_events?' + encodeURIComponent('meta->>sid') + '=in.(' + encodeURIComponent(lot) + ')&select=created_at,event,page,referrer,device,meta&order=created_at.asc'));
+  }
+  // 2. Liste des articles publiés (générée par seo/build.py) et boutiques reliées à une visite
+  let articles = [];
+  try { const r = await fetch('/assets/admin/blog-articles.json?v=' + Date.now()); if (r.ok) articles = await r.json(); } catch (e) {}
+  let boutiques = [];
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/commercants?acquisition=not.is.null&select=slug,nom_boutique,abonnement_actif,is_fixture,acquisition', { headers: H });
+    if (r.ok) boutiques = await r.json();
+  } catch (e) {}
+  const boutiqueParSid = {};
+  boutiques.forEach(b => { const sid = b.acquisition && b.acquisition.sid; if (sid && !b.is_fixture) boutiqueParSid[sid] = b; });
+  afficherBlog(events, articles, boutiqueParSid);
+}
+
+function afficherBlog(events, articles, boutiqueParSid) {
+  const pl = (n, mot, motPl) => n.toLocaleString('fr-FR') + ' ' + (n > 1 ? (motPl || mot + 's') : mot);
+  const pc = (n, t) => t ? Math.round(n / t * 100) + ' %' : '—';
+  const dateFr = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  const titres = {};
+  articles.forEach(a => { titres[a.slug] = a; });
+  const titreDe = slug => (titres[slug] && titres[slug].titre) || slug.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+
+  // Regroupement par visite
+  const parSid = {};
+  events.forEach(e => { const sid = e.meta && e.meta.sid; if (sid) (parSid[sid] = parSid[sid] || []).push(e); });
+  const visites = Object.entries(parSid).map(([sid, evs]) => {
+    evs.sort((a, b) => a.created_at < b.created_at ? -1 : 1);
+    const vues = evs.filter(e => e.event === 'page_view');
+    const iBlog = vues.findIndex(e => blogEstBlog(e.page));
+    if (iBlog < 0) return null;
+    const premiere = vues[0];
+    const ref = premiere.referrer || '';
+    const utm = premiere.meta && premiere.meta.utm;
+    let arrivee;
+    if (iBlog > 0) arrivee = 'site';
+    else if (BLOG_RX.pub.test(ref) || (utm && /paid|cpc|ads/i.test(utm.utm_medium || ''))) arrivee = 'pub';
+    else if (BLOG_RX.ia.test(ref) || (utm && BLOG_RX.ia.test(utm.utm_source || ''))) arrivee = 'ia';
+    else if (BLOG_RX.recherche.test(ref)) arrivee = 'recherche';
+    else if (BLOG_RX.reseaux.test(ref) || utm) arrivee = 'reseaux';
+    else if (ref && !/marchéo|xn--marcho-fva|marcheo/i.test(ref)) arrivee = 'autre';
+    else arrivee = 'direct';
+    const apres = vues.slice(iBlog);
+    const slugs = [...new Set(apres.map(e => blogSlug(e.page)).filter(Boolean))];
+    const sorties = evs.filter(e => e.event === 'page_exit' && blogEstBlog(e.page)).map(e => ({ slug: blogSlug(e.page), s: Number(e.meta.scroll) || 0, d: Number(e.meta.duree) || 0 }));
+    const suite = apres.some(e => !blogEstBlog(e.page));
+    const tBlog = vues[iBlog].created_at;
+    const insc = evs.some(e => e.created_at >= tBlog && /^\/inscription/.test(e.page || ''));
+    const boutique = boutiqueParSid[sid] || null;
+    const demo = evs.some(e => e.event === 'demo_creee' && e.created_at >= tBlog) || !!boutique;
+    // Vraie lecture : plusieurs pages, une provenance connue, ou un article réellement lu (≥ 15 s ou ≥ 25 % de la page).
+    // Le reste (une page ouverte quelques secondes, sans provenance) vient le plus souvent de robots ou d'aperçus de lien.
+    const reelle = vues.length > 1 || !!ref || !!utm || sorties.some(x => x.d >= 15 || x.s >= 25);
+    return { sid, debut: tBlog, arrivee, slugs, sorties, suite, insc, demo, boutique, client: !!(boutique && boutique.abonnement_actif === true), reelle, autreArticle: slugs.length > 1 };
+  }).filter(Boolean);
+
+  const lectures = visites.filter(v => v.reelle);
+  const courts = visites.length - lectures.length;
+  const n = lectures.length;
+  const debutSuivi = visites.length ? visites.reduce((m, v) => v.debut < m ? v.debut : m, visites[0].debut) : null;
+  const nb = k => lectures.filter(v => v[k]).length;
+  const recherche = lectures.filter(v => v.arrivee === 'recherche').length;
+  const suite = nb('suite'), insc = nb('insc'), demos = nb('demo'), clients = nb('client');
+  const nbArticles = articles.length;
+
+  document.getElementById('anaBlocBlogNb').textContent = pl(n, 'lecture');
+  document.getElementById('blogLectures').textContent = n.toLocaleString('fr-FR');
+  document.getElementById('blogLecturesSub').textContent = debutSuivi ? 'depuis le ' + dateFr(debutSuivi) : '';
+  document.getElementById('blogRecherche').textContent = recherche.toLocaleString('fr-FR');
+  document.getElementById('blogRechercheSub').textContent = n ? pc(recherche, n) + ' des lecteurs' : '';
+  document.getElementById('blogSuite').textContent = suite.toLocaleString('fr-FR');
+  document.getElementById('blogSuiteSub').textContent = n ? pc(suite, n) + ' · ' + pl(insc, 'inscription ouverte', 'inscriptions ouvertes') : '';
+  document.getElementById('blogDemos').textContent = demos.toLocaleString('fr-FR');
+  document.getElementById('blogClients').textContent = 'Clients payants : ' + clients;
+
+  if (!visites.length) {
+    document.getElementById('blogPhrase').textContent = 'Aucune visite du blog enregistrée pour l\'instant.';
+    ['blogArrivees', 'blogApres', 'blogSemaines', 'blogArticles'].forEach(id => { document.getElementById(id).innerHTML = '<div class="a-att">Pas encore de données</div>'; });
+    _anaCtx.blog = { n: 0, nbArticles };
+    return;
+  }
+
+  document.getElementById('blogPhrase').innerHTML = 'Depuis le ' + dateFr(debutSuivi) + ', vos ' + nbArticles + ' articles ont été lus <b>' + n.toLocaleString('fr-FR') + ' fois</b> par de vraies personnes. '
+    + '<b>' + recherche + '</b> sont arrivées par une recherche sur Google, <b>' + suite + '</b> ont continué vers le reste du site et <b>' + insc + '</b> ' + (insc > 1 ? 'ont' : 'a') + ' ouvert l\'inscription. '
+    + (demos ? 'Résultat : <b>' + pl(demos, 'démo créée', 'démos créées') + '</b>' + (clients ? ' et <b>' + pl(clients, 'client payant', 'clients payants') + '</b>.' : ', pas encore de client payant.') : 'Pour l\'instant, <b>aucune démo</b> n\'est sortie du blog.');
+
+  // Comment ils arrivent
+  const barre = (lbl, aide, val, total, cls) => '<div class="ana-etape' + (cls ? ' ' + cls : '') + '"><div class="ana-etape-h"><span>' + lbl + (aide ? '<small style="display:block;font-size:11px;color:var(--a-ink-3);margin-top:1px;">' + aide + '</small>' : '') + '</span><strong>' + val.toLocaleString('fr-FR') + '<small>' + pc(val, total) + '</small></strong></div><div class="ana-etape-b"><i style="width:' + (total ? (val / total * 100).toFixed(1) : 0) + '%"></i></div></div>';
+  const arr = BLOG_ARRIVEES.map(a => Object.assign({ n: lectures.filter(v => v.arrivee === a.id).length }, a)).filter(a => a.n).sort((a, b) => b.n - a.n);
+  document.getElementById('blogArrivees').innerHTML = arr.map(a => barre(a.nom, a.aide, a.n, n)).join('') || '<div class="a-att">—</div>';
+
+  // Ce qu'ils font après
+  const etapes = [
+    ['Lisent un article', '', n],
+    ['Lisent un autre article ensuite', '', nb('autreArticle')],
+    ['Vont voir le reste du site', 'Accueil, tarifs, pages métier, boutiques…', suite],
+    ['Ouvrent l\'inscription', '', insc],
+    ['Créent une démo', '', demos],
+    ['Deviennent clients', 'Abonnement payant', clients],
+  ];
+  document.getElementById('blogApres').innerHTML = etapes.map((e, i) => barre(e[0], e[1], e[2], n, i >= 4 ? 'fin' : '')).join('');
+
+  // Lectures par semaine (lundi → dimanche) + articles publiés chaque semaine
+  const lundi = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+  const debutSem = lundi(debutSuivi);
+  const semaines = [];
+  for (let t = new Date(debutSem); t <= new Date(); t.setDate(t.getDate() + 7)) semaines.push({ debut: new Date(t), lectures: 0, publies: 0 });
+  const idxSem = d => Math.floor((lundi(d) - debutSem) / (7 * 864e5));
+  lectures.forEach(v => { const i = idxSem(v.debut); if (semaines[i]) semaines[i].lectures++; });
+  let avant = 0;
+  articles.forEach(a => { if (!a.date) return; const i = idxSem(a.date + 'T12:00:00'); if (i < 0) avant++; else if (semaines[i]) semaines[i].publies++; });
+  const sems = semaines.slice(-16);
+  const maxL = Math.max(1, ...sems.map(s => s.lectures));
+  document.getElementById('blogSemaines').innerHTML = '<div class="blog-sem">' + sems.map(s => '<div class="blog-sem-col"><div class="blog-sem-n">' + s.lectures + '</div><div class="blog-sem-b" style="height:' + (s.lectures / maxL * 100).toFixed(1) + '%"></div></div>').join('') + '</div>'
+    + '<div class="blog-sem-l">' + sems.map(s => '<div>' + s.debut.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + (s.publies ? '<b>+' + s.publies + ' art.</b>' : '') + '</div>').join('') + '</div>'
+    + (avant ? '<div class="a-att" style="font-size:11.5px;margin-top:8px;">' + pl(avant, 'article était déjà en ligne', 'articles étaient déjà en ligne') + ' avant le début du suivi des lectures.</div>' : '');
+
+  // Article par article
+  const st = {};
+  const ligne = slug => (st[slug] = st[slug] || { slug, n: 0, recherche: 0, d: [], s: [], suite: 0, insc: 0, demo: 0 });
+  lectures.forEach(v => {
+    v.slugs.forEach((slug, i) => {
+      const a = ligne(slug);
+      a.n++;
+      if (i === 0 && v.arrivee === 'recherche') a.recherche++;
+      v.sorties.filter(x => x.slug === slug).forEach(x => { a.d.push(x.d); a.s.push(x.s); });
+      if (v.suite) a.suite++;
+      if (v.insc) a.insc++;
+      if (v.demo) a.demo++;
+    });
+  });
+  const ilYa21j = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10);
+  articles.forEach(a => { if (!st[a.slug]) st[a.slug] = { slug: a.slug, n: 0, recherche: 0, d: [], s: [], suite: 0, insc: 0, demo: 0 }; });
+  const moy = arr => arr.length ? arr.reduce((x, y) => x + y, 0) / arr.length : null;
+  const liste = Object.values(st).sort((a, b) => b.n - a.n || b.recherche - a.recherche || (titres[b.slug] ? (titres[b.slug].date || '') : '').localeCompare(titres[a.slug] ? (titres[a.slug].date || '') : ''));
+  const lus = liste.filter(a => a.n), zero = liste.filter(a => !a.n);
+  const rangee = a => {
+    const t = titres[a.slug];
+    const d = moy(a.d), s = moy(a.s);
+    return '<tr' + (a.n ? '' : ' class="zero"') + '><td>' + escHtml(titreDe(a.slug)) + '<small>' + (t && t.date ? 'Publié le ' + new Date(t.date + 'T12:00:00').toLocaleDateString('fr-FR') : '') + (t && t.rubrique ? ' · ' + escHtml(t.rubrique) : '') + '</small></td>'
+      + '<td><b>' + a.n + '</b></td><td>' + a.recherche + '</td>'
+      + '<td class="m-cache">' + (d != null ? formaterDuree(Math.round(d)) : '—') + '</td><td class="m-cache">' + (s != null ? Math.round(s) + ' %' : '—') + '</td>'
+      + '<td>' + (a.demo ? '<span class="ok">' + pl(a.demo, 'démo') + '</span>' : a.insc ? pl(a.insc, 'inscription', 'inscriptions') : a.suite ? a.suite + ' sur le site' : '—') + '</td></tr>';
+  };
+  document.getElementById('blogArticles').innerHTML = '<div class="blog-tab-wrap"><table class="blog-tab"><thead><tr><th>Article</th><th>Lectures</th><th>Depuis Google</th><th class="m-cache">Temps moyen</th><th class="m-cache">Lu jusqu\'à</th><th>Ce que ça a donné</th></tr></thead><tbody>'
+    + lus.map(rangee).join('')
+    + '</tbody></table></div>'
+    + (zero.length ? '<details class="ana-aide"><summary>' + pl(zero.length, 'article sans aucune lecture', 'articles sans aucune lecture') + ' (voir la liste)</summary><div class="blog-tab-wrap"><table class="blog-tab"><tbody>' + zero.map(rangee).join('') + '</tbody></table></div></details>' : '');
+
+  document.getElementById('blogNote').innerHTML = 'Non comptés : ' + pl(courts, 'passage très court', 'passages très courts') + ' (une seule page ouverte quelques secondes, sans provenance). Ce sont le plus souvent des robots (Google, outils de vérification) ou des aperçus de lien.'
+    + ' Une démo est attribuée au blog quand elle est créée pendant la même visite que la lecture, ou, depuis le 4 décembre, quand la boutique a été créée à la suite de cette visite (même si l\'e-mail est confirmé plus tard).';
+
+  const top = lus[0];
+  _anaCtx.blog = {
+    n, recherche, suite, insc, demos, clients, nbArticles, depuis: debutSuivi,
+    top: top && top.n >= 5 ? { titre: titreDe(top.slug), n: top.n, recherche: top.recherche } : null,
+    sansLecture: zero.filter(a => titres[a.slug] && titres[a.slug].date && titres[a.slug].date <= ilYa21j).length,
+  };
 }
 
 function formaterDuree(sec) {
