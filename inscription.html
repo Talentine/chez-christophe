@@ -224,6 +224,12 @@
   .hr-plage[id$="-pause"]::before{content:none;}
   .hr-pause{margin-left:42px;}
   body.suite .sub,body.suite .prive-note,body.suite .eyebrow{display:none;}
+  /* Étape 1 : un toucher sur le métier passe à la suite ; le bouton ne sert que si le métier est déjà choisi (lien, retour) */
+  #step1 .actions:has(#btnNext1:disabled){display:none;}
+  #step1 .actions{position:sticky;bottom:12px;z-index:3;}
+  .prive-note{padding:11px 14px;margin-bottom:20px;align-items:center;}
+  .prive-note .prive-ico{width:30px;height:30px;}
+  .sub{margin-bottom:16px;}
   body.suite h1{font-size:24px;margin-bottom:18px;}body.suite .logo{margin-bottom:22px;}
   .offre-banner{padding:14px 16px;gap:4px;margin-bottom:22px;}.offre-change{margin-top:2px;}
   #btnCodePromo{background:#F5F1E8!important;border:0!important;color:#0F2C52!important;font-weight:700!important;border-radius:14px!important;}
@@ -247,12 +253,11 @@
   <a class="logo" href="/"><img src="/assets/brand/logo-marcheo.png?v=1" alt="" width="40" height="40"><span>Marchéo<em>.fr</em></span></a>
   <p class="eyebrow">Démo gratuite · sans carte bancaire</p>
   <h1>Créez votre démo gratuite</h1>
-  <p class="sub">Configurez votre boutique en 5 minutes. Gratuit et sans carte bancaire : vous ne payez qu'au moment de la mettre en ligne.</p>
+  <p class="sub">5 minutes, sans carte bancaire. Vous ne payez qu'au moment de la mettre en ligne.</p>
 
   <div class="prive-note" role="note">
     <span class="prive-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
-    <div><strong>Votre démo n'est visible que par vous.</strong>
-    Elle n'apparaît ni sur Google ni pour vos clients tant que vous ne l'avez pas mise en ligne. Vous la testez tranquillement, à votre rythme.</div>
+    <div><strong>Visible uniquement par vous</strong> jusqu'à ce que vous la mettiez en ligne.</div>
   </div>
 
   <!-- Bannière offre sélectionnée -->
@@ -281,7 +286,7 @@
     <!-- ÉTAPE 1 — MÉTIER -->
     <div class="step actif" id="step1">
       <div class="step-title">Quel est votre métier ?</div>
-      <div class="step-sub">On adapte automatiquement design, couleurs et fonctionnalités.</div>
+      <div class="step-sub">Touchez votre métier pour continuer.</div>
       <div class="metiers" id="metiersList">
         <div class="metier" data-type="primeur" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/primeur.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Primeur</div></div></div>
         <div class="metier" data-type="epicerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/epicerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Épicerie</div></div></div>
@@ -840,6 +845,15 @@ document.getElementById('metiersList').addEventListener('click', e => {
   document.getElementById('btnNext1').disabled = false;
   // Pré-remplit l'UI horaires avec les défauts du métier (l'utilisateur peut ensuite ajuster)
   try { appliquerHorairesDefautsMetier(state.type); } catch (_) {}
+  // Choix fait par la personne (pas le pré-remplissage depuis un lien) : on passe directement à l'étape suivante
+  if (e.isTrusted) setTimeout(() => etape(2), 260);
+});
+document.getElementById('metiersList').addEventListener('keydown', e => {
+  const m = e.target.closest('.metier');
+  if (!m || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault();
+  m.click();
+  setTimeout(() => etape(2), 260);
 });
 // Métier pré-choisi depuis le lien (ex. /inscription?metier=primeur venant d'une publicité ou d'une page métier)
 (function () {
