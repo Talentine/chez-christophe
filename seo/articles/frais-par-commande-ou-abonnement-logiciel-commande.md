@@ -108,7 +108,7 @@ Les frais de service payés par le client méritent une attention particulière.
 
 Un abonnement fixe est le bon choix quand vous recevez des commandes en ligne chaque semaine et que vous voulez un coût connu d'avance. Avec Marchéo, rien n'est prélevé sur vos ventes : 0 % de commission, et le prix ne change pas quand vos commandes augmentent.
 
-L'abonnement comprend la boutique en ligne et le site à votre nom, les créneaux de retrait, la commande en 30 secondes sans compte client et, selon l'offre, la réservation de table ou la livraison. Une empreinte bancaire optionnelle, jusqu'à 75 % du panier et libérée 24 h après le retrait, protège des commandes non récupérées. Aucune tablette, imprimante ou caisse n'est à acheter.
+L'abonnement comprend la boutique en ligne et le site à votre nom, les créneaux de retrait, la commande en 30 secondes sans compte client et, selon l'offre, la réservation de table ou la livraison. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et libérée 24 h après le retrait, protège des commandes non récupérées. Aucune tablette, imprimante ou caisse n'est à acheter.
 
 Il faut aussi connaître les limites. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients. Et pour expédier des colis dans toute la France, une solution comme Shopify convient mieux.
 

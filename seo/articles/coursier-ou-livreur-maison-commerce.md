@@ -116,7 +116,7 @@ Quel que soit le livreur, il vous faut un outil de commande qui gère la zone et
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil, et vous décidez qui fait la tournée.
 
-Vous réglez votre zone, vos créneaux, le nombre maximum de commandes par créneau, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses, que la tournée soit faite par vous ou par un coursier. Le client commande en 30 secondes, sans créer de compte. L'empreinte bancaire, optionnelle, bloque jusqu'à 75 % du panier sur sa carte sans le débiter, et se libère 24 heures après la remise : un trajet pour un client absent vous coûte moins cher.
+Vous réglez votre zone, vos créneaux, le nombre maximum de commandes par créneau, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses, que la tournée soit faite par vous ou par un coursier. Le client commande en 30 secondes, sans créer de compte. L'empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur sa carte sans le débiter, et se libère 24 heures après la remise : un trajet pour un client absent vous coûte moins cher.
 
 | Formule | Prix par mois | Installation unique | Ce qu'elle couvre |
 | --- | --- | --- | --- |

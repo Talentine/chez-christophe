@@ -61,7 +61,7 @@ Il faut ajouter ce qui touche aux produits frais : les créneaux, le poids et la
 | Vente au poids (prix au kilo, poids ajusté) | Extension ou réglages spécifiques | Prévue d'origine |
 | Catalogue de départ | À créer produit par produit | Catalogue du métier déjà rempli |
 | Commande sans compte client | Possible, à activer | Oui, en 30 secondes |
-| Empreinte bancaire contre les commandes non retirées | Dépend du module de paiement et d'extensions | Optionnelle, jusqu'à 75 % du panier, libérée 24 h après le retrait |
+| Empreinte bancaire contre les commandes non retirées | Dépend du module de paiement et d'extensions | Optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait |
 | Livraison locale (zone, minimum, créneaux) | Extensions à ajouter | Incluse dans l'offre à 59 € |
 | Mises à jour et sécurité | À votre charge | Faites par l'éditeur |
 | Commission sur les ventes | 0 % | 0 % |

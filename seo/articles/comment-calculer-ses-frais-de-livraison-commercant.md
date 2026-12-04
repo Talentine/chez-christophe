@@ -107,7 +107,7 @@ Avec Marchéo, vous réglez une zone de livraison (un rayon en kilomètres ou un
 
 ## Comment éviter qu'une livraison soit faite pour rien ?
 
-Une livraison où personne n'ouvre coûte le trajet et parfois le produit, surtout pour du frais. Deux protections existent : le paiement en ligne à la commande, ou l'empreinte bancaire, qui bloque une partie du panier sans la débiter. Avec Marchéo, l'empreinte est optionnelle et vous choisissez son niveau, jusqu'à 75 % du panier ; elle est libérée 24 h après la remise de la commande. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique le fonctionnement.
+Une livraison où personne n'ouvre coûte le trajet et parfois le produit, surtout pour du frais. Deux protections existent : le paiement en ligne à la commande, ou l'empreinte bancaire, qui bloque une partie du panier sans la débiter. Avec Marchéo, l'empreinte est optionnelle et vous choisissez son niveau, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) ; elle est libérée 24 h après la remise de la commande. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique le fonctionnement.
 
 Un SMS au départ de la tournée, « Votre commande arrive dans l'heure », évite aussi beaucoup d'absences. Pour les produits de la mer, très sensibles, voyez notre guide de la [livraison à domicile en poissonnerie](/blog/poissonnerie-livraison-a-domicile).
 

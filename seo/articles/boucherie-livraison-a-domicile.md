@@ -101,7 +101,7 @@ Pour une boucherie, une base de départ prudente est un minimum de 30 à 40 €,
 Le prix affiché à la commande est une estimation, et le montant final dépend de votre pesée. Le client commande un rôti d'environ 1,2 kg, vous pesez 1,27 kg, et vous facturez le poids réel.
 
 - **Le paiement à la livraison** se fait au montant exact, mais vous prenez le risque du client absent.
-- **L'empreinte bancaire**, optionnelle sur Marchéo, bloque jusqu'à 75 % du panier sur la carte sans le débiter. Elle est libérée automatiquement 24 heures après. Vous êtes couvert si personne n'ouvre.
+- **L'empreinte bancaire**, optionnelle sur Marchéo, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur la carte sans le débiter. Elle est libérée automatiquement 24 heures après. Vous êtes couvert si personne n'ouvre.
 
 Les réglages par pièce, tranche ou kilo sont expliqués dans notre article pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne).
 

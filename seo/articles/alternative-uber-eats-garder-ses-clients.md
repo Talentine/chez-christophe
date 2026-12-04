@@ -72,7 +72,7 @@ Un outil de commande en direct doit être aussi rapide que l'application pour le
 5. Le prix est connu d'avance, sans pourcentage sur vos ventes.
 6. Aucun appareil n'est imposé.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes sans compte. Une empreinte bancaire optionnelle, jusqu'à 75 % du panier, protège contre les commandes non retirées : elle est libérée 24 h après le retrait.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes sans compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège contre les commandes non retirées : elle est libérée 24 h après le retrait.
 
 ## Combien coûte la commande en direct par rapport à une commission ?
 

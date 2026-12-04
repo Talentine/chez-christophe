@@ -113,7 +113,7 @@ Pour choisir l'outil qui prendra ces commandes, comparez les familles de [logici
 
 Un buffet de trente personnes annulé la veille, c'est une journée de travail et des produits frais perdus. Deux protections existent.
 
-La première est le paiement en ligne à la commande. La seconde, plus souple, est l'empreinte bancaire : jusqu'à 75 % du panier est bloqué sur la carte du client sans être débité, puis libéré automatiquement 24 heures après le retrait. Le client sérieux ne paie rien de plus, et vous êtes couvert en cas d'absence. L'option est facultative. Notre guide sur [l'empreinte bancaire et les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique comment la régler.
+La première est le paiement en ligne à la commande. La seconde, plus souple, est l'empreinte bancaire : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est bloqué sur la carte du client sans être débité, puis libéré automatiquement 24 heures après le retrait. Le client sérieux ne paie rien de plus, et vous êtes couvert en cas d'absence. L'option est facultative. Notre guide sur [l'empreinte bancaire et les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique comment la régler.
 
 ## Faut-il proposer la livraison sur le site ?
 

@@ -32,7 +32,7 @@ faq:
   - q: "Faut-il acheter du matériel pour faire du click and collect ?"
     r: "Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie par carte au retrait, il utilise le terminal de paiement que vous avez déjà en boutique."
   - q: "Que se passe-t-il si un client commande et ne vient pas ?"
-    r: "C'est le principal risque du click & collect. Vous pouvez demander le paiement en ligne ou activer une empreinte bancaire. Avec Marchéo, elle est optionnelle : jusqu'à 75 % du panier est bloqué sur la carte du client, sans débit s'il vient, et la somme est libérée 24 heures après le retrait."
+    r: "C'est le principal risque du click & collect. Vous pouvez demander le paiement en ligne ou activer une empreinte bancaire. Avec Marchéo, elle est optionnelle : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est bloqué sur la carte du client, sans débit s'il vient, et la somme est libérée 24 heures après le retrait."
 ---
 
 Pour créer un site de click & collect, partez d'une solution déjà prête pour votre métier, vérifiez le catalogue, réglez vos créneaux de retrait, puis partagez le lien et un QR code : une journée suffit en général. Avec Marchéo, logiciel français pour les commerces de bouche, l'aperçu s'affiche en 30 secondes, avec 0 % de commission et sans matériel à acheter, pour 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, plus des frais d'installation uniques de 399 ou 549 €. Le client commande en 30 secondes sans créer de compte, puis retire sa commande en boutique à l'heure choisie.

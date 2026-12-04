@@ -128,7 +128,7 @@ L'application du commerçant a été conçue derrière le comptoir d'un primeur 
 | Créneaux de retrait avec capacité | Le samedi matin se lisse au lieu de déborder |
 | Commande en 30 secondes sans compte | Vos clients vont au bout de leur commande |
 | Paiement en ligne ou au retrait | L'argent des paiements en ligne arrive sur votre compte via Stripe |
-| Empreinte bancaire optionnelle | Jusqu'à 75 % du panier, libérée 24 h après le retrait, contre les commandes non récupérées |
+| Empreinte bancaire optionnelle | De 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, contre les commandes non récupérées |
 | Livraison locale | Zone, créneaux, minimum, frais, tournée avec les adresses et l'itinéraire |
 | Réservation de table | Pour les restaurants, avec la même protection contre les absences |
 | Fichier clients, SMS et notifications | Vos clients restent les vôtres, vous les prévenez d'un arrivage ou d'une offre |

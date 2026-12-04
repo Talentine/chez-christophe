@@ -96,7 +96,7 @@ Un point à connaître sur Marchéo : les créneaux de retrait s'ouvrent sur les
 
 Le moyen le plus sûr est de faire payer le plateau en ligne à la commande. Son prix est fixe, donc rien ne reste à ajuster au retrait.
 
-Pour une commande passée peu de temps avant le retrait, l'empreinte bancaire est une autre option. Avec Marchéo, elle est facultative et bloque jusqu'à 75 % du panier sans débiter le client, puis elle est libérée 24 h après le retrait. Les banques limitent en général cette réservation à environ 7 jours : elle ne convient donc pas à une commande passée plusieurs semaines à l'avance. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille son fonctionnement.
+Pour une commande passée peu de temps avant le retrait, l'empreinte bancaire est une autre option. Avec Marchéo, elle est facultative et bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis elle est libérée 24 h après le retrait. Les banques limitent en général cette réservation à environ 7 jours : elle ne convient donc pas à une commande passée plusieurs semaines à l'avance. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille son fonctionnement.
 
 ## Comment organiser le retrait le 24 et le 31 décembre ?
 

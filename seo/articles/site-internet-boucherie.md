@@ -79,7 +79,7 @@ Le sujet est détaillé dans notre guide pour [vendre au poids en ligne](/blog/v
 
 ## Retrait en boutique ou livraison : comment organiser les commandes ?
 
-Le retrait en boutique est le plus simple à démarrer : le client choisit un créneau, vous préparez à l'avance, il passe récupérer sa commande. Pour limiter les commandes non récupérées, Marchéo propose une empreinte bancaire optionnelle, jusqu'à 75 % du panier, libérée 24 h après le retrait.
+Le retrait en boutique est le plus simple à démarrer : le client choisit un créneau, vous préparez à l'avance, il passe récupérer sa commande. Pour limiter les commandes non récupérées, Marchéo propose une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait.
 
 La livraison vient ensuite, si vos clients la demandent. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre tournée (zone, créneaux, minimum de commande, frais). Pour la viande, la chaîne du froid compte plus que tout : sacs isothermes, plaques eutectiques, tournée courte. Tout est expliqué dans le guide de la [livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser).
 

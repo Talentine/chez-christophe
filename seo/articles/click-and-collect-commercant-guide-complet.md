@@ -133,7 +133,7 @@ Pour la vente au poids, le paiement au retrait est souvent le plus simple : le p
 
 Les commandes non récupérées s'évitent surtout avec un rappel clair et une empreinte bancaire. Sur des produits frais préparés à la demande, une seule commande oubliée un samedi peut représenter une vraie perte.
 
-Avec Marchéo, l'empreinte bancaire est optionnelle. Vous choisissez le pourcentage du panier bloqué sur la carte du client, jusqu'à 75 %. Rien n'est débité si le client vient chercher sa commande : l'empreinte est libérée 24 h après le retrait. Si la commande n'est pas récupérée, vous êtes couvert. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
+Avec Marchéo, l'empreinte bancaire est optionnelle. Vous choisissez le pourcentage du panier bloqué sur la carte du client, de 10 à 100 % au choix du commerçant (75 % conseillé). Rien n'est débité si le client vient chercher sa commande : l'empreinte est libérée 24 h après le retrait. Si la commande n'est pas récupérée, vous êtes couvert. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
 
 Pour une commande de fête prise longtemps à l'avance, l'acompte reste utile : notre comparatif [acompte, arrhes ou empreinte bancaire](/blog/acompte-arrhes-ou-empreinte-bancaire-commande) explique quelle garantie demander selon la commande.
 

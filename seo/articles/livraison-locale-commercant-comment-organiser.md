@@ -94,7 +94,7 @@ Les frais couvrent votre temps et votre carburant. La gratuité au-dessus d'un s
 
 ### 4. Sécuriser le paiement
 
-Une livraison où personne n'ouvre, c'est un trajet pour rien et un produit frais perdu. Deux protections existent : le **paiement en ligne** à la commande, ou l'**empreinte bancaire**, qui bloque une partie du panier sur la carte du client sans le débiter. Avec Marchéo, l'empreinte est optionnelle et vous choisissez le pourcentage, jusqu'à 75 % du panier. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique le fonctionnement.
+Une livraison où personne n'ouvre, c'est un trajet pour rien et un produit frais perdu. Deux protections existent : le **paiement en ligne** à la commande, ou l'**empreinte bancaire**, qui bloque une partie du panier sur la carte du client sans le débiter. Avec Marchéo, l'empreinte est optionnelle et vous choisissez le pourcentage, de 10 à 100 % du panier au choix du commerçant (75 % conseillé). Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique le fonctionnement.
 
 Pour les produits vendus au poids, le montant final dépend de la pesée : voyez notre guide pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne).
 

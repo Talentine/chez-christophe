@@ -80,7 +80,7 @@ Sur Marchéo, les créneaux s'ouvrent sur les deux semaines à venir. Pour Noël
 
 Pour les courses du quotidien, le paiement au retrait suffit le plus souvent : le client paie avec le terminal de paiement que vous utilisez déjà, et le prix des produits au poids est juste. Pour les coffrets et les paniers garnis, préparés spécialement, il est prudent de sécuriser la commande.
 
-Avec Marchéo, l'empreinte bancaire est optionnelle et vous choisissez le pourcentage du panier bloqué sur la carte, jusqu'à 75 %. Rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait. Si la commande n'est pas récupérée, vous êtes couvert. Vous n'avez pas besoin de changer de caisse : notre article [faut-il changer de caisse pour faire du click and collect](/blog/click-and-collect-sans-changer-de-caisse) compare les deux approches.
+Avec Marchéo, l'empreinte bancaire est optionnelle et vous choisissez le pourcentage du panier bloqué sur la carte, de 10 à 100 % au choix du commerçant (75 % conseillé). Rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait. Si la commande n'est pas récupérée, vous êtes couvert. Vous n'avez pas besoin de changer de caisse : notre article [faut-il changer de caisse pour faire du click and collect](/blog/click-and-collect-sans-changer-de-caisse) compare les deux approches.
 
 ## Combien coûte le click and collect pour une épicerie ?
 

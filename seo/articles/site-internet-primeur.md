@@ -87,7 +87,7 @@ Quelques règles qui évitent les mauvaises surprises :
 - **Un nombre limité** : arrêtez les commandes quand vous avez atteint ce que vous pouvez préparer.
 - **Des créneaux courts** : un retrait toutes les 15 ou 30 minutes étale l'affluence du samedi matin.
 
-Sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir. Pour éviter les paniers jamais récupérés, Marchéo propose une empreinte bancaire optionnelle de 75 % du panier, libérée 24 h après le retrait.
+Sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir. Pour éviter les paniers jamais récupérés, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait.
 
 ## Combien coûte un site internet pour un primeur ?
 

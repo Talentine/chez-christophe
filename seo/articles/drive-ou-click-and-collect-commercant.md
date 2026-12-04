@@ -83,7 +83,7 @@ Le logiciel coûte la même chose dans les deux cas, puisque c'est la même comm
 
 Le drive ajoute surtout du temps de personnel et, parfois, un terminal de paiement mobile si vous n'en avez pas. Le click and collect n'ajoute rien de plus que le logiciel.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, et choisit un créneau de retrait avec un nombre maximum de commandes. Une empreinte bancaire optionnelle, jusqu'à 75 % du panier, libérée 24 h après le retrait, limite les commandes jamais récupérées.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, et choisit un créneau de retrait avec un nombre maximum de commandes. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, limite les commandes jamais récupérées.
 
 ## Comment organiser un drive avec un logiciel de click and collect ?
 

@@ -87,7 +87,7 @@ Photographiez les plateaux d'en haut, pour que le client voie ce qu'il recevra v
 
 En créant une rubrique « Fêtes » dès la mi-novembre, avec vos plateaux, vos huîtres et vos crustacés de fin d'année, et en annonçant clairement les dates de commande. Vous connaissez vos quantités à l'avance, vous achetez plus juste, et le 24 décembre se passe en retraits au lieu d'une file sur le trottoir.
 
-Sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir : ceux du 24 décembre sont réservables à partir du 11 décembre environ. Pour éviter les plateaux jamais récupérés, Marchéo propose une empreinte bancaire optionnelle de 75 % du panier, libérée 24 h après le retrait. Les autres idées de saison sont réunies dans notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche).
+Sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir : ceux du 24 décembre sont réservables à partir du 11 décembre environ. Pour éviter les plateaux jamais récupérés, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. Les autres idées de saison sont réunies dans notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche).
 
 ## Combien coûte un site internet pour une poissonnerie ?
 

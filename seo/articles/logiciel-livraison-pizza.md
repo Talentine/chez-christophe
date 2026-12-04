@@ -23,7 +23,7 @@ faq:
   - q: "Existe-t-il un logiciel de livraison pizza gratuit ?"
     r: "Les outils gratuits sont surtout des applications d'itinéraire ou des versions d'essai. Les plateformes ne coûtent rien à l'inscription mais prélèvent une commission sur chaque commande. Un logiciel à abonnement fixe coûte quelques dizaines d'euros par mois, quel que soit votre volume de pizzas."
   - q: "Comment éviter les pizzas livrées à quelqu'un qui n'ouvre pas ?"
-    r: "Demandez le paiement en ligne à la commande, ou activez l'empreinte bancaire : elle bloque jusqu'à 75 % du panier sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après la commande récupérée. Un SMS au départ du livreur réduit aussi les absences."
+    r: "Demandez le paiement en ligne à la commande, ou activez l'empreinte bancaire : elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après la commande récupérée. Un SMS au départ du livreur réduit aussi les absences."
 ---
 
 Un logiciel de livraison pour pizzeria prend les commandes en ligne, applique votre zone, vos créneaux du soir, votre minimum et vos frais, puis prépare la tournée de votre propre livreur. Contrairement à une plateforme de livraison, qui prélève en général 14 à 30 % de chaque commande, il coûte un abonnement fixe et le fichier clients reste à la pizzeria. Marchéo en fait partie : 59 € par mois avec la livraison, sans engagement, 0 % de commission, 549 € de frais d'installation uniques, sans matériel à acheter. Marchéo ne livre pas : la pizzeria livre elle-même.
@@ -91,7 +91,7 @@ Marchéo ne livre pas et n'a pas de coursiers. C'est vous, un salarié ou un liv
 
 Les deux sont possibles, et le paiement en ligne est le plus sûr pour la livraison. Une pizza livrée à une porte qui ne s'ouvre pas est perdue, et le trajet aussi.
 
-Si vos clients préfèrent payer à la porte, gardez cette option pour les habitués et activez l'empreinte bancaire pour les autres. Elle bloque jusqu'à 75 % du panier sans débiter la carte, et la somme est libérée automatiquement 24 heures après la remise de la commande. Le principe est expliqué dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant). Pour le paiement par carte à la porte, il faut un terminal portable, celui que vous avez déjà si c'est le cas.
+Si vos clients préfèrent payer à la porte, gardez cette option pour les habitués et activez l'empreinte bancaire pour les autres. Elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter la carte, et la somme est libérée automatiquement 24 heures après la remise de la commande. Le principe est expliqué dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant). Pour le paiement par carte à la porte, il faut un terminal portable, celui que vous avez déjà si c'est le cas.
 
 ## Combien coûte un logiciel de livraison pour pizzeria ?
 

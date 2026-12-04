@@ -89,7 +89,7 @@ Le bon choix dépend de l'endroit où partent vos commandes et du temps que vous
 | Vous expédiez partout en France | Shopify |
 | Vous avez un prestataire technique | WooCommerce ou PrestaShop |
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte. Pour les grosses commandes, une empreinte bancaire optionnelle bloque jusqu'à 75 % du panier, puis elle est libérée 24 heures après le retrait.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte. Pour les grosses commandes, une empreinte bancaire optionnelle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé), puis elle est libérée 24 heures après le retrait.
 
 ## Quelles sont les limites de Marchéo ?
 

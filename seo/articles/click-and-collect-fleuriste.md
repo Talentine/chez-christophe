@@ -25,7 +25,7 @@ faq:
   - q: "Comment vendre en ligne des bouquets qui ne sont jamais identiques ?"
     r: "Vendez par budget et par style plutôt qu'à l'identique : bouquet du fleuriste à 30, 45 ou 60 €, composition champêtre, bouquet de roses. Une photo indique l'esprit, une phrase précise que la composition suit l'arrivage. Le client choisit ses couleurs dans le champ précisions."
   - q: "Comment éviter les bouquets préparés et jamais retirés ?"
-    r: "Pour les grosses commandes, comme une composition de deuil ou un bouquet de mariée, demandez le paiement en ligne ou activez l'empreinte bancaire. Elle bloque jusqu'à 75 % du panier sans débiter le client, et la somme est libérée automatiquement 24 heures après le retrait."
+    r: "Pour les grosses commandes, comme une composition de deuil ou un bouquet de mariée, demandez le paiement en ligne ou activez l'empreinte bancaire. Elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, et la somme est libérée automatiquement 24 heures après le retrait."
 ---
 
 Le click and collect chez un fleuriste, c'est permettre à vos clients de choisir un bouquet en ligne, par budget et par style, avec le message de la carte, puis de le retirer en boutique au créneau choisi. Vous composez à l'avance, au calme, et le client repart en une minute. Les grandes dates comme la Toussaint, la Saint-Valentin et la fête des mères s'y prêtent particulièrement bien.
@@ -86,7 +86,7 @@ Pour ces dates, envoyez un SMS de rappel à vos habitués qui ont accepté d'en 
 
 Les deux fonctionnent, et vous pouvez les combiner selon le montant. Le paiement au retrait rassure les habitués pour un bouquet du quotidien. Le paiement en ligne est plus adapté aux commandes importantes.
 
-Le vrai risque, c'est la gerbe ou le bouquet de mariée composé pour un client qui ne vient pas. Les fleurs sont coupées, elles ne se revendent pas. Pour ces commandes, l'empreinte bancaire bloque jusqu'à 75 % du panier sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après le retrait. L'option est facultative. Le fonctionnement est détaillé dans notre article sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+Le vrai risque, c'est la gerbe ou le bouquet de mariée composé pour un client qui ne vient pas. Les fleurs sont coupées, elles ne se revendent pas. Pour ces commandes, l'empreinte bancaire bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après le retrait. L'option est facultative. Le fonctionnement est détaillé dans notre article sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
 ## Faut-il aussi livrer à domicile ?
 

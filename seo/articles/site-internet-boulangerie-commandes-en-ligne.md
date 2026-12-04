@@ -61,7 +61,7 @@ Il doit prendre la commande sans vous interrompre, la garantir, respecter votre 
 
 **Prendre la commande sans vous interrompre.** La cliente choisit le fraisier, la taille, laisse le message pour la plaque, choisit l'heure de retrait dimanche, laisse son nom et son numéro. Trente secondes, sans créer de compte, depuis son téléphone. Vous voyez la commande dans la liste du dimanche matin.
 
-**Garantir la commande.** Avec une empreinte bancaire, jusqu'à 75 % du panier est pré-autorisé à la commande. Si elle vient, rien n'est débité. L'empreinte est libérée 24 h après le retrait. Si elle ne vient pas, vous décidez de ce que vous prélevez. Les gâteaux fantômes disparaissent dès la première saison.
+**Garantir la commande.** Avec une empreinte bancaire, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est pré-autorisé à la commande. Si elle vient, rien n'est débité. L'empreinte est libérée 24 h après le retrait. Si elle ne vient pas, vous décidez de ce que vous prélevez. Les gâteaux fantômes disparaissent dès la première saison.
 
 **Respecter votre production.** Des créneaux de retrait par jour et par heure, avec une capacité : dix gâteaux maximum le samedi, cinq le dimanche. Quand c'est complet, le client voit le prochain créneau. Vous ne promettez que ce que le fournil peut faire.
 

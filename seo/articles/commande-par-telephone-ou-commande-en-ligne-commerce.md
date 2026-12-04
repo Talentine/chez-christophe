@@ -89,7 +89,7 @@ Avec Marchéo, la formule Click & Collect + Réservation coûte 39 € par mois,
 
 Une commande en ligne peut être payée à l'avance ou garantie par une empreinte bancaire, ce qui est impossible au téléphone. C'est la différence qui compte le plus pour les produits frais et les grosses commandes.
 
-L'empreinte bancaire bloque une somme sur la carte du client sans la débiter. Avec Marchéo, elle est optionnelle, va jusqu'à 75 % du panier, et elle est libérée 24 h après le retrait. Notre guide sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique quand l'activer.
+L'empreinte bancaire bloque une somme sur la carte du client sans la débiter. Avec Marchéo, elle est optionnelle, va de 10 à 100 % du panier au choix du commerçant (75 % conseillé), et elle est libérée 24 h après le retrait. Notre guide sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique quand l'activer.
 
 ## Comment passer du téléphone à la commande en ligne sans perdre ses habitués ?
 

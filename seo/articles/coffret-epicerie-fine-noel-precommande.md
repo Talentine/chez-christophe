@@ -88,7 +88,7 @@ Limitez le nombre de coffrets par créneau et sécurisez les commandes préparé
 
 - **Une capacité par créneau.** Vous fixez combien de coffrets vous pouvez remettre par tranche horaire. Quand le créneau est plein, il n'est plus proposé.
 - **Un rappel la veille**, par SMS ou par message, avec l'heure de retrait.
-- **Une garantie sur la carte.** Avec Marchéo, l'empreinte bancaire est optionnelle et vous choisissez le pourcentage du panier bloqué, jusqu'à 75 %. Rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait.
+- **Une garantie sur la carte.** Avec Marchéo, l'empreinte bancaire est optionnelle et vous choisissez le pourcentage du panier bloqué, de 10 à 100 % au choix du commerçant (75 % conseillé). Rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait.
 
 Une empreinte reste une réservation temporaire, que les banques limitent en général à environ 7 jours. Elle convient donc aux commandes passées peu de temps avant le retrait. Pour une commande prise trois semaines avant, demandez plutôt un acompte en boutique. Le fonctionnement est expliqué dans notre article sur [l'empreinte bancaire et les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 

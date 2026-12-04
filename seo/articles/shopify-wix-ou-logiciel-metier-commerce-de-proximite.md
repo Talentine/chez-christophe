@@ -83,7 +83,7 @@ Pour prendre des dizaines de commandes à retirer chaque samedi, vous devrez con
 
 Choisissez un logiciel métier si vous vendez surtout en retrait et en livraison dans votre quartier. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
-Concrètement : abonnement de 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, et des frais d'installation uniques de 249, 399 ou 549 €. Le client commande en 30 secondes sans compte. Une empreinte bancaire optionnelle, jusqu'à 75 % du panier, est libérée 24 h après le retrait.
+Concrètement : abonnement de 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, et des frais d'installation uniques de 249, 399 ou 549 €. Le client commande en 30 secondes sans compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), est libérée 24 h après le retrait.
 
 Marchéo a aussi ses limites, et il vaut mieux les connaître. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas non plus une place de marché qui vous amène des clients : c'est votre boutique, à faire connaître par votre fiche Google, vos réseaux et votre vitrine. Enfin, il est pensé pour la vente locale, pas pour l'expédition de colis dans toute la France.
 

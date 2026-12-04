@@ -54,7 +54,7 @@ La différence tient à ce qui se passe après la réponse du client. Un formula
 | Produit épuisé | Reste proposé tant que vous ne modifiez pas le formulaire | Masqué en quelques secondes depuis le téléphone |
 | Prix et total | Calculés par vous, à partir des réponses | Affichés au client, total calculé automatiquement |
 | Paiement | À part : lien de paiement, virement ou en boutique | En ligne ou au retrait, selon vos réglages |
-| Commandes non récupérées | Aucune protection | Empreinte bancaire optionnelle, jusqu'à 75 % du panier |
+| Commandes non récupérées | Aucune protection | Empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) |
 | Récapitulatif pour le client | À envoyer vous-même | Affiché au client à la fin de sa commande |
 | Visibilité sur Google | Aucune, le formulaire n'est pas un site | Un site internet à votre nom, que l'on trouve en cherchant votre commerce |
 

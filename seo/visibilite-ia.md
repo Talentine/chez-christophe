@@ -2,6 +2,14 @@
 
 Chaque jour : 4 questions (les 2 suivantes de la rotation, celle du mot-clé du matin, une question de marque n°23/24 en alternance), posées d'abord à ChatGPT sans compte, puis à Perplexity (sans compte) et à Google (aperçu IA s'il s'affiche). Depuis le 28/10 : ChatGPT et Perplexity sont interrogés dans le navigateur intégré de l'app (isolé, déconnecté), car Chrome est connecté au compte ChatGPT de Paul, ce qui fausserait la mesure. Perplexity sans compte n'accepte qu'une ou deux questions par session (« Inscrivez-vous et répétez votre demande »). Pas de connexion, pas de compte, cookies non essentiels refusés.
 
+## Méthode « comme Sorank » (04/12/2026 au soir, demandée par Paul), prioritaire sur le reste
+
+1. **Révision GEO d'abord, chaque passage** : avant l'article IA du jour, faire au moins une révision de `seo/revisions-geo.md` (procédure complète dans ce fichier : extraire de la réponse de l'IA les sous-questions, les outils cités avec leur prix, les sources et la question de tri, puis réécrire la page cible pour répondre à chacun, mieux). Si le temps manque, la révision passe avant l'article.
+2. **Mesurer l'effet des révisions** : dans la rotation, reposer en priorité les questions dont la page a été révisée il y a 7 à 14 jours, et remplir la colonne « Effet » de `seo/revisions-geo.md`.
+3. **Chaque relevé où Marchéo n'est pas cité** ajoute une ligne « à faire » dans `seo/revisions-geo.md` si sa page cible n'y est pas encore.
+4. **Classement GEO du dimanche** (le « leaderboard » de Sorank) : dans le bilan hebdomadaire, compter sur les relevés de la semaine combien de fois chaque marque est citée (Marchéo, Heustach, Mon Petit Drive, RushPilot, Achil, BDN Collect, Clickeat, OrdraFood, Shopify, Wix, WooCommerce) et donner le rang de Marchéo et sa part des citations hors questions de marque. Comparer à la semaine précédente.
+5. **Article IA du jour** : de préférence une page « alternative à <concurrent> » ou un comparatif quand un concurrent est cité au moins 2 fois (plan ci-dessous, point 2), ou une question nouvelle de la rotation sans page.
+
 ## Plan d'optimisation du 04/12/2026 (demandé par Paul : « optimise à fond »), à appliquer à chaque passage
 
 1. **Mesure qui marche, sans perdre de temps** : Perplexity ne répond plus sans compte depuis le 25/11. Ne plus l'essayer en semaine : une seule tentative le dimanche. À sa place, poser les mêmes questions à Microsoft Copilot (copilot.microsoft.com, sans compte, dans le navigateur intégré, cookies non essentiels refusés) : il s'appuie sur Bing, comme la recherche web de ChatGPT, et sert de second relevé. Noter « Copilot » dans la colonne Assistant. Si Google refuse le navigateur intégré, une seule tentative puis passer.
@@ -39,6 +47,10 @@ Questions de référence (marquées R) :
 22. (R) Quel logiciel pour un commerçant qui veut vendre en ligne sans matériel et sans commission ?
 23. (Marque) Marchéo, c'est quoi ? Quel prix ?
 24. (Marque) Marchéo ou Uber Eats pour un restaurant ?
+25. Quel logiciel de click and collect pour une pâtisserie ou un chocolatier ? (ajoutée le 04/12, écart concurrent)
+26. Comment prendre les commandes d'huîtres du réveillon en poissonnerie ? (ajoutée le 04/12, saison : à poser avant le 20/12)
+27. Quelle carte de fidélité digitale pour un commerce de bouche ? (ajoutée le 04/12, écart concurrent)
+28. Comment faire du click and collect sur les marchés quand on est commerçant ambulant ? (ajoutée le 04/12, écart concurrent)
 
 Prochaine question en rotation : n°2 (n°22 et n°1 posées à ChatGPT le 04/12 ; question de marque suivante : n°24). Aucun relevé du 9 au 11/11, le 16/11, ni du 30/11 au 02/12 : la routine IA n'a pas tourné ces jours-là.
 

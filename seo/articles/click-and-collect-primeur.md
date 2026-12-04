@@ -101,7 +101,7 @@ Commencez avec des créneaux larges et une capacité basse. Ajustez après deux 
 
 Les deux fonctionnent chez un primeur. Le paiement au retrait est souvent plus simple, puisque le prix final dépend de la pesée. Le paiement en ligne convient bien aux paniers à prix fixe.
 
-Le vrai risque, c'est le panier préparé pour un client qui ne vient pas. Les fruits mûrs ne se revendent pas toujours le lendemain. Pour les grosses commandes, l'empreinte bancaire est une protection simple : jusqu'à 75 % du panier est bloqué sur la carte du client sans être débité, puis libéré automatiquement 24 heures après le retrait. L'option est facultative, vous pouvez la réserver aux commandes importantes. Notre article sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
+Le vrai risque, c'est le panier préparé pour un client qui ne vient pas. Les fruits mûrs ne se revendent pas toujours le lendemain. Pour les grosses commandes, l'empreinte bancaire est une protection simple : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est bloqué sur la carte du client sans être débité, puis libéré automatiquement 24 heures après le retrait. L'option est facultative, vous pouvez la réserver aux commandes importantes. Notre article sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
 
 ## Et si vous voulez aussi livrer dans le quartier ?
 

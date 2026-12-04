@@ -95,7 +95,7 @@ Les règles précises dépendent de vos produits et de votre véhicule : renseig
 
 Le paiement en ligne à la commande est le plus simple : la commande est réglée avant la préparation et vous n'avez rien à relancer. Avec Marchéo, il arrive sur votre propre compte, sans commission de Marchéo sur vos ventes (seuls les frais du prestataire de paiement s'appliquent).
 
-Pour une commande passée peu de temps avant la livraison, l'empreinte bancaire est une autre option : vous choisissez le pourcentage, jusqu'à 75 % du panier, sans débiter le client, et elle est libérée 24 heures après la remise de la commande. Certaines entreprises demandent à payer sur facture, par virement : établissez alors la facture avec votre outil de facturation habituel. Le détail des protections est dans notre guide sur [l'empreinte bancaire et les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+Pour une commande passée peu de temps avant la livraison, l'empreinte bancaire est une autre option : vous choisissez le pourcentage, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), sans débiter le client, et elle est libérée 24 heures après la remise de la commande. Certaines entreprises demandent à payer sur facture, par virement : établissez alors la facture avec votre outil de facturation habituel. Le détail des protections est dans notre guide sur [l'empreinte bancaire et les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
 ## Quel outil pour gérer les commandes de plateaux repas ?
 

@@ -52,7 +52,7 @@ La différence tient à qui fait le travail. Sur WhatsApp, vous répondez à cha
 | Créneaux de retrait | À négocier par message | Choisis par le client, avec un nombre maximum par créneau |
 | Vente au poids | Prix à calculer et annoncer à la main | Prix au kilo et poids indicatif affichés |
 | Paiement | En boutique, ou par un lien de paiement envoyé à part | En ligne ou au retrait, selon vos réglages |
-| Commandes non récupérées | Aucune protection | Empreinte bancaire optionnelle, jusqu'à 75 % du panier |
+| Commandes non récupérées | Aucune protection | Empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) |
 | Récapitulatif des commandes du jour | À reconstituer depuis les conversations | Liste des commandes par créneau |
 | Visibilité sur Google | Aucune | Un site internet que l'on trouve en cherchant votre commerce |
 

@@ -61,7 +61,7 @@ Un générateur de site produit une vitrine, pas un système de commande adapté
 | --- | --- | --- | --- |
 | Créneaux de retrait avec nombre de commandes par créneau | Souvent via une extension à configurer | À programmer vous-même | Inclus |
 | Vente au poids (viande, fromage, fruits et légumes) | Souvent via une extension | À programmer vous-même | Inclus |
-| Protection contre les commandes non récupérées | Rarement prévue | À programmer vous-même | Empreinte bancaire optionnelle, jusqu'à 75 % du panier |
+| Protection contre les commandes non récupérées | Rarement prévue | À programmer vous-même | Empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) |
 | Zone et frais de livraison locale | Pensé surtout pour l'expédition de colis | À programmer vous-même | Inclus dans la formule à 59 € |
 | Commande sans créer de compte client | Selon le réglage | À programmer vous-même | Oui, en 30 secondes |
 | Hébergement, sécurité, mises à jour | Inclus dans l'abonnement | À votre charge | Inclus |

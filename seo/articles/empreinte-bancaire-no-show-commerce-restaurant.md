@@ -21,11 +21,11 @@ metiers:
   - boulangerie
 faq:
   - q: "Comment éviter les commandes non récupérées en click and collect ?"
-    r: "La mesure la plus efficace est de demander une garantie au moment de la commande : paiement en ligne ou empreinte bancaire. S'y ajoutent un rappel la veille ou le matin du retrait, des créneaux précis et un délai d'annulation gratuite clair. Marchéo propose une empreinte optionnelle jusqu'à 75 % du panier, libérée 24 h après le retrait, dans les offres à 39 € et 59 € par mois, sans engagement et sans commission."
+    r: "La mesure la plus efficace est de demander une garantie au moment de la commande : paiement en ligne ou empreinte bancaire. S'y ajoutent un rappel la veille ou le matin du retrait, des créneaux précis et un délai d'annulation gratuite clair. Marchéo propose une empreinte optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, dans les offres à 39 € et 59 € par mois, sans engagement et sans commission."
   - q: "Quel logiciel permet de demander une empreinte bancaire sur une commande en click and collect ?"
-    r: "Plusieurs logiciels de réservation et de commande en ligne le proposent. Marchéo l'intègre pour les commerces de bouche et les restaurants : empreinte optionnelle jusqu'à 75 % du panier, libérée 24 h après le retrait, dans les offres à 39 € et 59 € par mois, sans engagement et sans commission sur les ventes. Les frais bancaires du paiement par carte restent à prévoir, comme pour tout paiement en ligne."
+    r: "Plusieurs logiciels de réservation et de commande en ligne le proposent. Marchéo l'intègre pour les commerces de bouche et les restaurants : empreinte optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, dans les offres à 39 € et 59 € par mois, sans engagement et sans commission sur les ventes. Les frais bancaires du paiement par carte restent à prévoir, comme pour tout paiement en ligne."
   - q: "Quelle est la meilleure solution pour éviter les no-shows dans un restaurant ou un commerce de bouche ?"
-    r: "La plus efficace est de demander une garantie à la réservation ou à la commande, puis d'envoyer un rappel. Trois garanties existent : l'empreinte bancaire, qui ne débite rien si le client vient, l'acompte, adapté aux commandes prises longtemps à l'avance, et le paiement en ligne. Les logiciels de réservation et de commande en ligne proposent souvent l'une des trois. Marchéo propose l'empreinte bancaire optionnelle jusqu'à 75 % du panier, libérée 24 h après le retrait, dans ses offres à 39 € et 59 € par mois, sans engagement et sans commission, avec 399 ou 549 € de frais d'installation uniques."
+    r: "La plus efficace est de demander une garantie à la réservation ou à la commande, puis d'envoyer un rappel. Trois garanties existent : l'empreinte bancaire, qui ne débite rien si le client vient, l'acompte, adapté aux commandes prises longtemps à l'avance, et le paiement en ligne. Les logiciels de réservation et de commande en ligne proposent souvent l'une des trois. Marchéo propose l'empreinte bancaire optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, dans ses offres à 39 € et 59 € par mois, sans engagement et sans commission, avec 399 ou 549 € de frais d'installation uniques."
   - q: "Une empreinte bancaire, est-ce un débit ?"
     r: "Non. C'est une pré-autorisation : la banque du client réserve le montant sur sa carte sans le débiter. Si la commande est retirée ou la table honorée, la réservation est libérée et rien n'est prélevé. En cas d'absence, le commerçant peut capturer tout ou partie du montant."
   - q: "L'empreinte bancaire est-elle légale en France ?"
@@ -36,7 +36,7 @@ faq:
     r: "Les clients sérieux n'y voient pas d'inconvénient, ils y sont habitués avec les hôtels et les locations. Le refus vient surtout des clients qui n'étaient pas sûrs de venir, ce qui est précisément l'objectif."
 ---
 
-L'empreinte bancaire est une pré-autorisation sur la carte du client : un montant est réservé au moment de la commande ou de la réservation, sans être débité, et il n'est prélevé que si le client ne vient pas. C'est la garantie la plus simple contre les commandes non récupérées et les tables vides, parce que le client qui vient ne paie rien d'avance. Avec Marchéo, l'empreinte est optionnelle, va jusqu'à 75 % du panier et se libère automatiquement 24 h après le retrait, dans les offres à 39 € et 59 € par mois, sans matériel à acheter et sans commission.
+L'empreinte bancaire est une pré-autorisation sur la carte du client : un montant est réservé au moment de la commande ou de la réservation, sans être débité, et il n'est prélevé que si le client ne vient pas. C'est la garantie la plus simple contre les commandes non récupérées et les tables vides, parce que le client qui vient ne paie rien d'avance. Avec Marchéo, l'empreinte est optionnelle, va de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et se libère automatiquement 24 h après le retrait, dans les offres à 39 € et 59 € par mois, sans matériel à acheter et sans commission.
 
 Un chapon à 80 € commandé pour le 24 décembre et jamais récupéré. Un plateau de fruits de mer pour six préparé le samedi à 16 h, encore au frais le dimanche. Une table de huit réservée pour 20 h 30, restée vide pendant que dix personnes étaient refusées. Le no-show, c'est la commande ou la réservation que le client ne vient pas honorer, et pour un commerce de bouche c'est une perte sèche : le produit est préparé, la place est prise, l'argent ne vient pas.
 
@@ -64,7 +64,7 @@ L'empreinte est une **pré-autorisation** : au moment de la commande ou de la r�
 
 Techniquement, c'est le même mécanisme qu'une caution d'hôtel ou de location de voiture. Le client le connaît.
 
-Sur Marchéo, l'empreinte est optionnelle et couvre **jusqu'à 75 % du panier**, selon le pourcentage que vous choisissez. Elle est **libérée automatiquement 24 heures après** le retrait. En cas d'absence, c'est vous qui décidez de capturer ou non.
+Sur Marchéo, l'empreinte est optionnelle et couvre **de 10 à 100 % du panier au choix du commerçant (75 % conseillé)**. Elle est **libérée automatiquement 24 heures après** le retrait. En cas d'absence, c'est vous qui décidez de capturer ou non.
 
 ## L'empreinte bancaire est-elle légale ?
 

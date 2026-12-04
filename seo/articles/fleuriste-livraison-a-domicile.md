@@ -127,7 +127,7 @@ Marchéo ne livre pas et n'a pas de coursiers. Il vous donne l'outil pour organi
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
-Le client commande en 30 secondes, sans créer de compte. Les commandes arrivent sur votre téléphone, sans matériel à acheter. La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et avec 0 % de commission, plus 549 € de frais d'installation uniques. Le retrait en boutique reste disponible pour ceux qui préfèrent passer. Une empreinte bancaire optionnelle, jusqu'à 75 % du panier, peut être bloquée sur la carte du client sans être débitée, puis libérée 24 heures après.
+Le client commande en 30 secondes, sans créer de compte. Les commandes arrivent sur votre téléphone, sans matériel à acheter. La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et avec 0 % de commission, plus 549 € de frais d'installation uniques. Le retrait en boutique reste disponible pour ceux qui préfèrent passer. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), peut être bloquée sur la carte du client sans être débitée, puis libérée 24 heures après.
 
 | Ce qu'il vous faut | Ce qu'il ne vous faut pas |
 | --- | --- |

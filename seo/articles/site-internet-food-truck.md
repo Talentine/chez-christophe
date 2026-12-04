@@ -82,7 +82,7 @@ Avec Marchéo, vous indiquez l'emplacement du jour depuis votre téléphone et i
 
 En proposant des créneaux de retrait courts et une capacité limitée par créneau. Le client choisit son plat, son créneau de 12 h 15, et vient le chercher sans faire la queue. Vous préparez dans l'ordre des créneaux au lieu de subir la file.
 
-Avec Marchéo, le client commande en 30 secondes, sans créer de compte, et reçoit un SMS quand sa commande est prête. Pour les grosses commandes de bureau, prises la veille ou le matin, Marchéo propose une empreinte bancaire optionnelle de 75 % du panier, libérée 24 h après le retrait : elle évite de préparer quinze burgers que personne ne vient chercher. Si vous tenez aussi un snack ou un fast-food en boutique, notre guide du [click and collect en restauration rapide](/blog/click-and-collect-restauration-rapide) détaille les menus et les heures de pointe.
+Avec Marchéo, le client commande en 30 secondes, sans créer de compte, et reçoit un SMS quand sa commande est prête. Pour les grosses commandes de bureau, prises la veille ou le matin, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait : elle évite de préparer quinze burgers que personne ne vient chercher. Si vous tenez aussi un snack ou un fast-food en boutique, notre guide du [click and collect en restauration rapide](/blog/click-and-collect-restauration-rapide) détaille les menus et les heures de pointe.
 
 ## Combien coûte un site internet pour un food-truck ?
 

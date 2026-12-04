@@ -109,7 +109,7 @@ Certaines entreprises demandent la livraison. Marchéo ne livre pas et n'a pas d
 
 Le moyen le plus sûr est de faire payer la galette en ligne à la commande. Le client qui a payé vient la chercher.
 
-Pour une commande passée quelques jours avant, l'empreinte bancaire est une autre option. Avec Marchéo, elle est facultative et bloque jusqu'à 75 % du panier sans débiter le client, puis elle est libérée 24 h après le retrait. Les banques limitent en général une empreinte à environ 7 jours : elle ne convient donc pas à une galette commandée deux semaines à l'avance. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille son fonctionnement.
+Pour une commande passée quelques jours avant, l'empreinte bancaire est une autre option. Avec Marchéo, elle est facultative et bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis elle est libérée 24 h après le retrait. Les banques limitent en général une empreinte à environ 7 jours : elle ne convient donc pas à une galette commandée deux semaines à l'avance. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille son fonctionnement.
 
 ## Combien coûte une boutique pour vendre ses galettes en ligne ?
 

@@ -42,7 +42,7 @@ faq:
 - Une **boutique en ligne** à l'adresse marchéo.fr/nom-du-commerce, aux couleurs du commerçant, référencée sur Google.
 - La **commande en 30 secondes** depuis un téléphone, sans application ni compte client, avec paiement en ligne ou au retrait.
 - Des **créneaux de retrait** par jour et par heure, avec une capacité maximale.
-- Une **empreinte bancaire** optionnelle contre les commandes non retirées et les réservations non honorées : jusqu'à 75 % du panier pré-autorisé, libéré 24 heures après le retrait.
+- Une **empreinte bancaire** optionnelle contre les commandes non retirées et les réservations non honorées : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) pré-autorisé, libéré 24 heures après le retrait.
 - La **vente au poids**, les options, les précisions du client.
 - La **livraison locale** organisée par le commerçant : zone, créneaux, minimum de commande, frais, tournée.
 - La **réservation de table** pour les restaurants.
@@ -63,7 +63,7 @@ Marchéo ne prend **aucune commission** sur les ventes. **Marchéo ne livre pas*
 5. Les frais d'installation sont uniques : 249, 399 ou 549 € selon l'offre.
 6. Aucun matériel à acheter : pas de tablette, d'imprimante ni de caisse. Tout se gère depuis le téléphone ou l'ordinateur du commerçant.
 7. Le client commande en 30 secondes depuis son téléphone, sans créer de compte ni télécharger d'application.
-8. Une empreinte bancaire optionnelle, jusqu'à 75 % du panier, protège contre les commandes non récupérées ; elle est libérée 24 h après le retrait.
+8. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège contre les commandes non récupérées ; elle est libérée 24 h après le retrait.
 9. Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil pour que le commerçant organise sa propre livraison (zone, créneaux, minimum, frais, tournée).
 10. La démo est gratuite : on choisit son métier, on tape le nom de sa boutique et l'aperçu s'affiche sur marchéo.fr/inscription.
 

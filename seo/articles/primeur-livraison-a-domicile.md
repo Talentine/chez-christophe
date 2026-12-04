@@ -24,7 +24,7 @@ faq:
   - q: "Panier fixe ou panier composé par le client : que choisir ?"
     r: "Le panier fixe est le plus simple à préparer et à livrer : un prix rond, un contenu de saison que vous choisissez selon vos arrivages. Le panier composé plaît aux clients qui ont leurs habitudes, mais demande plus de temps de préparation. Beaucoup de primeurs commencent par deux ou trois paniers fixes, puis ajoutent quelques produits à la pièce ou au kilo."
   - q: "Comment facturer les fruits et légumes vendus au poids en livraison ?"
-    r: "Affichez un prix estimé à la commande, pesez au moment de la préparation et facturez le poids réel. Avec l'empreinte bancaire optionnelle de Marchéo, jusqu'à 75 % du panier sont bloqués sur la carte sans être débités, puis libérés automatiquement 24 heures après : vous êtes couvert si le client n'est pas là."
+    r: "Affichez un prix estimé à la commande, pesez au moment de la préparation et facturez le poids réel. Avec l'empreinte bancaire optionnelle de Marchéo, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sont bloqués sur la carte sans être débités, puis libérés automatiquement 24 heures après : vous êtes couvert si le client n'est pas là."
 ---
 
 Pour lancer la livraison à domicile chez un primeur, le plus simple est de proposer deux ou trois paniers de légumes à prix fixe, livrés sur une zone courte, un ou deux jours par semaine, avec une heure limite de commande la veille. Vous livrez vous-même vos clients, sans plateforme et sans commission. Les commandes se gèrent depuis votre téléphone, sans matériel à acheter.
@@ -99,7 +99,7 @@ Pour un primeur, une base de départ prudente est un minimum de commande de 20 �
 Pour les paniers à prix fixe, le prix est connu d'avance. Pour les produits vendus au kilo, le montant final dépend de votre pesée : le client commande environ 1 kg de tomates, vous pesez 1,08 kg, et vous facturez le poids réel.
 
 - **Le paiement à la livraison** se fait au montant exact, mais vous prenez le risque du client absent.
-- **L'empreinte bancaire**, optionnelle sur Marchéo, bloque jusqu'à 75 % du panier sur la carte sans le débiter, puis elle est libérée automatiquement 24 heures après. Vous êtes couvert si personne n'ouvre.
+- **L'empreinte bancaire**, optionnelle sur Marchéo, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur la carte sans le débiter, puis elle est libérée automatiquement 24 heures après. Vous êtes couvert si personne n'ouvre.
 
 Les réglages par pièce, botte ou kilo sont expliqués dans notre article pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne).
 

@@ -65,7 +65,7 @@ Le click and collect suffit quand vos clients passent déjà devant votre boutiq
 
 Il convient particulièrement aux commandes qui comptent pour le client et qu'il veut voir : une pièce de viande pour le dimanche, un plateau de fruits de mer, une bûche de Noël, un panier de fruits du week-end. Le client gagne la file d'attente, vous gagnez une préparation au calme. Au retrait, il ajoute souvent un produit qu'il voit en vitrine.
 
-Le seul vrai risque est la commande non retirée. Une empreinte bancaire le règle : sur Marchéo, elle est optionnelle, va jusqu'à 75 % du panier et se libère 24 h après le retrait. Le détail est dans notre article sur [l'empreinte bancaire contre les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+Le seul vrai risque est la commande non retirée. Une empreinte bancaire le règle : sur Marchéo, elle est optionnelle, va de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et se libère 24 h après le retrait. Le détail est dans notre article sur [l'empreinte bancaire contre les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
 ## Quand faut-il ajouter la livraison à domicile ?
 

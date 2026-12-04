@@ -84,7 +84,7 @@ Concrètement, avec Marchéo :
 - le client commande en 30 secondes, sans créer de compte et sans rien télécharger ;
 - il peut ajouter votre boutique à l'écran d'accueil de son téléphone, pour la retrouver comme une icône ;
 - vous recevez chaque commande par notification sur le téléphone ou l'ordinateur que vous avez déjà ;
-- une empreinte bancaire optionnelle, jusqu'à 75 % du panier, protège les grosses commandes et se libère 24 h après le retrait.
+- une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège les grosses commandes et se libère 24 h après le retrait.
 
 ## Combien coûte une application par rapport à un site de commande ?
 

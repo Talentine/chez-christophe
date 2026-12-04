@@ -52,7 +52,7 @@ La différence tient à qui fait le travail. Avec un lien de paiement, vous pren
 | Calcul du total | À la main, produit par produit | Automatique, y compris au kilo avec un poids indicatif |
 | Créneau de retrait | À convenir à part | Choisi par le client, avec un nombre maximum par créneau |
 | Paiement au retrait | Impossible, le lien sert à payer avant | Possible, selon vos réglages |
-| Commandes non récupérées | Couvertes, puisque le client a payé d'avance | Paiement en ligne, ou empreinte bancaire optionnelle jusqu'à 75 % du panier si le client paie au retrait |
+| Commandes non récupérées | Couvertes, puisque le client a payé d'avance | Paiement en ligne, ou empreinte bancaire optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé) si le client paie au retrait |
 | Visibilité sur Google | Aucune | Un site internet que l'on trouve en cherchant votre commerce |
 
 Les deux solutions sont sans commission. Ni l'une ni l'autre ne prend un pourcentage sur vos ventes, contrairement aux plateformes de livraison qui prélèvent en général 14 à 30 % par commande. Il reste dans les deux cas les frais bancaires du paiement par carte, que notre article [commission ou frais bancaires](/blog/commission-ou-frais-bancaires-vente-en-ligne) explique en détail.

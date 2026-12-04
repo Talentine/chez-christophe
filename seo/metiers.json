@@ -15,7 +15,7 @@
       },
       {
         "q": "Comment éviter les gâteaux commandés et jamais retirés ?",
-        "r": "Activez l'empreinte bancaire : jusqu'à 75 % du panier est pré-autorisé sur la carte du client. Si la commande est retirée, rien n'est débité. Sinon, vous décidez du montant prélevé. Vous pouvez aussi n'activer l'empreinte qu'au-dessus d'un certain montant."
+        "r": "Activez l'empreinte bancaire : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est pré-autorisé sur la carte du client. Si la commande est retirée, rien n'est débité. Sinon, vous décidez du montant prélevé. Vous pouvez aussi n'activer l'empreinte qu'au-dessus d'un certain montant."
       },
       {
         "q": "Puis-je limiter le nombre de gâteaux par jour ?",
@@ -111,7 +111,7 @@
       },
       {
         "q": "Que se passe-t-il si un client ne vient pas chercher sa commande de fête ?",
-        "r": "Avec l'empreinte bancaire activée, jusqu'à 75 % du panier a été pré-autorisé à la commande. Vous décidez du montant prélevé en cas d'absence, selon votre politique d'annulation affichée au client."
+        "r": "Avec l'empreinte bancaire activée, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) a été pré-autorisé à la commande. Vous décidez du montant prélevé en cas d'absence, selon votre politique d'annulation affichée au client."
       },
       {
         "q": "Mes clients âgés commandent par téléphone, ça change quoi ?",
@@ -290,7 +290,7 @@
       },
       {
         "q": "Comment éviter qu'un coffret cadeau commandé ne soit pas retiré ?",
-        "r": "Activez l'empreinte bancaire sur les coffrets et les paniers garnis : elle est optionnelle, peut couvrir jusqu'à 75 % du panier, rien n'est débité si le client vient, et elle est libérée 24 h après le retrait. Pour les achats courants, le paiement au retrait suffit le plus souvent."
+        "r": "Activez l'empreinte bancaire sur les coffrets et les paniers garnis : elle est optionnelle, peut couvrir de 10 à 100 % du panier au choix du commerçant (75 % conseillé), rien n'est débité si le client vient, et elle est libérée 24 h après le retrait. Pour les achats courants, le paiement au retrait suffit le plus souvent."
       },
       {
         "q": "Faut-il acheter du matériel pour vendre en ligne dans une épicerie ?",
@@ -443,7 +443,7 @@
     "faq": [
       {
         "q": "Peut-on demander un acompte sur les grosses commandes ?",
-        "r": "Oui, de deux façons : le paiement intégral en ligne, ou l'empreinte bancaire qui pré-autorise jusqu'à 75 % du panier et vous laisse prélever selon votre politique d'annulation en cas de désistement."
+        "r": "Oui, de deux façons : le paiement intégral en ligne, ou l'empreinte bancaire qui pré-autorise de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et vous laisse prélever selon votre politique d'annulation en cas de désistement."
       },
       {
         "q": "Comment gérer un délai de préparation ?",

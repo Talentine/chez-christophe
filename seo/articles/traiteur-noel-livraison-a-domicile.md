@@ -106,7 +106,7 @@ Les règles précises dépendent de vos produits : renseignez-vous auprès de la
 
 Le paiement en ligne à la commande est la protection la plus simple pour un repas de fête. Le client s'engage, et vous n'achetez pas vos produits pour une commande fantôme.
 
-L'empreinte bancaire reste une option pour les commandes passées peu de temps avant la livraison : avec Marchéo, vous choisissez le pourcentage, jusqu'à 75 % du panier, sans débiter le client. Elle est libérée 24 heures après la remise de la commande. Comme les banques limitent cette réservation à environ 7 jours, préférez le paiement en ligne pour une commande passée plus tôt. Le détail est dans notre guide sur [l'empreinte bancaire et les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+L'empreinte bancaire reste une option pour les commandes passées peu de temps avant la livraison : avec Marchéo, vous choisissez le pourcentage, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), sans débiter le client. Elle est libérée 24 heures après la remise de la commande. Comme les banques limitent cette réservation à environ 7 jours, préférez le paiement en ligne pour une commande passée plus tôt. Le détail est dans notre guide sur [l'empreinte bancaire et les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
 ## Quel outil pour gérer vos livraisons de Noël ?
 

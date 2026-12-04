@@ -91,7 +91,7 @@ Pour un snack ou un kebab indépendant, commencer par le click and collect est s
 
 Les deux fonctionnent ; tout dépend de votre crainte des commandes jamais récupérées. Le paiement au comptoir rassure les clients habitués et ne change rien à votre façon d'encaisser. Le risque, c'est le menu préparé pour quelqu'un qui ne vient pas.
 
-Marchéo propose une empreinte bancaire optionnelle, jusqu'à 75 % du panier : rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait. Elle est surtout utile pour les grosses commandes de groupe. Le fonctionnement est détaillé dans notre article sur l'[empreinte bancaire contre les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+Marchéo propose une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) : rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait. Elle est surtout utile pour les grosses commandes de groupe. Le fonctionnement est détaillé dans notre article sur l'[empreinte bancaire contre les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
 ## Combien coûte le click and collect pour un fast-food ?
 

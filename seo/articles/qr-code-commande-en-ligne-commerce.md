@@ -50,7 +50,7 @@ Voici ce que la page doit permettre :
 - **valider sans compte client**, avec un nom et un numéro de téléphone ;
 - **recevoir une confirmation**, pour que le client sache que sa commande est prise.
 
-Avec Marchéo, le client commande en 30 secondes sans créer de compte. Une empreinte bancaire optionnelle, jusqu'à 75 % du panier, libérée 24 h après le retrait, limite les commandes jamais récupérées.
+Avec Marchéo, le client commande en 30 secondes sans créer de compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, limite les commandes jamais récupérées.
 
 ## Où afficher le QR code de commande ?
 

@@ -6,6 +6,25 @@ Consigne prioritaire (demandée par Paul le 29/11/2026) : avant de choisir le su
 
 Déjà publiées : Boucherie Pantalacci (`boutique: boucherie-pantalacci`), Arnaud Givry Primeur (`boutique: arnaud-givry-primeur`). Les vitrines n'ont pas de ligne dans ce tableau.
 
+## Méthode « comme Sorank » (04/12/2026 au soir, demandée par Paul : « on doit être les meilleurs, augmenter notre score d'autorité »)
+
+S'applique en plus du plan ci-dessous. Trois fichiers nouveaux à lire au début de chaque passage : `seo/concurrents.md` (mots-clés des concurrents), `seo/revisions-geo.md` (pages à réécrire d'après les réponses des IA), et la partie « Score d'autorité » de `seo/backlinks.md`.
+
+**Choix du sujet du jour** (après les vitrines, dans cet ordre) :
+1. jusqu'au 20/12, un sujet des fêtes (plan ci-dessous, point 1) ou un écart concurrent saisonnier de `seo/concurrents.md` (huîtres du 24 et du 31, chocolats de Noël, catalogue des fêtes) : le plus proche de sa date ;
+2. sinon, en alternance un jour sur deux : un écart concurrent de priorité haute (`seo/concurrents.md`, tableau « Écarts »), puis une ligne « à faire » de priorité haute du tableau ci-dessous ;
+3. toujours vérifier d'abord qu'aucune page ne couvre déjà l'intention : si oui, enrichir cette page (c'est souvent le cas, la colonne « Statut » de `seo/concurrents.md` le dit).
+
+**Écrire pour battre le concurrent** : suivre « Comment battre la page d'un concurrent » de `seo/concurrents.md` (réponse en 40 à 60 mots en tête, exemple chiffré du métier, fonctions réelles de Marchéo avec leur prix, FAQ de 4 à 6 questions, 3 liens dans le groupe de sujets et 2 liens entrants depuis des articles existants). Mettre à jour le statut de la ligne dans les deux tableaux.
+
+**Calendrier de la semaine** :
+- chaque jour : vitrines, article du jour, un rafraîchissement (plan ci-dessous, point 3), IndexNow ;
+- premier lundi du mois : relevé des concurrents (méthode de `seo/concurrents.md`) avant l'article ;
+- samedi : en plus de l'article, avancer d'un pas le chantier « outil gratuit qui attire des liens » de `seo/backlinks.md` (une seule page autonome, publiée seulement si elle marche parfaitement sur mobile) ;
+- dimanche : relevé du score d'autorité (`seo/backlinks.md`) et bilan de la semaine dans le rapport : articles publiés, écarts concurrents comblés, score d'autorité et domaines référents, l'action la plus utile pour Paul.
+
+**Faits produit vérifiés le 04/12/2026** : empreinte bancaire réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait ; carte de fidélité à tampons ; SMS aux clients ; poissonnerie : préparation du poisson et plateaux composés avec suppléments ; fromagerie : coupe, plateau à composer, raclette pour X personnes. Jamais : réception des commandes séparée par boutique, prêt de matériel, emballage cadeau, coursiers.
+
 ## Plan d'optimisation du 04/12/2026 (demandé par Paul : « optimise à fond »), à appliquer à chaque passage
 
 1. **Saison des fêtes d'abord, jusqu'au 20/12.** Un article publié moins de 10 jours avant l'événement arrive trop tard pour Google et les IA. Ordre de passage : (a) plateaux de fromage et de charcuterie à commander pour Noël (fromagerie, ligne « plateau charcuterie fromage à commander », déjà ciblée pour le 05/12) ; (b) « prix plateau fromage fromagerie » (fixer son prix par personne, sans chiffre inventé) ; (c) huîtres et plateaux du réveillon du 31 en poissonnerie, en enrichissant `click-and-collect-poissonnerie` ou `commande-plateau-de-fruits-de-mer-poissonnerie` plutôt qu'un doublon ; (d) corbeilles de fruits et paniers garnis de Noël chez le primeur (à vérifier dans les suggestions Google) ; (e) précommandes du Nouvel An (31/12) en rafraîchissant `precommandes-fetes-noel-commerce-bouche`. À partir du 21/12 : préparer janvier et février (Saint-Valentin pour fleuristes et pâtisseries dès le 10/01, Chandeleur, puis Pâques en mars).

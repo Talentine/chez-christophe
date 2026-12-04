@@ -22,7 +22,7 @@ faq:
   - q: "Quelle date limite fixer pour les commandes du menu de Noël ?"
     r: "La plupart des restaurants ferment les commandes trois à quatre jours avant, soit vers le 20 ou le 21 décembre pour le 24, et vers le 27 ou le 28 pour le 31. Ce délai laisse le temps de passer les commandes aux fournisseurs et de préparer en fonction des quantités réelles."
   - q: "Comment éviter qu'un menu de Noël commandé ne soit jamais récupéré ?"
-    r: "Le plus sûr est le paiement en ligne à la commande. L'empreinte bancaire convient aux commandes passées peu de temps avant le retrait : avec Marchéo, elle est facultative, bloque jusqu'à 75 % du panier sans débiter le client et se libère 24 heures après le retrait. Les banques limitent cette réservation à environ 7 jours."
+    r: "Le plus sûr est le paiement en ligne à la commande. L'empreinte bancaire convient aux commandes passées peu de temps avant le retrait : avec Marchéo, elle est facultative, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client et se libère 24 heures après le retrait. Les banques limitent cette réservation à environ 7 jours."
 ---
 
 Pour proposer un menu de Noël à emporter dans votre restaurant, composez une carte courte de plats qui se réchauffent bien, fixez une date limite de commande trois à quatre jours avant le 24, et ouvrez des créneaux de retrait avec un nombre maximum de menus par créneau. Le client commande en ligne et paie à l'avance ou laisse une empreinte bancaire. Avec Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter.
@@ -88,7 +88,7 @@ Un menu de Noël doit être payé ou garanti à la commande, car un repas prépa
 | Empreinte bancaire | Pour les commandes passées peu de temps avant le retrait |
 | Paiement au retrait | Seulement pour les habitués que vous connaissez bien |
 
-Avec Marchéo, l'empreinte bancaire est facultative. Elle bloque jusqu'à 75 % du panier sur la carte du client, sans le débiter, et la somme est libérée 24 heures après le retrait. Comme les banques limitent cette réservation à environ 7 jours, préférez le paiement en ligne pour une commande passée deux semaines avant. Le fonctionnement est détaillé dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+Avec Marchéo, l'empreinte bancaire est facultative. Elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur la carte du client, sans le débiter, et la somme est libérée 24 heures après le retrait. Comme les banques limitent cette réservation à environ 7 jours, préférez le paiement en ligne pour une commande passée deux semaines avant. Le fonctionnement est détaillé dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
 ## Ce qu'il vous faut, et ce qu'il ne vous faut pas
 

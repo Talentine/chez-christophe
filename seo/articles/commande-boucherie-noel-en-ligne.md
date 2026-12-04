@@ -86,7 +86,7 @@ Demandez un engagement au moment de la commande : paiement en ligne, acompte ou 
 
 - **Le paiement en ligne** convient aux pièces à prix fixe. Le client qui a payé vient chercher sa commande.
 - **L'acompte au comptoir** reste la pratique la plus répandue pour les réservations prises avant l'ouverture de la commande en ligne. Notez-le sur la commande.
-- **L'empreinte bancaire** convient aux commandes passées peu de temps avant le retrait. Sur Marchéo, elle est facultative, elle bloque jusqu'à 75 % du panier sans débiter le client, et elle est libérée 24 h après le retrait. Les banques limitent en général cette réservation à environ 7 jours : elle ne couvre donc pas une commande passée le 11 décembre pour le 24.
+- **L'empreinte bancaire** convient aux commandes passées peu de temps avant le retrait. Sur Marchéo, elle est facultative, elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, et elle est libérée 24 h après le retrait. Les banques limitent en général cette réservation à environ 7 jours : elle ne couvre donc pas une commande passée le 11 décembre pour le 24.
 
 Annoncez la règle avant la validation de la commande. Le fonctionnement est détaillé dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 

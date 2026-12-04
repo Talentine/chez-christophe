@@ -51,7 +51,7 @@ Il manque tout ce qui se passe après le « je le prends » : le total, le crén
 | Prix et total | Calculés et annoncés par vous | Affichés, total calculé automatiquement |
 | Créneau de retrait | À convenir par message | Choisi par le client, avec un nombre maximum par créneau |
 | Paiement | En boutique, ou par un lien envoyé à part | En ligne ou au retrait, selon vos réglages |
-| Commande non récupérée | Aucune protection | Empreinte bancaire optionnelle, jusqu'à 75 % du panier |
+| Commande non récupérée | Aucune protection | Empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) |
 | Liste des commandes du jour | À reconstituer depuis les conversations | Liste des commandes par créneau |
 | Commission sur les ventes | Aucune | 0 % de commission |
 | Prix de l'outil | Gratuit | 19 à 59 € par mois, sans engagement, plus des frais d'installation uniques |

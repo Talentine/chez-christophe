@@ -22,7 +22,7 @@ faq:
   - q: "Faut-il acheter du matériel pour prendre les commandes de plateaux en ligne ?"
     r: "Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si un client règle par carte au retrait, il utilise le terminal de paiement que vous avez déjà en boutique."
   - q: "Faut-il faire payer le plateau de fruits de mer à la commande ?"
-    r: "C'est le plus sûr pour une commande de fêtes, car le prix d'un plateau est fixe : rien ne reste à ajuster au retrait. Pour une commande passée quelques jours avant, une empreinte bancaire peut suffire. Sur Marchéo, elle est facultative, bloque jusqu'à 75 % du panier sans débiter le client et est libérée 24 h après le retrait. Elle ne tient qu'environ une semaine : elle ne convient pas à une commande prise trois semaines à l'avance."
+    r: "C'est le plus sûr pour une commande de fêtes, car le prix d'un plateau est fixe : rien ne reste à ajuster au retrait. Pour une commande passée quelques jours avant, une empreinte bancaire peut suffire. Sur Marchéo, elle est facultative, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client et est libérée 24 h après le retrait. Elle ne tient qu'environ une semaine : elle ne convient pas à une commande prise trois semaines à l'avance."
 ---
 
 Pour prendre une commande de plateau de fruits de mer sans carnet ni téléphone qui sonne en plein service, mettez en ligne deux ou trois plateaux à prix fixe, avec une quantité maximale, une date limite et des créneaux de retrait pour le 24 et le 31 décembre. Chaque commande arrive écrite, avec le nom, le téléphone et l'heure de passage du client. Avec une boutique Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter, avec 399 € de frais d'installation uniques.
@@ -108,7 +108,7 @@ En 2026, le 24 et le 31 décembre tombent un jeudi. Vérifiez que vos horaires d
 
 Le moyen le plus sûr est le paiement en ligne à la commande. Le prix d'un plateau est fixe, donc rien ne reste à ajuster au retrait.
 
-L'empreinte bancaire est une autre option pour les commandes passées peu avant le retrait. Sur Marchéo, elle est facultative. Elle bloque jusqu'à 75 % du panier sans débiter le client, puis elle est libérée 24 h après le retrait. Les banques limitent en général cette réservation à environ 7 jours : elle ne couvre donc pas une commande prise trois semaines à l'avance.
+L'empreinte bancaire est une autre option pour les commandes passées peu avant le retrait. Sur Marchéo, elle est facultative. Elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis elle est libérée 24 h après le retrait. Les banques limitent en général cette réservation à environ 7 jours : elle ne couvre donc pas une commande prise trois semaines à l'avance.
 
 Écrivez aussi vos conditions sur la fiche : date limite d'annulation, allergènes (crustacés, mollusques), et conseil de consommer le plateau le jour du retrait. Ces mentions sont reprises dans notre article sur les [obligations légales d'une boutique en ligne](/blog/obligations-legales-boutique-en-ligne-commercant).
 

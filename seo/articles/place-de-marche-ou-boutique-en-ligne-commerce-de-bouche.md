@@ -93,7 +93,7 @@ La boutique à votre nom est le meilleur choix quand vos clients habitent autour
 
 Dans ce cas, vos clients vous connaissent déjà. Ils veulent commander leur panier ou leur plateau, puis le retirer à l'heure dite ou se le faire livrer. Une commission sur ces ventes n'apporte rien de plus.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes sans créer de compte. Une empreinte bancaire optionnelle, jusqu'à 75 % du panier, protège contre les commandes non retirées : elle est libérée 24 h après le retrait.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes sans créer de compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège contre les commandes non retirées : elle est libérée 24 h après le retrait.
 
 Deux précisions honnêtes. Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil pour que vous organisiez votre propre livraison. Et ce n'est pas une place de marché : il ne vous apporte pas de clients, il vous donne un endroit à vous où vos clients commandent.
 

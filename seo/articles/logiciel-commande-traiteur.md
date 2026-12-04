@@ -63,7 +63,7 @@ Il doit gérer quatre choses propres au métier : le délai de préparation, le 
 
 **Les quantités.** Une entreprise commande 15 plateaux comme un particulier en commande un. Le logiciel doit accepter les grosses quantités et afficher le nom et le téléphone du contact sur la commande.
 
-**La garantie.** Une commande de 300 € jamais retirée, c'est une journée de travail perdue. Le paiement intégral en ligne ou une empreinte bancaire protègent votre travail. Marchéo propose une empreinte optionnelle jusqu'à 75 % du panier, libérée 24 h après le retrait, sans rien débiter si le client vient.
+**La garantie.** Une commande de 300 € jamais retirée, c'est une journée de travail perdue. Le paiement intégral en ligne ou une empreinte bancaire protègent votre travail. Marchéo propose une empreinte optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, sans rien débiter si le client vient.
 
 **Les fêtes.** En décembre, les commandes de menus et de plateaux arrivent toutes en même temps. Il faut une date limite de commande et un nombre maximum de commandes par créneau. Notre guide des [précommandes des fêtes](/blog/precommandes-fetes-noel-commerce-bouche) explique comment s'organiser pour le 24 et le 31.
 

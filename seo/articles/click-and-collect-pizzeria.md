@@ -25,7 +25,7 @@ faq:
   - q: "Existe-t-il un logiciel de commande gratuit pour pizzeria ?"
     r: "Certains outils sont gratuits à l'inscription mais se rémunèrent par une commission sur chaque commande, ou limitent les fonctions utiles comme les créneaux et les suppléments. Regardez toujours le coût total sur un mois de commandes. Un abonnement fixe sans commission revient souvent moins cher dès que les commandes en ligne deviennent régulières. Dans tous les cas, les frais bancaires du paiement en ligne restent à part."
   - q: "Comment éviter les pizzas commandées et jamais récupérées ?"
-    r: "Vous pouvez demander le paiement en ligne, ou activer l'empreinte bancaire : avec Marchéo, elle bloque 75 % du panier sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après le retrait. L'option est facultative."
+    r: "Vous pouvez demander le paiement en ligne, ou activer l'empreinte bancaire : avec Marchéo, elle bloque une part du panier que vous réglez de 10 à 100 % (75 % conseillé) sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après le retrait. L'option est facultative."
 ---
 
 Pour faire du click and collect en pizzeria, mettez votre carte en ligne avec les tailles et les suppléments, ouvrez des créneaux de retrait de 15 minutes et limitez le nombre de pizzas par créneau à ce que votre four peut cuire. Le client commande à 17 h pour 20 h, sans appeler, et passe prendre sa pizza chaude. Avec Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter, avec 399 € de frais d'installation uniques.
@@ -75,7 +75,7 @@ Commencez avec une capacité un peu plus basse que votre maximum réel. Vous l'a
 
 Les deux fonctionnent, et le choix dépend de vos clients. Le paiement au retrait rassure les habitués et se fait avec votre terminal habituel. Le paiement en ligne évite la file au comptoir et protège des commandes fantaisistes.
 
-Le vrai risque en pizzeria, ce sont les grosses commandes passées pour un anniversaire ou un match, préparées pour un client qui ne vient pas. Les pizzas cuites ne se revendent pas. Pour ces commandes, l'empreinte bancaire est une protection simple : elle bloque 75 % du panier sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après le retrait. Le client sérieux ne voit rien passer. Notre article sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
+Le vrai risque en pizzeria, ce sont les grosses commandes passées pour un anniversaire ou un match, préparées pour un client qui ne vient pas. Les pizzas cuites ne se revendent pas. Pour ces commandes, l'empreinte bancaire est une protection simple : elle bloque une part du panier que vous réglez de 10 à 100 % (75 % conseillé) sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après le retrait. Le client sérieux ne voit rien passer. Notre article sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
 
 ## Prendre ses commandes sans plateforme, est-ce possible ?
 

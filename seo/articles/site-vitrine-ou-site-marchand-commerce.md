@@ -73,7 +73,7 @@ D'autres signes vont dans le même sens :
 - des commandes notées sur un carnet, avec des oublis ou des erreurs ;
 - des produits de fêtes à réserver, comme les bûches, les plateaux ou les volailles ;
 - des clients qui demandent si vous livrez ;
-- des commandes préparées que personne ne vient chercher. Sur un site marchand, une empreinte bancaire optionnelle, jusqu'à 75 % du panier, limite ce risque.
+- des commandes préparées que personne ne vient chercher. Sur un site marchand, une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), limite ce risque.
 
 Dans tous ces cas, le client commande seul en 30 secondes, sans créer de compte, et choisit son créneau. Notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce) détaille la mise en place étape par étape.
 

@@ -107,7 +107,7 @@ Concrètement, pour une boucherie ou un primeur :
 - le client commande en 30 secondes, sans créer de compte ;
 - il choisit un créneau de retrait parmi ceux que vous avez ouverts ;
 - les produits se vendent à la pièce ou au poids, comme l'explique notre guide pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne) ;
-- une empreinte bancaire optionnelle, jusqu'à 75 % du panier, protège des commandes non récupérées ; elle est libérée 24 h après le retrait ;
+- une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège des commandes non récupérées ; elle est libérée 24 h après le retrait ;
 - les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà.
 
 Vous pouvez voir ce qui est prévu pour votre métier, par exemple le [click and collect pour boucherie](/solutions/boucherie).

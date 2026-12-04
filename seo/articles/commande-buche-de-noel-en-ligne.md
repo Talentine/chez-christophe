@@ -87,7 +87,7 @@ Prenons un exemple : vous pouvez remettre 8 commandes par demi-heure, et vous ou
 
 Le moyen le plus sûr est de faire payer la bûche en ligne à la commande. La bûche est produite, et le client qui a payé vient la chercher.
 
-Pour une commande passée peu de temps avant le retrait, l'empreinte bancaire est une autre option. Avec Marchéo, elle est facultative et bloque jusqu'à 75 % du panier sans débiter le client, puis elle est libérée 24 h après le retrait. Une empreinte reste une réservation temporaire, que les banques limitent en général à environ 7 jours : elle ne convient donc pas à une bûche commandée plusieurs semaines à l'avance. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille son fonctionnement.
+Pour une commande passée peu de temps avant le retrait, l'empreinte bancaire est une autre option. Avec Marchéo, elle est facultative et bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis elle est libérée 24 h après le retrait. Une empreinte reste une réservation temporaire, que les banques limitent en général à environ 7 jours : elle ne convient donc pas à une bûche commandée plusieurs semaines à l'avance. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille son fonctionnement.
 
 ## Comment organiser le retrait le 24 et le 31 décembre ?
 

@@ -69,7 +69,7 @@ Un logiciel local est préférable si la plupart de vos clients habitent à quel
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue fleuriste est déjà rempli, avec des bouquets par budget, des compositions et des plantes. Le client commande en 30 secondes sans créer de compte et écrit son message pour la carte.
 
-Pour une gerbe ou un bouquet de mariée, vous pouvez demander le paiement en ligne ou activer l'empreinte bancaire. Cette option bloque jusqu'à 75 % du panier sans débiter le client, puis la somme est libérée 24 heures après le retrait.
+Pour une gerbe ou un bouquet de mariée, vous pouvez demander le paiement en ligne ou activer l'empreinte bancaire. Cette option bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis la somme est libérée 24 heures après le retrait.
 
 ## Quelles sont les limites de Marchéo pour un fleuriste ?
 

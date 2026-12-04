@@ -81,7 +81,7 @@ Le plus simple est de démarrer avec le retrait en boutique, puis d'ouvrir la li
 
 La livraison compte beaucoup chez un fleuriste, car une partie des bouquets est offerte à quelqu'un d'autre. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison, avec votre zone, vos créneaux, votre minimum de commande et vos frais. Pour fixer un tarif juste, suivez notre méthode pour [calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant). La tournée elle-même est détaillée dans notre guide [fleuriste livraison à domicile](/blog/fleuriste-livraison-a-domicile), et si vous êtes seul en boutique, notre comparatif [coursier ou livreur maison](/blog/coursier-ou-livreur-maison-commerce) vous aide à choisir qui livre.
 
-Pour les commandes importantes, comme une gerbe ou un bouquet de mariée, demandez le paiement en ligne ou activez l'empreinte bancaire. Cette option bloque jusqu'à 75 % du panier sans débiter le client, puis la somme est libérée 24 heures après le retrait.
+Pour les commandes importantes, comme une gerbe ou un bouquet de mariée, demandez le paiement en ligne ou activez l'empreinte bancaire. Cette option bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis la somme est libérée 24 heures après le retrait.
 
 ## Combien coûte la création d'un site internet de fleuriste ?
 

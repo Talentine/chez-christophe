@@ -80,7 +80,7 @@ Le lien avec la caisse devient utile pour les gros volumes. Pour un restaurant i
 
 Les deux fonctionnent, et le bon choix dépend du montant. Pour une commande du midi à 15 €, le paiement au retrait rassure le client et ne vous fait pas courir de grand risque.
 
-Pour une commande importante, comme un repas pour huit ou un menu de fête, le risque est la commande préparée et jamais retirée. L'empreinte bancaire bloque une partie du panier, jusqu'à 75 %, sur la carte du client sans le débiter. La somme est libérée automatiquement 24 heures après le retrait. L'option est facultative, et notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique son fonctionnement, y compris pour les réservations de table.
+Pour une commande importante, comme un repas pour huit ou un menu de fête, le risque est la commande préparée et jamais retirée. L'empreinte bancaire bloque une partie du panier, de 10 à 100 % au choix du commerçant (75 % conseillé), sur la carte du client sans le débiter. La somme est libérée automatiquement 24 heures après le retrait. L'option est facultative, et notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique son fonctionnement, y compris pour les réservations de table.
 
 ## Click and collect et réservation de table : un seul outil ?
 

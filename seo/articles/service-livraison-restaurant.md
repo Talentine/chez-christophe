@@ -103,7 +103,7 @@ Pour les règles précises qui s'appliquent à votre activité, renseignez-vous 
 Le paiement à la commande ou une empreinte bancaire vous protège du client absent. Un trajet pour rien, c'est un plat perdu et un créneau gâché.
 
 - **Le paiement en ligne** règle la commande dès sa validation.
-- **L'empreinte bancaire**, optionnelle sur Marchéo, bloque une partie du panier sur la carte du client sans le débiter, jusqu'à 75 %, et se libère automatiquement 24 heures après. Le fonctionnement est expliqué dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+- **L'empreinte bancaire**, optionnelle sur Marchéo, bloque une partie du panier sur la carte du client sans le débiter, de 10 à 100 % au choix du commerçant (75 % conseillé), et se libère automatiquement 24 heures après. Le fonctionnement est expliqué dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 - **Un appel avant le départ** en cas de doute sur l'adresse évite la plupart des erreurs : digicode, étage, nom sur la boîte aux lettres.
 
 ## Ce qu'il vous faut, et ce qu'il ne vous faut pas

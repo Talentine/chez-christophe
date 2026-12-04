@@ -138,7 +138,7 @@ Pour créer le site internet de votre commerce, il vous faut un téléphone, vos
 | Vos informations d'entreprise pour les mentions légales | Pas d'hébergement à gérer à part |
 | Un lien et un QR code à afficher | Pas d'application à faire télécharger à vos clients |
 
-Côté client, la commande se passe en 30 secondes, sans création de compte : il choisit ses produits, donne son nom et son téléphone, choisit son créneau et valide. Pour limiter les commandes non récupérées, une empreinte bancaire est possible en option : vous choisissez le pourcentage du panier bloqué, jusqu'à 75 %, et il est libéré 24 h après le retrait. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique son fonctionnement.
+Côté client, la commande se passe en 30 secondes, sans création de compte : il choisit ses produits, donne son nom et son téléphone, choisit son créneau et valide. Pour limiter les commandes non récupérées, une empreinte bancaire est possible en option : vous choisissez le pourcentage du panier bloqué, de 10 à 100 % au choix du commerçant (75 % conseillé), et il est libéré 24 h après le retrait. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique son fonctionnement.
 
 ## Comment faire trouver le site de son commerce sur Google ?
 

@@ -21,7 +21,7 @@ faq:
   - q: "Faut-il acheter du matériel pour faire du click and collect dans une boucherie ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Votre balance et votre caisse habituelles servent toujours à peser et à encaisser."
   - q: "Comment éviter les commandes de viande non récupérées ?"
-    r: "Demandez une confirmation au moment de la commande. Marchéo propose une empreinte bancaire optionnelle de 75 % du panier : rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait. C'est surtout utile pour les grosses commandes et les fêtes."
+    r: "Demandez une confirmation au moment de la commande. Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé) : rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait. C'est surtout utile pour les grosses commandes et les fêtes."
   - q: "Peut-on indiquer qu'une viande est halal sur sa boutique en ligne ?"
     r: "Oui, si votre viande est certifiée. Indiquez-le sur chaque fiche produit et précisez l'organisme de certification, comme vous le faites en boutique. N'utilisez la mention que pour les produits réellement certifiés."
 ---
@@ -90,7 +90,7 @@ Pour la viande, gardez deux règles en tête :
 - **Préparez au plus près du retrait** et stockez les commandes prêtes en chambre froide, dans des sacs étiquetés au nom du client.
 - **Évitez les créneaux de pointe** si vous ne pouvez pas servir et remettre les commandes en même temps. Un créneau dédié, par exemple en fin de matinée, est souvent plus simple.
 
-Pour limiter les commandes non récupérées, Marchéo propose une empreinte bancaire optionnelle de 75 % du panier, libérée 24 h après le retrait. Rien n'est débité si le client vient. Le fonctionnement est expliqué dans notre article sur l'[empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+Pour limiter les commandes non récupérées, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. Rien n'est débité si le client vient. Le fonctionnement est expliqué dans notre article sur l'[empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
 ## Comment gérer les commandes de Noël et des fêtes ?
 

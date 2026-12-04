@@ -74,7 +74,7 @@ Vous pesez au retrait, sur votre balance habituelle, et vous encaissez le prix r
 
 Si le client paie en ligne, il faut prévoir l'écart entre le poids commandé et le poids coupé. Notre article sur la [vente au poids en ligne](/blog/vendre-au-poids-en-ligne) détaille les trois méthodes possibles : prix fixe par portion, poids indicatif payé au retrait, ou ajustement après pesée.
 
-Pour éviter les commandes jamais retirées sans faire payer d'avance, Marchéo propose une empreinte bancaire optionnelle, jusqu'à 75 % du panier, libérée 24 h après le retrait. Le client ne paie rien tant que vous n'encaissez pas, et votre caisse reste l'endroit où se fait la vente.
+Pour éviter les commandes jamais retirées sans faire payer d'avance, Marchéo propose une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait. Le client ne paie rien tant que vous n'encaissez pas, et votre caisse reste l'endroit où se fait la vente.
 
 ## Combien coûte le click and collect sans changer de caisse ?
 

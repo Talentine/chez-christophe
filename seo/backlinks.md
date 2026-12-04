@@ -6,6 +6,39 @@ Règle de base : uniquement des liens obtenus honnêtement. Pas d'achat de liens
 
 Les messages prêts à envoyer sont dans `seo/cibles-mentions.md` (section « Messages types ») et les textes de fiche dans `seo/fiches-annuaires.md`. Rien n'est envoyé automatiquement : Paul envoie lui-même.
 
+## Score d'autorité : mesure chaque dimanche (ajouté le 04/12/2026, demandé par Paul : « on doit augmenter notre score d'autorité »)
+
+Le score d'autorité (Domain Rating chez Ahrefs, Authority Score chez Semrush, celui que montre Sorank) mesure surtout **le nombre et la qualité des sites qui font un lien vers marchéo.fr**. Les articles seuls ne le font pas monter. Pour Google comme pour les IA, c'est aujourd'hui le point faible de Marchéo face à Heustach et Mon Petit Drive, cités sur des sites tiers depuis des années.
+
+Chaque dimanche, la routine SEO (navigateur intégré, sans compte, une seule tentative par outil, aucune vérification anti-robot contournée) :
+1. relève le score sur https://ahrefs.com/fr/website-authority-checker pour xn--marcho-fva.fr, puis pour heustach.fr et monpetitdrive.fr (le même jour, pour comparer) ;
+2. relève le nombre de domaines qui font un lien (même outil, ou https://ahrefs.com/fr/backlink-checker) et note les nouveaux dans « Liens obtenus » ;
+3. si Search Console est lisible, ajoute le rapport « Liens » (sites qui font le plus de liens) ;
+4. écrit une ligne dans le tableau « Évolution du score » et une phrase dans le rapport du dimanche.
+
+### Évolution du score
+
+| Date | marchéo.fr (DR) | Domaines référents | heustach.fr (DR) | monpetitdrive.fr (DR) | Note |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | premier relevé le dimanche 06/12/2026 |
+
+### Ce que les routines construisent seules pour attirer des liens (un chantier le samedi, routine SEO)
+
+Les sites d'information, les CCI, les CMA et les blogs de commerçants font des liens vers des **outils gratuits et des chiffres utiles**, pas vers des pages commerciales. Ordre de construction, une page à la fois, publiée seulement si elle fonctionne parfaitement sur mobile (vérifier dans le navigateur) :
+1. **Calculateur « Combien me coûte la commission des plateformes ? »** (Uber Eats, Deliveroo, Just Eat : le commerçant tape son chiffre d'affaires livré et le taux, la page montre la somme perdue par mois et par an, et la compare à un abonnement fixe). Adresse : /outils/calcul-commission-plateforme. Taux affichés avec leur source et leur date.
+2. **Calculateur de frais de livraison locale** (zone, distance, panier moyen, seuil de gratuité), relié à l'article comment-calculer-ses-frais-de-livraison-commercant.
+3. **Générateur gratuit d'affiche « Commandez en ligne » avec QR code** pour la vitrine du commerçant (à imprimer).
+4. **« Baromètre » des commerces de bouche** : chiffres publics sourcés (nombre de boucheries, boulangeries… en France, part du click & collect), mis à jour chaque trimestre, que les journalistes et les blogs peuvent citer.
+Chaque outil : page dans le sitemap et `llms.txt`, une FAQ, et une ligne dans le rapport pour que Paul puisse le proposer aux CMA, CCI et associations (action 7 et 8 ci-dessous). Si construire l'outil demande de toucher au code du site au-delà d'une page autonome, s'arrêter et le proposer à Paul dans le rapport.
+
+### Liens « partenaires » que Paul peut obtenir vite (aucun achat, aucun échange de liens artificiel)
+
+- **Grossistes, CMA, associations de commerçants et gestionnaires de marchés partenaires** (déjà démarchés par Paul) : leur demander une ligne « Partenaire : Marchéo, commande en ligne sans commission pour les commerçants » avec le lien, sur leur page partenaires ou avantages adhérents. C'est le levier le plus rapide et le plus propre.
+- **Commerçants clients** : leur demander d'ajouter le lien de leur boutique Marchéo dans le champ « site web » de leur fiche Google et de leur page Facebook (Arnaud Givry Primeur, Boucherie Pantalacci, puis chaque nouveau client le jour de l'activation).
+- **Presse locale normande** (Ouest-France, Liberté Caen, Tendance Ouest, Le Pays d'Auge) : l'histoire du jeune primeur normand qui aide les commerçants à garder leurs commissions. Un article = un lien fort et une source que les IA lisent.
+
+Interdit (même si des outils comme Sorank le proposent) : réseaux d'échange de liens, achat de liens, articles sponsorisés non signalés, annuaires de masse. Google pénalise ces liens et une pénalité ferait perdre tout le trafic acquis.
+
 ## Les 10 actions, dans l'ordre (le plus rentable d'abord)
 
 | # | Action | Qui | Temps | Pourquoi | Statut |
