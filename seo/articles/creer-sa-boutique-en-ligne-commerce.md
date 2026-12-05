@@ -5,7 +5,7 @@ description: "Créer sa boutique en ligne quand on tient un commerce de proximit
 meta_title: "Créer sa boutique en ligne pour son commerce : guide complet"
 meta_description: "Créer sa boutique en ligne pour un commerce de proximité : étapes, solutions comparées, prix réels, pièges. Sans matériel à acheter et sans commission."
 date: 2026-10-20
-modified: 2026-12-04
+modified: 2026-12-05
 rubrique: Guide complet
 emoji: 🛍️
 keywords:
@@ -140,6 +140,7 @@ Une boutique en ligne se fait connaître d'abord par vos clients actuels, ensuit
 
 - **Le comptoir et la vitrine.** Un QR code bien visible, avec une phrase simple : « Commandez en ligne, retirez sans attendre. »
 - **Votre fiche Google.** Ajoutez le lien de commande sur votre fiche d'établissement. Notre guide de la [fiche Google Business](/blog/fiche-google-business-commerce-bouche) montre les réglages utiles.
+- **La fidélité.** Une fois les premières commandes passées, une [carte de fidélité digitale](/blog/carte-de-fidelite-digitale-commerce-de-bouche) donne à vos habitués une raison de commander à nouveau.
 - **Vos réseaux sociaux.** Le lien en bio sur Instagram et Facebook, et une publication à chaque nouveauté.
 - **Un message à vos clients.** Un SMS pour une précommande de fêtes ou un arrivage fait souvent plus qu'une publicité. Pensez aux [précommandes de Noël](/blog/precommandes-fetes-noel-commerce-bouche), qui se préparent dès maintenant.
 

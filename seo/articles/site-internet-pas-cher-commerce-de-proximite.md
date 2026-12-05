@@ -3,7 +3,7 @@ title: "Site internet pas cher pour un commerce : ce qui est vraiment gratuit"
 titre_court: "Un site pas cher pour son commerce"
 description: "Comment créer le site de son commerce de proximité pas cher ? Options gratuites, limites, coûts réels sur 3 ans et bon choix selon votre activité."
 date: 2026-11-02
-modified: 2026-11-28
+modified: 2026-12-05
 rubrique: Comparatif
 emoji: 💶
 keywords:
@@ -19,6 +19,8 @@ metiers:
 faq:
   - q: "Quel est le moyen le moins cher de créer le site internet de mon commerce ?"
     r: "Le moins cher est une fiche Google complétée par un site gratuit, par exemple avec Google Sites ou la version gratuite de Wix. Si vos clients doivent commander en ligne, le gratuit ne suffit plus. Marchéo fait partie des options dans ce cas : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et sans commission, avec des frais d'installation uniques de 249, 399 ou 549 €."
+  - q: "Peut-on créer le site de son commerce pour moins de 150 € par an ?"
+    r: "Oui, pour un site qui présente le commerce. Un outil gratuit avec un nom de domaine coûte une dizaine à une vingtaine d'euros par an, et certains constructeurs payants tiennent dans ce budget. Marchéo Vitrine coûte davantage : 19 € par mois, soit 228 € par an, plus 249 € d'installation la première année. Son intérêt est d'être prêt sans réglages, avec 0 % de commission."
   - q: "Un site gratuit est-il suffisant pour un petit commerce ?"
     r: "Oui, si vous vendez surtout au comptoir et que le site sert à donner vos horaires, votre adresse et quelques photos. Non, si vos clients appellent déjà pour réserver ou commander : un site gratuit ne gère ni les créneaux de retrait ni la capacité par créneau."
   - q: "Faut-il acheter du matériel pour créer le site de son commerce ?"
@@ -27,9 +29,34 @@ faq:
     r: "Oui. Un site professionnel doit indiquer l'identité de l'entreprise, son hébergeur et un moyen de contact, même s'il ne coûte rien. Dès que vous vendez en ligne, il faut aussi des conditions générales de vente."
 ---
 
-Pour créer le site internet d'un commerce de proximité pas cher, le plus économique est de partir d'une fiche Google et d'un site gratuit fait avec Google Sites ou Wix, puis d'ajouter un nom de domaine pour une dizaine à une vingtaine d'euros par an. Dès que vos clients doivent commander en ligne, le gratuit ne suffit plus. Marchéo propose alors la commande en ligne à 39 ou 59 € par mois, ou une simple vitrine à 19 €, sans commission et sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €.
+Pour créer le site internet d'un commerce de proximité pas cher, partez d'une fiche Google et d'un site gratuit fait avec Google Sites ou Wix, puis ajoutez un nom de domaine pour une dizaine à une vingtaine d'euros par an. Dès que vos clients doivent commander en ligne, le gratuit ne suffit plus. Marchéo propose alors la commande en ligne à 39 ou 59 € par mois, ou une vitrine à 19 €, sans commission et sans engagement.
+
+Chez Marchéo, des frais d'installation uniques de 249, 399 ou 549 € s'ajoutent selon la formule.
 
 Ce comparatif complète notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce), qui détaille les pages à prévoir. Ici, une seule question : combien payer, et pour quoi. Pour un exemple concret, regardez [la solution pour boulangerie](/solutions/boulangerie) ou essayez [la démo gratuite](/inscription).
+
+## Comment créer le site internet de mon commerce de proximité pas cher ?
+
+Pour créer le site internet de votre commerce de proximité pas cher, complétez d'abord votre fiche Google, puis choisissez un outil selon votre budget. Comptez 0 € avec un outil gratuit, une dizaine à une trentaine d'euros par mois avec un constructeur payant, ou 19 € par mois avec Marchéo Vitrine, sans commission.
+
+| Votre budget | Outil | Ce que vous obtenez | À savoir |
+| --- | --- | --- | --- |
+| 0 € | Fiche Google, Google Sites, version gratuite d'un constructeur | Horaires, adresse, photos | Pas d'adresse à votre nom, pas de commande |
+| Une dizaine à une vingtaine d'euros par an | Les mêmes outils, avec un nom de domaine | Une adresse à votre nom | Le site reste à faire vous-même |
+| Une dizaine à une trentaine d'euros par mois | Constructeur payant comme Wix, ou WordPress avec un hébergement | Un site sans publicité, réglé par vous | Comptez vos soirées de réglage |
+| 19 € par mois, plus 249 € une fois | Marchéo Vitrine | Une vitrine prête, hébergement compris | Plus cher qu'un constructeur réglé soi-même |
+| 39 € par mois, plus 399 € une fois | Marchéo Click & Collect + Réservation | Commandes en ligne, créneaux, vente au poids | Utile seulement si vos clients commandent |
+| 500 à 2 000 € à la création | Prestataire ou agence | Un site vitrine sur mesure | Hébergement et modifications en plus |
+
+Quel que soit l'outil, cinq rubriques suffisent à un commerce de proximité :
+
+1. l'accueil, avec une vraie photo de la boutique ;
+2. vos produits ou vos spécialités, avec quelques prix ;
+3. votre histoire, en trois phrases ;
+4. l'adresse, les horaires et le plan ;
+5. le téléphone et un moyen de vous écrire.
+
+Vérifiez le résultat sur un téléphone avant de publier : c'est là que vos clients le liront. Si vos clients vous appellent déjà et que cela vous convient, une vitrine suffit, et la commande en ligne peut attendre.
 
 ## Peut-on créer le site de son commerce gratuitement ?
 

@@ -5,7 +5,7 @@ description: "Fleuriste click and collect : vendre ses bouquets par budget, le m
 meta_title: "Fleuriste click and collect : le guide pour démarrer"
 meta_description: "Fleuriste click and collect : vendre ses bouquets par budget, gérer les créneaux, les grandes dates et les commandes de deuil. Sans matériel, sans commission."
 date: 2026-10-25
-modified: 2026-11-07
+modified: 2026-12-05
 rubrique: Guide
 emoji: 💐
 keywords:
@@ -19,7 +19,9 @@ metiers:
   - fleuriste
 faq:
   - q: "Quel logiciel de click and collect pour un fleuriste ?"
-    r: "Plusieurs options existent : les réseaux de transmission florale, les créateurs de sites généralistes comme Wix ou Shopify, et les logiciels pensés pour les commerces de proximité. Marchéo en fait partie : la formule Click & Collect + Réservation coûte 39 € par mois, la formule avec livraison 59 € par mois, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 399 € ou 549 €. Le catalogue fleuriste est déjà rempli (bouquets par budget, compositions, plantes) et chaque commande a un champ pour le message de la carte."
+    r: "Plusieurs options existent : les réseaux de transmission florale, les créateurs de sites généralistes comme Wix ou Shopify, et les logiciels pensés pour les commerces de proximité. Marchéo en fait partie : la formule Click & Collect + Réservation coûte 39 € par mois, la formule avec livraison 59 € par mois, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 399 € ou 549 €. Le catalogue fleuriste est déjà rempli (bouquets par budget, compositions, plantes) et chaque commande a un champ de note où le client écrit le message de la carte."
+  - q: "Combien coûte le click and collect pour un fleuriste ?"
+    r: "Avec un logiciel à abonnement fixe, le prix ne dépend pas du nombre de bouquets vendus. Chez Marchéo, le click and collect coûte 39 € par mois, ou 59 € par mois avec la livraison dans votre zone, sans engagement et avec 0 % de commission. Il faut ajouter des frais d'installation uniques de 399 ou 549 €. Les frais bancaires du paiement par carte en ligne restent dus, comme partout."
   - q: "Faut-il acheter du matériel pour faire du click and collect chez un fleuriste ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà, et vous les préparez comme une commande passée au comptoir."
   - q: "Comment vendre en ligne des bouquets qui ne sont jamais identiques ?"
@@ -28,7 +30,7 @@ faq:
     r: "Pour les grosses commandes, comme une composition de deuil ou un bouquet de mariée, demandez le paiement en ligne ou activez l'empreinte bancaire. Elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, et la somme est libérée automatiquement 24 heures après le retrait."
 ---
 
-Le click and collect chez un fleuriste, c'est permettre à vos clients de choisir un bouquet en ligne, par budget et par style, avec le message de la carte, puis de le retirer en boutique au créneau choisi. Vous composez à l'avance, au calme, et le client repart en une minute. Les grandes dates comme la Toussaint, la Saint-Valentin et la fête des mères s'y prêtent particulièrement bien.
+Le click and collect chez un fleuriste permet au client de choisir un bouquet en ligne, par budget et par style, d'écrire le message de la carte, puis de le retirer en boutique au créneau choisi. Vous composez à l'avance et le client repart en une minute. Avec Marchéo, un fleuriste le met en place pour 39 € par mois, sans commission et sans matériel à acheter.
 
 Le fleuriste a souvent l'impression que son métier ne se met pas en ligne : chaque bouquet est unique, chaque client demande conseil. C'est pourtant l'un des commerces où la commande à l'avance rend le plus de services, à condition de vendre un budget et une intention plutôt qu'un produit figé. Ce guide applique au métier de fleuriste notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet).
 
@@ -59,7 +61,7 @@ Organisez votre boutique en ligne en quelques familles simples :
 5. **Le deuil** : coussins, gerbes, raquettes, plantes pour le cimetière, avec un délai de préparation plus long.
 6. **Les événements** : mariage, baptême, décoration de table, plutôt sur demande avec un acompte.
 
-Sur chaque commande, deux champs font la différence : le message pour la carte et les précisions (couleurs, fleurs à éviter, occasion). Avec ces deux informations, vous composez exactement comme si le client était devant vous.
+Sur chaque commande, un champ de note fait la différence. Le client y écrit le message pour la carte et ses précisions : couleurs, fleurs à éviter, occasion. Indiquez-le dans la description de vos bouquets (« écrivez votre message dans la note »). Avec ces informations, vous composez comme si le client était devant vous.
 
 ## Comment régler les créneaux de retrait chez un fleuriste ?
 
@@ -74,13 +76,13 @@ Commencez avec une capacité basse. Vous l'augmenterez quand vous saurez combien
 
 ## Comment préparer la Toussaint, la Saint-Valentin et la fête des mères ?
 
-Ouvrez les commandes deux à trois semaines avant chaque grande date et fixez une date limite. C'est le moyen le plus simple de transformer un rush subi en production planifiée.
+Ouvrez les commandes deux semaines avant chaque grande date et fixez une date limite. C'est le moyen le plus simple de transformer un rush subi en production planifiée. Dans Marchéo, les créneaux s'ouvrent au maximum deux semaines à l'avance : pour une commande prise plus tôt, comme un mariage, notez-la à part.
 
 - **Toussaint.** Les chrysanthèmes et les compositions pour le cimetière se commandent bien à l'avance. Proposez quelques tailles de pots et deux ou trois compositions, avec des retraits étalés sur la dernière semaine d'octobre.
 - **Saint-Valentin.** Bottes de roses par nombre de tiges, bouquets à budget fixe, et des créneaux de retrait le 13 et le 14, en particulier en fin de journée.
 - **Fête des mères.** Bouquets par budget et plantes, retraits répartis sur le vendredi et le samedi.
 
-Pour ces dates, envoyez un SMS de rappel à vos habitués qui ont accepté d'en recevoir, une dizaine de jours avant. Vous commandez ensuite à votre grossiste en connaissant vos volumes, ce qui limite les invendus.
+Pour ces dates, envoyez un SMS de rappel à vos habitués qui ont accepté d'en recevoir, une dizaine de jours avant. Vous commandez ensuite à votre grossiste en connaissant vos volumes, ce qui limite les invendus. Pour faire revenir ces habitués entre deux fêtes, voyez aussi notre comparatif des solutions de [carte de fidélité digitale pour un commerce](/blog/carte-de-fidelite-digitale-commerce-de-bouche).
 
 ## Paiement en ligne ou au retrait : que choisir ?
 

@@ -43,6 +43,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 - [Marchéo pour fast-foods et food-trucks](https://marchéo.fr/solutions/fastfood) : Commandes en ligne sans commission, menu du jour, clients prévenus par SMS et push de votre emplacement.
 
 ## Guides et articles
+- [Carte de fidélité digitale : laquelle pour un commerce de bouche ?](https://marchéo.fr/blog/carte-de-fidelite-digitale-commerce-de-bouche) : Carte de fidélité digitale pour boulangerie, boucherie ou primeur : les 4 familles de solutions, leur coût, le calcul d'une récompense et les règles à respecter.
 - [Commande plateau de fromage Noël : le guide du fromager](https://marchéo.fr/blog/commande-plateau-de-fromage-noel-fromagerie) : Fromager : prenez la commande de plateau de fromage de Noël en ligne. Formats, prix par personne, quantités, date limite, retraits du 24 et du 31.
 - [Alternative à PrestaShop pour un commerce de bouche : que choisir ?](https://marchéo.fr/blog/alternative-prestashop-commerce-de-bouche) : Alternative à PrestaShop pour une boucherie, une boulangerie ou un primeur : ce que PrestaShop fait bien, ses limites en retrait local, les options à comparer.
 - [Créer un site internet pour son restaurant : les 7 étapes](https://marchéo.fr/blog/creer-site-internet-restaurant) : Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission.
@@ -608,6 +609,137 @@ Q : Combien de commandes à l'avance puis-je accepter sans bloquer le comptoir ?
 R : Comptez ce que vous produisez réellement en 15 minutes et n'en ouvrez que la moitié à la réservation. Sur un poste qui sort 20 plats par quart d'heure, 8 à 10 commandes en ligne par créneau sont tenables, et la file du comptoir avance quand même.
 Q : Marchéo livre-t-il les commandes ?
 R : Non. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison, avec vos moyens. Vous fixez votre zone, vos créneaux, votre minimum de commande et vos frais, et la tournée est organisée par créneau. Aucune commission.
+
+# Carte de fidélité digitale : laquelle pour un commerce de bouche ?
+
+Carte de fidélité digitale pour boulangerie, boucherie ou primeur : les 4 familles de solutions, leur coût, le calcul d'une récompense et les règles à respecter.
+
+La bonne carte de fidélité digitale dépend de l&rsquo;endroit où vos habitués achètent. S&rsquo;ils paient au comptoir, une application de fidélité dédiée ou la fidélité de votre caisse convient. S&rsquo;ils commandent en ligne, le plus simple est un logiciel de commande qui compte les tampons tout seul. Marchéo le fait dans ses formules à 39 ou 59 € par mois, avec 0 % de commission.
+Ce comparatif complète notre guide pour créer sa boutique en ligne pour son commerce. Il s&rsquo;adresse au boulanger, au boucher, au primeur ou au fromager qui distribue encore des cartes en carton. Vous connaissez le problème : la carte reste dans un tiroir, le client l&rsquo;oublie, et vous ne savez pas qui sont vos fidèles.
+Qu&rsquo;est-ce qu&rsquo;une carte de fidélité digitale ?
+Une carte de fidélité digitale est une carte de fidélité tenue par un logiciel au lieu d&rsquo;un carton à tamponner. Le client n&rsquo;a plus rien à garder dans son portefeuille : ses passages ou ses commandes sont comptés à son nom.
+Il existe deux mécanismes principaux.
+
+La carte à tampons. Un tampon par achat ou par commande, et une récompense au bout de 8, 10 ou 12 tampons. C&rsquo;est le plus simple à expliquer.
+Les points ou la cagnotte. Chaque euro dépensé rapporte des points, échangés contre une remise à partir d&rsquo;un seuil. C&rsquo;est plus juste quand les paniers varient beaucoup, mais plus long à comprendre.
+
+Pour un commerce où l&rsquo;on passe plusieurs fois par semaine, la carte à tampons suffit presque toujours.
+Quelles sont les solutions de carte de fidélité digitale pour un commerce de bouche ?
+Il existe quatre familles de solutions, et elles ne comptent pas les mêmes achats. Avant de comparer les prix, regardez ce que chacune enregistre : les ventes au comptoir, les commandes en ligne, ou les deux.
+
+
+
+Famille
+Ce qui est compté
+Ce que vous payez
+Pour qui
+
+
+
+
+Carte papier à tampons
+Les achats au comptoir
+L&rsquo;impression des cartes
+Démarrer sans outil, sans fichier clients
+
+
+Application de fidélité dédiée (EasyFid, Fidelizz, Stampass, par exemple)
+Les achats au comptoir, par QR code ou numéro de téléphone
+De zéro à quelques dizaines d&rsquo;euros par mois
+Commerce où presque tout se vend au comptoir
+
+
+Fidélité intégrée à la caisse
+Les achats enregistrés en caisse
+Souvent une option de votre abonnement de caisse
+Commerce déjà équipé d&rsquo;une caisse récente
+
+
+Fidélité intégrée à la commande en ligne (Marchéo)
+Les commandes passées sur votre boutique en ligne
+Comprise dans l&rsquo;abonnement, 39 ou 59 € par mois
+Commerce qui prend des commandes en click &amp; collect ou en livraison
+
+
+
+Aucune famille n&rsquo;est la meilleure partout. Une boulangerie dont tous les clients paient au comptoir sera mieux servie par une application dédiée ou par sa caisse. Vérifiez les tarifs sur le site de chaque éditeur : ils changent souvent.
+Comment fonctionne la carte de fidélité dans Marchéo ?
+Dans Marchéo, la carte de fidélité est une carte à tampons qui se remplit toute seule à chaque commande en ligne remise au client. Vous l&rsquo;activez dans vos réglages, sans rien installer.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Voici ce que vous réglez et ce que voit le client.
+
+Vous choisissez le nombre de commandes qui donne droit à une récompense, de 2 à 20. Le réglage de départ est 10.
+Vous fixez le montant de la récompense en euros, par exemple 5 €.
+Vous pouvez fixer un montant minimum pour qu&rsquo;une commande compte.
+Le client voit sa carte et ses tampons sur la page de votre boutique. Il n&rsquo;a pas d&rsquo;application à télécharger : il est reconnu par l&rsquo;adresse e-mail de ses commandes.
+Quand l&rsquo;objectif est atteint, un code de réduction est créé automatiquement. Il est valable 6 mois et le client le saisit dans son panier.
+
+Le tampon est compté quand la commande est remise, pas quand elle est passée. Une commande annulée ne rapporte donc rien.
+Combien coûte une récompense de fidélité ?
+Une récompense de fidélité coûte ce que vous décidez de donner, rapporté aux achats qu&rsquo;il faut faire pour l&rsquo;obtenir. Le calcul tient en une ligne.
+Prenons un exemple, donné pour illustrer et non comme une moyenne. Une boucherie règle sa carte sur 10 commandes et une récompense de 5 €. Le panier habituel de ses clients en ligne est de 30 €.
+
+
+
+Élément
+Calcul
+Résultat
+
+
+
+
+Achats nécessaires
+10 commandes × 30 €
+300 €
+
+
+Récompense
+Fixée par le commerçant
+5 €
+
+
+Coût de la fidélité
+5 € ÷ 300 €
+1,7 % des achats
+
+
+
+Avec une récompense de 10 €, le coût passe à 3,3 %. Avant de choisir un montant, comparez ce pourcentage à votre marge. Le montant minimum par commande évite qu&rsquo;un client collectionne les tampons avec dix achats de 3 €.
+Ce coût ne s&rsquo;ajoute à aucune commission : Marchéo n&rsquo;en prend pas. Seuls les frais bancaires du paiement par carte restent dus, comme l&rsquo;explique notre article commission ou frais bancaires.
+Quelles sont les limites de la carte de fidélité de Marchéo ?
+La carte de fidélité de Marchéo ne compte que les commandes passées en ligne sur votre boutique. C&rsquo;est sa principale limite, et il vaut mieux la connaître avant de choisir.
+
+Les achats payés au comptoir sans commande en ligne ne donnent pas de tampon.
+Il n&rsquo;y a pas de système de points par euro dépensé : une commande égale un tampon.
+La carte ne s&rsquo;ajoute pas au portefeuille du téléphone.
+La récompense est un montant en euros, pas un produit offert précis.
+Marchéo n&rsquo;est pas un logiciel de caisse : votre caisse reste celle que vous avez, comme le détaille l&rsquo;article faut-il changer de caisse pour faire du click and collect.
+
+Si vos commandes en ligne sont rares et que tout se joue au comptoir, une application de fidélité dédiée sera plus utile. Les deux peuvent aussi cohabiter : l&rsquo;une pour le comptoir, l&rsquo;autre pour les commandes.
+Quelles règles respecter avec le fichier de vos clients fidèles ?
+Une carte de fidélité digitale crée un fichier de clients, et ce fichier obéit au RGPD. Vous devez dire au client à quoi servent ses coordonnées et ne garder que ce qui est utile.
+Le point le plus souvent oublié concerne la publicité. L&rsquo;inscription à la carte ne vous autorise pas à envoyer des promotions. La CNIL rappelle que la prospection commerciale par courrier électronique auprès de particuliers demande en principe leur accord préalable, et que chaque message doit offrir un moyen simple de se désinscrire. Une case à cocher, non cochée d&rsquo;avance, suffit.
+Comment faire connaître votre carte de fidélité ?
+Une carte de fidélité ne sert que si vos clients savent qu&rsquo;elle existe. Trois gestes simples suffisent au comptoir.
+
+Annoncez la règle en une phrase sur une affichette : « 10 commandes en ligne, 5 € offerts ».
+Placez à côté le QR code de commande en ligne qui mène à votre boutique.
+Dites-le de vive voix aux habitués du samedi : ce sont eux qui rempliront la carte les premiers.
+
+En boutique, les clients qui reviennent chaque semaine font l&rsquo;essentiel du travail d&rsquo;un commerce de quartier. Leur faire gagner du temps avec une commande prête compte autant que la remise elle-même.
+Par où commencer ?
+Commencez par regarder où achètent vos habitués, puis choisissez la famille qui compte ces achats-là. Si vous prenez déjà des commandes en ligne, ou si vous voulez en prendre, créez la démo gratuite de Marchéo : votre boutique s&rsquo;affiche en 30 secondes, et la carte de fidélité s&rsquo;active dans les réglages. Vous pouvez aussi voir ce qui est prévu pour votre métier, par exemple le click and collect pour boulangerie.
+
+Q : Quelle carte de fidélité digitale pour un commerce de bouche ?
+R : Tout dépend de l'endroit où vos habitués achètent. S'ils paient au comptoir, prenez une application de fidélité dédiée ou la fidélité de votre caisse. S'ils commandent en ligne, prenez un logiciel de commande qui compte les tampons tout seul. Marchéo le fait : une récompense toutes les 2 à 20 commandes, dans les formules à 39 ou 59 € par mois, avec 0 % de commission.
+Q : Combien coûte une carte de fidélité digitale ?
+R : Une application de fidélité dédiée coûte en général de zéro à quelques dizaines d'euros par mois selon les fonctions. La fidélité d'une caisse est souvent une option payante. Chez Marchéo, la carte à tampons est comprise dans l'abonnement de 39 ou 59 € par mois, sans supplément et sans engagement, avec des frais d'installation uniques de 399 ou 549 €.
+Q : Faut-il acheter du matériel pour proposer une carte de fidélité digitale ?
+R : Le plus souvent, non. Les applications de fidélité fonctionnent avec un QR code affiché au comptoir ou avec le téléphone du commerçant. Avec Marchéo, il n'y a ni tablette, ni lecteur, ni caisse à acheter : les tampons se comptent tout seuls à chaque commande en ligne remise au client, et vous réglez tout depuis votre téléphone.
+Q : Le client doit-il télécharger une application pour avoir sa carte de fidélité ?
+R : Cela dépend de l'outil. Certaines solutions demandent une application, d'autres ajoutent la carte au portefeuille du téléphone, d'autres encore reconnaissent le client par son numéro ou son adresse e-mail. Avec Marchéo, il n'y a rien à télécharger : le client est reconnu par l'adresse e-mail de ses commandes, et sa carte s'affiche sur la page de votre boutique.
+Q : Peut-on envoyer des promotions aux clients inscrits à la carte de fidélité ?
+R : Oui, à condition d'avoir leur accord. En France, la prospection par e-mail ou par SMS auprès de particuliers demande en principe le consentement du client, recueilli au moment où il donne ses coordonnées, et chaque message doit permettre de se désinscrire. Une inscription à la carte de fidélité ne vaut pas accord pour recevoir de la publicité.
 
 # Commande plateau de fromage Noël : le guide du fromager
 
@@ -2722,7 +2854,7 @@ Une application vaut le coup quand vos clients commandent souvent et sont prêts
 
 Une clientèle d&rsquo;habitués quotidiens. Une boulangerie près de bureaux, où les mêmes personnes commandent leur formule chaque midi, peut tirer parti d&rsquo;une application avec carte de fidélité.
 Plusieurs points de vente. Un réseau de boutiques gagne à avoir une application unique avec le choix du magasin.
-Une fidélité très travaillée. Si les points, les offres personnalisées et les notifications sont au centre de votre commerce, une application d&rsquo;éditeur spécialisé le fait mieux qu&rsquo;un site.
+Une fidélité très travaillée. Si les points, les offres personnalisées et les notifications sont au centre de votre commerce, une application d&rsquo;éditeur spécialisé le fait mieux qu&rsquo;un site. Notre comparatif des solutions de carte de fidélité digitale détaille les quatre familles d&rsquo;outils et ce que chacune compte.
 
 Dans ces cas, regardez les éditeurs d&rsquo;applications à votre marque et comparez leur prix sur un an, frais par commande compris. Notre comparatif frais par commande ou abonnement donne la méthode de calcul.
 Pourquoi un site de commande suffit-il à la plupart des commerces ?
@@ -8588,8 +8720,68 @@ R : Oui. Quand une boutique avec livraison prépare déjà la liste des livraiso
 
 Comment créer le site de son commerce de proximité pas cher ? Options gratuites, limites, coûts réels sur 3 ans et bon choix selon votre activité.
 
-Pour créer le site internet d&rsquo;un commerce de proximité pas cher, le plus économique est de partir d&rsquo;une fiche Google et d&rsquo;un site gratuit fait avec Google Sites ou Wix, puis d&rsquo;ajouter un nom de domaine pour une dizaine à une vingtaine d&rsquo;euros par an. Dès que vos clients doivent commander en ligne, le gratuit ne suffit plus. Marchéo propose alors la commande en ligne à 39 ou 59 € par mois, ou une simple vitrine à 19 €, sans commission et sans engagement, avec des frais d&rsquo;installation uniques de 249, 399 ou 549 €.
+Pour créer le site internet d&rsquo;un commerce de proximité pas cher, partez d&rsquo;une fiche Google et d&rsquo;un site gratuit fait avec Google Sites ou Wix, puis ajoutez un nom de domaine pour une dizaine à une vingtaine d&rsquo;euros par an. Dès que vos clients doivent commander en ligne, le gratuit ne suffit plus. Marchéo propose alors la commande en ligne à 39 ou 59 € par mois, ou une vitrine à 19 €, sans commission et sans engagement.
+Chez Marchéo, des frais d&rsquo;installation uniques de 249, 399 ou 549 € s&rsquo;ajoutent selon la formule.
 Ce comparatif complète notre guide de la création du site internet d&rsquo;un commerce, qui détaille les pages à prévoir. Ici, une seule question : combien payer, et pour quoi. Pour un exemple concret, regardez la solution pour boulangerie ou essayez la démo gratuite.
+Comment créer le site internet de mon commerce de proximité pas cher ?
+Pour créer le site internet de votre commerce de proximité pas cher, complétez d&rsquo;abord votre fiche Google, puis choisissez un outil selon votre budget. Comptez 0 € avec un outil gratuit, une dizaine à une trentaine d&rsquo;euros par mois avec un constructeur payant, ou 19 € par mois avec Marchéo Vitrine, sans commission.
+
+
+
+Votre budget
+Outil
+Ce que vous obtenez
+À savoir
+
+
+
+
+0 €
+Fiche Google, Google Sites, version gratuite d&rsquo;un constructeur
+Horaires, adresse, photos
+Pas d&rsquo;adresse à votre nom, pas de commande
+
+
+Une dizaine à une vingtaine d&rsquo;euros par an
+Les mêmes outils, avec un nom de domaine
+Une adresse à votre nom
+Le site reste à faire vous-même
+
+
+Une dizaine à une trentaine d&rsquo;euros par mois
+Constructeur payant comme Wix, ou WordPress avec un hébergement
+Un site sans publicité, réglé par vous
+Comptez vos soirées de réglage
+
+
+19 € par mois, plus 249 € une fois
+Marchéo Vitrine
+Une vitrine prête, hébergement compris
+Plus cher qu&rsquo;un constructeur réglé soi-même
+
+
+39 € par mois, plus 399 € une fois
+Marchéo Click &amp; Collect + Réservation
+Commandes en ligne, créneaux, vente au poids
+Utile seulement si vos clients commandent
+
+
+500 à 2 000 € à la création
+Prestataire ou agence
+Un site vitrine sur mesure
+Hébergement et modifications en plus
+
+
+
+Quel que soit l&rsquo;outil, cinq rubriques suffisent à un commerce de proximité :
+
+l&rsquo;accueil, avec une vraie photo de la boutique ;
+vos produits ou vos spécialités, avec quelques prix ;
+votre histoire, en trois phrases ;
+l&rsquo;adresse, les horaires et le plan ;
+le téléphone et un moyen de vous écrire.
+
+Vérifiez le résultat sur un téléphone avant de publier : c&rsquo;est là que vos clients le liront. Si vos clients vous appellent déjà et que cela vous convient, une vitrine suffit, et la commande en ligne peut attendre.
 Peut-on créer le site de son commerce gratuitement ?
 Oui, on peut présenter son commerce en ligne sans rien payer, mais pas prendre de vraies commandes. Plusieurs outils gratuits suffisent pour afficher vos horaires, votre adresse et vos produits. Les offres changent souvent : vérifiez leurs conditions du moment.
 
@@ -8756,6 +8948,8 @@ Si ce nombre reste faible, un site gratuit suffit pour l&rsquo;instant. S&rsquo;
 
 Q : Quel est le moyen le moins cher de créer le site internet de mon commerce ?
 R : Le moins cher est une fiche Google complétée par un site gratuit, par exemple avec Google Sites ou la version gratuite de Wix. Si vos clients doivent commander en ligne, le gratuit ne suffit plus. Marchéo fait partie des options dans ce cas : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et sans commission, avec des frais d'installation uniques de 249, 399 ou 549 €.
+Q : Peut-on créer le site de son commerce pour moins de 150 € par an ?
+R : Oui, pour un site qui présente le commerce. Un outil gratuit avec un nom de domaine coûte une dizaine à une vingtaine d'euros par an, et certains constructeurs payants tiennent dans ce budget. Marchéo Vitrine coûte davantage : 19 € par mois, soit 228 € par an, plus 249 € d'installation la première année. Son intérêt est d'être prêt sans réglages, avec 0 % de commission.
 Q : Un site gratuit est-il suffisant pour un petit commerce ?
 R : Oui, si vous vendez surtout au comptoir et que le site sert à donner vos horaires, votre adresse et quelques photos. Non, si vos clients appellent déjà pour réserver ou commander : un site gratuit ne gère ni les créneaux de retrait ni la capacité par créneau.
 Q : Faut-il acheter du matériel pour créer le site de son commerce ?
@@ -10764,7 +10958,7 @@ R : Demandez le paiement en ligne à la commande, ou activez l'empreinte bancair
 
 Fleuriste click and collect : vendre ses bouquets par budget, le message de la carte, les créneaux de retrait, la Toussaint et la Saint-Valentin.
 
-Le click and collect chez un fleuriste, c&rsquo;est permettre à vos clients de choisir un bouquet en ligne, par budget et par style, avec le message de la carte, puis de le retirer en boutique au créneau choisi. Vous composez à l&rsquo;avance, au calme, et le client repart en une minute. Les grandes dates comme la Toussaint, la Saint-Valentin et la fête des mères s&rsquo;y prêtent particulièrement bien.
+Le click and collect chez un fleuriste permet au client de choisir un bouquet en ligne, par budget et par style, d&rsquo;écrire le message de la carte, puis de le retirer en boutique au créneau choisi. Vous composez à l&rsquo;avance et le client repart en une minute. Avec Marchéo, un fleuriste le met en place pour 39 € par mois, sans commission et sans matériel à acheter.
 Le fleuriste a souvent l&rsquo;impression que son métier ne se met pas en ligne : chaque bouquet est unique, chaque client demande conseil. C&rsquo;est pourtant l&rsquo;un des commerces où la commande à l&rsquo;avance rend le plus de services, à condition de vendre un budget et une intention plutôt qu&rsquo;un produit figé. Ce guide applique au métier de fleuriste notre guide complet du click &amp; collect pour commerçant.
 Pourquoi un fleuriste a intérêt à proposer le click and collect ?
 Le click and collect sert d&rsquo;abord à absorber les pics sans décrocher le téléphone toute la journée. Chez un fleuriste, la demande arrive par vagues : la veille de la Toussaint, le 13 février, le samedi de la fête des mères. Ces jours-là, chaque appel vous éloigne du client qui attend au comptoir.
@@ -10810,7 +11004,7 @@ Les plantes et les compositions en coupe, faciles à préparer à l&rsquo;avance
 Le deuil : coussins, gerbes, raquettes, plantes pour le cimetière, avec un délai de préparation plus long.
 Les événements : mariage, baptême, décoration de table, plutôt sur demande avec un acompte.
 
-Sur chaque commande, deux champs font la différence : le message pour la carte et les précisions (couleurs, fleurs à éviter, occasion). Avec ces deux informations, vous composez exactement comme si le client était devant vous.
+Sur chaque commande, un champ de note fait la différence. Le client y écrit le message pour la carte et ses précisions : couleurs, fleurs à éviter, occasion. Indiquez-le dans la description de vos bouquets (« écrivez votre message dans la note »). Avec ces informations, vous composez comme si le client était devant vous.
 Comment régler les créneaux de retrait chez un fleuriste ?
 Le bon réglage est un créneau de 30 minutes avec un nombre maximum de bouquets par créneau, et un délai de préparation adapté à chaque produit. Quand un créneau est plein, il disparaît et le client prend le suivant.
 
@@ -10821,13 +11015,13 @@ Capacité réduite les jours de marché ou de livraison si vous êtes seul en bo
 
 Commencez avec une capacité basse. Vous l&rsquo;augmenterez quand vous saurez combien de commandes arrivent vraiment.
 Comment préparer la Toussaint, la Saint-Valentin et la fête des mères ?
-Ouvrez les commandes deux à trois semaines avant chaque grande date et fixez une date limite. C&rsquo;est le moyen le plus simple de transformer un rush subi en production planifiée.
+Ouvrez les commandes deux semaines avant chaque grande date et fixez une date limite. C&rsquo;est le moyen le plus simple de transformer un rush subi en production planifiée. Dans Marchéo, les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance : pour une commande prise plus tôt, comme un mariage, notez-la à part.
 
 Toussaint. Les chrysanthèmes et les compositions pour le cimetière se commandent bien à l&rsquo;avance. Proposez quelques tailles de pots et deux ou trois compositions, avec des retraits étalés sur la dernière semaine d&rsquo;octobre.
 Saint-Valentin. Bottes de roses par nombre de tiges, bouquets à budget fixe, et des créneaux de retrait le 13 et le 14, en particulier en fin de journée.
 Fête des mères. Bouquets par budget et plantes, retraits répartis sur le vendredi et le samedi.
 
-Pour ces dates, envoyez un SMS de rappel à vos habitués qui ont accepté d&rsquo;en recevoir, une dizaine de jours avant. Vous commandez ensuite à votre grossiste en connaissant vos volumes, ce qui limite les invendus.
+Pour ces dates, envoyez un SMS de rappel à vos habitués qui ont accepté d&rsquo;en recevoir, une dizaine de jours avant. Vous commandez ensuite à votre grossiste en connaissant vos volumes, ce qui limite les invendus. Pour faire revenir ces habitués entre deux fêtes, voyez aussi notre comparatif des solutions de carte de fidélité digitale pour un commerce.
 Paiement en ligne ou au retrait : que choisir ?
 Les deux fonctionnent, et vous pouvez les combiner selon le montant. Le paiement au retrait rassure les habitués pour un bouquet du quotidien. Le paiement en ligne est plus adapté aux commandes importantes.
 Le vrai risque, c&rsquo;est la gerbe ou le bouquet de mariée composé pour un client qui ne vient pas. Les fleurs sont coupées, elles ne se revendent pas. Pour ces commandes, l&rsquo;empreinte bancaire bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après le retrait. L&rsquo;option est facultative. Le fonctionnement est détaillé dans notre article sur l&rsquo;empreinte bancaire contre les commandes non retirées.
@@ -10904,7 +11098,9 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 La page détaillée pour votre métier est ici : click and collect pour fleuriste. Pour voir votre boutique avant de décider, la démo gratuite prend 30 secondes : vous choisissez « Fleuriste », vous tapez le nom de votre boutique, l&rsquo;aperçu s&rsquo;affiche.
 
 Q : Quel logiciel de click and collect pour un fleuriste ?
-R : Plusieurs options existent : les réseaux de transmission florale, les créateurs de sites généralistes comme Wix ou Shopify, et les logiciels pensés pour les commerces de proximité. Marchéo en fait partie : la formule Click & Collect + Réservation coûte 39 € par mois, la formule avec livraison 59 € par mois, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 399 € ou 549 €. Le catalogue fleuriste est déjà rempli (bouquets par budget, compositions, plantes) et chaque commande a un champ pour le message de la carte.
+R : Plusieurs options existent : les réseaux de transmission florale, les créateurs de sites généralistes comme Wix ou Shopify, et les logiciels pensés pour les commerces de proximité. Marchéo en fait partie : la formule Click & Collect + Réservation coûte 39 € par mois, la formule avec livraison 59 € par mois, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 399 € ou 549 €. Le catalogue fleuriste est déjà rempli (bouquets par budget, compositions, plantes) et chaque commande a un champ de note où le client écrit le message de la carte.
+Q : Combien coûte le click and collect pour un fleuriste ?
+R : Avec un logiciel à abonnement fixe, le prix ne dépend pas du nombre de bouquets vendus. Chez Marchéo, le click and collect coûte 39 € par mois, ou 59 € par mois avec la livraison dans votre zone, sans engagement et avec 0 % de commission. Il faut ajouter des frais d'installation uniques de 399 ou 549 €. Les frais bancaires du paiement par carte en ligne restent dus, comme partout.
 Q : Faut-il acheter du matériel pour faire du click and collect chez un fleuriste ?
 R : Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà, et vous les préparez comme une commande passée au comptoir.
 Q : Comment vendre en ligne des bouquets qui ne sont jamais identiques ?
@@ -11690,6 +11886,7 @@ Une boutique en ligne se fait connaître d&rsquo;abord par vos clients actuels, 
 
 Le comptoir et la vitrine. Un QR code bien visible, avec une phrase simple : « Commandez en ligne, retirez sans attendre. »
 Votre fiche Google. Ajoutez le lien de commande sur votre fiche d&rsquo;établissement. Notre guide de la fiche Google Business montre les réglages utiles.
+La fidélité. Une fois les premières commandes passées, une carte de fidélité digitale donne à vos habitués une raison de commander à nouveau.
 Vos réseaux sociaux. Le lien en bio sur Instagram et Facebook, et une publication à chaque nouveauté.
 Un message à vos clients. Un SMS pour une précommande de fêtes ou un arrivage fait souvent plus qu&rsquo;une publicité. Pensez aux précommandes de Noël, qui se préparent dès maintenant.
 

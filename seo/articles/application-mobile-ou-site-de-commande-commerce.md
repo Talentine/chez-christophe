@@ -3,6 +3,7 @@ title: "Faut-il une application mobile pour son commerce de bouche ?"
 titre_court: "Application mobile ou site de commande"
 description: "Application mobile ou site de commande en ligne pour un commerce ? Comparatif honnête : téléchargement, coût, notifications, fidélité, et quand chacun convient."
 date: 2026-11-25
+modified: 2026-12-05
 rubrique: Guide
 emoji: 📱
 keywords:
@@ -67,7 +68,7 @@ Une application vaut le coup quand vos clients commandent souvent et sont prêts
 
 1. **Une clientèle d'habitués quotidiens.** Une boulangerie près de bureaux, où les mêmes personnes commandent leur formule chaque midi, peut tirer parti d'une application avec carte de fidélité.
 2. **Plusieurs points de vente.** Un réseau de boutiques gagne à avoir une application unique avec le choix du magasin.
-3. **Une fidélité très travaillée.** Si les points, les offres personnalisées et les notifications sont au centre de votre commerce, une application d'éditeur spécialisé le fait mieux qu'un site.
+3. **Une fidélité très travaillée.** Si les points, les offres personnalisées et les notifications sont au centre de votre commerce, une application d'éditeur spécialisé le fait mieux qu'un site. Notre comparatif des [solutions de carte de fidélité digitale](/blog/carte-de-fidelite-digitale-commerce-de-bouche) détaille les quatre familles d'outils et ce que chacune compte.
 
 Dans ces cas, regardez les éditeurs d'applications à votre marque et comparez leur prix sur un an, frais par commande compris. Notre comparatif [frais par commande ou abonnement](/blog/frais-par-commande-ou-abonnement-logiciel-commande) donne la méthode de calcul.
 
