@@ -149,6 +149,10 @@ window.toAsciiUrl = function(url) {
     if (/^(https?:|mailto:|tel:|javascript:|#)/i.test(url)) return url;
     if (!/\.html(\?|$|#)/i.test(url)) return url;
     if (/[?&]slug=/.test(url)) return url;
+    // Les pages boutique sont servies sous /<slug>/catalogue etc. : un lien
+    // relatif « panier.html » y devient /<slug>/panier.html (404). Toutes les
+    // pages .html sont à la racine, on rend donc le chemin absolu.
+    if (!/^[\/.]/.test(url)) url = '/' + url;
     var sep = url.indexOf('?') >= 0 ? '&' : '?';
     var hashIdx = url.indexOf('#');
     if (hashIdx >= 0) return url.slice(0, hashIdx) + sep + 'slug=' + encodeURIComponent(slug) + url.slice(hashIdx);
