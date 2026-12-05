@@ -3,7 +3,7 @@ title: "Site internet fromagerie : pages, plateaux, commandes et prix"
 titre_court: "Créer le site internet de sa fromagerie"
 description: "Site internet pour fromagerie : quelles pages créer, comment montrer affinages et plateaux, prendre les commandes de fêtes en ligne et combien ça coûte."
 date: 2026-11-06
-modified: 2026-11-29
+modified: 2026-12-05
 rubrique: Métier
 emoji: 🧀
 keywords:
@@ -86,7 +86,9 @@ La méthode pour afficher un prix au kilo et ajuster le montant final est expliq
 
 En annonçant vos plateaux de fêtes dès novembre et en fixant une date limite de commande ferme. Vous connaissez vos quantités à l'avance, vous commandez juste ce qu'il faut à vos producteurs, et le 24 décembre se passe en retraits au lieu d'une file d'attente.
 
-Sur le site, créez une rubrique « Fêtes » avec vos plateaux de fin d'année, vos pièces d'exception et vos créneaux de retrait des 23, 24 et 31 décembre. Pour éviter les plateaux jamais récupérés, Marchéo propose une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait. Une limite à connaître : sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir. Le retrait du 24 décembre devient donc réservable en ligne vers le 10 décembre. Avant cette date, présentez vos plateaux sur le site et notez les premières demandes en boutique, avec un acompte si besoin. Les autres idées de saison sont réunies dans notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche).
+Sur le site, créez une rubrique « Fêtes » avec vos plateaux de fin d'année, vos pièces d'exception et vos créneaux de retrait des 23, 24 et 31 décembre. Pour éviter les plateaux jamais récupérés, Marchéo propose une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait.
+
+Une limite à connaître : sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir. Le retrait du 24 décembre devient donc réservable en ligne vers le 10 décembre. Avant cette date, présentez vos plateaux sur le site et notez les premières demandes en boutique, avec un acompte si besoin. Pour les tailles, les quantités par personne et la date limite, suivez notre guide de la [commande de plateau de fromage de Noël en fromagerie](/blog/commande-plateau-de-fromage-noel-fromagerie). Les autres idées de saison sont réunies dans notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche).
 
 ## Combien coûte un site internet pour une fromagerie ?
 

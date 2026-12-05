@@ -3,6 +3,7 @@ title: "Site internet primeur : créer le site de votre primeur ou maraîcher"
 titre_court: "Créer le site internet de son primeur"
 description: "Site internet pour primeur ou maraîcher : quelles pages créer, comment afficher les prix au kilo, vendre vos paniers en ligne et combien ça coûte vraiment."
 date: 2026-11-20
+modified: 2026-12-05
 rubrique: Métier
 emoji: 🥕
 keywords:
@@ -50,7 +51,7 @@ Un site vitrine suffit si vos clients viennent surtout à la boutique et ne comm
 | Maraîcher qui vend à la ferme et sur les marchés | Site avec retrait sur plusieurs lieux et jours fixes |
 | Clients âgés ou entreprises qui demandent à être livrés | Site avec click & collect et livraison locale |
 
-Le fonctionnement de la commande en ligne, du panier au retrait, est détaillé dans notre article sur le [click and collect primeur](/blog/click-and-collect-primeur).
+Le fonctionnement de la commande en ligne, du panier au retrait, est détaillé dans notre article sur le [click and collect primeur](/blog/click-and-collect-primeur). Un exemple réel : la boutique en ligne d'[Arnaud Givry, primeur à Toulouse](/blog/arnaud-givry-primeur-marche-cristal-toulouse), qui vend sur un marché.
 
 ## Quelles pages mettre sur le site d'un primeur ?
 

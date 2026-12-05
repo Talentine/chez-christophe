@@ -5,7 +5,7 @@ description: "Chapons, plateaux de fruits de mer, plateaux de fromages, buffets 
 meta_title: "Précommandes de Noël : le guide du commerçant"
 meta_description: "Ouvrir ses précommandes de fêtes en ligne : dates limites, acomptes, créneaux de retrait et gestion du 24 et du 31. Guide pratique pour un commerce de bouche."
 date: 2026-09-07
-modified: 2026-12-03
+modified: 2026-12-05
 rubrique: Guide
 emoji: 🎄
 keywords:
@@ -58,7 +58,7 @@ Une bonne offre de fêtes tient sur une page :
 
 - **Boucherie** : deux ou trois volailles fermières, une pièce de bœuf, un rôti farci, un plateau de charcuterie fine. Le détail est dans notre guide sur la [commande de Noël en boucherie](/blog/commande-boucherie-noel-en-ligne).
 - **Poissonnerie** : deux tailles de plateau de fruits de mer, du saumon fumé à la coupe, des coquilles Saint-Jacques, éventuellement une formule à composer. Les formats et le prix par personne sont détaillés dans notre guide de la [commande de plateau de fruits de mer](/blog/commande-plateau-de-fruits-de-mer-poissonnerie), et le reste de l'année dans celui du [click and collect en poissonnerie](/blog/click-and-collect-poissonnerie).
-- **Fromagerie** : deux ou trois plateaux prêts (4, 6, 10 personnes) et un plateau sur mesure au poids. Le réglage complet est décrit dans notre guide du [click and collect pour fromagerie](/blog/click-and-collect-fromagerie).
+- **Fromagerie** : deux ou trois plateaux prêts (4, 6, 10 personnes) et un plateau sur mesure au poids. Les formats, les quantités et le prix par personne sont dans notre guide de la [commande de plateau de fromage pour Noël](/blog/commande-plateau-de-fromage-noel-fromagerie), et le réglage complet dans celui du [click and collect pour fromagerie](/blog/click-and-collect-fromagerie).
 - **Traiteur** : un menu complet en trois plats, des entrées à l'unité, un buffet apéritif par tranche de 10 personnes. Si vous livrez, voyez notre guide [traiteur Noël livraison à domicile](/blog/traiteur-noel-livraison-a-domicile).
 - **Boulangerie-pâtisserie** : deux ou trois bûches, une galette pour janvier, du pain spécial en grande quantité. Le détail est dans notre guide pour [prendre les commandes de bûches de Noël en ligne](/blog/commande-buche-de-noel-en-ligne), et pour janvier dans celui sur la [commande de galette des rois en ligne](/blog/commande-galette-des-rois-en-ligne).
 

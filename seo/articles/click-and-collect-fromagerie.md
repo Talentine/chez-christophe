@@ -5,7 +5,7 @@ description: "Mettre en place le click and collect dans une fromagerie : vendre 
 meta_title: "Click and collect fromagerie : le guide pratique"
 meta_description: "Click and collect pour fromagerie : vente à la coupe, plateaux, formules raclette, créneaux de retrait et paiement. Le guide concret pour démarrer."
 date: 2026-10-16
-modified: 2026-11-17
+modified: 2026-12-05
 rubrique: Guide
 emoji: 🧀
 keywords:
@@ -89,7 +89,7 @@ Le vrai risque, c'est le plateau de vingt personnes préparé pour un client qui
 
 Entre mi-décembre et le 31, une fromagerie fait une part très importante de son année. C'est là que la commande en ligne rend le plus de services.
 
-Annoncez vos plateaux dès la fin novembre, fixez une date limite autour du 20 décembre et étalez les retraits sur plusieurs jours, avec un nombre de plateaux maximum par créneau. Sur Marchéo, les créneaux s'ouvrent sur les deux semaines à venir : ceux du 24 décembre sont réservables à partir du 11 décembre environ. Vous savez exactement quoi commander à vos affineurs, et vous évitez la journée du 24 où tout le monde arrive en même temps. Nous avons écrit un guide complet pour [organiser ses précommandes de Noël](/blog/precommandes-fetes-noel-commerce-bouche).
+Annoncez vos plateaux dès la fin novembre, fixez une date limite autour du 20 décembre et étalez les retraits sur plusieurs jours, avec un nombre de plateaux maximum par créneau. Sur Marchéo, les créneaux s'ouvrent sur les deux semaines à venir : ceux du 24 décembre sont réservables à partir du 11 décembre environ. Vous savez exactement quoi commander à vos affineurs, et vous évitez la journée du 24 où tout le monde arrive en même temps. Les formats, les quantités par personne et le calcul du prix sont détaillés dans notre guide de la [commande de plateau de fromage de Noël](/blog/commande-plateau-de-fromage-noel-fromagerie). Nous avons aussi écrit un guide complet pour [organiser ses précommandes de Noël](/blog/precommandes-fetes-noel-commerce-bouche).
 
 ## Comment faire connaître sa boutique en ligne aux clients ?
 
