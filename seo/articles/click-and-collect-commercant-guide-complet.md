@@ -1,15 +1,17 @@
 ---
-title: "Click & collect pour commerçant : le guide complet"
+title: "Click and collect, ça veut dire quoi ? Le guide complet du commerçant"
 titre_court: "Click & collect : le guide complet"
 description: "Click and collect, ça veut dire quoi pour un commerçant ? Définition, fonctionnement, créneaux, paiement, no-show et mise en place, sans matériel ni commission."
-meta_title: "Click and collect, c'est quoi ? Définition et mise en place"
+meta_title: "Click and collect : définition et mise en place"
 meta_description: "Click and collect : définition simple, fonctionnement étape par étape, créneaux, paiement, no-show et prix réels pour un commerce, sans matériel ni commission."
 date: 2026-10-21
-modified: 2026-12-03
+modified: 2026-12-05
 rubrique: Guide complet
 emoji: 🛒
 keywords:
   - click and collect ça veut dire quoi
+  - click and collect
+  - click & collect
   - click and collect commerçant
   - comment mettre en place le click and collect
   - click and collect définition
