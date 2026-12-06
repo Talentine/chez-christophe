@@ -1,9 +1,9 @@
 ---
 title: "Comment calculer ses frais de livraison quand on est commerçant"
 titre_court: "Calculer ses frais de livraison"
-description: "Comment calculer ses frais de livraison à domicile : coût d'une tournée, prix par commande, minimum et seuil de gratuité, avec un exemple pas à pas."
+description: "Comment calculer ses frais de livraison à domicile : coût d'une tournée, prix par commande, grille par zone, minimum et seuil de gratuité, avec un exemple."
 date: 2026-10-29
-modified: 2026-11-15
+modified: 2026-12-06
 rubrique: Guide
 emoji: 🧮
 keywords:
@@ -21,26 +21,36 @@ metiers:
   - pizzeria
 faq:
   - q: "Combien facturer la livraison à domicile quand on est un petit commerce de proximité ?"
-    r: "Pour une livraison locale faite par vous-même, la plupart des commerces de proximité appliquent un tarif fixe par commande, calé sur le coût réel d'une tournée divisé par le nombre de commandes livrées, avec un minimum de commande et un seuil de livraison gratuite. Il ne s'agit pas de frais de port de colis calculés au poids. Avec Marchéo, la formule Click & Collect + Livraison à 59 € par mois, sans engagement et sans commission, permet de régler la zone, les créneaux, le tarif, le minimum et le seuil de gratuité ; Marchéo ne livre pas, c'est vous qui livrez."
+    r: "Pour une livraison locale faite par vous-même, appliquez un tarif fixe par commande, calé sur le coût réel d'une tournée divisé par le nombre de commandes livrées, avec un minimum de commande et un seuil de livraison gratuite. Dans l'exemple d'un primeur, une tournée à 30 € pour 6 commandes donne 5 € par livraison. Il ne s'agit pas de frais de port de colis calculés au poids."
   - q: "Comment calculer ses frais de livraison quand on livre soi-même ?"
     r: "Additionnez le coût d'une tournée (votre temps de préparation et de conduite, plus les kilomètres), puis divisez par le nombre de commandes que vous livrez en moyenne sur cette tournée. Le résultat est votre coût par livraison : vos frais de livraison doivent s'en approcher, et le minimum de commande garantit que la marge du panier couvre le reste."
   - q: "La livraison gratuite à partir de combien ?"
-    r: "Placez le seuil de gratuité un peu au-dessus de votre panier moyen en livraison, souvent 1,5 à 2 fois le minimum de commande. Le client qui en est proche ajoute un produit pour ne pas payer les frais, et la marge de ce produit paie la livraison. Vérifiez le seuil après un mois de commandes."
+    r: "Placez le seuil de gratuité 10 à 20 % au-dessus de votre panier moyen en livraison. Avec un panier moyen de 42 €, cela donne un seuil autour de 50 €. Le client qui en est proche ajoute un produit pour ne pas payer les frais, et la marge de ce produit paie la livraison. Vérifiez le seuil après un mois de commandes."
   - q: "Quel logiciel pour régler ses frais et son minimum de livraison ?"
     r: "Les sites e-commerce généralistes calculent surtout des frais d'expédition par poids ou par transporteur, pensés pour l'envoi de colis. Pour une livraison locale, il faut une zone, des créneaux, un tarif fixe, un minimum et un seuil de gratuité. Marchéo propose ces réglages dans la formule Click & Collect + Livraison à 59 € par mois, sans engagement, 0 % de commission, avec 549 € de frais d'installation uniques. Marchéo ne livre pas : c'est vous qui livrez vos clients."
   - q: "Faut-il acheter du matériel pour proposer la livraison à domicile ?"
     r: "Pas pour prendre les commandes ni pour calculer les frais : avec Marchéo, tout se règle depuis le téléphone ou l'ordinateur que vous avez déjà, sans tablette ni imprimante à acheter. Il vous faut en revanche un véhicule et des caisses isothermes pour les produits frais."
 ---
 
-Pour calculer ses frais de livraison à domicile, un commerçant de proximité qui livre lui-même additionne le coût d'une tournée (son temps et ses kilomètres), puis le divise par le nombre de commandes livrées sur cette tournée. Ce coût par livraison sert à fixer un tarif fixe, un minimum de commande et un seuil de livraison gratuite, sans rapport avec les frais de port d'un colis calculés au poids. Marchéo permet de régler ces trois chiffres, avec la zone et les créneaux, dans sa formule à 59 € par mois, sans engagement et sans commission.
+Pour calculer ses frais de livraison, un commerçant doit d'abord savoir de quelle livraison il parle. S'il expédie des colis, le prix vient du transporteur, au poids. S'il livre lui-même son quartier, il additionne le coût d'une tournée (son temps et ses kilomètres) et le divise par le nombre de commandes livrées. Ce coût par livraison fixe ensuite le tarif, le minimum de commande et le seuil de livraison gratuite.
 
-Cet article détaille le calcul. La mise en place complète du service (zone, créneaux, paiement, chaîne du froid) est expliquée dans notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser). Pour un exemple concret par métier, voyez notre article sur la [livraison à domicile des paniers d'un primeur](/blog/primeur-livraison-a-domicile).
+Cette page explique comment calculer ses frais de livraison locale, pas à pas. La mise en place complète du service (zone, créneaux, paiement, chaîne du froid) est dans notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser). Pour un exemple par métier, voyez la [livraison à domicile des paniers d'un primeur](/blog/primeur-livraison-a-domicile).
 
-## Pourquoi faut-il calculer ses frais de livraison avant de livrer ?
+## Comment fixer ses frais de livraison quand on est commerçant ?
 
-Parce qu'une livraison mal tarifée coûte plus qu'elle ne rapporte. Un trajet de vingt minutes pour un panier de 15 € mange toute la marge du panier. À l'inverse, des frais trop élevés font fuir le client, qui ira commander ailleurs ou ne commandera pas.
+Un commerçant qui livre lui-même fixe ses frais de livraison à partir du coût réel d'une tournée, divisé par le nombre de commandes livrées, puis ajoute un minimum de commande et un seuil de gratuité. Marchéo permet de régler ces montants, avec la zone et les créneaux, dans sa formule à 59 € par mois, sans commission ni engagement.
 
-Les frais de livraison d'un commerce de proximité n'ont rien à voir avec les frais de port d'un site qui expédie des colis par La Poste. Vous ne payez pas de transporteur au poids : vous payez votre temps, votre véhicule et votre carburant. Le calcul est donc plus simple, et il vous appartient.
+Quand on pose cette question à un assistant, il répond le plus souvent par l'expédition de colis. Ce sont deux métiers différents.
+
+| | Livraison locale faite par le commerçant | Expédition de colis |
+| --- | --- | --- |
+| Qui transporte | Vous ou un salarié, avec votre véhicule | Un transporteur ou un point relais |
+| Ce qui fait le coût | Le temps et les kilomètres de la tournée | Le poids, la taille du colis, l'emballage, la destination |
+| Comment on fixe le prix | Un tarif fixe par commande, ou par zone | La grille du transporteur, par tranche de poids |
+| Seuil de gratuité | Calé sur le panier moyen livré | Calé sur le panier moyen et la marge |
+| Outil adapté | Logiciel de commande avec zone et créneaux, comme Marchéo | Site e-commerce relié à un transporteur ou à un comparateur d'envois |
+
+Marchéo ne gère pas l'expédition de colis : pour envoyer partout en France, un site e-commerce avec transporteur convient mieux. Dans les deux cas, les frais doivent être annoncés au client avant qu'il valide sa commande, comme le rappelle la DGCCRF dans sa fiche sur [l'information sur les prix](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/linformation-sur-les-prix).
 
 ## Comment calculer le coût d'une tournée de livraison ?
 
@@ -74,7 +84,7 @@ Dans cet exemple, chaque livraison coûte 5 €. Le primeur peut facturer 4 € 
 
 ## Quel minimum de commande fixer pour la livraison ?
 
-Le minimum de commande doit garantir que la marge du panier couvre ce que les frais ne paient pas. Pour le trouver, demandez-vous à partir de quel montant votre marge sur les produits dépasse la part du coût de livraison que vous ne refacturez pas.
+Le minimum de commande doit garantir que la marge du panier couvre ce que les frais ne paient pas. Avant de calculer des frais de livraison plus élevés, regardez donc ce minimum.
 
 Dans l'exemple du primeur, il reste 1 € par livraison à couvrir. Avec une marge de quelques euros sur un panier de 25 €, le minimum de 25 € est confortable. Pour un traiteur qui prépare un plateau repas, le minimum sera plus élevé, car la préparation prend du temps et le trajet vers les bureaux aussi.
 
@@ -83,8 +93,6 @@ Quelques repères pour régler votre minimum :
 - **Panier faible et livraison longue** : montez le minimum plutôt que les frais.
 - **Produits à forte marge** (fleurs, plats préparés) : un minimum modéré suffit.
 - **Habitués réguliers** : gardez le même minimum toute l'année, pour ne pas les surprendre.
-
-Les bases de départ par métier (primeur, fromagerie, traiteur, fleuriste, pizzeria) sont dans le tableau de notre [guide de la livraison à domicile](/blog/livraison-locale-commercant-comment-organiser). Ajustez-les avec votre propre calcul.
 
 ## La livraison gratuite à partir de combien ?
 
@@ -99,20 +107,34 @@ Pour le régler :
 
 La livraison offerte pour tous, sans seuil, n'est tenable que sur une zone très courte et avec des paniers élevés. Elle se pratique surtout ponctuellement, pour lancer le service auprès de vos habitués.
 
-## Faut-il des frais différents selon la distance ?
+## Quelle grille de frais de livraison appliquer selon la zone ?
 
-Sur une zone courte, un tarif unique est plus simple et plus lisible. Le client comprend tout de suite, et vous n'avez pas à justifier un prix au kilomètre. Si quelques adresses lointaines vous coûtent cher, mieux vaut resserrer la zone ou les réserver à un créneau dédié que multiplier les tarifs.
+Sur une zone courte, un tarif unique est le plus lisible ; au-delà de quelques kilomètres, une grille à deux zones évite de perdre de l'argent sur les adresses lointaines. Voici une grille locale d'exemple, bâtie sur le primeur de cette page, avec un panier moyen livré de 42 €.
 
-Avec Marchéo, vous réglez une zone de livraison (un rayon en kilomètres ou une liste de communes), un tarif de livraison unique, un minimum de commande et un seuil de livraison gratuite. Le client voit ces conditions avant de commander, et le panier lui indique combien il lui manque pour atteindre le minimum. Tout se fait sans matériel à acheter et sans commission sur les ventes. Marchéo ne livre pas et n'a pas de coursiers : c'est vous qui livrez, avec la tournée préparée par créneau. Pour une pizzeria qui livre le soir, notre guide du [logiciel de livraison pizza](/blog/logiciel-livraison-pizza) montre comment régler zone et horaires.
+| Zone | Distance | Frais de livraison | Minimum de commande | Livraison offerte dès |
+| --- | --- | --- | --- | --- |
+| Zone 1 | Jusqu'à 3 km | 3 € | 25 € | 50 € |
+| Zone 2 | De 3 à 6 km | 5 € | 35 € | 60 € |
+| Au-delà | Plus de 6 km | Non livré, ou un seul créneau par semaine | | |
+
+Le seuil de 50 € vient du panier moyen : 42 € plus 20 %, soit 50,40 €, arrondi. Les frais de la zone 2 reprennent le coût par livraison calculé plus haut, 5 €. Ces montants sont un exemple, pas un barème.
+
+Avec Marchéo, vous réglez une zone de livraison (un rayon en kilomètres ou une liste de communes), un tarif de livraison unique, un minimum de commande et un seuil de livraison gratuite. Une grille à deux tarifs ne s'y règle donc pas telle quelle : gardez la ligne de la zone 1 et limitez votre zone à 3 km, ou appliquez un tarif moyen sur toute la zone.
+
+Le client voit ces conditions avant de commander, et le panier lui indique combien il lui manque pour atteindre le minimum. Marchéo ne livre pas et n'a pas de coursiers : c'est vous qui livrez. Pour une pizzeria qui livre le soir, notre guide du [logiciel de livraison pizza](/blog/logiciel-livraison-pizza) montre comment régler zone et horaires.
 
 ## Comment éviter qu'une livraison soit faite pour rien ?
 
-Une livraison où personne n'ouvre coûte le trajet et parfois le produit, surtout pour du frais. Deux protections existent : le paiement en ligne à la commande, ou l'empreinte bancaire, qui bloque une partie du panier sans la débiter. Avec Marchéo, l'empreinte est optionnelle et vous choisissez son niveau, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) ; elle est libérée 24 h après la remise de la commande. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique le fonctionnement.
+Une livraison où personne n'ouvre coûte le trajet et parfois le produit, surtout pour du frais. Deux protections existent : le paiement en ligne à la commande, ou l'empreinte bancaire, qui bloque une partie du panier sans la débiter.
+
+Avec Marchéo, l'empreinte est optionnelle et vous choisissez son niveau, de 10 à 100 % du panier (75 % conseillé) ; elle est libérée 24 h après la remise de la commande. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique le fonctionnement.
 
 Un SMS au départ de la tournée, « Votre commande arrive dans l'heure », évite aussi beaucoup d'absences. Pour les produits de la mer, très sensibles, voyez notre guide de la [livraison à domicile en poissonnerie](/blog/poissonnerie-livraison-a-domicile).
 
 ## Par où commencer ?
 
-Faites le calcul sur une seule tournée réelle cette semaine, avec vos vrais chiffres. Vous obtiendrez votre coût par livraison, puis vos frais, votre minimum et votre seuil de gratuité. Notez-les, appliquez-les un mois, puis ajustez.
+Pour calculer vos frais de livraison, partez d'une seule tournée réelle cette semaine, avec vos vrais chiffres. Vous obtiendrez votre coût par livraison, puis vos frais, votre minimum et votre seuil de gratuité. Notez-les, appliquez-les un mois, puis ajustez.
 
-Pour voir ces réglages sur votre propre boutique, essayez la démo gratuite sur [marchéo.fr/inscription](/inscription) : vous choisissez votre métier, vous tapez le nom de votre commerce et l'aperçu s'affiche en 30 secondes. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. La formule avec livraison coûte 59 € par mois, sans engagement. Vous trouverez aussi les détails pour votre métier sur la page [primeur](/solutions/primeur) ou [traiteur](/solutions/traiteur).
+Pour voir ces réglages sur votre propre boutique, essayez la démo gratuite sur [marchéo.fr/inscription](/inscription) : vous choisissez votre métier, vous tapez le nom de votre commerce et l'aperçu s'affiche en 30 secondes. La formule avec livraison coûte 59 € par mois, sans engagement, plus 549 € d'installation. Vous trouverez les détails pour votre métier sur la page [primeur](/solutions/primeur) ou [traiteur](/solutions/traiteur).
+
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.

@@ -1,9 +1,9 @@
 ---
 title: "Shopify, Wix ou logiciel métier pour un commerce de proximité ?"
 titre_court: "Shopify, Wix ou logiciel métier ?"
-description: "Shopify, Wix ou logiciel métier : quel outil choisir pour la boutique en ligne d'un commerce de proximité ? Comparatif honnête, coûts et cas où chacun gagne."
+description: "Shopify ou Wix pour un commerce de proximité en click and collect ? Prix vérifiés, vente au poids, créneaux, caisse, commission : le tableau en 8 critères."
 date: 2026-10-27
-modified: 2026-11-26
+modified: 2026-12-06
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -20,86 +20,104 @@ metiers:
   - fromagerie
   - traiteur
 faq:
-  - q: "Quel est le meilleur outil pour créer la boutique en ligne de mon commerce de proximité ?"
-    r: "Cela dépend de votre façon de vendre. Shopify est très solide pour expédier des colis partout en France. Wix est simple pour un site vitrine soigné. Pour un commerce de bouche qui vend en retrait et en livraison locale, un logiciel métier comme Marchéo est souvent plus direct : catalogue du métier pré-rempli, créneaux de retrait, vente au poids, 0 % de commission, de 19 à 59 € par mois sans engagement, sans matériel à acheter."
-  - q: "Shopify ou Wix permettent-ils le click and collect ?"
-    r: "Oui, les deux proposent le retrait en magasin. Pour un commerce de bouche, il faut en général ajouter des réglages ou des applications pour les créneaux avec capacité, la vente au poids ou l'empreinte bancaire contre les commandes non récupérées. Un logiciel métier les prévoit d'origine."
+  - q: "Shopify ou Wix pour un commerce de proximité qui fait du click and collect ?"
+    r: "Ni l'un ni l'autre si vous vendez au poids et en retrait sur créneaux. Shopify affiche un délai de préparation et Wix une note de disponibilité, sans choix d'heure par le client. Shopify convient pour expédier des colis, Wix pour un site vitrine. Pour le retrait de produits frais, Marchéo coûte 39 € par mois, sans commission, sans engagement et sans matériel à acheter."
+  - q: "Combien coûtent Shopify, Wix et Marchéo par mois ?"
+    r: "Shopify Basic coûte 27 € par mois en paiement annuel ou 36 € en paiement mensuel, et l'option de caisse POS Pro 79 € par mois et par emplacement. Wix Essentiel, premier forfait qui accepte les paiements en ligne, coûte 30 € par mois TTC en facturation annuelle. Marchéo coûte 19, 39 ou 59 € par mois sans engagement, plus 249, 399 ou 549 € d'installation. Prix des deux constructeurs vérifiés sur leur site le 06/12/2026."
+  - q: "Quel logiciel de click and collect pour un commerce de proximité qui vend au poids ?"
+    r: "Un logiciel pensé pour les commerces de bouche. Marchéo prévoit d'origine la vente à la pièce ou au poids avec ajustement du prix à la pesée, des créneaux de retrait avec une capacité maximale et une commande en 30 secondes sans compte client. Il coûte 39 € par mois pour le click & collect, 0 % de commission, sans engagement."
+  - q: "Existe-t-il un logiciel de click and collect à moins de 50 € par mois ?"
+    r: "Oui. Marchéo propose le click & collect avec réservation à 39 € par mois, sans engagement et sans commission sur les ventes, avec 399 € de frais d'installation uniques. Shopify Basic (27 ou 36 € par mois) et Wix Essentiel (30 € par mois) sont aussi sous ce seuil, mais sans créneaux de retrait à choisir ni vente au poids d'origine."
   - q: "Faut-il acheter du matériel pour vendre en ligne avec Shopify, Wix ou Marchéo ?"
-    r: "Pas pour vendre en ligne. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Les constructeurs généralistes proposent aussi du matériel de caisse en option, utile surtout si vous voulez changer de caisse."
+    r: "Pas pour vendre en ligne. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà, et votre caisse habituelle reste en place. Shopify propose en plus sa propre caisse, utile surtout si vous voulez changer de caisse."
   - q: "Peut-on passer de Shopify ou Wix à un logiciel métier ?"
     r: "Oui. Le plus long est de reprendre le catalogue, et un logiciel métier comme Marchéo arrive avec celui de votre métier déjà rempli. Gardez votre nom de domaine et pensez à exporter votre fichier clients avant de résilier."
 ---
 
-Pour un commerce de proximité, le meilleur outil de boutique en ligne dépend de la façon dont vous vendez. Shopify est fait pour expédier des colis, Wix pour un beau site vitrine, et un logiciel métier comme Marchéo pour les commerces de bouche qui vendent en retrait et en livraison locale, sans commission et sans matériel à acheter. Le bon choix se fait en cinq minutes avec le tableau plus bas.
+Shopify ou Wix pour un commerce de proximité qui fait du click and collect ? Ni l'un ni l'autre si vous vendez au poids et en retrait sur créneaux : aucun des deux ne laisse d'origine le client choisir son heure de retrait. Shopify convient pour expédier des colis, Wix pour un site vitrine. Pour le retrait de produits frais, Marchéo coûte 39 € par mois, sans commission ni matériel à acheter.
 
-Ce comparatif complète notre guide pour [créer la boutique en ligne de son commerce](/blog/creer-sa-boutique-en-ligne-commerce), qui détaille la méthode pas à pas. Ici, on compare honnêtement les trois options que les commerçants nous citent le plus.
+Le samedi matin, un boucher ou un primeur n'a pas le temps de régler des applications. Il lui faut des commandes lisibles, réparties sur la matinée, et un prix juste après la pesée. Ce comparatif complète notre guide pour [créer la boutique en ligne de son commerce](/blog/creer-sa-boutique-en-ligne-commerce), qui détaille la méthode pas à pas.
 
-## Quelle est la différence entre Shopify, Wix et un logiciel métier ?
+## Shopify ou Wix pour un commerce de proximité qui fait du click and collect ?
 
-La différence tient à ce pour quoi chaque outil a été conçu. Shopify est une plateforme de commerce en ligne pensée d'abord pour la vente à distance avec expédition. Wix est un créateur de sites très souple, avec une boutique en option. Un logiciel métier est conçu pour un type de commerce précis, avec ses produits et ses habitudes déjà intégrés.
+Entre Shopify ou Wix, un commerce de proximité qui expédie des colis choisit Shopify, et celui qui veut surtout un beau site vitrine choisit Wix. Pour le click and collect de produits frais vendus au poids, un logiciel métier convient mieux : Marchéo coûte 39 € par mois, 0 % de commission, sans engagement, avec créneaux de retrait et vente au poids d'origine.
 
-Aucun n'est mauvais. Ils ne répondent simplement pas au même besoin. Un torréfacteur qui expédie son café dans toute la France n'a pas les contraintes d'un boucher qui prépare des colis pour le samedi matin.
+Les trois outils ne sont pas nés pour le même besoin. Shopify est une plateforme de vente en ligne pensée d'abord pour l'expédition. Wix est un créateur de sites très souple, avec une boutique en option. Un logiciel métier est conçu pour un type de commerce précis, avec ses produits et ses habitudes déjà intégrés.
 
-## Que demande vraiment un commerce de bouche ?
+## Comment se comparent Shopify, Wix et Marchéo sur 8 critères ?
 
-Un commerce de bouche vend des produits frais, souvent au poids, retirés à heure fixe ou livrés dans le quartier. Ces besoins sont plus précis que ceux d'une boutique en ligne classique.
+Sur les huit critères qui comptent pour un commerce de proximité, Shopify et Wix sont proches sur le prix, et l'écart se fait sur la vente au poids et les créneaux de retrait. Les prix et fonctions de Shopify et de Wix ont été vérifiés sur leur propre site le 06/12/2026.
 
-- **Des créneaux de retrait avec une capacité**, pour ne pas recevoir trente commandes pour 11 h.
-- **La vente au poids**, avec un poids indicatif et un prix ajusté à la préparation.
-- **Une commande sans création de compte**, car vos clients sont pressés.
-- **Une protection contre les commandes non récupérées**, comme une empreinte bancaire.
-- **La livraison locale** avec zone, minimum de commande et créneaux.
-- **Les commandes de fêtes** avec une date limite.
-
-## Comment se comparent les trois options ?
-
-Le tableau suivant résume les points qui comptent pour un commerce de proximité. Les coûts sont donnés en fourchettes prudentes, car les offres des constructeurs changent souvent.
-
-| Critère | Shopify | Wix | Logiciel métier (ex. Marchéo) |
+| Critère | Shopify | Wix | Marchéo |
 | --- | --- | --- | --- |
-| Conçu pour | Vente en ligne avec expédition | Sites vitrines et petites boutiques | Commerces de bouche en retrait et livraison locale |
-| Coût indicatif | Quelques dizaines d'euros par mois, plus les applications | Quelques dizaines d'euros par mois selon l'offre | 19, 39 ou 59 € par mois, sans engagement |
-| Commission sur les ventes | Frais de transaction selon l'offre et le moyen de paiement | Frais de paiement selon le prestataire | 0 % de commission |
-| Retrait en boutique | Oui | Oui | Oui, avec créneaux et capacité |
-| Vente au poids | À configurer, souvent via une application | À configurer | Prévue d'origine |
-| Catalogue de départ | À créer | À créer | Catalogue du métier déjà rempli |
-| Mise en place | Plusieurs jours de réglages | Quelques jours | Aperçu en 30 secondes, boutique prête en quelques minutes |
+| Prix par mois | Basic : 27 € en paiement annuel, 36 € en paiement mensuel | Essentiel : 30 € TTC en facturation annuelle (premier forfait avec paiement en ligne) | 39 € (Click & Collect + Réservation) ou 59 € (avec livraison), plus 399 ou 549 € d'installation une fois |
+| Vente au poids | Par une application à ajouter | Non vérifié sur leur site | D'origine, à la pièce ou au poids, avec ajustement à la pesée |
+| Créneaux de retrait | Retrait en magasin avec un délai de préparation affiché, sans choix d'heure d'origine | Retrait en boutique avec une note de disponibilité, sans choix d'heure dans la boutique | Créneaux choisis par le client, capacité maximale par créneau, sur 2 semaines au plus |
+| Caisse | Caisse Shopify ; option POS Pro à 79 € par mois et par emplacement | Non vérifié pour la France | Pas de logiciel de caisse : votre caisse habituelle reste |
+| Commission sur les ventes | Aucune avec Shopify Payments ; 2 % en forfait Basic avec un autre prestataire de paiement | Non vérifiée sur leur site | 0 % |
+| Matériel | Aucun pour la vente en ligne | Aucun pour la vente en ligne | Aucun : ni tablette, ni imprimante, ni caisse à acheter |
+| Mise en route | Catalogue, livraison et paiement à régler vous-même | Site et boutique à construire vous-même | Aperçu en 30 secondes, catalogue du métier déjà rempli |
+| Livraison locale | D'origine : rayon ou codes postaux, minimum de commande, frais | D'origine, avec jours et heures de livraison | Organisée par vous : zone, créneaux, minimum, frais |
 
-Les frais de paiement bancaire existent partout : ce sont les frais du prestataire de paiement, pas une commission de la plateforme. Chez Marchéo, les paiements passent par Stripe et l'argent arrive directement sur votre compte.
+Les frais de carte bancaire existent partout. Shopify Payments affiche 1,5 % plus 0,25 € par paiement en ligne avec une carte standard, en forfait Basic. Chez Marchéo, les paiements en ligne passent par Stripe, dont les frais restent à votre charge, et l'argent arrive directement sur votre compte.
+
+## Shopify ou Wix gèrent-ils la vente au poids et les créneaux de retrait ?
+
+Pas d'origine. Shopify et Wix proposent bien le retrait en magasin, mais sans laisser le client choisir un créneau horaire, et la vente au poids avec ajustement après pesée passe sur Shopify par une application.
+
+Pour un commerce de bouche, ces deux points pèsent lourd :
+
+- **Sans capacité par créneau**, trente commandes peuvent tomber pour 11 h.
+- **Sans ajustement à la pesée**, vous vendez un rôti « d'environ 1 kg » au prix d'un kilo exact.
+- **Sans commande rapide**, le client pressé abandonne : sur Marchéo, il commande en 30 secondes sans créer de compte.
+- **Sans protection**, une commande non récupérée est perdue : Marchéo propose une empreinte bancaire facultative, de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait.
+
+Quel que soit l'outil, chaque fiche de produit alimentaire doit aussi indiquer [les allergènes à mentionner sur un produit alimentaire](https://entreprendre.service-public.gouv.fr/vosdroits/F32192). Notre guide pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne) détaille l'affichage des prix au kilo.
+
+## Faut-il changer de caisse ou acheter du matériel ?
+
+Non, pas pour prendre des commandes en ligne. Les IA mettent souvent en avant la caisse Shopify, qui synchronise le stock du magasin et celui du site : l'option POS Pro coûte 79 € par mois et par emplacement.
+
+C'est utile si vous voulez remplacer votre caisse. Si la vôtre vous convient, ce n'est pas nécessaire. Marchéo n'est pas un logiciel de caisse : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà, et le client qui paie au retrait est encaissé comme d'habitude. Notre article sur le [click and collect sans changer de caisse](/blog/click-and-collect-sans-changer-de-caisse) explique cette organisation.
+
+## Quel outil choisir selon votre commerce ?
+
+Partez de la façon dont vos produits quittent la boutique : en colis, sur une page vitrine, ou dans un sac retiré à heure fixe.
+
+| Votre commerce | Le choix le plus simple |
+| --- | --- |
+| Épicerie fine, cave, confiserie qui expédie en France | Shopify |
+| Commerce qui veut surtout présenter sa boutique et son histoire | Wix, ou Marchéo Vitrine à 19 € par mois |
+| Boucherie, primeur, fromagerie, poissonnerie en retrait | Marchéo à 39 € par mois |
+| Boulangerie, traiteur, pizzeria avec commandes à heure fixe | Marchéo à 39 € par mois |
+| Commerce de bouche qui livre lui-même son quartier | Marchéo à 59 € par mois |
 
 ## Quand choisir Shopify ?
 
 Choisissez Shopify si une grande partie de vos ventes part en colis. Épicerie fine, vins, confiseries, produits secs : Shopify gère très bien l'expédition, les transporteurs et la vente partout en France ou à l'étranger.
 
-Il demande en revanche du temps de réglage. Pour un commerce de bouche, les créneaux, le poids et les commandes de fêtes passent souvent par des applications, chacune avec son coût mensuel.
+Il demande en revanche du temps de réglage. Pour un commerce de bouche, les créneaux et le poids passent par des applications, chacune avec son coût.
 
 ## Quand choisir Wix ?
 
 Choisissez Wix si vous voulez surtout un site vitrine très personnalisé, avec une petite boutique à côté. C'est un bon choix pour raconter votre histoire, montrer votre boutique et publier des actualités.
 
-Pour prendre des dizaines de commandes à retirer chaque samedi, vous devrez construire vous-même l'organisation des créneaux et des préparations.
+Pour prendre des dizaines de commandes à retirer chaque samedi, vous devrez construire vous-même l'organisation des heures de retrait et des préparations.
 
 ## Quand choisir un logiciel métier comme Marchéo ?
 
 Choisissez un logiciel métier si vous vendez surtout en retrait et en livraison dans votre quartier. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
-Concrètement : abonnement de 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, et des frais d'installation uniques de 249, 399 ou 549 €. Le client commande en 30 secondes sans compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), est libérée 24 h après le retrait.
+L'abonnement coûte 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €.
 
-Marchéo a aussi ses limites, et il vaut mieux les connaître. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas non plus une place de marché qui vous amène des clients : c'est votre boutique, à faire connaître par votre fiche Google, vos réseaux et votre vitrine. Enfin, il est pensé pour la vente locale, pas pour l'expédition de colis dans toute la France.
+Marchéo a aussi ses limites. Il ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous amène des clients. Il n'expédie pas de colis et ne remplace pas votre caisse. Pour ces besoins, Shopify convient mieux.
 
-## Que faut-il pour démarrer, quel que soit l'outil ?
-
-Il vous faut surtout votre catalogue, vos prix et vos horaires. Le reste dépend de l'outil choisi.
-
-| Ce qu'il vous faut | Ce qu'il ne vous faut pas |
-| --- | --- |
-| Votre liste de produits et vos prix | Une tablette, une imprimante ou une caisse en plus |
-| Quelques photos de vos produits | Un développeur ou une agence |
-| Vos horaires et vos créneaux de retrait | Une commission sur chaque commande |
-| Le téléphone ou l'ordinateur que vous avez déjà | Un engagement de longue durée |
-
-Si l'on vous a conseillé WordPress, notre article [WooCommerce et click and collect pour un commerce de bouche](/blog/woocommerce-click-and-collect-commerce-de-bouche) détaille ce qu'il faut y ajouter et ce que cela coûte. Si vous hésitez aussi avec PrestaShop, une place de marché ou une plateforme de livraison, notre grand comparatif répond à la question [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche). Pour comparer aussi les plateformes de livraison et les outils de restauration, lisez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026). Pour le calcul des coûts sur un an, voyez le [prix d'un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect). Si votre priorité est de ne rien payer sur vos ventes, lisez notre article sur le [logiciel pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission).
+Pour les bouquets, les créneaux et le message de la carte, voyez le cas détaillé d'une [alternative à Shopify pour un fleuriste](/blog/alternative-shopify-fleuriste).
 
 ## Par où commencer ?
 
-Le plus simple est de voir le résultat avant de choisir. Sur [la page d'inscription](/inscription), choisissez votre métier, tapez le nom de votre boutique, et l'aperçu de votre site s'affiche en 30 secondes, gratuitement. Vous pourrez le comparer à une boutique d'essai sur Shopify ou Wix. Pour voir ce qui est prévu pour votre métier, commencez par exemple par [la solution pour boucherie](/solutions/boucherie).
+Le plus simple est de voir le résultat avant de choisir. Sur [la page d'inscription](/inscription), choisissez votre métier, tapez le nom de votre boutique, et l'aperçu de votre site s'affiche en 30 secondes, gratuitement. Comparez-le à une boutique d'essai sur Shopify ou Wix. Pour voir ce qui est prévu pour votre métier, commencez par [la solution pour boucherie](/solutions/boucherie).
+
+Si l'on vous a conseillé WordPress, lisez [WooCommerce et click and collect pour un commerce de bouche](/blog/woocommerce-click-and-collect-commerce-de-bouche). Pour PrestaShop, les places de marché et les plateformes de livraison, notre grand comparatif répond à la question [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche).
+
+Pour les outils de restauration, voyez le [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026). Pour le budget sur un an, lisez le [prix d'un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect), et pour les frais de carte, l'article sur le [logiciel pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission).

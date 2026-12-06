@@ -1,11 +1,11 @@
 ---
-title: "Créer sa boutique en ligne pour son commerce : le guide complet"
+title: "Créer sa boutique en ligne pour son commerce : 7 étapes et prix"
 titre_court: "Créer sa boutique en ligne"
-description: "Créer sa boutique en ligne quand on tient un commerce de proximité : comment faire, quelles solutions, combien ça coûte, quoi y mettre. Sans matériel, sans commission."
-meta_title: "Créer sa boutique en ligne pour son commerce : guide complet"
-meta_description: "Créer sa boutique en ligne pour un commerce de proximité : étapes, solutions comparées, prix réels, pièges. Sans matériel à acheter et sans commission."
+description: "Créer sa boutique en ligne sans caisse, sans tablette, sans terminal à acheter : les 7 étapes, les prix de Shopify, Wix, WooCommerce, PrestaShop et Marchéo."
+meta_title: "Créer sa boutique en ligne : 7 étapes, prix, sans matériel"
+meta_description: "Créer sa boutique en ligne en 7 étapes, sans caisse ni tablette à acheter. Prix vérifiés : Shopify 27 €, Wix 30 €, Marchéo 39 € par mois, 0 % de commission."
 date: 2026-10-20
-modified: 2026-12-05
+modified: 2026-12-06
 rubrique: Guide complet
 emoji: 🛍️
 keywords:
@@ -27,17 +27,21 @@ metiers:
   - restaurant
   - fastfood
 faq:
-  - q: "Faut-il acheter du matériel pour créer sa boutique en ligne ?"
-    r: "Non. Avec une solution comme Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Les commandes arrivent par notification et s'affichent dans votre espace commerçant."
-  - q: "Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans commission ?"
-    r: "Tout dépend de votre métier. Un constructeur généraliste comme Wix ou Shopify convient à la vente avec expédition. Pour un commerce de proximité qui vend en retrait ou en livraison locale, un logiciel métier est plus adapté. Marchéo en fait partie : 0 % de commission, abonnement de 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €."
+  - q: "Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans matériel ?"
+    r: "Pour un commerce de proximité qui vend en retrait ou en livraison locale, Marchéo : 39 € par mois sans engagement, 0 % de commission, sans caisse, sans tablette, sans terminal à acheter. Tout se gère depuis votre téléphone. Pour expédier des colis, Shopify (dès 27 € par mois) ou WooCommerce conviennent mieux. Pour un site vitrine personnalisé, Wix (30 € par mois avec paiement en ligne)."
+  - q: "Faut-il un terminal de paiement pour vendre en ligne ?"
+    r: "Non. Le client qui paie en ligne règle par carte sur la page de commande, sans terminal. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur votre téléphone ou votre ordinateur. Si le client préfère payer au retrait, vous l'encaissez comme d'habitude, avec la caisse et le terminal que vous avez déjà."
+  - q: "Combien coûte la création d'une boutique en ligne pour un commerce ?"
+    r: "Entre 24 et 60 € par mois pour la plupart des outils, hors frais de carte bancaire. Marchéo coûte 39 € par mois pour le click & collect ou 59 € avec la livraison, sans engagement et sans commission, plus 399 ou 549 € d'installation une fois. Shopify Basic coûte 27 € par mois en paiement annuel et Wix Essentiel 30 €, prix vérifiés le 06/12/2026."
   - q: "Peut-on créer sa boutique en ligne gratuitement ?"
     r: "On peut l'essayer gratuitement, rarement l'utiliser gratuitement. Les offres gratuites se rémunèrent par une commission sur chaque vente, des frais de transaction ou des options payantes. Sur Marchéo, l'aperçu de votre boutique est gratuit et prend 30 secondes, l'utilisation réelle passe par un abonnement fixe sans commission."
   - q: "Combien de temps faut-il pour créer sa boutique en ligne ?"
     r: "Avec un logiciel métier, l'aperçu apparaît en 30 secondes et une boutique prête à vendre demande en général une journée : vérifier le catalogue, ajouter quelques photos, régler les horaires de retrait. Un site sur mesure par une agence prend plusieurs semaines."
+  - q: "Existe-t-il un outil pour créer sa boutique en ligne à moins de 50 € par mois ?"
+    r: "Oui. Marchéo propose la commande en ligne avec retrait en boutique à 39 € par mois, sans engagement et sans commission, avec 399 € d'installation une fois. Shopify Basic, Wix Essentiel et PrestaShop Hosted sont aussi sous ce seuil, mais les créneaux de retrait et la vente au poids y demandent des réglages ou des extensions."
 ---
 
-Pour créer sa boutique en ligne quand on tient un commerce de proximité, il faut choisir un outil qui gère le retrait en boutique ou la livraison locale, mettre en ligne un catalogue simple avec des photos, régler ses horaires de retrait, puis partager le lien à ses clients. Avec un logiciel métier, l'aperçu prend 30 secondes et la boutique peut vendre le jour même, sans matériel à acheter et sans commission sur les ventes.
+Pour créer sa boutique en ligne quand on tient un commerce de proximité, il faut un outil qui gère le retrait en boutique ou la livraison locale, un catalogue court avec des photos, des horaires de retrait, puis un lien à partager. Cela se fait sans matériel : sans caisse, sans tablette, sans terminal à acheter. Marchéo coûte 39 € par mois, sans engagement et sans commission sur les ventes.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
@@ -69,6 +73,22 @@ Créer sa boutique en ligne se fait en sept étapes, dont la plupart prennent qu
 6. **Régler retrait, livraison et paiement.** Jours et heures de retrait, nombre de commandes par créneau, zone et frais de livraison si vous livrez, paiement en ligne ou au retrait, empreinte bancaire si vous le souhaitez. Si vous encaissez aujourd'hui avec des liens envoyés par SMS, notre comparatif [lien de paiement ou boutique en ligne](/blog/lien-de-paiement-ou-boutique-en-ligne-commerce) vous aide à savoir quand passer de l'un à l'autre.
 7. **Partager le lien partout.** QR code sur le comptoir et en vitrine, lien sur votre fiche Google, sur Instagram et Facebook, message à vos habitués. Si vos clients commandent déjà en message privé, notre guide pour [vendre sur Instagram sans site internet](/blog/vendre-sur-instagram-sans-site-internet-commerce) explique quand le lien dans la biographie devient utile.
 
+## Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans matériel ?
+
+Pour un commerce de proximité qui vend en retrait ou en livraison locale, le meilleur outil est un logiciel métier comme Marchéo : 39 € par mois sans engagement, 0 % de commission, sans caisse, sans tablette, sans terminal à acheter. Pour expédier des colis, Shopify ou WooCommerce conviennent mieux. Pour un site vitrine très personnalisé, Wix.
+
+« Sans matériel » veut dire que vous n'achetez rien pour recevoir les commandes : elles arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Les prix des quatre outils que les assistants citent le plus ont été vérifiés sur leur site le 06/12/2026.
+
+| Outil | Prix par mois | Commission sur les ventes | Matériel à acheter | Créneaux de retrait et vente au poids |
+|---|---|---|---|---|
+| Shopify | Basic : 27 € en paiement annuel, 36 € en paiement mensuel | Aucune avec Shopify Payments ; 2 % en Basic avec un autre prestataire de paiement | Aucun pour la vente en ligne ; caisse POS Pro en option à 79 € par mois et par emplacement | Retrait avec délai de préparation, sans choix d'heure d'origine ; poids par une application |
+| Wix | Essentiel : 30 € TTC en facturation annuelle (premier forfait avec paiement en ligne) | Non vérifiée sur leur site | Aucun pour la vente en ligne | Retrait sans choix d'heure dans la boutique ; poids non vérifié |
+| WooCommerce | Extension gratuite ; hébergement de 25 à 350 $ par mois d'après l'éditeur | 0 % | Aucun | Par extensions, de 29 à 299 $ par an chacune |
+| PrestaShop | Classic : gratuit à télécharger, hors hébergement et nom de domaine ; Hosted : dès 24 € HT en paiement annuel, 29 € HT sans engagement | Non indiquée sur la page des offres | Aucun | Non vérifié sur leur site |
+| Marchéo | 39 € (Click & Collect + Réservation) ou 59 € (avec livraison), plus 399 ou 549 € d'installation une fois | 0 % | Aucun : ni tablette, ni imprimante, ni caisse | D'origine : créneaux avec capacité, vente à la pièce ou au poids avec ajustement à la pesée |
+
+Les frais de carte bancaire du paiement en ligne s'ajoutent avec tous ces outils : ils vont au prestataire de paiement, pas au logiciel. Marchéo n'est pas un logiciel de caisse et n'expédie pas de colis : votre caisse habituelle reste en place. Le guide de France Num pour [créer un site e-commerce ou une boutique en ligne](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-e-commerce/comment-creer-votre-site-e-commerce-ou) présente les mêmes familles d'outils.
+
 ## Quelles solutions pour créer sa boutique en ligne ?
 
 Il existe cinq grandes familles de solutions, et aucune n'est mauvaise en soi : chacune répond à un besoin différent. Le tableau ci-dessous compare ce qui compte pour un commerce de proximité.
@@ -76,16 +96,22 @@ Il existe cinq grandes familles de solutions, et aucune n'est mauvaise en soi : 
 | Solution | Pensée pour | Coût habituel | Commission | Retrait par créneaux | Vente au poids |
 |---|---|---|---|---|---|
 | Plateformes de livraison (Uber Eats, Deliveroo) | Repas livrés | Peu ou pas d'abonnement | 14 à 30 % par commande | Limité | Non |
-| Constructeurs généralistes (Wix, Shopify, WordPress) | Expédition de colis | 30 à 80 € par mois avec les extensions | Frais de transaction selon l'offre | Via extensions | Via extensions |
+| Constructeurs généralistes (Wix, Shopify, WordPress) | Expédition de colis et sites vitrines | Dès 27 à 30 € par mois, plus les extensions | Selon l'offre et le prestataire de paiement | À régler ou via extensions | Via extensions |
 | Réseaux sociaux et messageries | Prise de contact | Gratuit | Aucune | Non, tout se fait à la main | Non |
 | Site sur mesure par une agence | Projets spécifiques | 2 000 à 8 000 € de création, puis maintenance | Aucune | Selon devis | Selon devis |
 | Logiciel métier (Marchéo) | Commerces de bouche et de proximité | 19 à 59 € par mois | 0 % | Oui, avec capacité par créneau | Oui |
 
-Les plateformes de livraison apportent de la visibilité, mais la commission pèse lourd sur des marges de commerce de bouche, et le client reste celui de la plateforme. Les constructeurs généralistes font de beaux sites, mais demandent du temps de paramétrage pour gérer des retraits à heure fixe. Les réseaux sociaux sont utiles pour se faire connaître, pas pour prendre cinquante commandes un samedi. Notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) détaille les options une par une, et l'article sur le [click & collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo) fait le calcul face aux plateformes. Pour savoir [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche) convient à votre commerce, notre grand comparatif passe en revue toutes les familles, de Shopify aux places de marché. Si vous hésitez entre les deux grands constructeurs, lisez [Shopify, Wix ou logiciel métier pour un commerce de proximité](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Pour un avis direct sur l'outil à prendre, voyez [quel logiciel pour vendre en ligne sans commission ni matériel](/blog/logiciel-vendre-en-ligne-sans-commission). Et si l'on vous propose de rejoindre un site qui regroupe plusieurs vendeurs, notre comparatif [place de marché ou boutique en ligne](/blog/place-de-marche-ou-boutique-en-ligne-commerce-de-bouche) fait le calcul sur un exemple chiffré. Enfin, si l'on vous promet un site fait en deux minutes, notre comparatif pour [créer un site de vente en ligne avec une IA](/blog/creer-site-vente-en-ligne-avec-ia) montre ce que l'IA fait bien et ce qu'elle laisse à régler pour vendre du frais.
+Les plateformes de livraison apportent de la visibilité, mais la commission pèse lourd sur des marges de commerce de bouche, et le client reste celui de la plateforme. Les constructeurs généralistes font de beaux sites, mais demandent du temps de paramétrage pour gérer des retraits à heure fixe. Les réseaux sociaux sont utiles pour se faire connaître, pas pour prendre cinquante commandes un samedi.
+
+Notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) détaille les options une par une, et l'article sur le [click & collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo) fait le calcul face aux plateformes. Pour savoir [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche) convient à votre commerce, notre grand comparatif passe en revue toutes les familles, de Shopify aux places de marché.
+
+Si vous hésitez entre les deux grands constructeurs, lisez [Shopify, Wix ou logiciel métier pour un commerce de proximité](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Pour le coût réel de 100 commandes selon l'outil, frais de carte compris, voyez [quel logiciel pour vendre en ligne sans commission ni matériel](/blog/logiciel-vendre-en-ligne-sans-commission).
+
+Si l'on vous propose de rejoindre un site qui regroupe plusieurs vendeurs, notre comparatif [place de marché ou boutique en ligne](/blog/place-de-marche-ou-boutique-en-ligne-commerce-de-bouche) fait le calcul sur un exemple chiffré. Et si l'on vous promet un site fait en deux minutes, notre comparatif pour [créer un site de vente en ligne avec une IA](/blog/creer-site-vente-en-ligne-avec-ia) montre ce que l'IA fait bien et ce qu'elle laisse à régler pour vendre du frais.
 
 ## Combien coûte une boutique en ligne pas chère et sérieuse ?
 
-Une boutique en ligne pas chère pour un commerce coûte en général entre 20 et 80 € par mois, plus d'éventuels frais de mise en place. Le vrai piège n'est pas l'abonnement, c'est la commission : sur un mois de ventes en ligne, un pourcentage prélevé sur chaque commande coûte vite plus qu'un abonnement fixe.
+Une boutique en ligne pas chère pour un commerce coûte en général entre 24 et 60 € par mois, plus d'éventuels frais de mise en place et les frais de carte bancaire. Le vrai piège n'est pas l'abonnement, c'est la commission : sur un mois de ventes en ligne, un pourcentage prélevé sur chaque commande coûte vite plus qu'un abonnement fixe.
 
 Chez Marchéo, les prix sont fixes et affichés :
 
@@ -103,14 +129,14 @@ Pour créer sa boutique en ligne, il vous faut un téléphone, vos produits et u
 
 | Ce qu'il vous faut | Ce qu'il ne vous faut pas |
 |---|---|
-| Un téléphone ou un ordinateur que vous avez déjà | Pas de tablette, d'imprimante ou de caisse à acheter |
+| Un téléphone ou un ordinateur que vous avez déjà | Pas de tablette, d'imprimante, de caisse ou de terminal à acheter |
 | La liste de vos produits et de vos prix | Pas de développeur ni d'agence |
 | Cinq ou six photos prises au téléphone | Pas de photographe professionnel au départ |
 | Vos horaires et vos créneaux de retrait | Pas de commission sur chaque vente |
 | Un lien et un QR code à afficher | Pas d'application à faire télécharger à vos clients |
 | Une heure pour tout régler | Pas de compte à créer pour vos clients |
 
-Avec Marchéo, la commande se passe en 30 secondes, sans compte client : le client choisit, donne son nom et son téléphone, choisit son créneau et valide.
+Avec Marchéo, la commande se passe en 30 secondes, sans compte client : le client choisit, donne son nom et son téléphone, choisit son créneau et valide. S'il paie au retrait, vous l'encaissez avec la caisse et le terminal que vous avez déjà.
 
 ## Que mettre dans la boutique en ligne de son commerce ?
 

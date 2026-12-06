@@ -5,7 +5,7 @@ description: "Vos clients ne cherchent pas votre nom, ils cherchent « boulanger
 meta_title: "Fiche Google Business : le guide du commerce de bouche"
 meta_description: "Régler sa fiche Google Business quand on est boulanger, boucher ou primeur : catégorie, horaires, photos, avis et lien de commande en ligne. Guide pratique."
 date: 2026-09-28
-modified: 2026-11-17
+modified: 2026-12-06
 rubrique: Guide
 emoji: 📍
 keywords:
@@ -105,6 +105,8 @@ Prenez-les vous-même, en lumière du jour, sans flash : la vitrine du matin qua
 
 Remplacez-les deux ou trois fois par an, au rythme des saisons. Une fiche dont les photos bougent est une fiche vivante.
 
+La fiche Google n'est que la première étape : notre guide pour [digitaliser son commerce de bouche](/blog/digitaliser-commerce-bouche) donne les quatre suivantes, avec leur coût.
+
 ## Quelles erreurs coûtent le plus cher ?
 
 Les horaires faux et les informations incohérentes coûtent le plus cher. Voici les quatre erreurs les plus fréquentes.
@@ -113,6 +115,8 @@ Les horaires faux et les informations incohérentes coûtent le plus cher. Voici
 - **Les fiches en double.** Un changement de propriétaire, un déménagement, et deux fiches coexistent en se partageant les avis. Signalez le doublon à Google pour le faire fusionner.
 - **Le nom trafiqué.** « Boulangerie Dupont Pains Bio Sandwichs Toulon » n'aide pas, et c'est une infraction aux règles. Mettez votre enseigne, telle qu'elle est sur votre devanture.
 - **Des informations différentes ailleurs.** Un numéro de téléphone sur la fiche, un autre sur Facebook, une adresse écrite de trois manières sur les annuaires. Cette incohérence vous coûte des places. Alignez tout sur une seule écriture.
+
+En boutique, le même lien se donne sous forme de code à scanner : voir notre guide du [QR code pour commander en ligne](/blog/qr-code-commande-en-ligne-commerce).
 
 ## Pourquoi relier sa fiche Google à une boutique en ligne ?
 

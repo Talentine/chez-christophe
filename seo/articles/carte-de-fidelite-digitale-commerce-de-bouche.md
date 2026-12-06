@@ -3,6 +3,7 @@ title: "Carte de fidélité digitale : laquelle pour un commerce de bouche ?"
 titre_court: "Carte de fidélité digitale pour commerce de bouche"
 description: "Carte de fidélité digitale pour boulangerie, boucherie ou primeur : les 4 familles de solutions, leur coût, le calcul d'une récompense et les règles à respecter."
 date: 2026-12-05
+modified: 2026-12-06
 rubrique: Comparatif
 emoji: 🎟️
 keywords:
@@ -119,6 +120,8 @@ Une carte de fidélité ne sert que si vos clients savent qu'elle existe. Trois 
 3. Dites-le de vive voix aux habitués du samedi : ce sont eux qui rempliront la carte les premiers.
 
 En boutique, les clients qui reviennent chaque semaine font l'essentiel du travail d'un commerce de quartier. Leur faire gagner du temps avec une commande prête compte autant que la remise elle-même.
+
+Si vous êtes boulanger, voyez comment la carte à tampons s'ajoute aux commandes de gâteaux dans notre guide du [site internet pour boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne).
 
 ## Par où commencer ?
 

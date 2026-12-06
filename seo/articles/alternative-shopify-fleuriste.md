@@ -3,7 +3,7 @@ title: "Alternative à Shopify pour un fleuriste : que choisir ?"
 titre_court: "Alternative à Shopify pour fleuriste"
 description: "Quelle alternative à Shopify pour un fleuriste de quartier ? Wix, WooCommerce ou Marchéo : coûts, retrait, livraison locale et cas où Shopify reste meilleur."
 date: 2026-10-31
-modified: 2026-11-18
+modified: 2026-12-06
 rubrique: Comparatif
 emoji: 💐
 keywords:
@@ -18,7 +18,9 @@ faq:
   - q: "Quelle est la meilleure alternative à Shopify pour un fleuriste de quartier ?"
     r: "Tout dépend de votre façon de vendre. Si vous vendez en retrait et en livraison autour de votre boutique, un logiciel pensé pour le commerce local convient mieux. Marchéo en fait partie : catalogue fleuriste déjà rempli, champ pour le message de la carte, 0 % de commission, 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Si vous expédiez dans toute la France, Shopify reste plus adapté."
   - q: "Quel site choisir pour un fleuriste qui veut vendre ses bouquets en ligne ?"
-    r: "Pour vendre des bouquets frais retirés en boutique ou livrés dans le quartier, choisissez un outil qui gère les créneaux, la zone de livraison et le message de la carte. Marchéo le fait avec un catalogue fleuriste déjà rempli, 0 % de commission et trois offres sans engagement : 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, plus 249, 399 ou 549 € d'installation. Wix suffit pour un site vitrine, et Shopify convient mieux si vous expédiez des colis dans toute la France. Marchéo ne livre pas : c'est vous qui organisez la livraison."
+    r: "Pour vendre des bouquets frais retirés en boutique ou livrés dans le quartier, choisissez un outil qui gère les créneaux, la zone de livraison et le message de la carte. Marchéo le fait avec un catalogue fleuriste déjà rempli et 0 % de commission, pour 39 € par mois en retrait ou 59 € par mois avec la livraison, sans engagement. Un créateur de site généraliste suffit pour une vitrine, et Shopify convient mieux si vous expédiez des colis dans toute la France."
+  - q: "Combien coûte Shopify pour un fleuriste, et combien coûte Marchéo ?"
+    r: "Shopify affiche son forfait Basic à 36 € par mois, ou 27 € par mois en facturation annuelle, avec 1,5 % + 0,25 € par paiement par carte en ligne (shopify.com/fr/tarifs, vérifié le 06/12/2026), plus les applications que vous ajoutez. Marchéo coûte 19, 39 ou 59 € par mois sans engagement, plus 249, 399 ou 549 € d'installation unique, avec 0 % de commission. Les frais bancaires du paiement en ligne restent dus dans les deux cas."
   - q: "Shopify convient-il à un fleuriste ?"
     r: "Oui, surtout pour expédier des produits partout en France, comme des fleurs séchées, des bougies ou des objets de décoration. Pour des bouquets frais retirés en boutique ou livrés dans le quartier, il faut régler soi-même les créneaux, la zone et le message de carte, parfois avec des applications payantes."
   - q: "Faut-il acheter du matériel pour vendre ses bouquets en ligne ?"
@@ -27,9 +29,9 @@ faq:
     r: "Non. Marchéo ne livre pas et n'a pas de coursiers. Il fournit l'outil pour organiser votre propre livraison : zone, créneaux, minimum de commande et frais."
 ---
 
-Pour un fleuriste qui vend surtout en retrait et en livraison dans son quartier, la meilleure alternative à Shopify est un logiciel pensé pour la vente locale, comme Marchéo : retrait sur créneau, livraison dans votre zone, message de carte, 0 % de commission et 19 à 59 € par mois sans engagement, sans matériel à acheter. Shopify reste le meilleur choix pour expédier des colis dans toute la France. Wix convient à un site surtout vitrine, et WooCommerce à ceux qui ont du temps ou un prestataire technique.
+Pour un fleuriste qui vend surtout en retrait et en livraison dans son quartier, la meilleure alternative à Shopify est un logiciel pensé pour la vente locale, comme Marchéo : retrait sur créneau, livraison dans votre zone, message de la carte, 0 % de commission, 39 ou 59 € par mois sans engagement, sans matériel à acheter. Shopify reste le meilleur choix pour expédier des colis dans toute la France, et WooCommerce pour un site sur mesure.
 
-Cette comparaison s'adresse au fleuriste indépendant qui a une boutique. Pour la méthode générale, lisez notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce). Pour voir ce qui est prévu pour votre métier, consultez [la solution pour fleuriste](/solutions/fleuriste) ou essayez [la démo gratuite](/inscription).
+Cette comparaison s'adresse au fleuriste indépendant qui a une boutique. Pour la méthode générale, lisez notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce). Pour voir ce qui est prévu pour votre métier, consultez [la solution pour fleuriste](/solutions/fleuriste).
 
 ## Pourquoi chercher une alternative à Shopify quand on est fleuriste ?
 
@@ -46,12 +48,12 @@ Sur un outil généraliste, ces points se configurent un par un, parfois avec de
 
 ## Quelles sont les alternatives à Shopify pour un fleuriste ?
 
-Il existe quatre grandes familles d'outils, et chacune répond à un besoin différent. Les coûts sont donnés en fourchettes prudentes, car les offres des constructeurs changent souvent.
+Il existe quatre grandes familles d'outils, et chacune répond à un besoin différent. Le prix de Shopify est celui de sa page de tarifs ; pour les autres outils, les coûts sont donnés sans chiffre quand nous n'avons pas pu les vérifier.
 
-| Solution | Idéale pour | Coût indicatif | Commission sur les ventes | Limite à connaître |
+| Solution | Idéale pour | Coût | Commission sur les ventes | Limite à connaître |
 | --- | --- | --- | --- | --- |
-| Shopify | Expédier partout en France | Quelques dizaines d'euros par mois, plus les applications | Frais de transaction selon l'offre et le moyen de paiement | Retrait et tournées locales à configurer |
-| Wix | Un site vitrine soigné | Quelques dizaines d'euros par mois selon l'offre | Frais de paiement selon le prestataire | Organisation des créneaux à construire |
+| Shopify | Expédier partout en France | Forfait Basic : 36 € par mois, ou 27 € en facturation annuelle, plus les applications (vérifié le 06/12/2026) | 2 % si vous passez par un prestataire de paiement tiers (vérifié le 06/12/2026) | Retrait et tournées locales à configurer |
+| Wix | Un site vitrine soigné | Abonnement mensuel selon l'offre | Frais de paiement selon le prestataire | Organisation des créneaux à construire |
 | WooCommerce | Un site sur mesure | Hébergement et extensions, plus le temps technique | Frais de paiement selon le prestataire | Maintenance à votre charge |
 | Marchéo | Le retrait et la livraison locale | 19, 39 ou 59 € par mois, sans engagement, plus l'installation | 0 % de commission | Pas d'expédition nationale ni d'apport de clients |
 
@@ -67,7 +69,7 @@ C'est par exemple adapté si vous vendez des fleurs séchées, des bougies, des 
 
 Un logiciel local est préférable si la plupart de vos clients habitent à quelques kilomètres de votre boutique. Vous n'avez pas besoin d'un transporteur, mais d'un moyen simple de prendre la commande et de savoir quand la préparer.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue fleuriste est déjà rempli, avec des bouquets par budget, des compositions et des plantes. Le client commande en 30 secondes sans créer de compte et écrit son message pour la carte.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue fleuriste est déjà rempli, avec des bouquets par budget, des compositions et des plantes. Le client commande en 30 secondes sans créer de compte et écrit son message pour la carte dans la note de la commande.
 
 Pour une gerbe ou un bouquet de mariée, vous pouvez demander le paiement en ligne ou activer l'empreinte bancaire. Cette option bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis la somme est libérée 24 heures après le retrait.
 
@@ -79,9 +81,13 @@ La deuxième concerne la clientèle. Marchéo n'est pas une place de marché : c
 
 La troisième concerne le calendrier. Les créneaux s'ouvrent sur les deux semaines à venir. Une commande de mariage prise plusieurs mois à l'avance se gère donc en direct, jusqu'à l'ouverture du créneau.
 
-## Quel outil choisir selon votre situation ?
+Marchéo n'a pas non plus de case « emballage cadeau » ni d'application à télécharger à votre nom. Le message de la carte s'écrit dans le champ de note de la commande. Et quel que soit l'outil, les règles de la vente en ligne s'appliquent : prix affiché avant la commande, étapes de commande claires, information sur le droit de rétractation, dont les produits rapidement périssables sont exclus. La page officielle [Faire du commerce en ligne : règles à respecter](https://entreprendre.service-public.gouv.fr/vosdroits/F23455) les résume.
 
-Le bon outil dépend de l'endroit où partent vos commandes. Partez de votre activité réelle, pas de la notoriété de l'outil.
+## Shopify ou logiciel local pour un fleuriste : lequel choisir ?
+
+Choisissez Shopify si vos ventes partent surtout en colis dans toute la France, et un logiciel local si vos bouquets sont retirés en boutique ou livrés dans votre quartier. Pour ce second cas, Marchéo coûte 39 € par mois en retrait ou 59 € par mois avec la livraison, sans engagement et avec 0 % de commission.
+
+Partez de votre activité réelle, pas de la notoriété de l'outil.
 
 | Votre situation | Le choix le plus simple |
 | --- | --- |
@@ -95,7 +101,7 @@ Si vous hésitez encore sur la forme de votre site, notre guide de la [création
 
 ## Combien coûte Marchéo par rapport à Shopify pour un fleuriste ?
 
-Le coût de Marchéo est fixe : 19, 39 ou 59 € par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Avec Shopify, comptez quelques dizaines d'euros par mois, auxquels s'ajoutent les applications et les frais éventuels selon votre offre.
+Le coût de Marchéo est fixe : 19, 39 ou 59 € par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Shopify affiche son forfait Basic à 36 € par mois, ou 27 € par mois en facturation annuelle (shopify.com/fr/tarifs, vérifié le 06/12/2026), auxquels s'ajoutent les applications que vous installez.
 
 Comparez toujours le coût total sur un an : abonnement, installation, applications, frais de paiement et temps de réglage. Un abonnement affiché moins cher peut coûter plus au final, et l'inverse est vrai aussi. Si une offre vous facture plutôt un montant à chaque commande, notre calcul [frais par commande ou abonnement fixe](/blog/frais-par-commande-ou-abonnement-logiciel-commande) montre à partir de combien de commandes l'abonnement revient moins cher. Et pour les livraisons de la Saint-Valentin ou de la fête des mères, lisez notre guide du [fleuriste en livraison à domicile](/blog/fleuriste-livraison-a-domicile).
 

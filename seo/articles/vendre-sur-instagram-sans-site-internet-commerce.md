@@ -3,6 +3,7 @@ title: "Vendre sur Instagram sans site internet : est-ce possible ?"
 titre_court: "Vendre sur Instagram sans site ?"
 description: "Peut-on prendre les commandes de son commerce sur Instagram sans site internet ? Ce qui marche, ce qui coince, et quand ajouter une boutique en ligne."
 date: 2026-11-28
+modified: 2026-12-06
 rubrique: Guide
 emoji: 📸
 keywords:
@@ -106,6 +107,8 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 Avec Marchéo, elle coûte un abonnement fixe, sans pourcentage sur vos ventes. Comptez 39 € par mois pour le click & collect avec réservation, ou 59 € par mois si vous livrez aussi vos clients vous-même, sans engagement. S'y ajoutent des frais d'installation uniques de 399 ou 549 €. L'offre Vitrine, à 19 € par mois et 249 € d'installation, présente votre commerce sans prise de commande.
 
 Il faut aussi connaître ses limites. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients : ce sont vos publications, votre vitrine et votre fiche Google qui les amènent. Les créneaux s'ouvrent sur deux semaines au maximum. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
+
+Pour replacer Instagram dans l'ordre des priorités, lisez [digitaliser son commerce de bouche en 5 étapes](/blog/digitaliser-commerce-bouche).
 
 ## Par où commencer ?
 

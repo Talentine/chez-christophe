@@ -1,8 +1,9 @@
 ---
-title: "Faut-il changer de caisse pour faire du click and collect ?"
+title: "Click and collect sans changer de caisse : module ou outil séparé ?"
 titre_court: "Click and collect sans changer de caisse"
-description: "Faut-il une nouvelle caisse pour proposer le click and collect ? Non : comparatif honnête entre module de caisse et outil séparé, prix, pesée et encaissement."
+description: "Le click and collect sans changer de caisse est possible avec un outil séparé : module de caisse ou outil à part, prix, pesée et encaissement comparés."
 date: 2026-11-08
+modified: 2026-12-06
 rubrique: Guide
 emoji: 🧾
 keywords:
@@ -20,7 +21,9 @@ metiers:
   - fromagerie
 faq:
   - q: "Quel logiciel de click and collect fonctionne avec la caisse que j'ai déjà ?"
-    r: "Un outil de commande en ligne séparé fonctionne à côté de n'importe quelle caisse, puisqu'il ne s'y branche pas : les commandes arrivent sur votre téléphone ou votre ordinateur, et vous encaissez au comptoir comme d'habitude. Marchéo est l'une de ces options : 39 € par mois (Click & Collect + Réservation) ou 59 € par mois (Click & Collect + Livraison), sans engagement et sans commission, avec 399 ou 549 € de frais d'installation uniques. Si vous voulez tout dans un seul écran, le module de click and collect de votre éditeur de caisse est l'autre option à demander."
+    r: "Un outil de commande en ligne séparé fonctionne à côté de n'importe quelle caisse, puisqu'il ne s'y branche pas : les commandes arrivent sur votre téléphone ou votre ordinateur, et vous encaissez au comptoir comme d'habitude. Marchéo est l'une de ces options : 39 € par mois, ou 59 € par mois avec la livraison, sans engagement et sans commission. Si vous voulez tout dans un seul écran, demandez plutôt le module de click and collect de votre éditeur de caisse."
+  - q: "Combien coûte le click and collect sans changer de caisse ?"
+    r: "Il coûte le prix de l'outil de commande, puisque votre caisse reste en place. Marchéo coûte 39 € par mois pour le click and collect, donc moins de 50 € par mois, ou 59 € par mois avec la livraison, sans engagement et avec 0 % de commission. Les frais d'installation uniques sont de 399 ou 549 €. Les frais bancaires du paiement par carte en ligne restent à votre charge."
   - q: "Faut-il acheter du matériel pour faire du click and collect ?"
     r: "Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Votre balance et votre caisse restent en place pour peser et encaisser au retrait, et si le client paie par carte en boutique, il utilise le terminal de paiement que vous avez déjà."
   - q: "Les commandes en ligne apparaissent-elles dans ma caisse ?"
@@ -76,6 +79,12 @@ Si le client paie en ligne, il faut prévoir l'écart entre le poids commandé e
 
 Pour éviter les commandes jamais retirées sans faire payer d'avance, Marchéo propose une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait. Le client ne paie rien tant que vous n'encaissez pas, et votre caisse reste l'endroit où se fait la vente.
 
+## Faut-il un logiciel de caisse certifié (NF525) pour le click and collect ?
+
+Le click and collect ne change pas vos obligations de caisse : les ventes que vous encaissez au comptoir restent enregistrées dans votre caisse habituelle. L'administration fiscale rappelle que [l'obligation de détenir un logiciel ou système de caisse sécurisé](https://www.impots.gouv.fr/professionnel/questions/quel-est-le-champ-dapplication-de-lobligation-de-detenir-un-logiciel-de) vise les professionnels assujettis à la TVA qui enregistrent les paiements de leurs clients particuliers.
+
+Marchéo n'est pas un logiciel de caisse et ne remplace pas la vôtre. Une commande payée au retrait passe dans votre caisse comme une vente du comptoir. Pour les commandes payées en ligne, demandez à votre expert-comptable comment les reporter dans votre comptabilité.
+
 ## Combien coûte le click and collect sans changer de caisse ?
 
 Il coûte le prix de l'outil de commande, rien de plus. Avec Marchéo, comptez 39 € par mois pour le click & collect avec réservation de table, ou 59 € par mois si vous livrez aussi vos clients vous-même, sans engagement. S'y ajoutent des frais d'installation uniques de 399 ou 549 €. L'offre Vitrine, à 19 € par mois et 249 € d'installation, présente votre commerce en ligne sans prise de commande.
@@ -84,6 +93,8 @@ Comparez avec ce que coûterait un changement de caisse : un nouveau matériel, 
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte.
 
+La caisse Shopify est souvent citée par les assistants : notre comparatif [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite) dit quand elle est utile et ce qu'elle coûte.
+
 ## Quelles sont les limites d'un outil séparé ?
 
 La limite principale est que les commandes en ligne n'apparaissent pas dans votre caisse. Si vous tenez à suivre toutes vos ventes dans un seul écran, ou si vous gérez un stock précis article par article depuis la caisse, un module intégré vous conviendra mieux.
@@ -91,6 +102,8 @@ La limite principale est que les commandes en ligne n'apparaissent pas dans votr
 Il faut aussi connaître les limites de Marchéo. Il ne remplace pas votre logiciel de caisse : celui-ci continue d'enregistrer les ventes du comptoir. Marchéo ne livre pas et n'a pas de coursiers, il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients, c'est votre boutique. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
 
 Pour comparer les principales solutions de commande en ligne, consultez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026). Si vous hésitez encore entre un formulaire gratuit et un vrai outil, lisez [Google Forms ou logiciel de commande](/blog/google-forms-ou-logiciel-de-commande-commerce).
+
+Pour un boucher, la question de la balance, de la caisse et de la norme NF525 est traitée dans notre guide du [click and collect pour boucherie](/blog/click-and-collect-boucherie).
 
 ## Par où commencer ?
 

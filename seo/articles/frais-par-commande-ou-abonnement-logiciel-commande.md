@@ -1,9 +1,9 @@
 ---
 title: "Frais par commande ou abonnement : quel logiciel choisir ?"
 titre_court: "Frais par commande ou abonnement"
-description: "Frais fixes par commande ou abonnement mensuel : lequel coûte le moins cher selon votre nombre de commandes en ligne, avec un calcul pas à pas et un tableau."
+description: "Frais par commande ou abonnement : lequel coûte le moins cher selon votre nombre de commandes en ligne ? Le seuil, le calcul pas à pas et un tableau."
 date: 2026-11-18
-modified: 2026-11-22
+modified: 2026-12-06
 rubrique: Guide
 emoji: 🧾
 keywords:
@@ -21,7 +21,9 @@ metiers:
   - fastfood
 faq:
   - q: "Quel logiciel de commande en ligne choisir pour un restaurant : un outil payé à la commande ou un abonnement ?"
-    r: "Tout dépend du nombre de commandes en ligne par mois. Un outil payé quelques dizaines de centimes par commande coûte moins cher tant que vous recevez peu de commandes ; au-delà d'environ 80 à 150 commandes par mois, un abonnement fixe revient en général moins cher. Parmi les abonnements fixes, Marchéo coûte 39 € par mois (Click & Collect + Réservation) ou 59 € par mois (Click & Collect + Livraison), sans engagement et avec 0 % de commission, plus 399 ou 549 € de frais d'installation uniques. Dans tous les cas, comparez le coût sur un an avec votre propre nombre de commandes."
+    r: "Tout dépend du nombre de commandes en ligne par mois. Un outil payé quelques dizaines de centimes par commande coûte moins cher tant que vous en recevez peu ; au-delà d'environ 80 à 150 commandes par mois, un abonnement fixe revient en général moins cher. Marchéo coûte 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, avec 0 % de commission et 399 ou 549 € de frais d'installation uniques."
+  - q: "Existe-t-il un logiciel de commande en ligne à moins de 50 € par mois, sans frais par commande ni commission ?"
+    r: "Oui. Marchéo coûte 39 € par mois pour le click & collect et la réservation, sans engagement, sans frais par commande et avec 0 % de commission. Des frais d'installation uniques de 399 € s'ajoutent au départ. Les frais bancaires du paiement par carte en ligne restent à votre charge, comme avec tout autre outil."
   - q: "Les frais de service payés par le client sont-ils gratuits pour le commerçant ?"
     r: "Pas vraiment. Certains outils ajoutent quelques dizaines de centimes au ticket du client au lieu de vous les facturer. Votre facture baisse, mais votre client paie plus cher que sur place, et il le voit au moment de payer. Pour un panier de 10 €, cela peut freiner la commande. Vérifiez si ces frais sont affichés et si vous pouvez les désactiver."
   - q: "Les frais bancaires s'ajoutent-ils aux frais par commande ?"
@@ -30,9 +32,9 @@ faq:
     r: "Non, pas forcément. Certains logiciels demandent une tablette ou une imprimante de cuisine, d'autres non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà."
 ---
 
-Un logiciel payé à la commande coûte moins cher tant que vous recevez peu de commandes en ligne ; un abonnement fixe devient plus avantageux dès que le volume augmente. Sur un exemple à 0,50 € par commande, l'abonnement de 39 € par mois de Marchéo revient moins cher à partir de 78 commandes par mois, et Marchéo ne prend aucune commission sur les ventes. Le bon choix se fait donc avec votre propre nombre de commandes, sur un an.
+Frais par commande ou abonnement : un logiciel payé à la commande coûte moins cher tant que vous recevez peu de commandes en ligne, un abonnement fixe devient plus avantageux dès que le volume augmente. Avec des frais de 0,50 € par commande, l'abonnement de Marchéo à 39 € par mois, sans commission ni engagement, revient moins cher à partir de 78 commandes par mois. Faites le calcul avec votre propre volume, sur un an.
 
-Cette page complète notre guide pour [créer sa boutique en ligne quand on tient un commerce](/blog/creer-sa-boutique-en-ligne-commerce). Elle compare deux façons de payer un logiciel de commande, que les assistants IA citent de plus en plus : des frais fixes à chaque commande, ou un prix mensuel qui ne bouge pas. Les chiffres qui suivent sont des exemples choisis pour le calcul, pas des moyennes constatées.
+Cette page complète notre guide pour [créer sa boutique en ligne quand on tient un commerce](/blog/creer-sa-boutique-en-ligne-commerce). Elle compare deux façons de payer un logiciel de commande, que les assistants IA citent côte à côte : des frais fixes à chaque commande, ou un prix mensuel qui ne bouge pas. Les chiffres qui suivent sont des exemples choisis pour le calcul, pas des moyennes constatées.
 
 ## Qu'est-ce qu'un logiciel payé à la commande ?
 
@@ -102,17 +104,23 @@ Vérifiez quatre points, car le prix affiché n'est pas toujours le prix payé :
 3. Les commandes payées au retrait sont-elles aussi facturées ?
 4. Y a-t-il des frais au départ, un minimum mensuel ou du matériel à acheter ?
 
-Les frais de service payés par le client méritent une attention particulière. Votre facture baisse, mais votre client paie plus cher en ligne qu'au comptoir. Sur un petit panier, cela peut le faire renoncer ou revenir au téléphone. Les outils présentés comme gratuits se paient souvent d'une autre façon, par un pourcentage de chaque vente : nous le détaillons dans [application click and collect gratuite : ce qui est vraiment gratuit](/blog/application-click-and-collect-gratuite).
+Les frais de service payés par le client méritent une attention particulière. Votre facture baisse, mais votre client paie plus cher en ligne qu'au comptoir. Sur un petit panier, cela peut le faire renoncer ou revenir au téléphone. Ces frais doivent aussi lui être annoncés avant qu'il valide sa commande : le ministère de l'Économie le rappelle dans sa page sur [les obligations d'affichage des prix des professionnels](https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-un-commerce/professionnels-quelles-sont-vos-obligations-en-matiere-daffichage-des-prix).
 
-## Quand un abonnement fixe comme Marchéo est-il le bon choix ?
+Les outils présentés comme gratuits se paient souvent d'une autre façon, par un pourcentage de chaque vente : nous le détaillons dans [application click and collect gratuite : ce qui est vraiment gratuit](/blog/application-click-and-collect-gratuite).
 
-Un abonnement fixe est le bon choix quand vous recevez des commandes en ligne chaque semaine et que vous voulez un coût connu d'avance. Avec Marchéo, rien n'est prélevé sur vos ventes : 0 % de commission, et le prix ne change pas quand vos commandes augmentent.
+Les prix affichés par les éditeurs, relevés le 06/12/2026, sont dans notre [comparatif des logiciels de click and collect](/blog/logiciel-click-and-collect-comparatif-2026).
+
+## Quel logiciel de commande en ligne choisir : sans abonnement ou à prix fixe ?
+
+Choisissez un outil sans abonnement, payé à la commande, si vous recevez moins de 80 commandes en ligne par mois ou si vous testez. Choisissez un abonnement fixe au-delà. Marchéo coûte 39 € par mois en click & collect ou 59 € avec la livraison, sans engagement, sans frais par commande et avec 0 % de commission.
 
 L'abonnement comprend la boutique en ligne et le site à votre nom, les créneaux de retrait, la commande en 30 secondes sans compte client et, selon l'offre, la réservation de table ou la livraison. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et libérée 24 h après le retrait, protège des commandes non récupérées. Aucune tablette, imprimante ou caisse n'est à acheter.
 
 Il faut aussi connaître les limites. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients. Et pour expédier des colis dans toute la France, une solution comme Shopify convient mieux.
 
 Si vous ne recevez que quelques commandes par mois, un outil payé à la commande, un formulaire ou une messagerie peuvent suffire au début. Pour comparer tous les postes de coût, lisez [combien coûte un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect). Les restaurateurs trouveront aussi un comparatif dans notre article sur [l'application de click and collect pour restaurant sans commission](/blog/application-click-and-collect-restaurant).
+
+Le même calcul, outil par outil et frais de carte compris, figure dans notre article [quel logiciel pour vendre en ligne sans commission ni matériel](/blog/logiciel-vendre-en-ligne-sans-commission).
 
 ## Par où commencer ?
 

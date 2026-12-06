@@ -104,6 +104,8 @@ Un carnet papier tient jusqu'à une trentaine de commandes. Au-delà, il coûte 
 
 Une boutique Marchéo couvre l'essentiel : vos clients commandent depuis leur téléphone en 30 secondes, sans compte à créer, choisissent un créneau avec une capacité maximale, et vous gardez 100 % de vos ventes puisqu'il n'y a aucune commission. Un point à prévoir : les créneaux s'ouvrent sur les deux semaines à venir, donc vers le 11 décembre pour le 24. Pour les pièces à réserver plus tôt, gardez le téléphone jusqu'à cette date. Si vous n'avez encore rien, voyez d'abord [comment créer un site de click & collect pour son commerce](/blog/comment-creer-un-site-click-and-collect-pour-son-commerce), puis regardez la page dédiée à votre métier, par exemple [le click & collect pour une boucherie](/solutions/boucherie).
 
+Si vous prenez encore vos commandes de fêtes sur un formulaire, notre comparatif [Google Forms ou logiciel de commande](/blog/google-forms-ou-logiciel-de-commande-commerce) montre à partir de quand changer d'outil.
+
 ## Après les fêtes, ne perdez pas ce que vous avez gagné
 
 Décembre vous apporte des clients que vous ne voyez pas le reste de l'année. Deux gestes simples les font revenir :

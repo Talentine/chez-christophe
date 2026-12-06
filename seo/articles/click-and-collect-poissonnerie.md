@@ -5,7 +5,7 @@ description: "Mettre en place le click and collect dans une poissonnerie : maré
 meta_title: "Click and collect poissonnerie : plateaux et Noël"
 meta_description: "Click and collect poissonnerie : prendre en ligne le poisson du week-end et les plateaux de Noël, régler les créneaux et éviter les plateaux non retirés."
 date: 2026-11-01
-modified: 2026-11-29
+modified: 2026-12-06
 rubrique: Métier
 emoji: 🦞
 keywords:
@@ -19,6 +19,10 @@ metiers:
 faq:
   - q: "Quel logiciel de click and collect pour une poissonnerie ?"
     r: "Pour quelques plateaux par an, un formulaire gratuit peut suffire, à condition de recopier chaque commande. Si vous expédiez des colis partout en France, Shopify ou WooCommerce conviennent mieux. Pour le retrait en boutique, Marchéo est un logiciel français avec un catalogue poissonnerie prêt à modifier : 0 % de commission, 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €. La démo est gratuite en 30 secondes sur marchéo.fr/inscription."
+  - q: "Combien coûte le click and collect pour une poissonnerie ?"
+    r: "Avec Marchéo, le click and collect d'une poissonnerie coûte 39 € par mois, sans engagement et avec 0 % de commission, plus 399 € de frais d'installation uniques. La formule avec livraison coûte 59 € par mois et 549 € d'installation. Les frais bancaires du paiement par carte en ligne restent à votre charge, comme avec tout outil."
+  - q: "Existe-t-il un logiciel de click and collect à moins de 50 € par mois pour une poissonnerie ?"
+    r: "Oui. Marchéo coûte 39 € par mois pour le click and collect, sans engagement, sans commission et sans matériel à acheter, avec 399 € de frais d'installation uniques. Il gère la vente au poids avec ajustement à la pesée, le choix de la préparation du poisson et les créneaux de retrait. Ce n'est pas un logiciel de caisse : votre caisse et votre balance restent en place."
   - q: "Faut-il acheter du matériel pour faire du click and collect en poissonnerie ?"
     r: "Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si un client règle par carte au retrait, il utilise le terminal de paiement que vous avez déjà en boutique."
   - q: "Peut-on réserver un plateau de fruits de mer de Noël plusieurs semaines à l'avance ?"
@@ -52,13 +56,19 @@ Commencez par ce qui se prépare à l'avance et se vend régulièrement, pas par
 - le saumon fumé et les produits traiteur de la mer ;
 - la soupe de poisson et les plats préparés maison.
 
-Gardez les pièces rares pour le comptoir. Quand un poisson manque, passez-le en indisponible depuis votre téléphone : il disparaît de la boutique. Ajoutez un champ de précisions pour le client (vidé, écaillé, en filets), afin de ne pas rappeler pour chaque commande.
+Gardez les pièces rares pour le comptoir. Quand un poisson manque, passez-le en indisponible depuis votre téléphone : il disparaît de la boutique. Sur Marchéo, le client choisit aussi la préparation de son poisson (vidé, écaillé, en filets) : vous n'avez pas à le rappeler pour chaque commande.
 
 ## Comment vendre le poisson au poids en ligne ?
 
 Le plus simple est d'afficher un prix au kilo et des portions types, puis d'ajuster le montant à la pesée. Le client choisit une darne d'environ 200 g ou un bar d'environ 1 kg, et il sait que le poids exact peut varier.
 
 Dites-le clairement sur la fiche produit. Notre guide pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne) détaille les réglages et les formulations à employer.
+
+## Faut-il relier le click and collect à la caisse et à la balance ?
+
+Non, ce n'est pas obligatoire. Avec un outil de commande séparé comme Marchéo, la commande arrive sur votre téléphone, vous pesez sur votre balance habituelle et vous encaissez sur votre caisse au retrait. Marchéo n'est pas un logiciel de caisse et ne se branche pas sur la balance.
+
+Si vous voulez voir toutes vos ventes dans un seul écran, le module de click and collect de votre éditeur de caisse conviendra mieux. Les deux options sont comparées dans notre article [click and collect sans changer de caisse](/blog/click-and-collect-sans-changer-de-caisse).
 
 ## Comment prendre les commandes de plateaux de fruits de mer en ligne ?
 
@@ -75,7 +85,9 @@ Chaque fiche doit répondre aux questions que le client vous poserait au télép
 - la conservation et le conseil de consommer le jour du retrait ;
 - la date limite de commande.
 
-Les denrées qui se périment vite échappent au droit de rétractation, à condition de l'indiquer avant la commande. Ce point et les allergènes sont expliqués dans notre article sur les [obligations légales d'une boutique en ligne](/blog/obligations-legales-boutique-en-ligne-commercant).
+Sur Marchéo, un plateau peut être proposé composé d'avance, avec des suppléments au choix. Pour les allergènes, la page officielle sur [les allergènes à mentionner sur un produit alimentaire](https://entreprendre.service-public.gouv.fr/vosdroits/F32192) donne la liste complète.
+
+Les denrées qui se périment vite échappent au droit de rétractation, à condition de l'indiquer avant la commande. Ce point et les mentions obligatoires sont expliqués dans notre article sur les [obligations légales d'une boutique en ligne](/blog/obligations-legales-boutique-en-ligne-commercant).
 
 ## Quand ouvrir les commandes de plateaux pour Noël ?
 
@@ -90,7 +102,9 @@ Fixez votre carte début novembre, annoncez-la mi-novembre et ouvrez les command
 | 27 au 28 décembre | Vous clôturez les commandes pour le 31 |
 | 24 et 31 décembre | Vous remettez les plateaux selon les créneaux |
 
-Un point à connaître sur Marchéo : les créneaux de retrait s'ouvrent sur les deux semaines à venir. Ceux du 24 décembre sont réservables à partir du 11 décembre environ, et ceux du 31 à partir du 18 décembre environ. Annoncez ces dates à vos clients. Pour les réservations plus précoces, gardez le téléphone ou un formulaire jusque-là. Les formats, le prix par personne et les huîtres à la douzaine sont détaillés dans notre guide de la [commande de plateau de fruits de mer](/blog/commande-plateau-de-fruits-de-mer-poissonnerie) pour les fêtes. Le reste de la saison se prépare avec notre guide des [précommandes de fêtes](/blog/precommandes-fetes-noel-commerce-bouche).
+Un point à connaître sur Marchéo : les créneaux de retrait s'ouvrent sur les deux semaines à venir. Ceux du 24 décembre sont réservables à partir du 11 décembre environ, et ceux du 31 à partir du 18 décembre environ. Annoncez ces dates à vos clients. Pour les réservations plus précoces, gardez le téléphone ou un formulaire jusque-là.
+
+Les formats, le prix par personne et les huîtres à la douzaine sont détaillés dans notre guide de la [commande de plateau de fruits de mer](/blog/commande-plateau-de-fruits-de-mer-poissonnerie) pour les fêtes. Le reste de la saison se prépare avec notre guide des [précommandes de fêtes](/blog/precommandes-fetes-noel-commerce-bouche).
 
 ## Comment éviter les plateaux commandés et jamais retirés ?
 

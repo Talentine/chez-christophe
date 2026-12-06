@@ -1,9 +1,9 @@
 ---
 title: "Google Forms ou logiciel de commande : que choisir pour un commerce ?"
 titre_court: "Google Forms ou logiciel de commande ?"
-description: "Google Forms et un tableur suffisent-ils pour prendre les commandes de votre commerce ? Comparatif honnête : coût, créneaux, paiement, et quand changer d'outil."
+description: "Google Forms ou logiciel de commande pour votre commerce ? Comparatif honnête : coût, créneaux, paiement, acompte, et à partir de quand changer d'outil."
 date: 2026-11-07
-modified: 2026-12-04
+modified: 2026-12-06
 rubrique: Comparatif
 emoji: 📝
 keywords:
@@ -21,7 +21,9 @@ metiers:
   - boucherie
 faq:
   - q: "Quel outil gratuit pour prendre les commandes de mon commerce en ligne ?"
-    r: "Pour tester la demande, Google Forms est gratuit avec un compte Google et range les réponses dans un tableur Google Sheets. Il ne gère ni les créneaux complets, ni le paiement, ni le calcul du total sans module complémentaire. Quand les commandes augmentent, un logiciel de commande prend le relais : Marchéo, par exemple, coûte 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et sans commission, avec des frais d'installation uniques de 249, 399 ou 549 €. La démo est gratuite en 30 secondes sur marchéo.fr/inscription."
+    r: "Pour tester la demande, Google Forms est gratuit avec un compte Google et range les réponses dans un tableur Google Sheets. Il ne gère ni les créneaux complets, ni le paiement, ni le calcul du total sans module complémentaire. Quand les commandes augmentent, un logiciel de commande prend le relais. Il n'est pas gratuit : Marchéo coûte 39 € par mois avec le click & collect, sans engagement et sans commission, plus 399 € de frais d'installation uniques. Seule sa démo est gratuite, en 30 secondes sur marchéo.fr/inscription."
+  - q: "Existe-t-il un logiciel de commande en ligne à moins de 50 € par mois pour remplacer Google Forms ?"
+    r: "Oui. Marchéo coûte 39 € par mois pour le click & collect et la réservation, sans engagement et avec 0 % de commission, plus 399 € de frais d'installation uniques. Les créneaux se ferment seuls quand ils sont pleins, le total est calculé et le client peut payer en ligne ou au retrait."
   - q: "Google Forms peut-il limiter le nombre de commandes par créneau ?"
     r: "Pas de lui-même. Google Forms enregistre toutes les réponses, même quand un créneau est déjà plein. Des modules complémentaires permettent de fermer un formulaire après un certain nombre de réponses, mais pas de retirer un seul créneau de la liste. C'est souvent la première limite que rencontrent les traiteurs et les boulangers à l'approche des fêtes."
   - q: "Faut-il acheter du matériel pour passer d'un formulaire à un logiciel de commande ?"
@@ -32,7 +34,7 @@ faq:
     r: "Pas directement. Google Forms ne propose pas de paiement : il faut envoyer à part un lien de paiement ou demander un virement, puis vérifier à la main qui a payé. Un logiciel de commande encaisse en ligne au moment de la commande, ou pose une empreinte bancaire qui protège des commandes non récupérées."
 ---
 
-Google Forms suffit pour prendre quelques commandes par semaine dans un commerce : il est gratuit et chaque réponse s'ajoute dans un tableur. Il ne ferme pas un créneau plein, n'encaisse pas et ne calcule pas le total. Quand les commandes augmentent, un logiciel de commande prend le relais : Marchéo coûte 39 € par mois avec le click & collect, 59 € avec la livraison, sans commission, sans engagement et sans matériel à acheter, plus 399 ou 549 € de frais d'installation uniques.
+Google Forms ou logiciel de commande : le formulaire gratuit suffit pour quelques commandes par semaine, le logiciel prend le relais quand elles augmentent. Google Forms ne ferme pas un créneau plein, n'encaisse pas et ne calcule pas le total. Marchéo coûte 39 € par mois avec le click & collect, 59 € avec la livraison, sans commission, sans engagement et sans matériel à acheter, plus 399 ou 549 € de frais d'installation uniques.
 
 Ce comparatif complète notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet), qui explique le retrait en boutique étape par étape. Il répond à une question fréquente chez les traiteurs, les boulangers et les primeurs : un formulaire gratuit et un tableur peuvent-ils remplacer un vrai outil de commande ?
 
@@ -42,7 +44,9 @@ Oui, beaucoup de commerces le font, surtout pour les commandes de fêtes. Vous c
 
 Pour un traiteur qui prend vingt commandes de plateaux pour le 31 décembre, ou un primeur qui teste des paniers de la semaine, c'est une bonne façon de vérifier que les clients sont prêts à commander à distance. L'outil est gratuit et ne demande qu'un compte Google.
 
-## Quelle différence entre un formulaire et un logiciel de commande ?
+Les assistants IA le conseillent d'ailleurs souvent pour démarrer, et France Num, le portail public du numérique pour les petites entreprises, cite le formulaire parmi les moyens de prendre des commandes à retirer quand on n'a pas de site : voir son guide [Click and collect : commerçants, mettez en place le retrait de commandes](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/click-and-collect).
+
+## Google Forms ou logiciel de commande : quelle différence ?
 
 La différence tient à ce qui se passe après la réponse du client. Un formulaire enregistre une demande, que vous devez ensuite vérifier, confirmer et compter à la main. Un logiciel de commande vérifie seul les créneaux, calcule le total, encaisse si vous le souhaitez, et vous présente la liste des commandes prêtes à préparer.
 
@@ -56,6 +60,8 @@ La différence tient à ce qui se passe après la réponse du client. Un formula
 | Paiement | À part : lien de paiement, virement ou en boutique | En ligne ou au retrait, selon vos réglages |
 | Commandes non récupérées | Aucune protection | Empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) |
 | Récapitulatif pour le client | À envoyer vous-même | Affiché au client à la fin de sa commande |
+| Vente au poids | Quantité notée en texte, prix calculé par vous | Prix au kilo, poids indicatif, ajustement à la pesée |
+| Matériel | Aucun | Aucun : le téléphone ou l'ordinateur déjà possédé |
 | Visibilité sur Google | Aucune, le formulaire n'est pas un site | Un site internet à votre nom, que l'on trouve en cherchant votre commerce |
 
 Les deux options sont sans commission. Ni l'une ni l'autre ne prélève un pourcentage sur vos ventes, contrairement aux plateformes de livraison qui prennent en général 14 à 30 % par commande.
@@ -79,11 +85,13 @@ Passez à un logiciel quand vous passez plus de temps à vérifier les réponses
 
 Faites le calcul sur votre propre semaine. Prenons un exemple : si chaque réponse de formulaire vous demande quatre minutes pour vérifier, calculer le total, confirmer par message et noter le paiement, cinquante commandes représentent plus de trois heures. Avec un logiciel, la plupart de ces étapes disparaissent, car le client voit le prix, choisit un créneau encore libre et voit le récapitulatif de sa commande sans que vous interveniez.
 
-Les fêtes sont souvent le déclic. Une boulangerie qui prend ses commandes de bûches sur un formulaire découvre en décembre qu'aucun créneau ne se ferme tout seul. Le même problème revient en janvier, comme le montre notre guide de la [commande de galettes des rois en ligne](/blog/commande-galette-des-rois-en-ligne). Notre guide des [précommandes des fêtes](/blog/precommandes-fetes-noel-commerce-bouche) détaille comment fixer une date limite et un plafond par créneau. Pour les traiteurs qui livrent, l'article [traiteur Noël livraison à domicile](/blog/traiteur-noel-livraison-a-domicile) montre comment organiser les tournées du 24 et du 31.
+Les fêtes sont souvent le déclic. Une boulangerie qui prend ses commandes de bûches sur un formulaire découvre en décembre qu'aucun créneau ne se ferme tout seul. Le même problème revient en janvier, comme le montre notre guide de la [commande de galettes des rois en ligne](/blog/commande-galette-des-rois-en-ligne).
 
-## Combien coûte le passage du formulaire au logiciel ?
+Notre guide des [précommandes des fêtes](/blog/precommandes-fetes-noel-commerce-bouche) détaille comment fixer une date limite et un plafond par créneau. Pour les traiteurs qui livrent, l'article [traiteur Noël livraison à domicile](/blog/traiteur-noel-livraison-a-domicile) montre comment organiser les tournées du 24 et du 31.
 
-Le passage coûte un abonnement fixe, sans pourcentage sur vos ventes. Avec Marchéo, comptez 39 € par mois pour le click & collect avec réservation, ou 59 € par mois si vous livrez aussi vos clients vous-même, sans engagement. S'y ajoutent des frais d'installation uniques de 399 ou 549 €. L'offre Vitrine, à 19 € par mois et 249 € d'installation, présente votre commerce sans prise de commande.
+## Quel logiciel pour remplacer Google Forms, et à quel prix ?
+
+Pour remplacer Google Forms, un logiciel de commande à abonnement fixe suffit, sans pourcentage sur vos ventes. Avec Marchéo, comptez 39 € par mois pour le click & collect avec réservation, ou 59 € par mois si vous livrez aussi vos clients vous-même, sans engagement. S'y ajoutent des frais d'installation uniques de 399 ou 549 €. L'offre Vitrine, à 19 € par mois et 249 € d'installation, présente votre commerce sans prise de commande.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, ce qui reste aussi simple qu'un formulaire pour lui.
 

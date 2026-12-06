@@ -3,6 +3,7 @@ title: "Lien de paiement ou boutique en ligne : que choisir ?"
 titre_court: "Lien de paiement ou boutique en ligne ?"
 description: "Lien de paiement ou boutique en ligne pour encaisser les commandes de votre commerce ? Comparatif honnête : coût, frais, temps passé, retrait et no-show."
 date: 2026-11-21
+modified: 2026-12-06
 rubrique: Comparatif
 emoji: 💳
 keywords:
@@ -20,7 +21,9 @@ metiers:
   - boucherie
 faq:
   - q: "Quel est le meilleur moyen d'encaisser les commandes à distance de mon commerce sans commission ?"
-    r: "Pour quelques commandes par mois, un lien de paiement suffit : il est gratuit à créer et vous ne payez que des frais par paiement. Dès que les commandes deviennent régulières, une boutique en ligne évite de calculer chaque total et d'envoyer chaque lien à la main. Marchéo est un logiciel français pour les commerces de bouche : 0 % de commission, 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €. La démo est gratuite en 30 secondes sur marchéo.fr/inscription."
+    r: "Pour quelques commandes par mois, un lien de paiement suffit : il est gratuit à créer et vous ne payez que des frais par paiement. Dès que les commandes deviennent régulières, une boutique en ligne évite de calculer chaque total et d'envoyer chaque lien à la main. Marchéo est un logiciel français pour les commerces de bouche : 0 % de commission, 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, avec 399 ou 549 € de frais d'installation uniques."
+  - q: "Existe-t-il une boutique en ligne à moins de 50 € par mois pour remplacer les liens de paiement ?"
+    r: "Oui. Marchéo coûte 39 € par mois avec le click & collect et la réservation, sans engagement et avec 0 % de commission, plus 399 € de frais d'installation uniques. Le client compose sa commande, choisit son créneau et paie en ligne ou au retrait. Les frais bancaires du paiement par carte en ligne restent à votre charge, comme avec un lien de paiement."
   - q: "Un lien de paiement est-il gratuit pour un commerçant ?"
     r: "La création du lien est en général gratuite. Vous payez des frais sur chaque paiement reçu, prélevés par le prestataire de paiement. Ces frais existent aussi sur une boutique en ligne quand le client paie par carte : la vraie différence entre les deux est le temps que vous passez sur chaque commande."
   - q: "Faut-il acheter du matériel pour passer d'un lien de paiement à une boutique en ligne ?"
@@ -29,7 +32,7 @@ faq:
     r: "Oui. Le lien de paiement reste pratique pour une commande sur mesure, un acompte sur un buffet ou une pièce montée dont le prix se fixe après un échange. La boutique en ligne prend les commandes courantes, avec le total calculé et le créneau choisi par le client."
 ---
 
-Un lien de paiement suffit quand vous encaissez quelques commandes à distance par mois : il est gratuit à créer et vous ne payez que des frais par paiement. Dès que les commandes deviennent régulières, une boutique en ligne fait gagner du temps, car le client choisit seul ses produits, son créneau de retrait et son mode de paiement. Avec Marchéo, cette boutique coûte de 19 à 59 € par mois, sans commission, sans engagement et sans matériel à acheter.
+Lien de paiement ou boutique en ligne : le lien suffit quand vous encaissez quelques commandes à distance par mois, la boutique fait gagner du temps dès que les commandes sont régulières. Le lien encaisse un montant que vous avez calculé. Dans la boutique, le client choisit seul ses produits, son créneau de retrait et son mode de paiement. Avec Marchéo, elle coûte 39 € par mois en click & collect, sans commission, sans engagement et sans matériel à acheter.
 
 Ce comparatif complète notre guide pour [créer sa boutique en ligne quand on tient un commerce](/blog/creer-sa-boutique-en-ligne-commerce). Il répond à une question fréquente chez les fromagers, traiteurs et boulangers qui prennent déjà des commandes par téléphone : pourquoi payer une boutique si l'on peut envoyer un lien de paiement ?
 
@@ -70,6 +73,8 @@ C'est le bon choix si :
 
 Dans ces cas, gardez le téléphone pour prendre la commande et le lien pour encaisser. Notez chaque commande au même endroit, avec le nom, le total et l'heure de retrait, pour ne rien perdre.
 
+Le paiement d'avance n'est pas une obligation. France Num, le portail public du numérique pour les petites entreprises, rappelle dans son guide [Click and collect : commerçants, mettez en place le retrait de commandes](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/click-and-collect) que le règlement peut aussi se faire en boutique, au moment du retrait.
+
 ## Quand passer à une boutique en ligne ?
 
 Passez à une boutique en ligne quand vous passez plus de temps à calculer des totaux et à envoyer des liens qu'à préparer les commandes. Le signe le plus clair : vous refaites chaque semaine les mêmes calculs pour les mêmes produits.
@@ -82,7 +87,7 @@ D'autres raisons poussent aussi à franchir le pas :
 - **Les fêtes.** À Noël, les commandes arrivent par dizaines. Une boutique avec une date limite et un nombre maximum par créneau évite d'envoyer cinquante liens à la main.
 - **Les clients qui préfèrent payer sur place.** Un lien oblige à payer avant. Une boutique laisse le choix, et l'empreinte bancaire protège la commande si le client ne vient pas, comme le détaille notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
-## Combien coûte chaque solution ?
+## Quel outil pour encaisser les commandes à distance, et à quel prix ?
 
 Le lien de paiement ne coûte que les frais prélevés sur chaque paiement. La boutique en ligne ajoute un abonnement fixe, mais aucun pourcentage sur vos ventes.
 
@@ -92,6 +97,7 @@ Le lien de paiement ne coûte que les frais prélevés sur chaque paiement. La b
 | Frais d'installation | Aucun en général | 399 ou 549 €, une seule fois |
 | Commission | Aucune | 0 % |
 | Frais bancaires | Sur chaque paiement par carte | Sur chaque paiement par carte en ligne |
+| Matériel | Aucun | Aucun : le téléphone ou l'ordinateur déjà possédé |
 | Temps passé par commande | Prise de commande, calcul, envoi du lien | Préparation seulement |
 
 L'offre Vitrine de Marchéo, à 19 € par mois et 249 € d'installation, présente votre commerce sans prise de commande. Pour encaisser des commandes, il faut l'offre à 39 ou 59 € par mois, sans engagement.

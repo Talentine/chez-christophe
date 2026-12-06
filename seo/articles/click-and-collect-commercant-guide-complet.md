@@ -1,11 +1,11 @@
 ---
 title: "Click and collect, ça veut dire quoi ? Le guide complet du commerçant"
 titre_court: "Click & collect : le guide complet"
-description: "Click and collect, ça veut dire quoi pour un commerçant ? Définition, fonctionnement, créneaux, paiement, no-show et mise en place, sans matériel ni commission."
-meta_title: "Click and collect : définition et mise en place"
-meta_description: "Click and collect : définition simple, fonctionnement étape par étape, créneaux, paiement, no-show et prix réels pour un commerce, sans matériel ni commission."
+description: "Click and collect, ça veut dire quoi pour un commerçant ? La définition, les 5 étapes, l'exemple chiffré d'une boucherie, la différence avec le drive et les prix."
+meta_title: "Click and collect, ça veut dire quoi ? Définition, exemple"
+meta_description: "Click and collect, ça veut dire quoi ? Le client commande en ligne et retire en boutique. Les 5 étapes, un exemple chiffré en boucherie et les prix."
 date: 2026-10-21
-modified: 2026-12-05
+modified: 2026-12-06
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -30,7 +30,11 @@ metiers:
   - fastfood
 faq:
   - q: "Click and collect, ça veut dire quoi pour un commerçant ?"
-    r: "Click and collect veut dire « cliquer et retirer » : votre client commande en ligne, choisit une heure de retrait, puis vient chercher sa commande dans votre boutique. Pour vous, c'est une commande prête à préparer aux heures creuses, sans livraison et sans file d'attente au comptoir."
+    r: "Click and collect veut dire « cliquer et retirer » : votre client commande en ligne, choisit une heure de retrait, puis vient chercher sa commande dans votre boutique. Pour vous, c'est une commande écrite, à préparer aux heures creuses, sans livraison à organiser et sans file d'attente au comptoir. Avec Marchéo, cela coûte 39 € par mois, sans commission."
+  - q: "Quelle différence entre click and collect et drive ?"
+    r: "Dans les deux cas, le client commande en ligne et choisit un créneau. En click and collect, il entre dans la boutique pour retirer sa commande. En drive, il reste dans sa voiture et on lui apporte sa commande. Le retrait en magasin est le nom français du click and collect. Pour un commerce de quartier, le click and collect suffit le plus souvent."
+  - q: "Combien coûte le click and collect pour un commerçant ?"
+    r: "Tout dépend de l'outil. Une plateforme de livraison ne demande pas d'abonnement mais prélève en général 14 à 30 % de chaque commande. Un logiciel à abonnement fixe coûte quelques dizaines d'euros par mois. Marchéo coûte 39 € par mois pour le click and collect, donc moins de 50 € par mois, sans commission ni engagement, plus 399 € de frais d'installation uniques."
   - q: "Faut-il acheter du matériel pour faire du click and collect ?"
     r: "Non. Avec un logiciel comme Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent par notification sur le téléphone ou l'ordinateur que vous avez déjà, et vous les suivez depuis votre espace commerçant."
   - q: "Quel logiciel de click and collect pour un petit commerce sans commission ?"
@@ -39,15 +43,17 @@ faq:
     r: "C'est vous qui fixez la règle. Pour des produits frais, la commande est en général à retirer le jour du créneau choisi. Indiquez la règle clairement au moment de la commande et, si vous craignez les oublis, activez une empreinte bancaire pour être couvert en cas de commande non récupérée."
 ---
 
-Click and collect veut dire « cliquer et retirer » : le client commande en ligne, choisit un créneau, puis vient chercher sa commande prête dans votre boutique. Pour un commerçant de proximité, c'est une façon de prendre des commandes pendant qu'il sert au comptoir, de préparer aux heures creuses et de faire repartir le client en deux minutes. Avec un logiciel métier, cela se met en place en une journée, sans matériel à acheter et sans commission.
+Click and collect veut dire « cliquer et retirer » : le client commande en ligne, choisit un créneau, puis vient chercher sa commande prête dans votre boutique. Pour un commerçant, c'est une façon de prendre des commandes pendant qu'il sert au comptoir, de préparer aux heures creuses et de faire repartir le client en deux minutes. Avec un logiciel métier comme Marchéo, cela coûte 39 € par mois, sans matériel à acheter et sans commission.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
-Ce guide complète notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce) et se concentre sur le retrait en boutique. Il s'adresse aux boulangers, bouchers, primeurs, poissonniers, traiteurs, fromagers, fleuristes, pizzaiolos et restaurateurs qui se demandent concrètement comment cela marche, ce que cela change au quotidien et par où commencer.
+Ce guide complète notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce) et se concentre sur le retrait en boutique. Il s'adresse aux boulangers, bouchers, primeurs, poissonniers, traiteurs, fromagers, fleuristes, pizzaiolos et restaurateurs. Vous y trouverez la définition, les étapes, un exemple chiffré en boucherie, la différence avec le drive, les prix et la mise en place.
 
-## Click and collect, ça veut dire quoi exactement ?
+## Click and collect, ça veut dire quoi pour un commerçant ?
 
-Le click and collect est un mode de vente en deux temps : la commande se fait en ligne (le « click »), le retrait se fait en magasin (le « collect »). En français, on parle aussi de retrait en boutique, de commande à emporter ou de drive piéton. Si vos clients viennent surtout en voiture, notre comparatif [drive ou click and collect](/blog/drive-ou-click-and-collect-commercant) explique ce qui change quand le client ne descend pas de son véhicule.
+Pour un commerçant, click and collect veut dire vendre en ligne sans livrer : le client commande et choisit son heure sur votre boutique en ligne, vous préparez, il passe retirer. La commande se fait en ligne (le « click »), le retrait en magasin (le « collect »). Marchéo le propose à 39 € par mois, sans commission.
+
+En français, on dit aussi retrait en magasin, retrait en boutique ou commande à emporter. Le guide officiel de France Num, [Click and collect : commerçants, mettez en place le retrait de commandes](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/click-and-collect), le présente comme une vente en ligne plus simple à lancer que la livraison.
 
 Dans la grande distribution, le client vient chercher un colis préparé à partir du stock. Dans un commerce de bouche, c'est un peu différent : le client commande un gâteau pour samedi, un rôti de 1,2 kg, un plateau de fromages ou un bouquet pour 18 h. Le produit est souvent préparé ou découpé pour lui. C'est pour cela que trois éléments comptent plus qu'ailleurs :
 
@@ -64,6 +70,36 @@ Le click and collect fonctionne en cinq étapes, du côté du client comme du v�
 3. **Il valide sa commande** avec son nom et son téléphone, sans créer de compte. Selon vos réglages, il paie en ligne ou au retrait.
 4. **Vous recevez une notification** et la commande s'affiche dans votre espace commerçant, avec le créneau et le détail. Vous la préparez quand vous voulez avant l'heure.
 5. **Le client passe en boutique**, donne son nom, récupère son sac et repart. S'il a payé en ligne, il n'attend pas à la caisse.
+
+## Quelle différence entre click and collect, drive et retrait en magasin ?
+
+Le retrait en magasin est le nom français du click and collect, et le drive en est la variante où le client reste dans sa voiture. Dans les trois cas, la commande est passée en ligne et préparée avant l'arrivée du client.
+
+| | Click and collect (retrait en magasin) | Drive | Livraison à domicile |
+|---|---|---|---|
+| Où le client récupère sa commande | Au comptoir, dans la boutique | Dans sa voiture, sur un emplacement prévu | Chez lui |
+| Ce qu'il vous faut | Un coin pour les commandes prêtes | Une place où s'arrêter et quelqu'un pour sortir | Un véhicule, une zone, des créneaux de tournée |
+| Pour qui | Presque tous les commerces de quartier | Commerces avec stationnement devant la porte | Clients qui ne se déplacent pas |
+| Avec Marchéo | Oui, dès 39 € par mois | Mêmes commandes et créneaux, sans borne ni détection d'arrivée | Oui à 59 € par mois, livrée par vous |
+
+Si vos clients viennent surtout en voiture, notre comparatif [drive ou click and collect](/blog/drive-ou-click-and-collect-commercant) explique ce qui change quand le client ne descend pas de son véhicule. Pour le choix entre retrait et livraison, lisez [click and collect ou livraison à domicile](/blog/click-and-collect-ou-livraison-a-domicile).
+
+## Que change le click and collect pour une boucherie, chiffres à l'appui ?
+
+Pour une boucherie, le click and collect déplace la préparation du samedi matin vers le vendredi après-midi. Prenons un exemple, avec des chiffres choisis pour le calcul et non relevés chez un client : 12 commandes en ligne pour le samedi, à 45 € de panier moyen.
+
+| Ce que l'on compte | Calcul | Résultat |
+|---|---|---|
+| Ventes connues dès le vendredi soir | 12 commandes × 45 € | 540 € |
+| Temps au comptoir sans commande en ligne | 12 clients × 6 minutes (découpe, pesée, encaissement) | 72 minutes de file |
+| Temps au comptoir avec retrait | 12 clients × 1 minute | 12 minutes |
+| Temps libéré le samedi matin | 72 − 12 | 60 minutes |
+| Coût avec un abonnement fixe (Marchéo) | 39 € par mois, 0 % de commission | 39 € |
+| Coût avec une commission de 14 % | 540 € × 4 samedis = 2 160 € ; 2 160 € × 14 % | 302,40 € par mois |
+
+La vente au poids suit le même principe. Un client commande un rôti de 1,2 kg à 32 € le kilo, soit 38,40 € annoncés. À la pesée, le rôti fait 1,26 kg : le prix est ajusté à 40,32 € (1,26 × 32). Avec une empreinte bancaire de 75 %, 28,80 € sont réservés sur sa carte (38,40 × 0,75), et rien n'est débité s'il vient.
+
+Au comptoir, le samedi, ce sont ces soixante minutes qui comptent : elles vont aux clients qui veulent un conseil. Si le client paie en ligne, ajoutez les frais bancaires du paiement par carte, qui existent avec tous les outils. Le détail par métier est dans notre article [click and collect boucherie](/blog/click-and-collect-boucherie).
 
 ## Quels sont les avantages et les inconvénients du click and collect ?
 
@@ -139,7 +175,7 @@ Avec Marchéo, l'empreinte bancaire est optionnelle. Vous choisissez le pourcent
 
 Pour une commande de fête prise longtemps à l'avance, l'acompte reste utile : notre comparatif [acompte, arrhes ou empreinte bancaire](/blog/acompte-arrhes-ou-empreinte-bancaire-commande) explique quelle garantie demander selon la commande.
 
-D'autres réflexes aident aussi : demander le téléphone à chaque commande, afficher la règle de retrait au moment de valider, et appeler le client si le créneau est dépassé.
+D'autres réflexes aident aussi : demander le téléphone à chaque commande, afficher la règle de retrait au moment de valider, et appeler le client si le créneau est dépassé. Le ministère de l'Économie rappelle, dans sa page [retrait en magasin, drive et click and collect](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/retrait-en-magasin-drive-et-click-collect-comment-ca-marche), que ces informations doivent être données au client avant qu'il valide sa commande.
 
 ## Combien coûte le click and collect pour un commerçant ?
 
@@ -153,14 +189,16 @@ Chez Marchéo, les prix sont fixes, sans engagement et à 0 % de commission :
 | Click & Collect + Réservation | 39 € | 399 € | Oui, avec réservation de table |
 | Click & Collect + Livraison | 59 € | 549 € | Oui, avec livraison organisée par vous |
 
-Marchéo ne livre pas et n'a pas de coursiers : la formule Livraison vous donne l'outil pour organiser votre propre livraison, comme l'explique notre guide complet de la [livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser). Pour comparer avec les autres solutions du marché, lisez [combien coûte un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect), notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) et le calcul face aux plateformes dans [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo). Si vous cherchez à démarrer sans payer, notre page sur l'[application click and collect gratuite](/blog/application-click-and-collect-gratuite) détaille ce qui est vraiment gratuit et ce qui se paie à chaque vente.
+Marchéo ne livre pas et n'a pas de coursiers : la formule Livraison vous donne l'outil pour organiser votre propre livraison, comme l'explique notre guide complet de la [livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser).
+
+Pour comparer avec les autres solutions du marché, lisez [combien coûte un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect), notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) et le calcul face aux plateformes dans [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo). Si vous cherchez à démarrer sans payer, notre page sur l'[application click and collect gratuite](/blog/application-click-and-collect-gratuite) détaille ce qui est vraiment gratuit et ce qui se paie à chaque vente.
 
 ## Le click and collect selon votre métier
 
 Chaque métier a ses produits qui se commandent naturellement en retrait. Un logiciel métier les prévoit déjà dans le catalogue de départ.
 
 - **Boulangerie.** Gâteaux sur commande, pains spéciaux, viennoiseries du dimanche. Voir [la solution pour boulangerie](/solutions/boulangerie), le guide du [site internet de boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne) et notre méthode pour [prendre les commandes de bûches de Noël en ligne](/blog/commande-buche-de-noel-en-ligne).
-- **Boucherie.** Colis, rôtis, découpes à la demande, vente au kilo. Lire notre article [click and collect boucherie](/blog/click-and-collect-boucherie), notre guide de la [commande de boucherie à Noël](/blog/commande-boucherie-noel-en-ligne) et voir [la solution pour boucherie](/solutions/boucherie).
+- **Boucherie.** Colis, rôtis, découpes à la demande, vente au kilo. Lire notre guide de la [commande de boucherie à Noël](/blog/commande-boucherie-noel-en-ligne) et voir [la solution pour boucherie](/solutions/boucherie).
 - **Primeur.** Paniers de la semaine, vente au kilo, fruits de saison. Voir [la solution pour primeur](/solutions/primeur) et le guide du [click and collect primeur](/blog/click-and-collect-primeur).
 - **Poissonnerie.** Poisson préparé, plateaux de fruits de mer. Lire notre article [click and collect poissonnerie](/blog/click-and-collect-poissonnerie) et voir [la solution pour poissonnerie](/solutions/poissonnerie).
 - **Traiteur.** Plats du jour, plateaux, buffets. Voir [la solution pour traiteur](/solutions/traiteur) et la [création de site internet de traiteur](/blog/creation-site-internet-traiteur). Pour choisir l'outil, lisez notre comparatif du [logiciel de commande pour traiteur](/blog/logiciel-commande-traiteur).

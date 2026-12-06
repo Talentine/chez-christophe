@@ -3,7 +3,7 @@ title: "Faut-il une application mobile pour son commerce de bouche ?"
 titre_court: "Application mobile ou site de commande"
 description: "Application mobile ou site de commande en ligne pour un commerce ? Comparatif honnête : téléchargement, coût, notifications, fidélité, et quand chacun convient."
 date: 2026-11-25
-modified: 2026-12-05
+modified: 2026-12-06
 rubrique: Guide
 emoji: 📱
 keywords:
@@ -110,6 +110,8 @@ Les abonnements sont sans engagement et Marchéo ne prend aucune commission sur 
 Sa limite principale est qu'il n'est pas dans l'App Store ni dans Google Play. Marchéo est un site, pas une application publiée à votre nom dans les magasins d'applications. Si vous tenez à cette présence, choisissez un éditeur d'applications.
 
 Il faut connaître aussi ses autres limites. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients, c'est votre boutique. Les créneaux s'ouvrent sur deux semaines au maximum. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
+
+Pour une boulangerie, le choix entre application à son nom et simple lien est détaillé dans notre guide du [site internet pour boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne).
 
 ## Par où commencer ?
 

@@ -3,7 +3,7 @@ title: "Site internet pour pizzeria : menu, commande et prix réels"
 titre_court: "Créer le site internet de sa pizzeria"
 description: "Site internet pour pizzeria : pages utiles, menu avec tailles et suppléments, commande à emporter, livraison et prix réels. Le guide du pizzaiolo indépendant."
 date: 2026-11-04
-modified: 2026-11-18
+modified: 2026-12-06
 rubrique: Métier
 emoji: 🍕
 keywords:
@@ -22,11 +22,15 @@ faq:
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Vous continuez à encaisser au retrait avec votre caisse et votre terminal habituels si le client n'a pas payé en ligne."
   - q: "Combien coûte un site internet pour une pizzeria ?"
     r: "De quelques dizaines d'euros par mois avec un constructeur généraliste à plusieurs milliers d'euros avec une agence. Les plateformes de livraison ne facturent pas de site, mais prélèvent une commission de l'ordre de 14 à 30 % sur chaque commande. Un logiciel métier à abonnement fixe comme Marchéo coûte 19 à 59 € par mois, sans commission."
+  - q: "Comment une pizzeria peut-elle prendre les commandes en ligne sans plateforme ?"
+    r: "Avec son propre site de commande : la carte en ligne, des créneaux de retrait limités selon le four, puis un lien et un QR code sur les boîtes à pizza. Marchéo le fait pour 39 € par mois, ou 59 € avec la livraison assurée par votre propre livreur, sans commission ni engagement, plus 399 ou 549 € de frais d'installation uniques."
+  - q: "Existe-t-il un site de commande en ligne pour pizzeria à moins de 50 € par mois ?"
+    r: "Oui. Marchéo coûte 39 € par mois avec le click & collect et la réservation de table, sans engagement et avec 0 % de commission, plus 399 € de frais d'installation uniques. Pour moins de vingt commandes en ligne par mois, certains outils de commande pour restaurants ont une formule gratuite limitée, qui suffit pour tester."
   - q: "Mon site de pizzeria peut-il remplacer Uber Eats ou Deliveroo ?"
     r: "Pas forcément, et ce n'est pas obligatoire. Beaucoup de pizzerias gardent une plateforme pour se faire connaître et orientent leurs habitués vers leur propre site, avec un QR code sur les boîtes et les flyers. Chaque commande passée sur votre site est une commande sans commission, et le client reste chez vous."
 ---
 
-Un site internet pour pizzeria sert à trois choses : être trouvé quand un client cherche une pizzeria près de chez lui, montrer votre carte à jour avec les prix, et prendre les commandes à emporter ou en livraison sans passer par le téléphone. Le bon site tient en quelques pages, se modifie depuis votre téléphone et ne prend aucune commission sur vos pizzas.
+Un site internet pour pizzeria sert à trois choses : être trouvé quand un client cherche une pizzeria près de chez lui, montrer votre carte à jour avec les prix, et prendre les commandes à emporter ou en livraison sans passer par le téléphone. Le bon site tient en quelques pages, se modifie depuis votre téléphone et ne prend aucune commission. Avec Marchéo, comptez 19 € par mois en vitrine ou 39 € avec la commande.
 
 Ce guide s'adresse au pizzaiolo indépendant, pas aux réseaux de franchise. La méthode générale, valable pour tous les commerces, est détaillée dans notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Ici, on parle de ce qui change quand on vend des pizzas : le coup de feu du soir, les tailles, les suppléments et la livraison.
 
@@ -63,7 +67,7 @@ Quatre ou cinq pages suffisent. Un client de pizzeria veut savoir si vous êtes 
 - **Votre pizzeria** : votre four, votre pâte, vos produits. C'est ce qui vous distingue d'une chaîne.
 - **Infos pratiques** : zone de livraison, moyens de paiement, allergènes, mentions légales.
 
-Pour les photos, prenez vos vraies pizzas à la sortie du four, en lumière du jour, et une photo de la devanture pour que le client vous reconnaisse en arrivant.
+Pour les photos, prenez vos vraies pizzas à la sortie du four, en lumière du jour, et une photo de la devanture pour que le client vous reconnaisse en arrivant. Pour les allergènes, la liste officielle figure sur la page [les allergènes à mentionner sur un produit alimentaire](https://entreprendre.service-public.gouv.fr/vosdroits/F32192).
 
 ## Comment mettre le menu de sa pizzeria en ligne ?
 
@@ -83,7 +87,11 @@ Avec Marchéo, le catalogue pizzeria est déjà rempli au départ (pizzas classi
 
 Le site doit répartir les commandes dans des créneaux avec un nombre maximum de commandes par créneau. Sans cette limite, vous recevez douze commandes pour 20 h et aucune pour 20 h 30.
 
-Marchéo propose des créneaux de retrait de 15 ou 30 minutes avec une capacité que vous fixez selon votre four et votre équipe. Quand un créneau est plein, le client choisit le suivant. Vous pouvez aussi limiter le nombre de pizzas par créneau, comme l'explique notre guide du [click and collect pizzeria](/blog/click-and-collect-pizzeria). Le client commande en 30 secondes, sans créer de compte, et reçoit un SMS quand sa commande est prête. Pour éviter les pizzas jamais récupérées, vous pouvez activer une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. Le sujet est détaillé dans notre article sur l'[empreinte bancaire contre les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
+Marchéo propose des créneaux de retrait de 15 ou 30 minutes avec une capacité que vous fixez selon votre four et votre équipe. Quand un créneau est plein, le client choisit le suivant.
+
+Vous pouvez aussi limiter le nombre de pizzas par créneau, comme l'explique notre guide du [click and collect pizzeria](/blog/click-and-collect-pizzeria). Le client commande en 30 secondes, sans créer de compte, et reçoit un SMS quand sa commande est prête.
+
+Pour éviter les pizzas jamais récupérées, vous pouvez activer une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. Le sujet est détaillé dans notre article sur l'[empreinte bancaire contre les no-shows](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 
 ## Site internet pizza avec livraison : comment s'organiser ?
 
@@ -100,11 +108,16 @@ Le prix dépend de qui fait le site et de ce qu'il doit faire. Voici les grandes
 | Constructeur généraliste (Wix, WordPress, Shopify) | Quelques dizaines d'euros par mois | Tailles, suppléments et créneaux à configurer vous-même |
 | Agence ou freelance | De quelques centaines à plusieurs milliers d'euros | Sur mesure, mais chaque modification se paie |
 | Plateformes de livraison | 14 à 30 % de commission par commande | Visibilité, mais le client appartient à la plateforme |
+| Outil de commande pour restaurants, comme OrdraFood (vérifié le 06/12/2026 sur ordrafood.fr) | 0 € par mois jusqu'à 20 commandes par mois, puis 19,99 € HT par mois jusqu'à 350 commandes | 0 % de commission ; paiement en ligne en option à 19,99 € par mois |
 | Logiciel métier comme Marchéo | 19, 39 ou 59 € par mois, sans engagement | Catalogue pizzeria prêt, 0 % de commission |
+
+Si vous recevez moins de vingt commandes en ligne par mois, une formule gratuite limitée comme celle d'OrdraFood coûte moins cher qu'un abonnement.
 
 Chez Marchéo, les frais d'installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click & Collect avec Réservation de table, 549 € pour le Click & Collect avec Livraison. Pour comparer avec le cas d'un restaurant classique, voyez notre article sur le [prix d'un site internet de restaurant](/blog/prix-site-internet-restaurant).
 
-## Que faut-il pour démarrer, et que ne faut-il pas ?
+## Quel outil pour créer le site internet d'une pizzeria indépendante ?
+
+Un constructeur généraliste comme Wix ou WordPress convient pour une vitrine que vous réglez vous-même. Pour prendre des commandes avec tailles, suppléments et créneaux limités selon le four, un logiciel métier va plus vite : Marchéo coûte 39 € par mois, sans commission ni engagement, plus 399 € de frais d'installation uniques.
 
 Il vous faut votre carte et vos horaires, et rien de nouveau à acheter. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 

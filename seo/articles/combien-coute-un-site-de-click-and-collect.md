@@ -5,7 +5,7 @@ description: "Plateformes à commission, Wix ou Shopify, agence, solution spéci
 meta_title: "Prix création site click and collect : tarifs 2026"
 meta_description: "Combien coûte la création d'un site de click and collect : abonnement, installation, frais bancaires et commissions. Les prix réels en 2026."
 date: 2026-09-02
-modified: 2026-12-05
+modified: 2026-12-06
 rubrique: Prix
 emoji: 💶
 keywords:
@@ -97,6 +97,8 @@ Additionnez trois choses par mois :
 Sur cet exemple prudent, 150 + 60 + 0 = **210 € par mois** de gain, contre 39 € d'abonnement. Avec un peu de bascule depuis les plateformes, le chiffre monte vite à plusieurs centaines d'euros. Ce calcul est un exemple : refaites-le avec vos propres chiffres.
 
 Si vous ne voulez rien payer pour commencer, un formulaire gratuit permet de tester la demande. Notre comparatif [Google Forms ou logiciel de commande](/blog/google-forms-ou-logiciel-de-commande-commerce) explique jusqu'où il suffit et quand il devient plus coûteux en temps qu'un abonnement.
+
+Pour savoir à partir de combien de commandes un prix fixe devient plus intéressant, lisez notre comparatif [frais par commande ou abonnement](/blog/frais-par-commande-ou-abonnement-logiciel-commande).
 
 ## Pourquoi payer des frais d'installation ?
 

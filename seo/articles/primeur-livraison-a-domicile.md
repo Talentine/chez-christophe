@@ -5,6 +5,7 @@ description: "Primeur et livraison à domicile : paniers de légumes, zone, cré
 meta_title: "Primeur livraison à domicile : le guide des paniers livrés"
 meta_description: "Lancer la livraison à domicile chez un primeur : paniers de légumes, zone, créneaux, prix au poids et frais. Sans plateforme, sans commission, sans matériel."
 date: 2026-11-15
+modified: 2026-12-06
 rubrique: Métier
 emoji: 🥕
 keywords:
@@ -17,8 +18,10 @@ keywords:
 metiers:
   - primeur
 faq:
-  - q: "Quel logiciel pour un primeur qui veut livrer ses paniers lui-même ?"
+  - q: "Quel outil pour un primeur qui veut faire la livraison à domicile de ses paniers ?"
     r: "Il faut un outil qui prenne les commandes en ligne, gère les paniers à prix fixe et la vente au kilo, la zone, les créneaux et la liste des commandes à livrer. Les optimiseurs de tournée calculent l'itinéraire mais ne prennent pas les commandes, et les plateformes de livraison prélèvent en général 14 à 30 % de commission. Marchéo réunit commande et organisation dans la formule Click & Collect + Livraison : 59 € par mois, sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Marchéo ne livre pas : c'est vous qui livrez."
+  - q: "Combien coûte un outil de livraison à domicile pour un primeur ?"
+    r: "Avec Marchéo, la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et sans commission, avec 549 € de frais d'installation uniques. S'y ajoutent vos propres coûts de tournée : temps, carburant, sacs. Les frais bancaires du paiement par carte en ligne restent à votre charge. La démo est gratuite en 30 secondes sur marchéo.fr/inscription."
   - q: "Faut-il acheter du matériel pour livrer à domicile quand on est primeur ?"
     r: "Pas pour gérer les commandes : avec Marchéo, tout se fait depuis le téléphone ou l'ordinateur que vous avez déjà, sans tablette, imprimante ou caisse à acheter. Pour la tournée, il vous faut un véhicule, des cagettes ou des sacs solides, et une caisse isotherme si vous livrez aussi des produits frais comme les œufs, le fromage ou les jus."
   - q: "Panier fixe ou panier composé par le client : que choisir ?"
@@ -27,7 +30,7 @@ faq:
     r: "Affichez un prix estimé à la commande, pesez au moment de la préparation et facturez le poids réel. Avec l'empreinte bancaire optionnelle de Marchéo, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sont bloqués sur la carte sans être débités, puis libérés automatiquement 24 heures après : vous êtes couvert si le client n'est pas là."
 ---
 
-Pour lancer la livraison à domicile chez un primeur, le plus simple est de proposer deux ou trois paniers de légumes à prix fixe, livrés sur une zone courte, un ou deux jours par semaine, avec une heure limite de commande la veille. Vous livrez vous-même vos clients, sans plateforme et sans commission. Les commandes se gèrent depuis votre téléphone, sans matériel à acheter.
+Pour lancer la livraison à domicile chez un primeur, le plus simple est de proposer deux ou trois paniers de légumes à prix fixe, livrés sur une zone courte, un ou deux jours par semaine, avec une heure limite de commande la veille. Vous livrez vous-même vos clients, sans plateforme et sans commission. Avec Marchéo, les commandes se gèrent depuis votre téléphone pour 59 € par mois, sans matériel à acheter.
 
 Le cadre général, valable pour tous les commerces, est dans notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser). Ici, on parle de ce qui change quand on livre des fruits et légumes : des produits qui changent chaque semaine, des prix au kilo, des cagettes lourdes et une clientèle qui recommande souvent le même panier.
 
@@ -66,7 +69,7 @@ Pour comparer les outils qui permettent de livrer vous-même, lisez notre articl
 
 ## Quelle zone et quels créneaux choisir pour un primeur ?
 
-Choisissez une zone que vous couvrez en une heure environ et des créneaux fixes, en dehors de vos heures de pointe. La fraîcheur se joue sur la durée de la tournée : plus elle est courte, plus les salades et les fruits mûrs arrivent en bon état.
+Choisissez une zone que vous couvrez en une heure environ et des créneaux fixes, en dehors de vos heures de pointe. Pour un primeur, la livraison à domicile se joue sur la durée de la tournée : plus elle est courte, plus les salades et les fruits mûrs arrivent en bon état.
 
 | Créneau | Pour qui | À savoir |
 | --- | --- | --- |
@@ -92,7 +95,9 @@ Pensez aussi à prévenir votre assureur si votre véhicule sert désormais à l
 
 Partez du coût réel d'une tournée, puis fixez un minimum de commande et des frais lisibles. Comptez votre temps ou celui d'un salarié, le carburant et les sacs, puis divisez par le nombre de paniers livrés.
 
-Pour un primeur, une base de départ prudente est un minimum de commande de 20 à 30 €, des frais de 3 à 5 €, et la livraison offerte à partir de 50 € environ. Ajustez selon vos distances et votre clientèle. La méthode complète est dans notre article pour [calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant).
+Pour un primeur, une base de départ prudente est un minimum de commande de 20 à 30 €, des frais de 3 à 5 €, et la livraison offerte à partir de 50 € environ. Ajustez selon vos distances et votre clientèle.
+
+Annoncez ces frais avant la validation de la commande et affichez vos prix au kilo toutes taxes comprises : le ministère de l'Économie détaille [les obligations d'affichage des prix des professionnels](https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-un-commerce/professionnels-quelles-sont-vos-obligations-en-matiere-daffichage-des-prix). La méthode complète est dans notre article pour [calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant).
 
 ## Comment gérer le poids réel et le paiement ?
 
@@ -114,13 +119,22 @@ Pour livrer vos paniers, il vous faut un véhicule, de quoi transporter les prod
 | Le téléphone ou l'ordinateur que vous avez déjà | Un développeur ou une agence |
 | Une zone, des créneaux, un minimum et des frais | Une commission sur chaque commande |
 
-## Comment Marchéo aide un primeur à livrer ?
+## Quel outil pour un primeur qui veut faire la livraison à domicile de ses paniers ?
 
-Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'organiser votre propre livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
+Il faut un outil qui prend la commande en ligne, gère les paniers à prix fixe et la vente au kilo, puis range les livraisons par créneau. Marchéo le fait pour 59 € par mois, sans engagement, avec 0 % de commission et 549 € de frais d'installation uniques. Marchéo ne livre pas : le primeur livre lui-même.
+
+| Famille d'outil | Prix | Ce qu'elle fait | Quand elle convient mieux |
+| --- | --- | --- | --- |
+| Téléphone, messagerie ou formulaire | Gratuit | Commande notée et calculée à la main | Moins de dix livraisons par semaine |
+| Outil de vente pour producteurs, comme Ciboulette | 2 % du chiffre d'affaires, de 72 à 480 € par an (vérifié le 06/12/2026 sur ciboulette.net) | Commandes remises lors de rendez-vous de collecte | Maraîcher ou producteur qui vend sur des points de rendez-vous |
+| Optimiseur de tournée | Abonnement mensuel | Calcule l'itinéraire, ne prend pas les commandes | Plusieurs dizaines de livraisons par jour |
+| Plateforme de livraison | 14 à 30 % de commission en général | Coursiers et visibilité | Repas chauds, besoin de nouveaux clients |
+| Marchéo | 59 € par mois, 0 % de commission | Boutique en ligne, vente au poids, zone, créneaux, minimum et frais | Primeur de quartier qui livre lui-même |
+
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
 Vous mettez en ligne vos paniers à prix fixe et vos produits au kilo, puis vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
 
-La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, à 0 % de commission, avec 549 € de frais d'installation uniques.
 ## Par où commencer ?
 
 Lancez un seul créneau par semaine, avec deux paniers fixes, sur une zone courte, et parlez-en à vos habitués au comptoir. Au bout d'un mois, vous saurez quel jour et quel panier fonctionnent.

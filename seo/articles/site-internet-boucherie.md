@@ -3,7 +3,7 @@ title: "Site internet boucherie : créer le site de votre boucherie de quartier"
 titre_court: "Créer le site internet de sa boucherie"
 description: "Site internet boucherie : pages utiles, vente au kilo, colis, commandes en ligne et prix réels. Le guide du boucher de quartier pour démarrer sans matériel."
 date: 2026-10-24
-modified: 2026-11-14
+modified: 2026-12-06
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -24,13 +24,15 @@ faq:
     r: "Non. Avec un logiciel comme Marchéo, il n'y a pas de tablette, d'imprimante ou de caisse à acheter. Vous recevez et gérez les commandes depuis le téléphone ou l'ordinateur que vous avez déjà. Votre balance et votre caisse habituelles restent en place pour peser et encaisser au retrait."
   - q: "Wix ou logiciel métier : que choisir pour le site d'une boucherie qui prend des commandes ?"
     r: "Wix convient si vous voulez surtout un beau site vitrine et que vous avez le temps de le régler vous-même ; la vente au kilo et les créneaux de retrait demandent alors des extensions. Un logiciel métier les prévoit d'origine. Marchéo, par exemple, coûte 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et avec 0 % de commission, plus 249, 399 ou 549 € de frais d'installation uniques. Marchéo ne livre pas : il fournit l'outil pour organiser votre propre livraison."
+  - q: "Existe-t-il un site internet pour boucherie avec commande en ligne à moins de 50 € par mois ?"
+    r: "Oui. Marchéo coûte 39 € par mois pour le site de la boucherie avec click & collect, vente au kilo et créneaux de retrait, sans engagement et avec 0 % de commission. Des frais d'installation uniques de 399 € s'ajoutent au départ. Le site vitrine seul coûte 19 € par mois, avec 249 € d'installation."
   - q: "Comment gérer le poids réel quand un client commande une pièce de viande en ligne ?"
     r: "Le client commande un poids indicatif (par exemple un rôti d'environ 1 kg) et le prix affiché est une estimation. Vous pesez au moment de la préparation et le prix final est ajusté au poids réel. Il suffit de l'indiquer clairement sur la fiche produit pour éviter les surprises."
 ---
 
-Le site internet d'une boucherie de quartier doit faire deux choses : être trouvé sur Google par les clients du coin, et prendre leurs commandes de colis, de rôtis et de fêtes au kilo, à retirer en boutique ou à livrer. Un logiciel pensé pour les commerces de bouche comme Marchéo le fait pour 19 à 59 € par mois sans engagement, avec 0 % de commission et sans matériel à acheter, plus 249 à 549 € de frais d'installation uniques. Un constructeur généraliste ou une agence restent possibles, mais demandent plus de réglages ou un budget plus élevé.
+Un site internet de boucherie doit faire deux choses : être trouvé sur Google par les clients du quartier, et prendre leurs commandes de colis, de rôtis et de fêtes au kilo, à retirer en boutique ou à livrer. Marchéo le fait pour 19 € par mois en vitrine, 39 € avec le click & collect ou 59 € avec la livraison, sans engagement, sans commission et sans matériel à acheter.
 
-Ce guide s'adresse au boucher de quartier, pas aux boucheries en ligne qui expédient des colis dans toute la France. La méthode générale, valable pour tous les commerces de bouche, est détaillée dans notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Ici, on parle de ce qui change quand on vend de la viande.
+Ce guide s'adresse au boucher de quartier, pas aux boucheries en ligne qui expédient des colis dans toute la France. Un constructeur généraliste ou une agence restent possibles, avec plus de réglages ou un budget plus élevé. La méthode générale, valable pour tous les commerces de bouche, est détaillée dans notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Ici, on parle de ce qui change quand on vend de la viande.
 
 ## Pourquoi une boucherie a-t-elle besoin d'un site internet ?
 
@@ -62,6 +64,8 @@ Cinq pages suffisent dans la plupart des cas. Inutile d'en faire plus : un clien
 - **Colis et formules** : colis familiaux, plateaux barbecue, viande à fondue, avec le poids et le prix.
 - **Origine et savoir-faire** : vos éleveurs, vos labels, votre façon de travailler. C'est ce qui vous distingue de la grande surface.
 - **Infos pratiques** : retrait, livraison si vous livrez, moyens de paiement, mentions légales.
+
+Si vous vendez des plats cuisinés ou de la charcuterie maison, indiquez leurs allergènes sur chaque fiche : la page officielle sur [les allergènes à mentionner sur un produit alimentaire](https://entreprendre.service-public.gouv.fr/vosdroits/F32192) en donne la liste.
 
 Pour les photos, privilégiez vos vrais produits : votre vitrine, une côte de bœuf parée, un colis prêt. Une photo prise au téléphone en lumière du jour vaut mieux qu'une image de banque d'images que le client a déjà vue ailleurs.
 
@@ -96,9 +100,11 @@ Le prix dépend surtout de qui le fait et de ce qu'il doit faire. Voici les gran
 
 Chez Marchéo, les frais d'installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click & Collect avec Réservation, 549 € pour le Click & Collect avec Livraison. Le détail des coûts d'un site de commande est dans notre article sur le [prix d'un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect).
 
-## Que faut-il pour démarrer, et que ne faut-il pas ?
+## Quel outil pour créer le site internet d'une boucherie sans matériel ?
 
-Il vous faut peu de choses, et surtout rien de nouveau à acheter. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
+Prenez un outil qui se gère depuis le téléphone ou l'ordinateur que vous avez déjà : ni tablette, ni imprimante, ni caisse en plus. Marchéo coûte 39 € par mois avec le click & collect, sans commission ni engagement, plus 399 € de frais d'installation uniques. Ce n'est pas un logiciel de caisse : votre caisse et votre balance restent en place.
+
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
 | Ce qu'il vous faut | Ce qu'il ne vous faut pas |
 | --- | --- |
@@ -106,8 +112,6 @@ Il vous faut peu de choses, et surtout rien de nouveau à acheter. Marchéo est 
 | Quelques photos de vos produits | Un développeur ou une agence |
 | Vos horaires et créneaux de retrait | Une commission sur chaque commande |
 | Le téléphone ou l'ordinateur que vous avez déjà | Un engagement de longue durée |
-
-Votre balance et votre caisse habituelles restent en place pour peser et encaisser au retrait.
 
 ## Comment être trouvé sur Google avec le site de sa boucherie ?
 

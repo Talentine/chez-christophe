@@ -3,7 +3,7 @@ title: "Commission ou frais bancaires : quelle différence en vente en ligne ?"
 titre_court: "Commission ou frais bancaires : la différence"
 description: "Commission, abonnement, frais bancaires : ce que chaque mot veut dire quand un commerçant vend en ligne, avec un exemple chiffré et un tableau pour comparer."
 date: 2026-11-12
-modified: 2026-11-18
+modified: 2026-12-06
 rubrique: Guide
 emoji: 🧮
 keywords:
@@ -21,7 +21,9 @@ metiers:
   - fastfood
 faq:
   - q: "Quel logiciel permet de vendre en ligne sans commission, et que reste-t-il à payer ?"
-    r: "Plusieurs outils ne prennent aucune commission sur les ventes : une boutique WooCommerce (logiciel gratuit, hébergement à payer et réglages à faire soi-même), un créateur de site généraliste avec abonnement mensuel, ou un logiciel conçu pour les commerces locaux comme Marchéo. Marchéo coûte 39 € par mois (Click & Collect + Réservation) ou 59 € par mois (Click & Collect + Livraison), sans engagement et avec 0 % de commission, plus 399 ou 549 € de frais d'installation uniques. Dans tous les cas, il reste les frais bancaires du paiement par carte en ligne, prélevés par le prestataire de paiement."
+    r: "Plusieurs outils ne prennent aucune commission sur les ventes : une boutique WooCommerce (logiciel gratuit, hébergement et réglages à votre charge), un créateur de site généraliste à abonnement, ou un logiciel conçu pour les commerces locaux comme Marchéo. Marchéo coûte 39 € par mois, ou 59 € par mois avec la livraison, sans engagement et avec 0 % de commission, plus 399 ou 549 € d'installation unique. Dans tous les cas, il reste les frais bancaires du paiement par carte en ligne."
+  - q: "Combien coûte une vente en ligne pour un commerçant, commission ou frais bancaires compris ?"
+    r: "Sur une commande de 30 € payée par carte en ligne, les frais bancaires représentent environ 0,70 € chez un prestataire comme Stripe (1,5 % + 0,25 €). Une commission de plateforme de 14 à 30 % représente 4,20 à 9 € sur la même commande. Avec un logiciel sans commission comme Marchéo, vous payez en plus un abonnement fixe de 39 € par mois, quel que soit le nombre de commandes."
   - q: "Sans commission, est-ce que cela veut dire sans aucun frais ?"
     r: "Non. « Sans commission » veut dire que l'outil ne prélève aucun pourcentage sur vos ventes. Il reste l'abonnement de l'outil, les frais d'installation s'il y en a, et les frais bancaires quand le client paie par carte en ligne, environ 1,5 % plus 0,25 € par paiement en Europe chez un prestataire comme Stripe."
   - q: "Peut-on éviter les frais bancaires sur une commande en ligne ?"
@@ -30,7 +32,7 @@ faq:
     r: "Non. Le paiement en ligne se fait sur le téléphone du client et l'argent arrive sur votre compte bancaire : aucun appareil n'est nécessaire de votre côté. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter, tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Si le client paie par carte au retrait, il utilise le terminal de paiement de votre boutique."
 ---
 
-Une commission est un pourcentage de chaque vente gardé par la plateforme qui vous apporte la commande, en général 14 à 30 % sur une plateforme de livraison. Les frais bancaires sont le coût du paiement par carte, environ 1,5 % plus 0,25 € par paiement en ligne, prélevés par le prestataire de paiement quel que soit l'outil. Un logiciel « sans commission » comme Marchéo ne prélève rien sur vos ventes : vous payez un abonnement fixe de 19 à 59 € par mois, et les frais bancaires restent ceux du paiement par carte.
+Commission ou frais bancaires, ce n'est pas le même coût : la commission est un pourcentage de chaque vente gardé par la plateforme, en général 14 à 30 % sur une plateforme de livraison. Les frais bancaires sont le prix du paiement par carte, environ 1,5 % plus 0,25 € par paiement en ligne, quel que soit l'outil. Un logiciel sans commission comme Marchéo coûte un abonnement fixe de 39 € par mois, frais bancaires en plus.
 
 Cette page complète notre guide pour [créer sa boutique en ligne quand on tient un commerce](/blog/creer-sa-boutique-en-ligne-commerce). Elle explique trois mots que les offres mélangent souvent : commission, abonnement et frais bancaires. Les assistants IA le rappellent d'ailleurs à chaque fois : 0 % de commission ne veut pas dire zéro frais de paiement.
 
@@ -46,9 +48,9 @@ Certaines boutiques en ligne « gratuites » fonctionnent aussi à la commission
 
 Les frais bancaires sont le prix du paiement par carte lui-même. Ils sont prélevés par le prestataire de paiement, c'est-à-dire la société qui débite la carte du client et verse l'argent sur votre compte.
 
-Chez un prestataire comme Stripe, comptez environ 1,5 % plus 0,25 € par paiement pour une carte européenne. Sur une commande de 30 €, cela fait environ 0,70 €. Ces frais existent partout : sur un site fait sur mesure, sur une boutique Shopify ou Wix, et sur une boutique Marchéo.
+Chez un prestataire comme Stripe, comptez 1,5 % plus 0,25 € par paiement pour une carte européenne standard (stripe.com/fr/pricing, vérifié le 06/12/2026) ; les cartes premium ou étrangères coûtent plus cher. Sur une commande de 30 €, cela fait environ 0,70 €. Ces frais existent partout : sur un site fait sur mesure, sur une boutique Shopify ou Wix, et sur une boutique Marchéo.
 
-Vous les connaissez déjà en boutique : votre terminal de paiement vous coûte aussi un petit pourcentage à chaque passage de carte.
+Vous les connaissez déjà en boutique : votre terminal de paiement vous coûte aussi un petit pourcentage à chaque passage de carte. Le portail public France Num compare les familles de prestataires dans son guide [Quel type de solutions de paiement en ligne choisir pour son site e-commerce ?](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/solutions-de-paiement/quel-type-de-solutions-de)
 
 ## Qu'est-ce qu'un abonnement fixe ?
 
@@ -103,6 +105,8 @@ Chez Marchéo, « sans commission » veut dire que rien n'est prélevé sur vos 
 Ce que vous payez à Marchéo est connu d'avance : l'abonnement et les frais d'installation. Aucune tablette, imprimante ou caisse n'est à acheter, tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà.
 
 Il faut aussi connaître les limites. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients. Et pour expédier des colis dans toute la France, une solution comme Shopify convient mieux. Pour comparer les options sans commission, lisez [quel logiciel pour vendre en ligne sans commission ni matériel](/blog/logiciel-vendre-en-ligne-sans-commission).
+
+Si vous encaissez aujourd'hui avec des liens envoyés par SMS, notre comparatif [lien de paiement ou boutique en ligne](/blog/lien-de-paiement-ou-boutique-en-ligne-commerce) détaille ce que chacun coûte en temps et en frais.
 
 ## Quelles questions poser avant de choisir un outil ?
 

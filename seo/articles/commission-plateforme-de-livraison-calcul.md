@@ -3,6 +3,7 @@ title: "Commission des plateformes de livraison : le vrai calcul"
 titre_court: "Commission des plateformes de livraison : le calcul"
 description: "Commission d'une plateforme de livraison : ce qu'elle coûte par commande, par mois et par an sur un exemple chiffré, comparée à un abonnement fixe."
 date: 2026-11-29
+modified: 2026-12-06
 rubrique: Prix
 emoji: 🧮
 keywords:
@@ -100,6 +101,8 @@ Non, une commission est justifiée quand la plateforme vous apporte un client qu
 Une plateforme fait trois choses qu'un canal à votre nom ne fait pas : elle vous montre à des personnes qui cherchent où commander, elle fournit les coursiers, et elle gère l'application. Pour un restaurant qui ouvre, ou qui a des heures creuses à remplir, c'est un vrai service.
 
 La commission devient coûteuse quand elle s'applique à un client qui serait venu de toute façon. Un habitué qui commande chaque vendredi vous coûte, dans notre exemple, 7,50 € par semaine à 30 %, soit 390 € sur un an. La question n'est donc pas « plateforme ou pas », mais « sur quelles commandes est-ce que je paie ».
+
+Pour ne pas confondre la commission d'une plateforme avec le coût du paiement par carte, lisez [commission ou frais bancaires : quelle différence](/blog/commission-ou-frais-bancaires-vente-en-ligne).
 
 ## Quel canal direct mettre en place, et à quel prix ?
 

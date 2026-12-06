@@ -6,6 +6,10 @@ Consigne prioritaire (demandée par Paul le 29/11/2026) : avant de choisir le su
 
 Déjà publiées : Boucherie Pantalacci (`boutique: boucherie-pantalacci`), Arnaud Givry Primeur (`boutique: arnaud-givry-primeur`). Les vitrines n'ont pas de ligne dans ce tableau.
 
+## Articles sans vue et révisions d'après les IA (06/12/2026, demandé par Paul)
+
+Paul, le 06/12/2026 : « il faut retravailler les articles en fonction des réponses des IA de façon à être cité par elles ; les articles qui n'ont fait aucune vue doivent être revus également ». Chaque jour, en plus de l'article du jour : revoir un article « à revoir » de `seo/articles-sans-vue.md` (règle et tableau dans ce fichier, relevé Search Console chaque dimanche) et, s'il reste des demandes d'indexation, les utiliser pour ces articles. Les révisions d'après les réponses des IA suivent `seo/revisions-geo.md`.
+
 ## Les 100 principes SEO : obligatoires pour chaque article (04/12/2026, demandé par Paul)
 
 Chaque article publié ou rafraîchi suit `seo/regles-articles.md` (100 principes, structure imposée). Avant de publier : `python seo/audit_articles.py <slug>` doit afficher **PUBLIABLE** (au moins 90/100, aucun point bloquant), puis relire un par un les principes marqués [relire]. Sinon, corriger et relancer : ne jamais publier un article « À CORRIGER ».
