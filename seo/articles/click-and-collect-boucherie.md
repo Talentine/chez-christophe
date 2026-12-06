@@ -3,7 +3,7 @@ title: "Click and collect boucherie : prendre les commandes de viande en ligne"
 titre_court: "Click and collect pour boucherie"
 description: "Click and collect boucherie : colis, découpes, vente au kilo, créneaux et fêtes. Comment un boucher de quartier s'organise sans matériel ni commission."
 date: 2026-10-28
-modified: 2026-11-12
+modified: 2026-12-06
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -80,6 +80,8 @@ Commencez par ce qu'on vous commande déjà au téléphone. Inutile de mettre to
 - **Les découpes sur demande** : viande pour fondue, pot-au-feu, brochettes.
 
 Si vous vendez de la viande halal certifiée, indiquez-le sur chaque fiche avec l'organisme de certification. Beaucoup de clients cherchent précisément « boucherie commande en ligne halal » : une mention claire sur vos produits les rassure avant même de venir.
+
+Pour voir un catalogue de boucherie en ligne, rangé par rayon avec sa charcuterie et ses plats cuisinés, regardez la présentation de la [Boucherie Pantalacci, boucherie à Propriano](/blog/boucherie-pantalacci-propriano-commande-en-ligne).
 
 ## Comment organiser les créneaux de retrait ?
 

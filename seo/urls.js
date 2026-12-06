@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/commande-chocolat-noel-chocolatier",
   "/blog/carte-de-fidelite-digitale-commerce-de-bouche",
   "/blog/commande-plateau-de-fromage-noel-fromagerie",
   "/blog/alternative-prestashop-commerce-de-bouche",

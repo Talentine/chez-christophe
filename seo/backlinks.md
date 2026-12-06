@@ -20,7 +20,7 @@ Chaque dimanche, la routine SEO (navigateur intégré, sans compte, une seule te
 
 | Date | marchéo.fr (DR) | Domaines référents | heustach.fr (DR) | monpetitdrive.fr (DR) | Note |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | premier relevé le dimanche 06/12/2026 |
+| 2026-12-06 | non obtenu | non obtenu | non obtenu | non obtenu | l'outil gratuit d'Ahrefs affiche une vérification anti-robot avant de donner le score : non contournée, une seule tentative ; Search Console (rapport « Liens ») illisible, deux Chrome connectés sans choix possible sans Paul. À relever par Paul en 1 minute sur ahrefs.com/fr/website-authority-checker, ou nouvel essai le 13/12 |
 
 ### Ce que les routines construisent seules pour attirer des liens (un chantier le samedi, routine SEO)
 

@@ -5,7 +5,7 @@ description: "Boucherie et livraison à domicile : zone, créneaux, froid, colis
 meta_title: "Boucherie livraison à domicile : le guide du boucher"
 meta_description: "Lancer la livraison à domicile dans votre boucherie : froid, zone, créneaux, colis, poids réel et frais. Sans plateforme, sans commission, sans matériel."
 date: 2026-10-31
-modified: 2026-11-22
+modified: 2026-12-06
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -123,6 +123,8 @@ Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'
 Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
 
 La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, à 0 % de commission, avec 549 € de frais d'installation uniques.
+
+Un exemple réel : la [Boucherie Pantalacci à Propriano](/blog/boucherie-pantalacci-propriano-commande-en-ligne) propose le retrait en boutique et la livraison à domicile autour de sa commune, depuis la même boutique en ligne.
 
 ## Par où commencer ?
 
