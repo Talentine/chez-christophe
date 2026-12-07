@@ -683,6 +683,8 @@
       transition: opacity .6s ease, transform .6s ease;
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Le haut de page s'affiche sans attendre le script (LCP) */
+    .hero .reveal { opacity: 1; transform: none; transition: none; }
     .reveal-delay-1 { transition-delay: .1s; }
     .reveal-delay-2 { transition-delay: .2s; }
     .reveal-delay-3 { transition-delay: .3s; }
@@ -903,13 +905,93 @@
 </style>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
 <script src="/assets/core/meta-pixel.js?v=4" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "La démo est-elle vraiment gratuite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, 100 % gratuite et sans carte bancaire. Vous créez votre boutique, vous la personnalisez et vous voyez exactement ce que verront vos clients. Les frais d'installation ne sont payés qu'au moment où vous décidez de mettre votre boutique en ligne pour recevoir des commandes. Si elle ne vous convient pas, vous ne payez rien."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment fonctionne la « garantie de réservation » (anti-absence client) ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quand un client commande, sa carte est enregistrée comme garantie, comme à l'hôtel. Aucun débit immédiat. Si le client vient chercher sa commande, la garantie est libérée automatiquement 24 h après. Si le client ne vient pas sans prévenir, vous pouvez débiter jusqu'à 75 % du panier en 1 clic pour compenser les produits frais préparés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de temps pour mettre ma boutique en ligne ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 5 minutes. Vous choisissez votre métier, le nom de votre boutique, vos horaires et 2 photos. Le catalogue de votre métier est pré-rempli automatiquement (pommes pour primeur, entrecôte pour boucher, etc.). Vous ajustez les prix et vous êtes en ligne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien ça coûte vraiment ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Frais d'installation unique entre 249 € et 549 € selon votre offre, payés uniquement à la mise en ligne (la démo est gratuite), puis 19 à 59 € par mois sans engagement. 0 % de commission sur vos ventes : vous gardez 100 % du panier. Pas de frais cachés, pas d'augmentation surprise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment est-ce que je récupère l'argent des ventes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les paiements vont directement sur votre compte bancaire via Stripe Connect (l'intégration prend 5 minutes avec votre RIB et une pièce d'identité). Marchéo ne touche jamais à votre argent, c'est Stripe qui le verse chaque semaine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Et si mon métier n'est pas dans la liste ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Marchéo crée le site internet de 10 métiers : primeur, boucher, boulanger, poissonnier, fromager, traiteur, fleuriste, pizzeria, restaurant et fast-food / food-truck. Vous pouvez aussi cocher des métiers complémentaires (ex : un primeur qui propose aussi du fromage). Si votre activité n'est pas listée, contactez-nous."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Suis-je engagé ? Puis-je arrêter quand je veux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aucun engagement. Vous arrêtez quand vous voulez depuis votre dashboard. Les frais d'installation ne sont pas remboursables, mais vous gardez l'accès à vos données."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes clients peuvent-ils payer en boutique au retrait ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, recommandé pour les métiers au poids (boucher, primeur, poissonnier, fromager). La garantie de réservation enregistre la carte sans débit, vos clients viennent et règlent au comptoir avec le poids exact. Pour les produits à prix fixe (boulangerie, traiteur, fleuriste), le paiement en ligne est possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes données et celles de mes clients sont-elles protégées ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Conforme RGPD. Hébergement en Europe (Supabase EU-West), données bancaires jamais stockées chez nous (Stripe certifié PCI-DSS), aucune donnée revendue. Vous restez propriétaire de votre catalogue et de votre fichier client."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
 <!-- NAV -->
 <nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
   <a href="/" class="nav-logo" aria-label="Marchéo.fr — Accueil" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;">
-    <img src="/assets/brand/logo-marcheo.png?v=1" alt="Marchéo" width="44" height="44"
+    <img src="/assets/brand/logo-marcheo-132.webp" alt="Marchéo" width="44" height="44"
          style="display:block;height:44px;width:44px;border-radius:50%;object-fit:cover;flex-shrink:0;"
          decoding="async"
          onerror="this.onerror=null;this.src='/assets/brand/monogram.svg?v=brandv3';">
@@ -1052,9 +1134,9 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/chez-christophe-hero.png" loading="lazy" alt="Boutique Chez Christophe" decoding="async">
+          <img src="/assets/demos/chez-christophe-hero.webp" loading="lazy" alt="Boutique Chez Christophe" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/chez-christophe-logo.png" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/chez-christophe-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Chez Christophe</div>
               <div class="example-shop-meta">🌿 Primeur · Blonville-sur-Mer</div>
@@ -1076,9 +1158,9 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/le-petrin-hero.jpg" loading="lazy" alt="Boutique Le pétrin" decoding="async">
+          <img src="/assets/demos/le-petrin-hero.webp" loading="lazy" alt="Boutique Le pétrin" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/le-petrin-logo.png" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/le-petrin-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Le pétrin</div>
               <div class="example-shop-meta">🥖 Boulanger · Cabourg</div>
@@ -1105,9 +1187,9 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/boucherie-classique-hero.jpg" loading="lazy" alt="Boucherie Classique" decoding="async">
+          <img src="/assets/demos/boucherie-classique-hero.webp" loading="lazy" alt="Boucherie Classique" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/boucherie-classique-logo.jpg" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/boucherie-classique-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Boucherie Classique</div>
               <div class="example-shop-meta">🥩 Boucher · Toulon</div>
@@ -1129,9 +1211,9 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/fromagerie-conquerant-hero.jpg" loading="lazy" alt="Fromagerie des Conquérants" decoding="async">
+          <img src="/assets/demos/fromagerie-conquerant-hero.webp" loading="lazy" alt="Fromagerie des Conquérants" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/fromagerie-conquerant-logo.png" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/fromagerie-conquerant-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Fromagerie des Conquérants</div>
               <div class="example-shop-meta">🧀 Fromager · Toulon</div>
@@ -1153,9 +1235,9 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/maree-d-or-hero.jpg" loading="lazy" alt="Marée d'or" decoding="async">
+          <img src="/assets/demos/maree-d-or-hero.webp" loading="lazy" alt="Marée d'or" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/maree-d-or-logo.png" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/maree-d-or-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Marée d'or</div>
               <div class="example-shop-meta">🐟 Poissonnier · Harfleur</div>
@@ -1177,7 +1259,7 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/mb-primeur-hero.png" loading="lazy" alt="Primeur du Cours Lafayette" decoding="async">
+          <img src="/assets/demos/mb-primeur-hero.webp" loading="lazy" alt="Primeur du Cours Lafayette" decoding="async">
           <div class="example-shop-overlay">
             <img src="/assets/demos/mb-primeur-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async" onerror="this.style.display='none'">
             <div>
@@ -1618,7 +1700,7 @@ function afficherPlusDeSites() {
       <details class="faq-item">
         <summary>Comment fonctionne la « garantie de réservation » (anti-absence client) ?</summary>
         <div class="faq-answer">
-          Quand un client commande, sa carte est <strong>enregistrée comme garantie</strong> — comme à l'hôtel. <strong>Aucun débit immédiat</strong>. Si le client vient chercher sa commande, la garantie est libérée automatiquement 24 h après. Si le client ne vient pas sans prévenir, vous pouvez débiter jusqu'à 75 % du panier en 1 clic pour compenser les produits frais préparés.
+          Quand un client commande, sa carte est <strong>enregistrée comme garantie</strong>, comme à l'hôtel. <strong>Aucun débit immédiat</strong>. Si le client vient chercher sa commande, la garantie est libérée automatiquement 24 h après. Si le client ne vient pas sans prévenir, vous pouvez débiter jusqu'à 75 % du panier en 1 clic pour compenser les produits frais préparés.
         </div>
       </details>
 
@@ -1632,7 +1714,7 @@ function afficherPlusDeSites() {
       <details class="faq-item">
         <summary>Combien ça coûte vraiment ?</summary>
         <div class="faq-answer">
-          Frais d'installation unique entre <strong>249 € et 549 €</strong> selon votre offre, payés <strong>uniquement à la mise en ligne</strong> (la démo est gratuite), puis <strong>19 à 59 € par mois</strong> sans engagement. <strong>0 % de commission</strong> sur vos ventes — vous gardez 100 % du panier. Pas de frais cachés, pas d'augmentation surprise.
+          Frais d'installation unique entre <strong>249 € et 549 €</strong> selon votre offre, payés <strong>uniquement à la mise en ligne</strong> (la démo est gratuite), puis <strong>19 à 59 € par mois</strong> sans engagement. <strong>0 % de commission</strong> sur vos ventes : vous gardez 100 % du panier. Pas de frais cachés, pas d'augmentation surprise.
         </div>
       </details>
 
@@ -2085,8 +2167,8 @@ ba.addEventListener('click',()=>setP(true));
     <p class="section-label reveal">Nous contacter</p>
     <h2 id="contact-title" class="reveal reveal-delay-1">Une demande particulière ?<br>Parlons-en directement.</h2>
     <p class="section-sub reveal reveal-delay-2">
-      Devis sur mesure, fonctionnalité spécifique à votre métier, intégration personnalisée, accompagnement —
-      écrivez-nous, on vous répond sous 24h ouvrées.
+      Devis sur mesure, fonctionnalité spécifique à votre métier, intégration personnalisée, accompagnement.
+      Écrivez-nous, on vous répond sous 24h ouvrées.
     </p>
 
     <div class="contact-grid reveal reveal-delay-3">
@@ -2290,7 +2372,7 @@ ba.addEventListener('click',()=>setP(true));
 <footer class="footer">
   <div class="footer-logo">
     <span style="display:inline-flex;align-items:center;gap:10px;vertical-align:middle;">
-      <img src="/assets/brand/logo-marcheo.png?v=1" alt="Marchéo" width="44" height="44"
+      <img src="/assets/brand/logo-marcheo-132.webp" alt="Marchéo" width="44" height="44"
            style="display:block;height:44px;width:44px;border-radius:50%;object-fit:cover;flex-shrink:0;"
            decoding="async"
            onerror="this.onerror=null;this.src='/assets/brand/monogram.svg?v=brandv3';">
