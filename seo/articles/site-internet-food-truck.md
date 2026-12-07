@@ -3,7 +3,7 @@ title: "Site internet food truck : emplacements, menu, commandes et prix"
 titre_court: "Créer le site internet de son food-truck"
 description: "Site internet food truck : quelles pages créer, comment afficher vos emplacements de la semaine, prendre les commandes à l'avance et combien ça coûte."
 date: 2026-11-08
-modified: 2026-12-06
+modified: 2026-12-07
 rubrique: Métier
 emoji: 🚚
 keywords:
@@ -79,7 +79,7 @@ Pour les mentions légales, les conditions de vente et les informations allergè
 
 En le changeant depuis votre téléphone, au même endroit, chaque matin, en haut de la page d'accueil. Si vos clients doivent chercher l'information dans une page secondaire, ils iront voir Instagram, et ils risquent d'y trouver une information périmée.
 
-Avec Marchéo, vous indiquez l'emplacement du jour depuis votre téléphone et il s'affiche en haut de votre page de commande. Si vous annulez un emplacement à cause de la pluie ou d'une panne, dites-le au même endroit, dès que vous le savez.
+Avec Marchéo, chaque créneau de retrait porte le nom et l'adresse de son emplacement, et vos lieux de retrait sont rappelés en haut de la boutique. Ces emplacements sont mis en place par l'équipe Marchéo, à votre demande, selon votre planning. Si vous annulez un emplacement à cause de la pluie ou d'une panne, prévenez vos clients dès que vous le savez.
 
 ## Comment prendre des commandes à l'avance depuis le site ?
 

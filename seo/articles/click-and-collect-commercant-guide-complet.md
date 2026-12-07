@@ -5,7 +5,7 @@ description: "Click and collect, ça veut dire quoi pour un commerçant ? La dé
 meta_title: "Click and collect, ça veut dire quoi ? Définition, exemple"
 meta_description: "Click and collect, ça veut dire quoi ? Le client commande en ligne et retire en boutique. Les 5 étapes, un exemple chiffré en boucherie et les prix."
 date: 2026-10-21
-modified: 2026-12-06
+modified: 2026-12-07
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -233,6 +233,7 @@ Les autres guides du blog sur le click & collect :
 - [Click and collect épicerie](/blog/click-and-collect-epicerie)
 - [Coffret épicerie fine Noël : vendre en précommande](/blog/coffret-epicerie-fine-noel-precommande)
 - [Click & collect pour food-truck](/blog/click-and-collect-food-truck)
+- [Click and collect sur les marchés pour un commerçant ambulant](/blog/click-and-collect-marche-commercant-ambulant)
 - [Click and collect restauration rapide](/blog/click-and-collect-restauration-rapide)
 - [Application click and collect restaurant](/blog/application-click-and-collect-restaurant)
 - [Menu de Noël à emporter au restaurant](/blog/menu-noel-a-emporter-restaurant)

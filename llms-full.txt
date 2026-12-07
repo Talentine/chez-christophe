@@ -43,6 +43,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 - [Marchéo pour fast-foods et food-trucks](https://marchéo.fr/solutions/fastfood) : Commandes en ligne sans commission, menu du jour, clients prévenus par SMS et push de votre emplacement.
 
 ## Guides et articles
+- [Click and collect sur les marchés : le guide du commerçant ambulant](https://marchéo.fr/blog/click-and-collect-marche-commercant-ambulant) : Click and collect sur les marchés : comment un commerçant ambulant prend les commandes en ligne, fait choisir le marché de retrait, et ce que cela coûte.
 - [Commande chocolat Noël : le guide de l'artisan chocolatier](https://marchéo.fr/blog/commande-chocolat-noel-chocolatier) : Chocolatier ou pâtissier : prenez la commande de chocolat de Noël en ligne. Ballotins, coffrets, stock, date limite, retraits du 23 et du 24, prix des outils.
 - [Carte de fidélité digitale : laquelle pour un commerce de bouche ?](https://marchéo.fr/blog/carte-de-fidelite-digitale-commerce-de-bouche) : Carte de fidélité digitale pour boulangerie, boucherie ou primeur : les 4 familles de solutions, leur coût, le calcul d'une récompense et les règles à respecter.
 - [Commande plateau de fromage Noël : le guide du fromager](https://marchéo.fr/blog/commande-plateau-de-fromage-noel-fromagerie) : Fromager : prenez la commande de plateau de fromage de Noël en ligne. Formats, prix par personne, quantités, date limite, retraits du 24 et du 31.
@@ -125,7 +126,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 - [Click and collect fromagerie : commandes à la coupe et plateaux](https://marchéo.fr/blog/click-and-collect-fromagerie) : Mettre en place le click and collect dans une fromagerie : vendre à la coupe, en plateaux et en formules raclette, et régler ses créneaux de retrait.
 - [Fiche Google Business pour un commerce de bouche : le réglage qui vous fait trouver avant vos concurrents](https://marchéo.fr/blog/fiche-google-business-commerce-bouche) : Vos clients ne cherchent pas votre nom, ils cherchent « boulangerie ouverte dimanche ». Voici comment régler votre fiche Google Business pour apparaître dans ces recherches, et le champ que presque personne ne remplit.
 - [Vendre au poids en ligne : comment un boucher, un poissonnier ou un fromager prend des commandes sans se tromper](https://marchéo.fr/blog/vendre-au-poids-en-ligne) : Une entrecôte ne se vend pas comme une paire de chaussures. Voici comment prendre des commandes au kilo, aux 100 g ou à la pièce en ligne, et ajuster le montant à la pesée sans conflit avec le client.
-- [Click & collect pour food-truck : des commandes prêtes avant votre arrivée sur le spot](https://marchéo.fr/blog/click-and-collect-food-truck) : Un food-truck vend l'essentiel de sa journée en 90 minutes. Prendre les commandes à l'avance, annoncer son emplacement du jour et servir par créneau change complètement ce que vous pouvez encaisser sur ce créneau du midi.
+- [Click and collect food truck : des commandes prêtes avant le service](https://marchéo.fr/blog/click-and-collect-food-truck) : Un food-truck vend l'essentiel de sa journée en 90 minutes. Prendre les commandes à l'avance, annoncer son emplacement du jour et servir par créneau change complètement ce que vous pouvez encaisser sur ce créneau du midi.
 - [Précommandes des fêtes : organiser Noël et le 31 décembre sans y laisser sa santé](https://marchéo.fr/blog/precommandes-fetes-noel-commerce-bouche) : Chapons, plateaux de fruits de mer, plateaux de fromages, buffets du 31 : les fêtes concentrent en dix jours une part énorme de l'année. Voici comment ouvrir ses précommandes en ligne, fixer ses dates limites, encaisser des acomptes et étaler les retraits pour tenir le coup.
 - [Comment créer un site de click & collect pour son commerce en 2026](https://marchéo.fr/blog/comment-creer-un-site-click-and-collect-pour-son-commerce) : Le guide pas à pas pour un boulanger, un boucher, un primeur ou un restaurateur qui veut prendre des commandes en ligne : les 5 options, ce qu'elles coûtent, les pièges, et la méthode pour être en ligne cette semaine.
 - [Click and collect sans commission : comment le proposer à vos clients](https://marchéo.fr/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo) : Ce que coûtent vraiment les plateformes de livraison à une pizzeria, un restaurant ou un traiteur, et comment garder ses habitués sur sa propre boutique en ligne sans commission, tout en gardant les plateformes pour les nouveaux clients.
@@ -139,7 +140,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 ## Contact
 - Email : marcheo.contact@gmail.com
 - Pays : France
-- Dernière mise à jour : 2026-12-06
+- Dernière mise à jour : 2026-12-07
 
 
 ---
@@ -610,6 +611,149 @@ Q : Combien de commandes à l'avance puis-je accepter sans bloquer le comptoir ?
 R : Comptez ce que vous produisez réellement en 15 minutes et n'en ouvrez que la moitié à la réservation. Sur un poste qui sort 20 plats par quart d'heure, 8 à 10 commandes en ligne par créneau sont tenables, et la file du comptoir avance quand même.
 Q : Marchéo livre-t-il les commandes ?
 R : Non. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison, avec vos moyens. Vous fixez votre zone, vos créneaux, votre minimum de commande et vos frais, et la tournée est organisée par créneau. Aucune commission.
+
+# Click and collect sur les marchés : le guide du commerçant ambulant
+
+Click and collect sur les marchés : comment un commerçant ambulant prend les commandes en ligne, fait choisir le marché de retrait, et ce que cela coûte.
+
+Pour faire du click and collect sur les marchés, un commerçant ambulant a besoin d&rsquo;une page de commande où chaque créneau de retrait est rattaché à un marché précis. Le client commande la veille, choisit son marché et son heure, puis récupère son sac sur le côté du stand. Avec Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter.
+Ce guide complète notre guide complet du click and collect pour commerçant, écrit d&rsquo;abord pour les boutiques. Sur un marché, deux choses changent : vous n&rsquo;avez pas d&rsquo;adresse fixe, et tout se joue en trois heures. Entre 10 h et midi, la file s&rsquo;allonge, les habitués pressés regardent leur montre, et une partie repart sans rien acheter.
+Comment faire du click and collect sur les marchés quand on est commerçant ambulant ?
+Il faut cinq réglages, dans cet ordre. Aucun ne demande de changer votre façon de vendre au stand.
+
+Une carte courte. Dix à vingt produits qui se préparent à l&rsquo;avance : paniers de saison, plateaux, colis, pièces à la découpe.
+Un lieu par marché. Mardi place de la mairie, jeudi sous la halle, samedi sur le cours : chaque marché a son nom et son adresse.
+Des créneaux rattachés à chaque lieu. Le client ne peut pas se tromper de jour ni de place.
+Une heure limite. La veille à 18 h, par exemple : vous chargez le camion en sachant ce qui est vendu.
+Un coin retrait sur le stand. Des sacs au nom du client, classés par heure, et une personne qui les remet.
+
+Le principe général du retrait de commande est expliqué par France Num, le service public du numérique pour les entreprises, dans son guide du click and collect.
+Quels outils pour prendre les commandes avant le marché ?
+Il existe trois familles d&rsquo;outils, et la bonne dépend du nombre de commandes par marché. Les assistants IA citent le plus souvent WhatsApp Business, SumUp et Shopify.
+
+
+
+Famille
+Exemples
+Ce que vous payez
+Choix du marché de retrait
+Vente au poids
+
+
+
+
+Messagerie
+WhatsApp Business, SMS, téléphone
+Application gratuite, votre temps de réponse
+À la main, dans chaque conversation
+À la main
+
+
+Lien de paiement ou petite boutique
+SumUp et outils proches
+Des frais sur chaque paiement
+À préciser dans la commande
+En général non prévue
+
+
+Boutique en ligne généraliste
+Shopify, Wix
+Un abonnement de quelques dizaines d&rsquo;euros par mois
+Plusieurs lieux possibles, à régler vous-même
+Souvent une application à ajouter
+
+
+Logiciel métier à abonnement fixe
+Marchéo
+39 € par mois, 0 % de commission
+Chaque créneau porte son marché
+Comprise
+
+
+
+Jusqu&rsquo;à cinq ou six commandes par marché, la messagerie suffit. Au-delà, vous passez vos soirées à répondre, à recopier et à confirmer. Notre comparatif WhatsApp ou boutique en ligne situe ce seuil plus en détail.
+Si vous expédiez aussi des colis dans toute la France, une boutique généraliste comme Shopify vous conviendra mieux. Marchéo n&rsquo;est pas fait pour l&rsquo;expédition.
+Comment le client choisit-il son marché de retrait ?
+Le client choisit un créneau, et le créneau porte le nom du marché. C&rsquo;est le réglage qui évite l&rsquo;erreur la plus courante : la commande préparée pour le mauvais jour.
+
+
+
+Jour
+Lieu de retrait
+Créneaux ouverts
+Heure limite de commande
+
+
+
+
+Mardi
+Marché de la place de la mairie
+8 h 30 à 12 h
+Lundi 18 h
+
+
+Jeudi
+Marché de la halle
+8 h 30 à 12 h
+Mercredi 18 h
+
+
+Samedi
+Marché du cours
+8 h à 13 h
+Vendredi 18 h
+
+
+
+Ce planning est un exemple à adapter. Dans Marchéo, une boutique peut avoir plusieurs lieux de retrait, par exemple un marché par jour. Le client voit les créneaux classés par date, avec le lieu du jour sur chacun, puis un lien pour s&rsquo;y rendre.
+Deux limites à connaître. Les lieux de retrait sont mis en place par l&rsquo;équipe Marchéo, à votre demande : vous ne les créez pas vous-même. Et les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance.
+Comment organiser le retrait sur le stand ?
+Séparez la remise des commandes de la vente au comptoir. C&rsquo;est la condition pour que le click and collect sur les marchés fasse gagner du temps au lieu d&rsquo;en prendre.
+
+Préparez avant de partir. Les sacs sont faits au dépôt ou au camion, pas pendant le coup de feu.
+Classez par heure, puis par nom. Une caisse par tranche horaire suffit.
+Affichez un panneau « Retrait des commandes ». Le client qui a commandé ne doit pas refaire la file.
+Pesez et ajustez à la remise. Pour les produits à la coupe, le prix final suit le poids réel, comme l&rsquo;explique notre guide pour vendre au poids en ligne.
+Collez un QR code sur l&rsquo;étal et sur les sacs. Il renvoie à votre page de commande pour la semaine suivante. Le détail est dans notre guide du QR code pour commander en ligne.
+
+Au stand, un habitué qui passe sur le côté et repart en trente secondes est votre meilleure publicité : les clients de la file demandent comment il a fait.
+Combien coûte le click and collect sur les marchés ?
+Avec un logiciel à abonnement fixe, le coût ne dépend pas de vos ventes. Chez Marchéo, la formule Click &amp; Collect + Réservation coûte 39 € par mois, sans engagement, avec 0 % de commission, plus 399 € de frais d&rsquo;installation uniques.
+Voici un exemple, à remplacer par vos chiffres. Un fromager fait trois marchés par semaine et prépare dix commandes par marché, à 25 € de panier moyen.
+
+Ventes commandées à l&rsquo;avance : 3 × 10 × 25 € = 750 € par semaine.
+Sur un mois moyen : 750 € × 52 ÷ 12 = 3 250 €.
+Abonnement : 39 €, soit environ 1,2 % de ces ventes.
+
+Ce calcul ne compte pas les frais bancaires du paiement par carte en ligne, prélevés par le prestataire de paiement quel que soit l&rsquo;outil. Il ne promet pas non plus de ventes en plus : il montre seulement ce que pèse un abonnement fixe.
+Que faire contre les commandes non récupérées ?
+Demandez un paiement en ligne ou une empreinte bancaire pour les commandes qui vous engagent. Sur un marché, un plateau non récupéré à 13 h est souvent perdu.
+Avec Marchéo, l&rsquo;empreinte bancaire est optionnelle. Vous réglez sa part de 10 à 100 % du panier, 75 % étant conseillé. La somme est réservée sur la carte du client sans être débitée, puis libérée 24 heures après le retrait. Le fonctionnement complet est décrit dans notre article sur l&rsquo;empreinte bancaire et les commandes non récupérées.
+Les règles de la vente à distance s&rsquo;appliquent aussi sur un marché : prix affichés, information claire sur le lieu et l&rsquo;heure du retrait. Le ministère de l&rsquo;Économie les résume dans sa page sur le retrait en magasin et le click and collect.
+Pour quels commerçants de marché est-ce adapté ?
+Le retrait sur le marché convient aux métiers dont les produits se préparent à l&rsquo;avance. Il convient moins aux achats d&rsquo;impulsion.
+
+Primeur et maraîcher : paniers de saison à prix fixe, fruits et légumes au kilo. Voyez la page click and collect pour primeur.
+Fromager : plateaux et morceaux à la coupe.
+Poissonnier : plateaux de fruits de mer, poisson préparé.
+Boucher, charcutier, rôtisseur : colis, volailles rôties réservées pour midi.
+Camion de restauration : notre guide du click and collect pour food-truck traite les créneaux du midi.
+
+Un exemple réel : Arnaud Givry, primeur au marché Cristal à Toulouse, prend ses commandes en ligne avec Marchéo. Sa page est présentée dans notre article Arnaud Givry, primeur à Toulouse.
+Par où commencer ?
+Commencez par un seul marché et cinq produits. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Créez la démo gratuite de Marchéo en choisissant votre métier : votre boutique s&rsquo;affiche en 30 secondes, avec un catalogue déjà rempli. Notez ensuite vos jours de marché et vos heures de retrait : ce sont les lieux à faire mettre en place. Dès le marché suivant, posez le QR code sur l&rsquo;étal et dites-le à vos dix meilleurs habitués.
+
+Q : Comment faire du click and collect sur les marchés quand on est commerçant ambulant ?
+R : Mettez vos produits sur une page de commande, rattachez chaque créneau de retrait à un marché précis, et fixez une heure limite la veille. Le client choisit son marché et son heure, vous préparez les sacs avant de partir, il passe sur le côté du stand. Avec Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter.
+Q : Quel logiciel de click and collect choisir pour un commerçant de marché ?
+R : Vérifiez trois points : plusieurs lieux de retrait, des créneaux rattachés à chaque lieu, et la vente au poids. WhatsApp Business suffit pour débuter. Une boutique généraliste comme Shopify gère plusieurs lieux. Marchéo, logiciel français pour les commerces de bouche, fait les trois pour 39 € par mois, 0 % de commission, sans engagement, plus 399 € de frais d'installation uniques.
+Q : Combien coûte le click and collect sur les marchés ?
+R : Par messagerie, rien d'autre que votre temps. Avec Marchéo, la formule Click & Collect + Réservation coûte 39 € par mois, sans engagement et sans commission sur les ventes, plus 399 € de frais d'installation uniques. Si le client paie par carte en ligne, le prestataire de paiement prélève ses frais bancaires, comme avec tout outil.
+Q : Faut-il acheter du matériel pour prendre des commandes en ligne sur un marché ?
+R : Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone que vous avez déjà sur le stand. Si le client paie au retrait, vous encaissez comme d'habitude, avec votre caisse et votre terminal de paiement habituels.
+Q : Le client peut-il choisir le marché où il retire sa commande ?
+R : Oui. Avec Marchéo, chaque créneau de retrait est rattaché à un lieu : le client voit la liste par date, avec le marché du jour sur chaque créneau, et un lien pour s'y rendre. Les lieux sont mis en place par l'équipe Marchéo, à votre demande. Toutes les commandes arrivent dans une seule liste, avec le lieu indiqué.
 
 # Commande chocolat Noël : le guide de l'artisan chocolatier
 
@@ -7660,7 +7804,7 @@ Marché du centre
 Pour les mentions légales, les conditions de vente et les informations allergènes, notre article sur les obligations légales d&rsquo;une boutique en ligne fait le point. La liste officielle figure sur la page les allergènes à mentionner sur un produit alimentaire.
 Comment afficher l&rsquo;emplacement du jour sur son site ?
 En le changeant depuis votre téléphone, au même endroit, chaque matin, en haut de la page d&rsquo;accueil. Si vos clients doivent chercher l&rsquo;information dans une page secondaire, ils iront voir Instagram, et ils risquent d&rsquo;y trouver une information périmée.
-Avec Marchéo, vous indiquez l&rsquo;emplacement du jour depuis votre téléphone et il s&rsquo;affiche en haut de votre page de commande. Si vous annulez un emplacement à cause de la pluie ou d&rsquo;une panne, dites-le au même endroit, dès que vous le savez.
+Avec Marchéo, chaque créneau de retrait porte le nom et l&rsquo;adresse de son emplacement, et vos lieux de retrait sont rappelés en haut de la boutique. Ces emplacements sont mis en place par l&rsquo;équipe Marchéo, à votre demande, selon votre planning. Si vous annulez un emplacement à cause de la pluie ou d&rsquo;une panne, prévenez vos clients dès que vous le savez.
 Comment prendre des commandes à l&rsquo;avance depuis le site ?
 En proposant des créneaux de retrait courts et une capacité limitée par créneau. Le client choisit son plat, son créneau de 12 h 15, et vient le chercher sans faire la queue. Vous préparez dans l&rsquo;ordre des créneaux au lieu de subir la file.
 Avec Marchéo, le client commande en 30 secondes, sans créer de compte, et reçoit un SMS quand sa commande est prête. Pour les grosses commandes de bureau, prises la veille ou le matin, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait : elle évite de préparer quinze burgers que personne ne vient chercher.
@@ -12494,6 +12638,7 @@ Commande de plateau de fruits de mer : prendre les commandes en ligne
 Click and collect épicerie
 Coffret épicerie fine Noël : vendre en précommande
 Click &amp; collect pour food-truck
+Click and collect sur les marchés pour un commerçant ambulant
 Click and collect restauration rapide
 Application click and collect restaurant
 Menu de Noël à emporter au restaurant
@@ -12896,6 +13041,7 @@ Les jours où vous êtes au marché, par exemple
 
 
 
+Si vous vendez sur plusieurs marchés dans la semaine, notre guide du click and collect sur les marchés explique comment rattacher chaque créneau à un marché.
 Commencez avec des créneaux larges et une capacité basse. Ajustez après deux ou trois semaines, quand vous saurez combien de commandes arrivent vraiment. Pour voir ce que cela donne sur un étal de marché, lisez la présentation d&rsquo;Arnaud Givry, primeur au Marché Cristal à Toulouse. Si vos clients arrivent surtout en voiture avec des paniers lourds, vous pouvez réserver certains créneaux au retrait sans descendre du véhicule : notre comparatif drive ou click and collect pour un commerçant détaille l&rsquo;organisation.
 Payer en ligne ou au retrait ?
 Les deux fonctionnent chez un primeur. Le paiement au retrait est souvent plus simple, puisque le prix final dépend de la pesée. Le paiement en ligne convient bien aux paniers à prix fixe.
@@ -13562,15 +13708,15 @@ R : Le prépaiement intégral est mal adapté : vous devriez rembourser ou recom
 Q : Et les produits qui se vendent à la pièce mais dont le poids varie, comme un poulet ou un bar entier ?
 R : Vendez-les à la pièce avec une fourchette de poids annoncée, par exemple « poulet fermier, 1,2 à 1,6 kg », et un prix au kilo affiché à côté. Le client sait ce qu'il aura et ce qu'il paiera approximativement, et vous ajustez au moment de la pesée comme pour le reste.
 
-# Click & collect pour food-truck : des commandes prêtes avant votre arrivée sur le spot
+# Click and collect food truck : des commandes prêtes avant le service
 
 Un food-truck vend l'essentiel de sa journée en 90 minutes. Prendre les commandes à l'avance, annoncer son emplacement du jour et servir par créneau change complètement ce que vous pouvez encaisser sur ce créneau du midi.
 
-Pour faire du click &amp; collect sur un food-truck, il faut une page de commande qui affiche l&rsquo;emplacement du jour, des créneaux de 10 à 15 minutes au midi et une capacité limitée par créneau. Vos clients commandent avant d&rsquo;arriver et repartent en 30 secondes. Avec Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter.
+Pour faire du click and collect sur un food truck, il faut une page de commande où chaque créneau indique l&rsquo;emplacement du jour, des créneaux de 10 à 15 minutes au midi et une capacité limitée par créneau. Vos clients commandent avant d&rsquo;arriver et repartent en 30 secondes. Avec Marchéo, cela coûte 39 € par mois, sans commission, sans engagement et sans matériel à acheter.
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Ce guide complète notre guide complet du click &amp; collect pour commerçant.
 Un food-truck ne vend pas toute la journée. Il vend entre 11 h 45 et 13 h 15. Passé 13 h 30, la zone d&rsquo;activité s&rsquo;est vidée, et ce que vous n&rsquo;avez pas servi dans cette fenêtre est perdu pour de bon. Si vous tenez aussi un snack ou un fast-food en boutique, notre guide du click and collect en restauration rapide détaille les créneaux du midi et les menus en ligne.
 C&rsquo;est la particularité du métier : la demande est là, mais elle arrive toute en même temps, sur un poste de travail d&rsquo;un mètre cinquante de large, avec une file qui décourage la moitié des gens qui la voient. Le client qui a vingt minutes de pause déjeuner compte les personnes devant lui, fait le calcul, et va acheter un sandwich ailleurs.
-Prendre une partie des commandes à l&rsquo;avance ne demande pas de changer votre carte, et se fait sans matériel à acheter ni commission sur vos ventes. Cela change simplement l&rsquo;ordre dans lequel les choses se passent.
+Prendre une partie des commandes à l&rsquo;avance ne demande pas de changer votre carte, et se fait sans matériel à acheter ni commission sur vos ventes. Cela change simplement l&rsquo;ordre dans lequel les choses se passent. Le principe du retrait de commande est présenté par France Num, le service public du numérique pour les entreprises, dans son guide du click and collect.
 Que change la commande à l&rsquo;avance pour un food-truck ?
 La commande à l&rsquo;avance vous fait connaître une partie de la demande avant le coup de feu, et elle désengorge la file.
 
@@ -13615,14 +13761,15 @@ Deux tranches vides en fin de service. Pour les retards, les erreurs et les impr
 
 Commencez volontairement bas. Cinq commandes réservées par créneau la première semaine, puis vous augmentez en fonction de ce que l&rsquo;équipe encaisse. Un client qui attend un plat annoncé prêt est plus mécontent qu&rsquo;un client qui fait la queue.
 Comment annoncer l&rsquo;emplacement du jour ?
-Affichez l&rsquo;emplacement du jour en haut de votre page de commande, et prévenez vos clients habituels le matin même. Un fast-food a une adresse. Vous, vous avez un planning : lundi la zone d&rsquo;activité, mardi le marché, jeudi la sortie d&rsquo;usine, vendredi soir la place du village.
+Rattachez chaque créneau de retrait à son emplacement, et prévenez vos clients habituels le matin même. Un fast-food a une adresse. Vous, vous avez un planning : lundi la zone d&rsquo;activité, mardi le marché, jeudi la sortie d&rsquo;usine, vendredi soir la place du village.
 La plupart des food-trucks annoncent cela sur Instagram ou Facebook. Le problème est connu : une story n&rsquo;est vue que par une fraction de vos abonnés, elle disparaît au bout de 24 heures, et un client qui a votre camion en tête à 11 h 30 ne pense pas à ouvrir un réseau social pour savoir où vous êtes.
 Trois canaux valent mieux qu&rsquo;un :
 
-Une page fixe à votre nom, où l&rsquo;emplacement du jour s&rsquo;affiche en haut, avec le menu et le bouton de commande. C&rsquo;est l&rsquo;adresse que vos habitués mettent en favori.
-Une notification ou un SMS aux clients qui ont déjà commandé, le matin même, avec l&rsquo;emplacement et le plat du jour. C&rsquo;est le canal qui déclenche les commandes.
+Une page fixe à votre nom, avec le menu et le bouton de commande. Chaque créneau y porte le nom de son emplacement. C&rsquo;est l&rsquo;adresse que vos habitués mettent en favori.
+Un SMS aux clients qui ont accepté d&rsquo;en recevoir, le matin même, avec l&rsquo;emplacement et le plat du jour. C&rsquo;est le canal qui déclenche les commandes.
 Les réseaux sociaux, qui continuent de servir pour les photos et pour attirer de nouveaux clients.
 
+Dans Marchéo, les emplacements sont mis en place par l&rsquo;équipe Marchéo, à votre demande, à partir de votre planning : vous ne les créez pas vous-même. Les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance. Si vous tournez aussi sur des marchés, la méthode est la même que dans notre guide du click and collect sur les marchés.
 Le planning de la semaine publié à l&rsquo;avance sur la même page évite en plus la moitié des messages privés du type « vous êtes où demain ? ». Les pages à prévoir et la présentation de ce planning sont détaillées dans notre guide du site internet pour food truck.
 Combien coûtent les commissions pour un food-truck ?
 Les plateformes de livraison prennent en général entre 14 et 30 % selon le contrat et le service. Sur une commande à emporter à 13 €, cela fait 1,80 à 3,90 € qui ne vous reviennent pas, sur un plat dont la marge brute tourne déjà autour de la moitié du prix.
@@ -13645,13 +13792,13 @@ Vous n&rsquo;avez besoin ni d&rsquo;un site, ni d&rsquo;un développeur, ni d&rs
 La page détaillée pour ce métier est là : click &amp; collect pour fast-food et food-truck. Pour voir à quoi ressemblerait votre boutique, la démo gratuite prend 30 secondes : vous choisissez « Fast-food », vous tapez le nom de votre camion, l&rsquo;aperçu s&rsquo;affiche. Sans carte bancaire et sans engagement. Si votre camion fait des pizzas et que vous livrez le soir, voyez aussi notre guide du logiciel de livraison pizza.
 
 Q : Quelle application de click and collect pour un food-truck, sans commission ?
-R : Il faut une application qui affiche l'emplacement du jour, propose des créneaux courts au midi et ne prend pas de pourcentage sur les ventes. Marchéo en fait partie : 39 € par mois pour le click & collect avec réservation, 59 € par mois avec la livraison, sans engagement, 0 % de commission et 399 ou 549 € de frais d'installation uniques. Le client commande en 30 secondes sans créer de compte. Marchéo ne livre pas : il fournit l'outil, vous servez au camion ou livrez vous-même.
+R : Il faut une application qui affiche le lieu de retrait de chaque jour, propose des créneaux courts au midi et ne prend pas de pourcentage sur les ventes. Marchéo en fait partie : 39 € par mois pour le click & collect avec réservation, 59 € avec la livraison, sans engagement, 0 % de commission, plus 399 ou 549 € de frais d'installation uniques. Marchéo ne livre pas : vous servez au camion ou livrez vous-même.
 Q : Faut-il acheter du matériel pour faire du click and collect sur un food-truck ?
 R : Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone que vous avez déjà dans le camion. La formule Click & Collect + Réservation coûte 39 € par mois, sans engagement, avec 0 % de commission et des frais d'installation uniques de 399 €.
 Q : Faut-il une connexion internet stable sur le spot pour prendre des commandes en ligne ?
 R : Le client commande depuis son propre téléphone, donc sur son propre réseau. De votre côté, il vous faut simplement de quoi consulter la liste des commandes : un partage de connexion depuis votre téléphone suffit. Imprimez ou capturez la liste du midi avant de partir, vous êtes couvert même en zone blanche.
 Q : Comment mes clients savent-ils où je suis aujourd'hui ?
-R : Vous indiquez l'emplacement du jour depuis votre téléphone. Il s'affiche en haut de votre page de commande et part en notification et en SMS à vos clients enregistrés. C'est plus fiable qu'une story Instagram, qui ne touche qu'une partie de vos abonnés et disparaît au bout de 24 heures.
+R : Avec Marchéo, chaque créneau de retrait porte le nom et l'adresse de son emplacement : en commandant, le client voit où vous serez ce jour-là. Les emplacements sont mis en place par l'équipe Marchéo, à votre demande, selon votre planning. Vous pouvez aussi prévenir par SMS vos clients qui ont accepté d'en recevoir.
 Q : Combien de commandes à l'avance puis-je accepter sans bloquer le service au comptoir ?
 R : Comptez ce que vous produisez en 15 minutes et gardez-en la moitié pour les clients de passage. Sur un camion qui sort 20 plats par quart d'heure, 8 à 10 commandes réservées par créneau sont tenables. Les créneaux pleins disparaissent tout seuls de la liste.
 Q : Est-ce que ça remplace Uber Eats ou Deliveroo ?
