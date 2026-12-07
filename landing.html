@@ -43,7 +43,11 @@
 
   <!-- Police critique en preload pour FCP rapide -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Police chargée sans bloquer le premier affichage (display=swap : le texte est visible tout de suite) -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <!-- Grande capture du haut de page : téléchargée dès le début (LCP) -->
+  <link rel="preload" as="image" href="/assets/demos/boucherie-pantalacci-desktop.webp" type="image/webp" fetchpriority="high">
 
   <!-- Favicon multi-format pour navigateurs et mobiles -->
   <link rel="icon" type="image/svg+xml" href="/assets/brand/monogram.svg">
