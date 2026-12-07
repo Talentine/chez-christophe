@@ -5,7 +5,7 @@ description: "Boucherie et livraison à domicile : zone, créneaux, froid, colis
 meta_title: "Boucherie livraison à domicile : le guide du boucher"
 meta_description: "Lancer la livraison à domicile dans votre boucherie : froid, zone, créneaux, colis, poids réel et frais. Sans plateforme, sans commission, sans matériel."
 date: 2026-10-31
-modified: 2026-12-06
+modified: 2026-12-07
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -18,6 +18,10 @@ keywords:
 metiers:
   - boucherie
 faq:
+  - q: "Comment organiser la livraison à domicile pour une boucherie ?"
+    r: "Fixez une zone courte autour de la boutique, deux ou trois créneaux de tournée par semaine, un minimum de commande et des frais clairs. Préparez les commandes au dernier moment, transportez-les en caisses isothermes avec des plaques eutectiques et ajustez le prix au poids réel. Vous livrez vous-même : une plateforme prélève en général 14 à 30 % de commission."
+  - q: "Combien coûte un outil de commande en ligne avec livraison pour une boucherie ?"
+    r: "Avec Marchéo, la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et sans commission sur les ventes, avec 549 € de frais d'installation uniques. Le retrait en boutique seul coûte 39 € par mois, avec 399 € d'installation. Marchéo ne livre pas : vous organisez votre tournée avec votre véhicule."
   - q: "Quel logiciel pour une boucherie qui veut livrer ses clients elle-même ?"
     r: "Il faut un outil qui prenne les commandes en ligne, gère la vente au kilo, la zone, les créneaux et la liste de tournée. Les optimiseurs de tournée comme Routific ou Shipday calculent l'itinéraire mais ne prennent pas les commandes, et les plateformes prélèvent en général 14 à 30 % de commission. Marchéo réunit le tout dans la formule Click & Collect + Livraison : 59 € par mois, sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Marchéo ne livre pas : c'est vous qui livrez."
   - q: "Faut-il acheter du matériel pour livrer à domicile quand on est boucher ?"
@@ -53,7 +57,9 @@ Pour un boucher de quartier, livrer soi-même est souvent le meilleur choix, car
 
 ## Comment respecter la chaîne du froid pour livrer de la viande ?
 
-La viande doit rester à la bonne température du comptoir jusqu'à la remise au client, et c'est la première chose à régler. Les températures à respecter dépendent du produit : elles sont plus strictes pour la viande hachée et les abats que pour les pièces entières. Le texte de référence pour le commerce de détail est l'arrêté du 21 décembre 2009, résumé dans notre guide de la [réglementation de la livraison alimentaire](/blog/reglementation-livraison-alimentaire-commercant). Avant de commencer, faites confirmer votre organisation par la DDPP de votre département ou votre chambre de métiers.
+La viande doit rester à la bonne température du comptoir jusqu'à la remise au client, et c'est la première chose à régler. Les températures à respecter dépendent du produit : elles sont plus strictes pour la viande hachée et les abats que pour les pièces entières.
+
+Le texte de référence pour le commerce de détail est l'[arrêté du 21 décembre 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000021573483), résumé dans notre guide de la [réglementation de la livraison alimentaire](/blog/reglementation-livraison-alimentaire-commercant). Avant de commencer, faites confirmer votre organisation par la DDPP de votre département ou votre chambre de métiers.
 
 Pour une tournée locale, ces réflexes couvrent l'essentiel :
 

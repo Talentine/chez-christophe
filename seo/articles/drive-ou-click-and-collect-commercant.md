@@ -1,6 +1,7 @@
 ---
 title: "Drive ou click and collect : quelle différence pour un commerçant ?"
 titre_court: "Drive ou click and collect"
+meta_title: "Drive ou click and collect : quelle différence ?"
 description: "Drive ou click and collect : définitions, différences, coût et organisation pour un primeur, un boucher ou un fromager. Lequel choisir, et comment s'y prendre."
 date: 2026-11-23
 rubrique: Comparatif

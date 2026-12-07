@@ -56,7 +56,7 @@ Le click and collect sert d'abord ce client-là. Il commande la veille ou le mat
 
 N'essayez pas de reproduire tout votre étal. Commencez par ce qui se vend toutes les semaines et ce qui se commande déjà par téléphone.
 
-1. **Les paniers de la semaine.** C'est le produit le plus simple à vendre en ligne : un prix fixe, un contenu de saison, un jour de retrait. Proposez deux ou trois tailles, par exemple pour une ou deux personnes, pour une famille, et un panier fruits seuls.
+1. **Les paniers de la semaine.** C'est le produit le plus simple à vendre en ligne : un prix fixe, un contenu de saison, un jour de retrait. Proposez deux ou trois tailles, par exemple pour une ou deux personnes, pour une famille, et un panier fruits seuls. En décembre, ajoutez vos corbeilles de fêtes : la méthode est dans notre guide de la [corbeille de fruits de Noël à commander chez le primeur](/blog/corbeille-de-fruits-noel-primeur-commande).
 2. **Les incontournables.** Pommes de terre, carottes, oignons, tomates, bananes, salades : ce que tout le monde rachète chaque semaine.
 3. **Les produits de saison.** Les premières fraises, les clémentines, les champignons : une fiche qui apparaît et disparaît selon la période.
 4. **L'épicerie et les à-côtés.** Œufs, jus, herbes fraîches, fruits secs. Un ajout facile au panier.

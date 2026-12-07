@@ -2,10 +2,10 @@
 title: "Création site internet traiteur : par où commencer, quel budget"
 titre_court: "Créer le site internet de son traiteur"
 description: "Création d'un site internet pour traiteur : les pages indispensables, les photos, le prix selon la solution et la prise de commandes de plateaux en ligne."
-meta_title: "Création site traiteur et site e-commerce : le guide"
-meta_description: "Création d'un site traiteur ou d'un site e-commerce : pages utiles, photos, allergènes, prix réels et commandes de plateaux en ligne, sans commission."
+meta_title: "Création site traiteur : prix 2026, pages, commandes"
+meta_description: "Création de site traiteur : 3 solutions comparées, de 19 € par mois à plusieurs milliers d'euros, les pages à prévoir et la commande de plateaux en ligne."
 date: 2026-10-17
-modified: 2026-11-19
+modified: 2026-12-07
 rubrique: Métier
 emoji: 🍽️
 keywords:

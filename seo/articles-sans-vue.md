@@ -32,7 +32,7 @@ Articles sans aucune vue (publiés avant le 22/11, absents du relevé) :
 | Article | Publié le | Statut | Effet |
 | --- | --- | --- | --- |
 | alternative-shopify-fleuriste | 2026-10-31 | revu le 2026-12-06 | à mesurer le 20/12 |
-| boucherie-livraison-a-domicile | 2026-10-31 | lien vers la vitrine ajouté le 2026-12-06 ; à revoir | |
+| boucherie-livraison-a-domicile | 2026-10-31 | revu le 2026-12-07 (question posée aux IA en FAQ, question sur le prix, lien vers l'arrêté du 21/12/2009, audit 97/100) | à mesurer le 21/12 |
 | click-and-collect-boucherie | 2026-10-28 | revu le 2026-12-06 (révision IA n°1) | à mesurer le 20/12 |
 | click-and-collect-fleuriste | 2026-10-25 | revu le 2026-12-06 | à mesurer le 20/12 |
 | click-and-collect-poissonnerie | 2026-11-01 | revu le 2026-12-06 | à mesurer le 20/12 |
