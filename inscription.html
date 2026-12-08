@@ -1060,6 +1060,14 @@ function suivreConversion(evenement, evenementMeta) {
   var meta = { business_type: state.type || null, offre: state.offre || null };
   try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track(evenement, meta); } catch (e) {}
   try { if (window.MarcheoPixel) window.MarcheoPixel.track(evenementMeta, { content_category: state.type || undefined }); } catch (e) {}
+  // Google Ads : événement pour Tag Manager + conversion « Démo créée » (balise chargée seulement après consentement)
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'marcheo_' + evenement, business_type: state.type || null, offre: state.offre || null });
+    if (evenement === 'demo_creee' && window.__marcheoGoogle && typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', { send_to: 'AW-18545953981/DF5DCMeSjcgdEL2Zs4tF', value: 1.0, currency: 'EUR' });
+    }
+  } catch (e) {}
 }
 
 // ── Source d'acquisition : campagne (UTM) de la visite + choix Pixel Meta, posés sur la boutique créée.
