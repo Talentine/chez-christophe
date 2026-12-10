@@ -1,12 +1,11 @@
-# Audit des articles selon les 100 principes (2026-12-07)
+# Audit des articles selon les 100 principes (2026-12-10)
 
 Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/regles-articles.md`). Règle : au moins 90/100 et aucun point bloquant. Chaque jour, la routine SEO corrige l'article le plus bas de cette liste.
 
-**Moyenne : 92/100. Articles conformes : 60/94.**
+**Moyenne : 93/100. Articles conformes : 62/95.**
 
 | Article | Score | Bloquants | Principes à corriger |
 | --- | --- | --- | --- |
-| vendre-au-poids-en-ligne | 79 | - | n°12 titre de 30 à 75 caractères (112 car.); n°19 mot-clé dans la description; n°33 au moins la moitié des H2 en question (1/8); n°36 chaque section commence par une phrase de réponse (5/8); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°88 question IA visée reprise en H2 ou FAQ (Comment vendre au poids en ligne pour un fromager ?) |
 | click-and-collect-sans-commission-alternative-uber-eats-deliveroo | 84 | n°82 | n°33 au moins la moitié des H2 en question (2/8); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°66 lien vers la page métier; n°75 au moins une image; n°82 FAQ de 4 à 6 questions (7 questions) |
 | comment-creer-un-site-click-and-collect-pour-son-commerce | 84 | n°82 | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (101 mots); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°66 lien vers la page métier; n°75 au moins une image; n°82 FAQ de 4 à 6 questions (7 questions) |
 | acompte-arrhes-ou-empreinte-bancaire-commande | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (105 mots); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
@@ -53,6 +52,7 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | whatsapp-ou-boutique-en-ligne-commerce | 92 | - | n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | alternative-prestashop-commerce-de-bouche | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | carte-de-fidelite-digitale-commerce-de-bouche | 95 | - | n°60 au moins un lien vers une source fiable (1 liens sortants); n°75 au moins une image |
+| click-and-collect-patisserie | 95 | - | n°75 au moins une image; n°88 question IA visée reprise en H2 ou FAQ (Quel logiciel de click and collect pour une pâtisserie ou un chocolatier ?) |
 | creation-site-internet-traiteur | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | fromagerie-livraison-a-domicile | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | logiciel-commande-traiteur | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
@@ -100,3 +100,4 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | site-internet-boulangerie-commandes-en-ligne | 97 | - | n°75 au moins une image |
 | site-internet-food-truck | 97 | - | n°75 au moins une image |
 | site-internet-pizzeria | 97 | - | n°75 au moins une image |
+| vendre-au-poids-en-ligne | 97 | - | n°75 au moins une image |

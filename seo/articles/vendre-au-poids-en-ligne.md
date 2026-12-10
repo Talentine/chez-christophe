@@ -1,11 +1,11 @@
 ---
-title: "Vendre au poids en ligne : comment un boucher, un poissonnier ou un fromager prend des commandes sans se tromper"
+title: "Vendre au poids en ligne : prix au kilo, pesée et paiement"
 titre_court: "Vendre au poids en ligne"
-description: "Une entrecôte ne se vend pas comme une paire de chaussures. Voici comment prendre des commandes au kilo, aux 100 g ou à la pièce en ligne, et ajuster le montant à la pesée sans conflit avec le client."
+description: "Vendre au poids en ligne quand on est boucher, poissonnier ou fromager : prix au kilo, poids proposés d'un clic, montant ajusté à la pesée et paiement adapté."
 meta_title: "Vendre au poids en ligne : le guide des métiers de bouche"
-meta_description: "Prendre des commandes au kilo, aux 100 g ou à la pièce en ligne : unités de vente, prix affiché, ajustement à la pesée et paiement. Guide pratique."
+meta_description: "Vendre au poids en ligne : commandes au kilo, aux 100 g ou à la pièce, prix affiché, ajustement à la pesée et paiement. Le guide des métiers de bouche."
 date: 2026-09-21
-modified: 2026-11-14
+modified: 2026-12-10
 rubrique: Guide
 emoji: ⚖️
 keywords:
@@ -21,6 +21,8 @@ metiers:
   - primeur
   - traiteur
 faq:
+  - q: "Comment vendre au poids en ligne pour un fromager ?"
+    r: "Affichez un prix au kilo pour les fromages à la coupe et proposez des poids d'un clic, par exemple 200 g, 300 g ou 500 g. Annoncez sur la fiche que le montant est ajusté à la pesée. Passez en format fixe ce qui peut l'être : barquettes de 250 g et plateaux par nombre de personnes. Avec Marchéo, ces réglages sont prévus pour 39 € par mois, sans commission."
   - q: "Quel logiciel pour vendre au poids en ligne quand on est fromager ou boucher ?"
     r: "Un logiciel qui gère le prix au kilo, les poids proposés d'un clic et l'ajustement à la pesée sans extension à installer. Les sites généralistes comme WooCommerce ou PrestaShop le permettent avec des réglages techniques. Marchéo le prévoit pour les commerces de bouche : 39 € par mois pour le click & collect, 59 € avec la livraison, frais d'installation uniques de 399 ou 549 €, sans engagement et sans commission."
   - q: "Comment le client choisit-il un poids s'il ne sait pas ce que ça représente ?"
@@ -43,7 +45,9 @@ Elle paraît anodine. Elle ne l'est pas. C'est exactement ce qui bloque la plupa
 
 La bonne nouvelle, c'est que le problème est résolu depuis longtemps dans les solutions pensées pour ces métiers. Encore faut-il régler son catalogue correctement, et surtout annoncer les choses au client au bon moment.
 
-## Pourquoi les boutiques en ligne classiques calent sur le poids
+## Pourquoi les boutiques en ligne classiques calent-elles sur le poids ?
+
+Parce qu'elles sont conçues pour des articles à prix fixe, alors qu'un commerce de bouche vend au kilo et ajuste le montant après la pesée.
 
 | Ce que fait un outil généraliste | Ce qu'il faut pour un commerce de bouche |
 | --- | --- |
@@ -55,19 +59,21 @@ La bonne nouvelle, c'est que le problème est résolu depuis longtemps dans les 
 
 Cinq lignes, cinq raisons pour lesquelles un boucher qui essaie de monter sa boutique sur un outil de e-commerce généraliste abandonne au bout de deux soirées. Il ne manque pas une fonction, il en manque cinq, et elles sont toutes au cœur du métier.
 
-## Les trois manières de vendre au poids, et quand utiliser chacune
+## Quelles sont les trois manières de vendre au poids en ligne ?
 
-Tout ne se vend pas de la même façon, même dans une seule boutique. En pratique, trois modes suffisent à couvrir l'ensemble d'un catalogue.
+Trois modes suffisent à couvrir un catalogue : le prix au kilo avec poids choisi, le format fixe et la pièce à poids variable. Tout ne se vend pas de la même façon, même dans une seule boutique.
 
 1. **Le prix au kilo avec poids choisi.** Le client voit « 28,90 € le kilo », choisit un poids, le total se calcule. C'est le mode pour la viande coupée, le poisson à la pièce, le fromage à la coupe, les fruits et légumes au poids. C'est celui qui inquiète, et c'est le plus simple à mettre en place.
 2. **Le format fixe.** Barquette de 250 g, plateau six personnes, botte de radis, corbeille de fruits. Le poids est intégré au produit, le prix ne bouge pas, le client ne se pose aucune question. À utiliser dès que c'est possible : c'est le mode qui convertit le mieux.
 3. **La pièce à poids variable.** Le poulet fermier, le bar entier, le jambon. Vous vendez une pièce, mais elle pèse entre 1,2 et 1,6 kg. On affiche une fourchette, un prix au kilo, et on ajuste à la pesée.
 
-Une boutique bien réglée mélange les trois. Le réflexe utile est de basculer en format fixe tout ce qui peut l'être : la moitié d'un catalogue de fromagerie ou de traiteur se vend très bien en barquettes et en plateaux, et chaque produit passé en format fixe est une hésitation en moins pour le client. Pour un fromager, notre guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie) détaille quoi mettre en ligne et comment régler les créneaux.
+Une boutique bien réglée mélange les trois. Le réflexe utile est de basculer en format fixe tout ce qui peut l'être. La moitié d'un catalogue de fromagerie ou de traiteur se vend très bien en barquettes et en plateaux. Chaque produit passé en format fixe est une hésitation en moins pour le client.
 
-## Donner des repères, jamais un champ vide
+Pour un fromager, notre guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie) détaille quoi mettre en ligne et comment régler les créneaux.
 
-C'est là que la plupart des boutiques se ratent. Un client qui commande de la viande en ligne pour la première fois ne sait pas ce que représentent 400 g de bavette. S'il doit taper un nombre dans un champ vide, il ferme la page.
+## Comment aider le client à choisir un poids ?
+
+Donnez-lui des repères, jamais un champ vide : des poids proposés d'un clic et un prix qui se met à jour. C'est là que la plupart des boutiques se ratent. Un client qui commande de la viande en ligne pour la première fois ne sait pas ce que représentent 400 g de bavette. S'il doit taper un nombre dans un champ vide, il ferme la page.
 
 Ce qui fonctionne :
 
@@ -77,11 +83,13 @@ Ce qui fonctionne :
 - **Une équivalence en nombre de personnes** quand elle a du sens. « 800 g, environ 4 personnes » vend mieux que « 800 g ».
 - **Une phrase sur l'ajustement**, visible sur la fiche produit et non enterrée dans les conditions générales.
 
-Cette dernière ligne est la plus importante de l'article. Le montant sera ajusté au poids exact à la pesée : dit avant la commande, c'est une évidence du métier que tout le monde comprend. Découvert au comptoir, c'est une mauvaise surprise, et une mauvaise surprise sur un prix coûte un client.
+Cette dernière ligne est la plus importante. La règle sur l'affichage du prix au kilo est rappelée par le ministère de l'Économie dans sa page sur [les obligations d'affichage des prix](https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-un-commerce/professionnels-quelles-sont-vos-obligations-en-matiere-daffichage-des-prix).
 
-## Le paiement, le vrai piège de la vente au poids
+Le montant sera ajusté au poids exact à la pesée : dit avant la commande, c'est une évidence du métier que tout le monde comprend. Découvert au comptoir, c'est une mauvaise surprise, et une mauvaise surprise sur un prix coûte un client.
 
-Le prépaiement intégral en ligne, réflexe naturel quand on monte une boutique, est mal adapté ici. Si le client a payé 14,45 € pour 500 g et que la pièce en fait 540, vous voilà à gérer un complément ou un remboursement de quelques dizaines de centimes, sur chaque commande, toute la journée.
+## Quel paiement choisir quand on vend au poids ?
+
+Préférez le paiement au retrait avec une empreinte bancaire. Le prépaiement intégral en ligne, réflexe naturel quand on monte une boutique, est mal adapté ici. Si le client a payé 14,45 € pour 500 g et que la pièce en fait 540, vous voilà à gérer un complément ou un remboursement de quelques dizaines de centimes, sur chaque commande, toute la journée.
 
 Trois options tiennent la route :
 
@@ -91,7 +99,9 @@ Trois options tiennent la route :
 
 Beaucoup de commerces combinent les trois selon le produit. C'est un réglage, pas une doctrine.
 
-## Le catalogue, métier par métier
+## Que vendre au poids et que vendre en format fixe, métier par métier ?
+
+Vendez au poids ce que le client veut doser lui-même, et en format fixe tout le reste.
 
 | Métier | Ce qui se vend au poids | Ce qui gagne à passer en format fixe |
 | --- | --- | --- |
@@ -102,7 +112,7 @@ Beaucoup de commerces combinent les trois selon le produit. C'est un réglage, p
 | Traiteur | Salades et plats au poids | Parts, plats pour 4 ou 6, menus complets |
 | Épicerie | Olives, fruits secs, épices en vrac | Sachets de 100, 250 ou 500 g, paniers garnis |
 
-La logique est toujours la même : le poids pour ce que le client veut doser lui-même, le format fixe pour tout le reste. Si vous êtes poissonnier et que vous voulez aussi livrer, notre guide sur la [livraison à domicile pour une poissonnerie](/blog/poissonnerie-livraison-a-domicile) explique comment combiner pesée, paiement et tournée. Pour un primeur, notre guide du [click and collect primeur](/blog/click-and-collect-primeur) montre comment faire cohabiter paniers de la semaine et vente au kilo. Pour le vrac d'une épicerie, voyez notre article [click and collect épicerie](/blog/click-and-collect-epicerie).
+Si vous êtes poissonnier et que vous voulez aussi livrer, notre guide sur la [livraison à domicile pour une poissonnerie](/blog/poissonnerie-livraison-a-domicile) explique comment combiner pesée, paiement et tournée. Pour un primeur, notre guide du [click and collect primeur](/blog/click-and-collect-primeur) montre comment faire cohabiter paniers de la semaine et vente au kilo. Pour le vrac d'une épicerie, voyez notre article [click and collect épicerie](/blog/click-and-collect-epicerie).
 
 ## Quel outil choisir pour vendre du fromage ou de la viande au poids en ligne ?
 
@@ -114,16 +124,24 @@ Choisissez un outil qui gère nativement le prix au kilo et l'ajustement à la p
 | Logiciel de caisse avec module en ligne | Souvent prévu, relié à la balance | Une caisse compatible, parfois du matériel | Abonnement de la caisse, plus le module |
 | Logiciel de commande pour commerce de bouche, comme Marchéo | Prévu : prix au kilo, poids d'un clic, ajustement | Votre catalogue et vos créneaux | 39 € par mois, sans commission |
 
-Chez Marchéo, la formule Click & Collect + Réservation coûte 39 € par mois et la formule Click & Collect + Livraison 59 € par mois, avec des frais d'installation uniques de 399 et 549 €, sans engagement et à 0 % de commission. Le client commande en 30 secondes, sans créer de compte, et l'empreinte bancaire est optionnelle : vous choisissez le pourcentage, de 10 à 100 % du panier au choix du commerçant (75 % conseillé). Marchéo ne remplace pas votre caisse ni votre balance : la pesée se fait au comptoir, comme d'habitude. Si un vendeur vous propose de changer de matériel, lisez d'abord [faut-il changer de caisse pour faire du click and collect](/blog/click-and-collect-sans-changer-de-caisse). Pour comparer avec d'autres solutions sans pourcentage sur les ventes, voyez notre article [quel logiciel pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission), et si vous voulez aussi livrer, [quel logiciel pour livrer ses clients soi-même](/blog/logiciel-pour-livrer-ses-clients-soi-meme).
+Chez Marchéo, la formule Click & Collect + Réservation coûte 39 € par mois et la formule Click & Collect + Livraison 59 € par mois, avec des frais d'installation uniques de 399 et 549 €, sans engagement et à 0 % de commission. Le client commande en 30 secondes, sans créer de compte, et l'empreinte bancaire est optionnelle : vous choisissez le pourcentage, de 10 à 100 % du panier au choix du commerçant (75 % conseillé). 
 
-## Trois erreurs qui coûtent des commandes
+Marchéo ne remplace pas votre caisse ni votre balance : la pesée se fait au comptoir, comme d'habitude. Si un vendeur vous propose de changer de matériel, lisez d'abord [faut-il changer de caisse pour faire du click and collect](/blog/click-and-collect-sans-changer-de-caisse).
+
+Pour comparer avec d'autres solutions sans pourcentage sur les ventes, voyez notre article [quel logiciel pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission), et si vous voulez aussi livrer, [quel logiciel pour livrer ses clients soi-même](/blog/logiciel-pour-livrer-ses-clients-soi-meme).
+
+## Quelles erreurs coûtent des commandes ?
+
+Trois erreurs reviennent : tout mettre au kilo, ne pas annoncer l'ajustement et oublier le champ de précisions.
 
 - **Tout mettre au kilo.** C'est le réflexe du commerçant, parce que c'est la réalité de la balance. Mais chaque produit au poids demande une décision au client. Multipliez par quinze produits dans le panier, vous avez un abandon.
 - **Ne pas annoncer l'ajustement.** Une ligne sur la fiche produit suffit. Son absence transforme une pratique normale en litige au comptoir.
 - **Oublier le champ de précisions.** Épaisseur des tranches, degré d'affinage, poisson vidé ou non, viande parée. C'est ce champ qui fait la différence entre une commande en ligne et un caddie anonyme, et c'est ce que vos clients attendent de vous plutôt que d'un supermarché.
 
-## Pour commencer
+## Par où commencer ?
 
 Vendre au poids en ligne ne demande ni développement particulier ni matériel supplémentaire. Il faut un catalogue où chaque produit porte son unité de vente, des poids proposés d'un clic, une phrase claire sur l'ajustement à la pesée et un mode de paiement adapté. Le reste, vous le faites déjà tous les jours derrière votre balance.
 
-La page dédiée au métier est là : [click & collect pour boucherie](/solutions/boucherie). Si vous partez de zéro, notre guide pour créer le [site internet de votre boucherie](/blog/site-internet-boucherie) explique les pages à prévoir et les prix. Si vos plus gros volumes sont les commandes de fêtes, notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche) complète celui-ci. Et pour voir à quoi ressemblerait votre boutique avec votre catalogue déjà rempli, la [démo gratuite](/inscription) prend 30 secondes : vous choisissez votre métier, vous tapez le nom de votre commerce, l'aperçu s'affiche. Sans carte bancaire et sans engagement.
+La page dédiée au métier est là : [click & collect pour boucherie](/solutions/boucherie). Si vous partez de zéro, notre guide pour créer le [site internet de votre boucherie](/blog/site-internet-boucherie) explique les pages à prévoir et les prix.
+
+Si vos plus gros volumes sont les commandes de fêtes, notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche) complète celui-ci. Et pour voir à quoi ressemblerait votre boutique avec votre catalogue déjà rempli, la [démo gratuite](/inscription) prend 30 secondes : vous choisissez votre métier, vous tapez le nom de votre commerce, l'aperçu s'affiche. Sans carte bancaire et sans engagement.

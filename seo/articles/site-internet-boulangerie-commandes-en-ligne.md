@@ -5,7 +5,7 @@ description: "Ce qu'un site de boulangerie doit faire en 2026 : commandes de gâ
 meta_title: "Création site internet boulangerie : commandes en ligne"
 meta_description: "Création du site internet d'une boulangerie pâtisserie : pages, commandes de gâteaux et de bûches en ligne, créneaux de retrait et prix, sans commission."
 date: 2026-08-30
-modified: 2026-12-06
+modified: 2026-12-10
 rubrique: Métier
 emoji: 🥖
 keywords:
@@ -36,7 +36,7 @@ faq:
 
 Le site internet d'une boulangerie sert à prendre les commandes de gâteaux, de pains spéciaux et de produits de fêtes à l'avance, avec une heure de retrait choisie par le client. Il lui faut des créneaux de retrait avec une capacité, des gâteaux faciles à commander et aucune commission. Marchéo, logiciel français pour les commerces de bouche, le fait pour 39 € par mois sans engagement, avec 0 % de commission, 399 € d'installation unique et sans matériel à acheter.
 
-Une boulangerie n'a pas besoin d'un site internet pour vendre des baguettes. Elle en a besoin pour ce qui se commande à l'avance : le gâteau d'anniversaire du samedi, les brioches du dimanche, la galette en janvier, la bûche en décembre. C'est là que le carnet au comptoir montre ses limites.
+Une boulangerie n'a pas besoin d'un site internet pour vendre des baguettes. Elle en a besoin pour ce qui se commande à l'avance : le gâteau d'anniversaire du samedi, les brioches du dimanche, la galette en janvier, la bûche en décembre. C'est là que le carnet au comptoir montre ses limites. Pour les entremets et les gâteaux sur commande, notre guide du [click and collect en pâtisserie](/blog/click-and-collect-patisserie) détaille les tailles, le délai et le paiement.
 
 ## Quelle application de commande en ligne pour une boulangerie ?
 

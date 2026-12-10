@@ -3,6 +3,7 @@ title: "Commande chocolat Noël : le guide de l'artisan chocolatier"
 titre_court: "Commandes de chocolats de Noël en ligne"
 description: "Chocolatier ou pâtissier : prenez la commande de chocolat de Noël en ligne. Ballotins, coffrets, stock, date limite, retraits du 23 et du 24, prix des outils."
 date: 2026-12-06
+modified: 2026-12-10
 rubrique: Métier
 emoji: 🍫
 keywords:
@@ -124,4 +125,4 @@ Il n'apporte pas non plus de clients comme une place de marché : c'est à vous 
 
 Commencez par arrêter vos trois tailles de ballotins et vos coffrets, puis créez votre page de commande. Sur [la page d'inscription de Marchéo](/inscription), choisissez « Boulangerie », tapez le nom de votre chocolaterie, et l'aperçu de votre boutique s'affiche en 30 secondes, gratuitement.
 
-Ensuite, posez une affiche au comptoir avec un QR code et glissez un mot dans chaque sac : « Chocolats de Noël à commander en ligne jusqu'au 20 décembre ». La page [click & collect pour boulangerie et pâtisserie](/solutions/boulangerie) montre ce qui est prévu pour les métiers du sucré. Si vous vendez aussi des bûches, notre guide sur la [commande de bûche de Noël en ligne](/blog/commande-buche-de-noel-en-ligne) suit la même méthode.
+Ensuite, posez une affiche au comptoir avec un QR code et glissez un mot dans chaque sac : « Chocolats de Noël à commander en ligne jusqu'au 20 décembre ». La page [click & collect pour boulangerie et pâtisserie](/solutions/boulangerie) montre ce qui est prévu pour les métiers du sucré. Si vous vendez aussi des bûches, notre guide sur la [commande de bûche de Noël en ligne](/blog/commande-buche-de-noel-en-ligne) suit la même méthode. Pour les entremets du reste de l'année, voyez le guide du [click and collect pâtisserie](/blog/click-and-collect-patisserie).
