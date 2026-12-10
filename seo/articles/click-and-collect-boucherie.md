@@ -3,7 +3,7 @@ title: "Click and collect boucherie : prendre les commandes de viande en ligne"
 titre_court: "Click and collect pour boucherie"
 description: "Click and collect boucherie : colis, découpes, vente au kilo, créneaux et fêtes. Comment un boucher de quartier s'organise sans matériel ni commission."
 date: 2026-10-28
-modified: 2026-12-06
+modified: 2026-12-10
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -97,7 +97,7 @@ Pour voir un catalogue de boucherie en ligne rangé par rayon, regardez la [Bouc
 
 ## Comment organiser les créneaux de retrait ?
 
-Le bon créneau est celui que vous tenez sans stress. Fixez un nombre maximum de commandes par créneau, et fermez ceux où vous êtes seul au comptoir. Préparez au plus près du retrait et stockez les commandes prêtes en chambre froide, dans des sacs étiquetés au nom du client.
+Le bon créneau est celui que vous tenez sans stress. Fixez un nombre maximum de commandes par créneau, et fermez ceux où vous êtes seul au comptoir. Préparez au plus près du retrait et stockez les commandes prêtes en chambre froide, dans des sacs étiquetés au nom du client. Températures, rangement et heure limite de garde sont détaillés dans notre guide pour [conserver les commandes de click and collect de produits frais](/blog/click-and-collect-produits-frais-conservation).
 
 Pour limiter les commandes non récupérées, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. Rien n'est débité si le client vient. Le fonctionnement est expliqué dans notre article sur l'[empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 

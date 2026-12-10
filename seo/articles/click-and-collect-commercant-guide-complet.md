@@ -169,7 +169,7 @@ Pour la vente au poids, le paiement au retrait est souvent le plus simple : le p
 
 ## Comment éviter les commandes non récupérées ?
 
-Les commandes non récupérées s'évitent surtout avec un rappel clair et une empreinte bancaire. Sur des produits frais préparés à la demande, une seule commande oubliée un samedi peut représenter une vraie perte.
+Les commandes non récupérées s'évitent surtout avec un rappel clair et une empreinte bancaire. Sur des produits frais préparés à la demande, une seule commande oubliée un samedi peut représenter une vraie perte. Pour garder ces commandes au froid jusqu'à l'arrivée du client, suivez notre guide du [click and collect de produits frais](/blog/click-and-collect-produits-frais-conservation).
 
 Avec Marchéo, l'empreinte bancaire est optionnelle. Vous choisissez le pourcentage du panier bloqué sur la carte du client, de 10 à 100 % au choix du commerçant (75 % conseillé). Rien n'est débité si le client vient chercher sa commande : l'empreinte est libérée 24 h après le retrait. Si la commande n'est pas récupérée, vous êtes couvert. Notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
 

@@ -5,6 +5,7 @@ description: "Traiteur, lancez la livraison de plateaux repas en entreprise : ca
 meta_title: "Livraison plateau repas entreprise : guide traiteur"
 meta_description: "Livraison de plateaux repas en entreprise pour un traiteur : carte, minimum, délai de commande, tournée du midi, froid et outil, sans plateforme ni commission."
 date: 2026-11-09
+modified: 2026-12-10
 rubrique: Métier
 emoji: 🍱
 keywords:
@@ -17,7 +18,11 @@ metiers:
   - traiteur
 faq:
   - q: "Quel logiciel pour prendre les commandes de plateaux repas d'entreprise ?"
-    r: "Pour quelques commandes par semaine, un formulaire et un tableur suffisent, à condition de tout recopier. Les logiciels de traiteur événementiel gèrent devis et banquets, souvent au-delà du besoin d'un plateau du midi. Marchéo est un logiciel français qui réunit la boutique en ligne, la zone, les créneaux avec un nombre maximum de commandes, le minimum, les frais, le délai minimum avant livraison et la tournée : 59 € par mois (formule Click & Collect + Livraison), 0 % de commission, sans engagement, avec 549 € de frais d'installation uniques. Marchéo ne livre pas : c'est vous qui livrez."
+    r: "Pour quelques commandes par semaine, un formulaire et un tableur suffisent. Les logiciels de traiteur événementiel gèrent devis et banquets, souvent au-delà du besoin. Marchéo, logiciel français, réunit boutique en ligne, zone, créneaux, minimum de commande, frais et tournée : 59 € par mois, 0 % de commission, sans engagement, plus 549 € de frais d'installation uniques. Marchéo ne livre pas : c'est vous qui livrez."
+  - q: "Quel est le meilleur outil pour un traiteur qui veut livrer des plateaux repas aux entreprises ?"
+    r: "Il n'y a pas de meilleur outil pour tous. Un traiteur qui fait surtout des devis et des banquets gagnera à prendre un logiciel de traiteur événementiel. Pour des plateaux commandés en ligne et livrés par vous dans votre zone, Marchéo convient : 59 € par mois, sans commission, sans engagement, avec le minimum de commande et les créneaux de livraison."
+  - q: "Combien coûte la livraison de plateaux repas en entreprise pour un traiteur ?"
+    r: "Avec Marchéo, la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et sans commission sur les ventes, plus 549 € de frais d'installation uniques. S'ajoutent vos propres coûts de livraison : véhicule, carburant, temps du livreur, caisses isothermes. Une plateforme de livraison prend en général 14 à 30 % de chaque commande."
   - q: "Faut-il acheter du matériel pour livrer des plateaux repas en entreprise ?"
     r: "Pas pour prendre les commandes : avec Marchéo, il n'y a aucune tablette, imprimante ou caisse à acheter, tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Pour livrer, il vous faut un véhicule et de quoi garder les plateaux au froid, comme des caisses isothermes et des plaques eutectiques."
   - q: "Combien de temps à l'avance faire commander un plateau repas ?"
@@ -26,7 +31,7 @@ faq:
     r: "Fixez un minimum qui rend le déplacement rentable, par exemple l'équivalent de 5 à 10 plateaux, et ajustez-le selon vos distances. En dessous, proposez le retrait au laboratoire plutôt que la livraison."
 ---
 
-La livraison de plateaux repas en entreprise, pour un traiteur, repose sur cinq réglages : une carte courte avec un prix par personne, un minimum de commande, une heure limite la veille, une zone que vous couvrez en une tournée du midi, et des plateaux gardés au froid jusqu'au bureau. Vous livrez vous-même vos clients, sans plateforme et sans commission. Avec Marchéo, la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et sans matériel à acheter, avec 549 € de frais d'installation uniques.
+La livraison de plateaux repas en entreprise repose, pour un traiteur, sur cinq réglages : une carte courte à prix par personne, un minimum de commande, une heure limite la veille, une zone couverte en une tournée du midi, et le froid tenu jusqu'au bureau. Vous livrez vous-même, sans plateforme. Avec Marchéo, cela coûte 59 € par mois, sans commission ni engagement, plus 549 € de frais d'installation uniques.
 
 Ce guide s'adresse aux traiteurs indépendants et complète notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser). Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce qui est prévu pour votre métier se trouve sur la page [click & collect pour traiteur](/solutions/traiteur).
 
@@ -89,7 +94,9 @@ Les plateaux doivent rester au froid du laboratoire jusqu'à la remise au client
 - Remettez la commande en main propre, jamais déposée sans personne à l'accueil.
 - Conseillez de mettre au frais les plateaux qui ne sont pas consommés tout de suite.
 
-Les règles précises dépendent de vos produits et de votre véhicule : renseignez-vous auprès de la direction départementale de la protection des populations (DDPP) de votre département ou de votre chambre de métiers.
+Les règles précises dépendent de vos produits et de votre véhicule. Le texte de référence est l'[arrêté du 21 décembre 2009 sur les règles sanitaires du commerce de détail](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000021573483) : vérifiez sa version en vigueur, ou renseignez-vous auprès de la direction départementale de la protection des populations (DDPP) ou de votre chambre de métiers.
+
+Pour les plateaux que l'entreprise vient chercher au laboratoire, le rangement et l'attente au froid sont décrits dans notre guide du [click and collect de produits frais](/blog/click-and-collect-produits-frais-conservation).
 
 ## Comment être payé par une entreprise ?
 
@@ -108,7 +115,7 @@ Le bon outil dépend du nombre de commandes et du nombre de clients. Au-delà de
 | Plateforme de livraison | Commande, paiement, coursier | Commission de 14 à 30 %, le client reste chez elle |
 | Marchéo | Boutique, zone, créneaux, minimum, frais, délai, paiement, tournée | Ne livre pas à votre place |
 
-Avec Marchéo, le catalogue traiteur arrive déjà rempli, et les commandes tombent sur votre téléphone, sans matériel à acheter et sans commission. Si vous n'avez pas encore de site, commencez par notre guide de la [création d'un site internet de traiteur](/blog/creation-site-internet-traiteur). Pour les menus de fin d'année livrés aux particuliers, voyez aussi [traiteur Noël livraison à domicile](/blog/traiteur-noel-livraison-a-domicile).
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue traiteur arrive déjà rempli, et les commandes tombent sur votre téléphone. Si vous n'avez pas encore de site, commencez par notre guide de la [création d'un site internet de traiteur](/blog/creation-site-internet-traiteur). Pour les menus de fin d'année livrés aux particuliers, voyez aussi [traiteur Noël livraison à domicile](/blog/traiteur-noel-livraison-a-domicile).
 
 ## Par où commencer cette semaine ?
 
