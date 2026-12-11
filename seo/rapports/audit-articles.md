@@ -1,23 +1,20 @@
-# Audit des articles selon les 100 principes (2026-12-10)
+# Audit des articles selon les 100 principes (2026-12-11)
 
 Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/regles-articles.md`). Règle : au moins 90/100 et aucun point bloquant. Chaque jour, la routine SEO corrige l'article le plus bas de cette liste.
 
-**Moyenne : 93/100. Articles conformes : 62/95.**
+**Moyenne : 93/100. Articles conformes : 68/97.**
 
 | Article | Score | Bloquants | Principes à corriger |
 | --- | --- | --- | --- |
-| click-and-collect-sans-commission-alternative-uber-eats-deliveroo | 84 | n°82 | n°33 au moins la moitié des H2 en question (2/8); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°66 lien vers la page métier; n°75 au moins une image; n°82 FAQ de 4 à 6 questions (7 questions) |
 | comment-creer-un-site-click-and-collect-pour-son-commerce | 84 | n°82 | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (101 mots); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°66 lien vers la page métier; n°75 au moins une image; n°82 FAQ de 4 à 6 questions (7 questions) |
 | acompte-arrhes-ou-empreinte-bancaire-commande | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (105 mots); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
 | fleuriste-livraison-a-domicile | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (104 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (0 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
 | logiciel-livraison-pizza | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (92 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (0 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
-| marcheo-ou-uber-eats-restaurant | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (83 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°85 une question de FAQ sur le prix ou le coût; n°88 question IA visée reprise en H2 ou FAQ (Marchéo ou Uber Eats pour un restaurant ?) |
 | obligations-legales-boutique-en-ligne-commercant | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (97 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (1 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°85 une question de FAQ sur le prix ou le coût |
 | place-de-marche-ou-boutique-en-ligne-commerce-de-bouche | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (94 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
 | reglementation-livraison-alimentaire-commercant | 84 | - | n°19 mot-clé dans la description; n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (1 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°85 une question de FAQ sur le prix ou le coût |
 | livraison-locale-commercant-comment-organiser | 87 | n°11 | n°11 mot-clé dans le titre (Livraison à domicile pour commerçant : le guide complet); n°16 adresse courte, sans accents, avec le mot-clé (livraison-locale-commercant-comment-organiser); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | click-and-collect-ou-livraison-a-domicile | 87 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (106 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
-| click-and-collect-primeur | 87 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (85 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°88 question IA visée reprise en H2 ou FAQ (Comment mettre en place le click and collect dans un primeur ?) |
 | coffret-epicerie-fine-noel-precommande | 87 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
 | commande-buche-de-noel-en-ligne | 87 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (83 mots); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°85 une question de FAQ sur le prix ou le coût; n°88 question IA visée reprise en H2 ou FAQ (Comment prendre les commandes de bûches de Noël en ligne ?) |
 | fiche-google-business-commerce-bouche | 87 | - | n°12 titre de 30 à 75 caractères (105 car.); n°23 réponse directe en 40 à 80 mots au 1er paragraphe (100 mots); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
@@ -33,7 +30,6 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | comment-organiser-une-tournee-de-livraison-commercant | 89 | - | n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.5 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | commission-plateforme-de-livraison-calcul | 89 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (0 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°85 une question de FAQ sur le prix ou le coût |
 | drive-ou-click-and-collect-commercant | 89 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
-| livraison-plateau-repas-entreprise-traiteur | 89 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (83 mots); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
 | poissonnerie-livraison-a-domicile | 89 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (84 mots); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (1 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | service-livraison-restaurant | 89 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
 | site-internet-epicerie-fine | 89 | - | n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
@@ -53,10 +49,13 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | alternative-prestashop-commerce-de-bouche | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | carte-de-fidelite-digitale-commerce-de-bouche | 95 | - | n°60 au moins un lien vers une source fiable (1 liens sortants); n°75 au moins une image |
 | click-and-collect-patisserie | 95 | - | n°75 au moins une image; n°88 question IA visée reprise en H2 ou FAQ (Quel logiciel de click and collect pour une pâtisserie ou un chocolatier ?) |
+| click-and-collect-sans-commission-alternative-uber-eats-deliveroo | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | creation-site-internet-traiteur | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | fromagerie-livraison-a-domicile | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | logiciel-commande-traiteur | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
+| marcheo-ou-uber-eats-restaurant | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | meilleur-logiciel-reservation-restaurant | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
+| message-commande-prete-modeles-sms-commerce | 95 | - | n°60 au moins un lien vers une source fiable (1 liens sortants); n°75 au moins une image |
 | nom-de-domaine-commerce | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | precommandes-fetes-noel-commerce-bouche | 95 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.0 %); n°75 au moins une image |
 | prix-site-internet-restaurant | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
@@ -75,6 +74,8 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | click-and-collect-marche-commercant-ambulant | 97 | - | n°75 au moins une image |
 | click-and-collect-pizzeria | 97 | - | n°75 au moins une image |
 | click-and-collect-poissonnerie | 97 | - | n°75 au moins une image |
+| click-and-collect-primeur | 97 | - | n°75 au moins une image |
+| click-and-collect-produits-frais-conservation | 97 | - | n°75 au moins une image |
 | click-and-collect-restauration-rapide | 97 | - | n°75 au moins une image |
 | click-and-collect-sans-changer-de-caisse | 97 | - | n°75 au moins une image |
 | commande-chocolat-noel-chocolatier | 97 | - | n°75 au moins une image |
@@ -90,6 +91,7 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | frais-par-commande-ou-abonnement-logiciel-commande | 97 | - | n°75 au moins une image |
 | google-forms-ou-logiciel-de-commande-commerce | 97 | - | n°75 au moins une image |
 | lien-de-paiement-ou-boutique-en-ligne-commerce | 97 | - | n°75 au moins une image |
+| livraison-plateau-repas-entreprise-traiteur | 97 | - | n°75 au moins une image |
 | logiciel-click-and-collect-comparatif-2026 | 97 | - | n°75 au moins une image |
 | logiciel-pour-livrer-ses-clients-soi-meme | 97 | - | n°75 au moins une image |
 | logiciel-vendre-en-ligne-sans-commission | 97 | - | n°75 au moins une image |

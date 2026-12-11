@@ -3,6 +3,7 @@ title: "Commande par téléphone ou en ligne : que choisir ?"
 titre_court: "Commande par téléphone ou en ligne ?"
 description: "Commande par téléphone ou commande en ligne pour un commerce de bouche ? Comparatif honnête : temps passé, erreurs, paiement, coût, et comment garder les deux."
 date: 2026-12-03
+modified: 2026-12-11
 rubrique: Comparatif
 emoji: 📞
 keywords:
@@ -59,7 +60,7 @@ Il reste aussi le meilleur canal dans trois situations :
 - **Les clients qui n'achètent pas en ligne**, souvent les plus âgés et les plus fidèles.
 - **Les questions avant commande** : un allergène, une cuisson, un délai.
 
-Un conseil simple si vous restez au téléphone : notez toujours les mêmes informations, dans le même ordre, sur le même carnet. Nom, numéro, produits, quantité, jour et heure de retrait.
+Un conseil simple si vous restez au téléphone : notez toujours les mêmes informations, dans le même ordre, sur le même carnet. Nom, numéro, produits, quantité, jour et heure de retrait. Et pour éviter de rappeler chaque client, gardez dans votre téléphone un [message commande prête à copier](/blog/message-commande-prete-modeles-sms-commerce).
 
 ## Quand la commande en ligne devient-elle plus intéressante ?
 

@@ -5,7 +5,7 @@ description: "Click and collect, ça veut dire quoi pour un commerçant ? La dé
 meta_title: "Click and collect, ça veut dire quoi ? Définition, exemple"
 meta_description: "Click and collect, ça veut dire quoi ? Le client commande en ligne et retire en boutique. Les 5 étapes, un exemple chiffré en boucherie et les prix."
 date: 2026-10-21
-modified: 2026-12-10
+modified: 2026-12-11
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -124,7 +124,7 @@ Mettre en place le click and collect demande quatre décisions et quelques régl
 2. **Choisir votre outil.** Il doit gérer les créneaux et, si besoin, la vente au poids. Sur [la page de création de Marchéo](/inscription), vous choisissez votre métier, vous tapez le nom de votre boutique et l'aperçu s'affiche en 30 secondes, avec un catalogue déjà rempli.
 3. **Régler vos créneaux et votre délai de préparation.** Jours, heures, durée des créneaux, nombre de commandes par créneau, délai minimum entre commande et retrait.
 4. **Choisir le paiement.** En ligne, au retrait, ou les deux. Décidez aussi si vous activez l'empreinte bancaire.
-5. **Organiser le retrait en boutique.** Un endroit dédié pour les commandes prêtes, étiquetées au nom du client, et un réflexe au comptoir pour les servir vite.
+5. **Organiser le retrait en boutique.** Un endroit dédié pour les commandes prêtes, étiquetées au nom du client, et un réflexe au comptoir pour les servir vite. Pour prévenir le client, inspirez-vous de nos [modèles de message commande prête](/blog/message-commande-prete-modeles-sms-commerce).
 6. **Le faire savoir.** QR code au comptoir et en vitrine, lien sur votre fiche Google et vos réseaux, message à vos habitués. Notre guide du [QR code pour commander en ligne](/blog/qr-code-commande-en-ligne-commerce) détaille où l'afficher et ce qu'il doit ouvrir.
 
 Si vous partez de zéro côté site, notre article sur [comment créer un site de click & collect](/blog/comment-creer-un-site-click-and-collect-pour-son-commerce) détaille la partie technique.

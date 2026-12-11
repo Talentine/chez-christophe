@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/message-commande-prete-modeles-sms-commerce",
   "/blog/click-and-collect-patisserie",
   "/blog/click-and-collect-produits-frais-conservation",
   "/blog/click-and-collect-marche-commercant-ambulant",
