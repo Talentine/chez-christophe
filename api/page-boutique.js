@@ -176,6 +176,8 @@ ${produits.length ? `<h2>Produits</h2><ul>${produits.slice(0, 40).map(p => `<li>
   html = poser(html, /<meta\s+property="og:url"[^>]*>/i, `<meta property="og:url" content="${esc(url)}">`);
   html = poser(html, /<meta\s+name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${esc(titre)}">`);
   html = poser(html, /<meta\s+name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${esc(description)}">`);
+  // Photo du haut de page demandée dès le début du chargement (affichage plus rapide)
+  if (b.hero_photo_url) html = html.replace('</head>', `<link rel="preload" as="image" href="${esc(b.hero_photo_url)}" fetchpriority="high">\n</head>`);
   html = html.replace('</head>', `<script type="application/ld+json" id="m-localbusiness-ld">${jsonLd}</script>\n</head>`);
   html = html.replace(/<body([^>]*)>/i, `<body$1>\n${noscript}`);
   return html;
