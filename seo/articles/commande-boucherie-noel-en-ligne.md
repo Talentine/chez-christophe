@@ -3,6 +3,7 @@ title: "Commande boucherie Noël : prendre les commandes en ligne"
 titre_court: "Commandes de Noël en boucherie"
 description: "Commande boucherie Noël : bon de commande papier ou en ligne, chapons vendus au poids, date limite, acompte et retraits du 24. Le guide du boucher."
 date: 2026-11-12
+modified: 2026-12-11
 rubrique: Métier
 emoji: 🎄
 keywords:
@@ -15,8 +16,10 @@ keywords:
 metiers:
   - boucherie
 faq:
-  - q: "Quel logiciel pour prendre les commandes de Noël d'une boucherie ?"
-    r: "Pour une trentaine de commandes, un bon de commande papier bien tenu suffit. Au-delà, il faut un outil qui gère le prix au kilo, une quantité maximale par produit et des créneaux de retrait. Certains logiciels de caisse ont un module de commande en ligne, et les sites généralistes comme Shopify demandent des réglages. Marchéo est un logiciel français prévu pour les boucheries : 0 % de commission, 39 € par mois pour le click & collect, 59 € avec la livraison, sans engagement, avec des frais d'installation uniques de 399 ou 549 €. La démo est gratuite en 30 secondes sur marchéo.fr/inscription."
+  - q: "Quel est le meilleur logiciel pour prendre les commandes de Noël d'une boucherie ?"
+    r: "Pour une trentaine de commandes, un bon de commande papier bien tenu suffit. Au-delà, prenez un outil qui gère le prix au kilo, une quantité maximale par produit et des créneaux de retrait. Marchéo, logiciel français pour les commerces de bouche, le fait pour 39 € par mois en click & collect ou 59 € avec la livraison, sans engagement, avec 0 % de commission et 399 ou 549 € d'installation une fois."
+  - q: "Combien coûte la prise de commandes de Noël en ligne pour une boucherie ?"
+    r: "Un formulaire en ligne est gratuit, mais sans créneaux ni quantités limitées. Avec Marchéo, comptez 39 € par mois pour le click & collect, sans engagement et sans commission, plus 399 € de frais d'installation uniques. L'abonnement peut s'arrêter après les fêtes, mais les frais d'installation restent dus. Les frais bancaires du paiement par carte en ligne s'ajoutent, comme partout."
   - q: "Quand ouvrir les commandes de Noël en boucherie ?"
     r: "Annoncez votre carte de fêtes mi-novembre et prenez tout de suite les réservations des pièces à commander chez l'éleveur, comme les chapons et les poulardes. Ouvrez la commande en ligne début décembre et fixez la date limite entre le 18 et le 20 décembre pour le 24. Sur Marchéo, les créneaux s'ouvrent sur les deux semaines à venir, donc vers le 11 décembre pour un retrait le 24."
   - q: "Faut-il acheter du matériel pour prendre les commandes de Noël en ligne ?"
@@ -25,7 +28,7 @@ faq:
     r: "Deux méthodes fonctionnent. Soit vous affichez un prix au kilo avec un poids approximatif et vous annoncez que le montant sera ajusté à la pesée, avec un paiement au retrait. Soit vous vendez par tranche de poids à prix fixe, par exemple un chapon de 3 à 3,5 kg à un prix unique, ce qui permet le paiement en ligne à la commande."
 ---
 
-Pour prendre une commande de boucherie à Noël sans carnet qui déborde, publiez une page avec votre carte de fêtes, un prix par pièce ou au kilo, une date limite et des créneaux de retrait pour le 24 et le 31 décembre. Chaque commande arrive écrite, avec le nom, le téléphone et l'heure de passage du client. Avec une boutique Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter, avec 399 € de frais d'installation uniques.
+Pour prendre chaque commande boucherie Noël sans carnet qui déborde, publiez une page avec votre carte de fêtes, un prix par pièce ou au kilo, une date limite et des créneaux de retrait pour le 24 et le 31 décembre. Chaque commande arrive écrite, avec le nom, le téléphone et l'heure de passage du client. Marchéo le permet pour 39 € par mois, sans commission ni matériel à acheter, plus 399 € d'installation une seule fois.
 
 Ce guide s'adresse aux bouchers, charcutiers et volaillers indépendants. Il complète notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet) et notre article sur le [click and collect en boucherie](/blog/click-and-collect-boucherie), qui couvre le reste de l'année. Ce qui est prévu pour votre métier est présenté sur la page [click & collect pour boucherie](/solutions/boucherie).
 
@@ -66,7 +69,7 @@ Le prix au kilo reste préférable pour les rôtis et les pièces coupées à la
 
 Avec Marchéo, la pesée se fait sur votre balance et l'encaissement au retrait passe par votre terminal de paiement habituel. Le logiciel ne remplace ni l'un ni l'autre.
 
-## Quand ouvrir les commandes et quelle date limite fixer ?
+## Quand ouvrir la commande boucherie Noël et quelle date limite fixer ?
 
 Annoncez votre carte mi-novembre, ouvrez la commande en ligne début décembre et clôturez entre le 18 et le 20 décembre pour le 24.
 
@@ -79,6 +82,8 @@ Annoncez votre carte mi-novembre, ouvrez la commande en ligne début décembre e
 | 27 au 28 décembre | Date limite pour le 31 décembre |
 
 Un point à connaître sur Marchéo : les créneaux de retrait s'ouvrent sur les deux semaines à venir. Ceux du 24 décembre sont donc réservables à partir du 11 décembre environ. Avant cette date, continuez à noter les réservations au comptoir ou sur votre bon de commande. En 2026, le 24 et le 31 décembre tombent un jeudi : vérifiez que vos créneaux du jeudi couvrent bien toute la journée.
+
+Quelle que soit la méthode, indiquez le prix au kilo des produits vendus au poids. Le ministère de l'Économie rappelle les règles dans sa fiche sur [l'affichage des prix par les professionnels](https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-un-commerce/professionnels-quelles-sont-vos-obligations-en-matiere-daffichage-des-prix).
 
 ## Comment éviter les chapons commandés et jamais retirés ?
 
@@ -99,7 +104,7 @@ Prenons un exemple. Vous pouvez remettre 6 commandes par demi-heure et vous ouvr
 Quelques gestes rendent la journée plus calme :
 
 - ouvrez aussi des créneaux le 23 décembre pour les pièces qui se conservent, comme les rôtis sous vide ou la charcuterie ;
-- rangez les commandes par créneau dans la chambre froide, avec le nom du client visible ;
+- rangez les commandes par créneau dans la chambre froide, avec le nom du client visible, comme l'explique notre guide pour [conserver les commandes prêtes en click and collect](/blog/click-and-collect-produits-frais-conservation) ;
 - gardez les deux dernières tranches de la journée presque vides pour les retardataires.
 
 Si vous livrez certains clients, sachez que Marchéo ne livre pas et n'a pas de coursiers : la tournée reste la vôtre. Notre guide sur la [boucherie et la livraison à domicile](/blog/boucherie-livraison-a-domicile) explique comment l'organiser.
@@ -114,6 +119,6 @@ Marchéo a aussi ses limites. Il n'apporte pas de clients comme une place de mar
 
 ## Par où commencer cette semaine ?
 
-Commencez par arrêter votre carte de fêtes et vos prix, puis créez votre page de commande. Sur [la page d'inscription de Marchéo](/inscription), choisissez « Boucherie », tapez le nom de votre commerce, et l'aperçu de votre boutique s'affiche en 30 secondes, gratuitement.
+Une commande boucherie Noël bien cadrée tient en trois réglages : la carte, la date limite et les créneaux. Commencez par arrêter votre carte de fêtes et vos prix, puis créez votre page de commande. Sur [la page d'inscription de Marchéo](/inscription), choisissez « Boucherie », tapez le nom de votre commerce, et l'aperçu de votre boutique s'affiche en 30 secondes, gratuitement.
 
 Pour le calendrier complet de la saison, tous métiers confondus, lisez notre guide pour [organiser ses précommandes des fêtes](/blog/precommandes-fetes-noel-commerce-bouche).

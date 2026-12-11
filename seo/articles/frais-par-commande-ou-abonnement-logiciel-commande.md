@@ -3,7 +3,7 @@ title: "Frais par commande ou abonnement : quel logiciel choisir ?"
 titre_court: "Frais par commande ou abonnement"
 description: "Frais par commande ou abonnement : lequel coûte le moins cher selon votre nombre de commandes en ligne ? Le seuil, le calcul pas à pas et un tableau."
 date: 2026-11-18
-modified: 2026-12-06
+modified: 2026-12-11
 rubrique: Guide
 emoji: 🧾
 keywords:
@@ -112,7 +112,7 @@ Les prix affichés par les éditeurs, relevés le 06/12/2026, sont dans notre [c
 
 ## Quel logiciel de commande en ligne choisir : sans abonnement ou à prix fixe ?
 
-Choisissez un outil sans abonnement, payé à la commande, si vous recevez moins de 80 commandes en ligne par mois ou si vous testez. Choisissez un abonnement fixe au-delà. Marchéo coûte 39 € par mois en click & collect ou 59 € avec la livraison, sans engagement, sans frais par commande et avec 0 % de commission.
+Choisissez un outil sans abonnement, payé à la commande, si vous recevez moins de 80 commandes en ligne par mois ou si vous testez. Choisissez un abonnement fixe au-delà. Marchéo coûte 39 € par mois en click & collect ou 59 € avec la livraison, sans engagement, sans frais par commande et avec 0 % de commission. Pour un cas réel, avec le seuil calculé à 0,25 € par commande, lisez notre comparatif [Heustach ou Marchéo](/blog/heustach-ou-marcheo-click-and-collect).
 
 L'abonnement comprend la boutique en ligne et le site à votre nom, les créneaux de retrait, la commande en 30 secondes sans compte client et, selon l'offre, la réservation de table ou la livraison. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et libérée 24 h après le retrait, protège des commandes non récupérées. Aucune tablette, imprimante ou caisse n'est à acheter.
 

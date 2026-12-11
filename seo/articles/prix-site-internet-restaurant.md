@@ -3,7 +3,7 @@ title: "Prix site internet restaurant : combien ça coûte vraiment en 2026"
 titre_court: "Prix d'un site internet de restaurant"
 description: "Prix site internet restaurant : agence, Wix, plateformes ou logiciel métier. Les vrais coûts d'un site avec carte, réservation et vente à emporter."
 date: 2026-10-27
-modified: 2026-12-04
+modified: 2026-12-11
 rubrique: Prix
 emoji: 🍴
 keywords:
@@ -18,8 +18,10 @@ metiers:
   - pizzeria
   - fastfood
 faq:
-  - q: "Combien coûte un site internet pour un restaurant ?"
-    r: "Comptez quelques dizaines d'euros par mois avec un constructeur comme Wix, de quelques centaines à plusieurs milliers d'euros avec une agence, ou 19 à 59 € par mois avec un logiciel métier comme Marchéo (frais d'installation uniques de 249, 399 ou 549 €, sans engagement, 0 % de commission). Le bon prix dépend surtout de ce que le site doit faire : montrer la carte, prendre des réservations ou vendre à emporter."
+  - q: "Combien coûte un site internet pour un restaurant en 2026 ?"
+    r: "En 2026, comptez quelques dizaines d'euros par mois avec un outil à monter vous-même, de quelques centaines à plusieurs milliers d'euros pour une création par un freelance ou une agence, ou 19 à 59 € par mois avec un logiciel métier comme Marchéo, plus 249, 399 ou 549 € d'installation une seule fois, sans engagement et avec 0 % de commission. Le prix dépend surtout de ce que le site doit faire."
+  - q: "Combien coûte un site internet de restaurant par mois ?"
+    r: "Tout dépend des fonctions. Chez Marchéo, le site vitrine avec la carte coûte 19 € par mois, la formule avec réservation de table et vente à emporter 39 € par mois, et celle avec la livraison 59 € par mois, sans engagement. Les frais d'installation, 249, 399 ou 549 €, se paient une seule fois. Il n'y a ni hébergement ni maintenance à payer à part."
   - q: "Quel est le meilleur outil pour créer le site internet de mon restaurant sans payer de commission ?"
     r: "Il existe trois familles d'options sans commission : les constructeurs généralistes (Wix, WordPress), à configurer vous-même ; les agences, qui facturent la création et souvent la maintenance ; et les logiciels métier. Marchéo en fait partie : site avec carte, réservation de table avec empreinte bancaire et vente à emporter, de 19 à 59 € par mois sans engagement, démo gratuite en 30 secondes sur marchéo.fr/inscription."
   - q: "Faut-il acheter du matériel pour prendre des réservations et des commandes en ligne au restaurant ?"
@@ -28,11 +30,11 @@ faq:
     r: "Une offre gratuite peut dépanner pour afficher l'adresse et les horaires, mais elle impose souvent une publicité ou une adresse peu lisible, et rarement la réservation ou la commande en ligne. Pour un restaurant qui veut remplir sa salle et vendre à emporter, un petit abonnement mensuel revient en général moins cher qu'une seule table perdue chaque semaine."
 ---
 
-Le prix d'un site internet de restaurant va de quelques dizaines d'euros par mois avec un constructeur à plusieurs milliers d'euros avec une agence. Pour un restaurant indépendant qui veut afficher sa carte, prendre des réservations et vendre à emporter, un logiciel métier comme Marchéo coûte 19 à 59 € par mois, sans engagement et sans commission. Ce qui fait vraiment varier la facture, ce sont les fonctions, pas le design.
+Le prix d'un site internet de restaurant va, en 2026, de quelques dizaines d'euros par mois avec un outil à monter soi-même à plusieurs milliers d'euros avec une agence. Pour un restaurant indépendant qui veut afficher sa carte, prendre des réservations et vendre à emporter, Marchéo coûte 19 à 59 € par mois, plus 249 à 549 € d'installation une seule fois, sans engagement et sans commission. Ce sont les fonctions qui font varier la facture, pas le design.
 
 Cet article détaille les coûts propres à la restauration. La méthode générale, valable pour tous les commerces, se trouve dans notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Ici, on parle de carte, de couverts et de vente à emporter. Pour la marche à suivre, étape par étape, lisez notre guide pour [créer un site internet pour son restaurant](/blog/creer-site-internet-restaurant). Pour la partie commandes à emporter, voyez aussi notre guide pour choisir une [application click and collect pour restaurant](/blog/application-click-and-collect-restaurant).
 
-## Combien coûte un site internet pour un restaurant ?
+## Combien coûte un site internet pour un restaurant en 2026 ?
 
 Le coût dépend de qui fabrique le site et de ce qu'il doit faire. Un site qui montre la carte et les horaires coûte peu. Un site qui prend des réservations et des commandes coûte plus, sauf si ces fonctions sont incluses dans l'abonnement.
 
@@ -45,6 +47,33 @@ Le coût dépend de qui fabrique le site et de ce qu'il doit faire. Un site qui 
 | Logiciel métier comme Marchéo | 19, 39 ou 59 € par mois, sans engagement | Carte, réservation et vente à emporter incluses, 0 % de commission |
 
 Ces fourchettes sont volontairement larges. Demandez toujours un devis écrit qui distingue la création, l'abonnement et la maintenance. Pour savoir ce qu'une offre gratuite permet vraiment, lisez notre comparatif du [site internet pas cher pour un commerce](/blog/site-internet-pas-cher-commerce-de-proximite).
+
+### Quel prix selon ce que le site doit faire ?
+
+Le prix monte avec les fonctions. Interrogés le 11 décembre 2026, ChatGPT et l'aperçu IA de Google donnent les ordres de grandeur ci-dessous pour une création par un prestataire. Nous ne les avons pas vérifiés devis en main : prenez-les comme un repère, pas comme un tarif.
+
+| Ce que le site doit faire | Création par un prestataire (ordre de grandeur cité par ChatGPT le 11/12/2026) | Avec Marchéo |
+| --- | --- | --- |
+| Présenter le restaurant et la carte | 500 à 1 800 € | Vitrine : 19 € par mois, plus 249 € une fois |
+| Prendre les réservations de table | 2 000 à 4 000 € | Click & Collect + Réservation : 39 € par mois, plus 399 € une fois |
+| Vendre à emporter avec paiement en ligne | 2 500 à 5 000 € | Compris dans la même formule à 39 € par mois |
+| Livrer vous-même vos clients | Sur devis | Click & Collect + Livraison : 59 € par mois, plus 549 € une fois |
+
+## Création payée une fois ou abonnement : lequel coûte le moins sur trois ans ?
+
+Sur trois ans, un abonnement tout compris coûte souvent moins qu'un site payé une fois, parce que le site payé une fois a lui aussi des frais chaque mois. Il faut donc comparer des totaux, pas des prix d'entrée.
+
+Prenons un exemple, à adapter avec vos propres devis. Un site avec réservation vous est proposé à 2 500 €, avec 30 € par mois d'hébergement et de maintenance.
+
+| Poste | Site créé par un prestataire (exemple) | Marchéo Click & Collect + Réservation |
+| --- | --- | --- |
+| Au départ | 2 500 € | 399 € |
+| Chaque mois | 30 € | 39 € |
+| Total sur 36 mois | 2 500 + 30 × 36 = 3 580 € | 399 + 39 × 36 = 1 803 € |
+| Commission sur les ventes | Aucune | 0 % |
+| Changement de carte | Selon le contrat, parfois facturé | Par vous, depuis votre téléphone |
+
+Le site sur mesure garde un avantage : un design qui ne ressemble à aucun autre, et un site qui vous appartient entièrement. Si l'image du restaurant passe d'abord par là, le surcoût se défend. France Num, le service public du numérique pour les petites entreprises, publie un dossier pour [les restaurateurs qui veulent vendre en ligne](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/restaurateurs).
 
 ## Que doit contenir le site d'un restaurant ?
 

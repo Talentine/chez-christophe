@@ -5,7 +5,7 @@ description: "Logiciel de click and collect : les 4 familles de solutions, un ta
 meta_title: "Logiciel click and collect : comparatif 2026 et prix"
 meta_description: "Logiciel de click and collect : 4 familles, un tableau de prix vérifiés le 06/12/2026 (abonnement, commission, matériel) et la grille pour choisir."
 date: 2026-08-26
-modified: 2026-12-06
+modified: 2026-12-11
 rubrique: Comparatif
 emoji: 🔍
 keywords:
@@ -97,7 +97,7 @@ Les prix affichés vont de 0,25 € HT par commande à 199 € HT par mois, et j
 | Shopify Basic (vérifié le 06/12/2026) | 27 € par mois payé à l'année, 36 € au mois | 2 % si vous passez par un prestataire de paiement tiers | Non vérifié | Non vérifié | Retrait en magasin avec délai de préparation, sans créneau choisi par le client | Non vérifié |
 | Uber Eats (vérifié le 06/12/2026) | Abonnement hebdomadaire de 1,99 à 5,49 € | 30 % en livraison par ses coursiers, 15 % en retrait par le client | Tablette en option | Non vérifié | Non vérifié | Par les coursiers de la plateforme |
 
-Mon Petit Drive, souvent cité pour les commerces alimentaires, n'affiche pas ses prix et annonce aucune commission sur les ventes (vérifié le 06/12/2026) : demandez un devis.
+Mon Petit Drive, souvent cité pour les commerces alimentaires, n'affiche pas ses prix et annonce aucune commission sur les ventes (vérifié le 06/12/2026) : demandez un devis. Pour le détail d'un outil payé à la commande face à un abonnement fixe, voyez notre duel [Heustach ou Marchéo : quel logiciel de click and collect choisir](/blog/heustach-ou-marcheo-click-and-collect).
 
 Prenons un exemple pour comparer : 100 commandes de 30 € dans le mois, soit 3 000 € de ventes, toutes payées en ligne.
 

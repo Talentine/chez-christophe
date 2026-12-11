@@ -3,7 +3,7 @@ title: "Quel logiciel pour vendre en ligne sans commission ni matériel ?"
 titre_court: "Vendre en ligne sans commission"
 description: "Logiciel pour vendre en ligne sans commission : ce que coûtent vraiment 100 commandes de 30 € avec Marchéo, Shopify, Wix, WooCommerce et PrestaShop."
 date: 2026-11-01
-modified: 2026-12-06
+modified: 2026-12-11
 rubrique: Comparatif
 emoji: 🧾
 keywords:
@@ -106,7 +106,7 @@ Le bon choix dépend de l'endroit où partent vos commandes et du temps que vous
 | Vous expédiez partout en France | Shopify |
 | Vous avez un prestataire technique | WooCommerce ou PrestaShop |
 
-Pour un duel plus détaillé entre les deux constructeurs, lisez notre comparatif [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Pour les grosses commandes, Marchéo propose une empreinte bancaire facultative, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 heures après le retrait.
+Pour un duel plus détaillé entre les deux constructeurs, lisez notre comparatif [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Si vous hésitez entre un outil sans abonnement payé à la commande et un abonnement fixe, notre comparatif [Heustach ou Marchéo](/blog/heustach-ou-marcheo-click-and-collect) donne le seuil en nombre de commandes. Pour les grosses commandes, Marchéo propose une empreinte bancaire facultative, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 heures après le retrait.
 
 ## Quelles sont les limites de Marchéo ?
 
