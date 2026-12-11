@@ -2457,9 +2457,12 @@ async function chargerGalerieBoutique() {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ prefix: slug + '/', limit: 30, sortBy: { column: 'name', order: 'asc' } })
     });
-    const files = await r.json();
+    let files = await r.json();
+    if (!Array.isArray(files)) files = [];
+    // Photos hébergées ailleurs (business_config.galerie_urls), ajoutées après le stockage
+    const galerieUrls = (cfg?.business?.business_config?.galerie_urls || []).filter(u => typeof u === 'string' && /^https:\/\//.test(u));
 
-    if (!files || !Array.isArray(files) || files.length === 0) {
+    if (files.length === 0 && galerieUrls.length === 0) {
       scroll.innerHTML = '<div class="galerie-item galerie-item-grande"><div class="galerie-placeholder"><span class="galerie-placeholder-icon">📸</span><span>Photos à venir</span></div></div>';
       return;
     }
@@ -2480,6 +2483,11 @@ async function chargerGalerieBoutique() {
           url,
         };
       });
+
+    galerieUrls.forEach(u => {
+      if (galerieItems.some(g => g.url === u)) return;
+      galerieItems.push({ type: /\.(mp4|mov|webm)(\?|$)/i.test(u) ? 'video' : 'photo', label: 'Photo de la boutique', url: u });
+    });
 
     // Photos des points de retrait (devantures des autres boutiques), après la galerie
     try {
