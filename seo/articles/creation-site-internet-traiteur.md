@@ -5,7 +5,7 @@ description: "Création d'un site internet pour traiteur : les pages indispensab
 meta_title: "Création site traiteur : prix 2026, pages, commandes"
 meta_description: "Création de site traiteur : 3 solutions comparées, de 19 € par mois à plusieurs milliers d'euros, les pages à prévoir et la commande de plateaux en ligne."
 date: 2026-10-17
-modified: 2026-12-07
+modified: 2026-12-12
 rubrique: Métier
 emoji: 🍽️
 keywords:
@@ -94,7 +94,7 @@ Les prix varient beaucoup selon la solution. Voici les fourchettes habituelles, 
 | Marchéo Click & Collect + Réservation | 399 € | 39 € | Commandes, créneaux, empreinte bancaire |
 | Marchéo Click & Collect + Livraison | 549 € | 59 € | En plus, votre propre livraison |
 
-Les formules Marchéo sont sans engagement et sans commission sur les ventes. Le détail de tous les coûts, y compris ceux qu'on ne voit pas, est dans notre article sur [le prix d'un site de click and collect](/blog/combien-coute-un-site-de-click-and-collect).
+Les formules Marchéo sont sans engagement et sans commission sur les ventes. Le détail de tous les coûts, y compris ceux qu'on ne voit pas, est dans notre article sur [le prix d'un site de click and collect](/blog/combien-coute-un-site-de-click-and-collect). Si votre site est déjà sur Wix, lisez notre comparatif [alternative à Wix pour un traiteur ou un commerce de bouche](/blog/alternative-wix-commerce-de-bouche) avant de tout refaire.
 
 ## Comment prendre les commandes de plateaux et de buffets en ligne ?
 

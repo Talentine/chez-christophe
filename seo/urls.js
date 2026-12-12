@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/alternative-wix-commerce-de-bouche",
   "/blog/livraison-galette-des-rois-entreprise",
   "/blog/heustach-ou-marcheo-click-and-collect",
   "/blog/message-commande-prete-modeles-sms-commerce",

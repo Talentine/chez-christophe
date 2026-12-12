@@ -5,7 +5,7 @@ description: "Création du site internet de votre commerce : site vitrine ou de 
 meta_title: "Création site internet commerce : le guide complet 2026"
 meta_description: "Créer le site internet de son commerce : vitrine ou commande en ligne, pages utiles, nom de domaine, mentions légales et prix réels. Sans matériel à acheter."
 date: 2026-10-22
-modified: 2026-12-04
+modified: 2026-12-12
 rubrique: Guide complet
 emoji: 🌐
 keywords:
@@ -123,7 +123,7 @@ Faire son site soi-même avec un constructeur généraliste est possible et peu 
 
 Un constructeur généraliste est pensé pour beaucoup de métiers à la fois, souvent pour l'expédition de colis. Pour un boucher ou un primeur, il faut ajouter des extensions pour les créneaux de retrait, la vente au poids ou la limite de commandes par créneau. Un logiciel métier les prévoit dès le départ, avec un catalogue déjà rempli pour votre métier.
 
-Le choix honnête est donc le suivant : si vous aimez bricoler votre site et vendez peu à l'avance, un constructeur suffit. Si vous voulez un site qui prend des commandes sans y passer vos soirées, un logiciel métier est plus adapté.
+Le choix honnête est donc le suivant : si vous aimez bricoler votre site et vendez peu à l'avance, un constructeur suffit. Si vous voulez un site qui prend des commandes sans y passer vos soirées, un logiciel métier est plus adapté. Si vous êtes déjà sur Wix, notre comparatif [alternative à Wix pour un commerce de bouche](/blog/alternative-wix-commerce-de-bouche) dit quand changer et quand garder votre site.
 
 ## Ce qu'il vous faut, et ce qu'il ne vous faut pas
 

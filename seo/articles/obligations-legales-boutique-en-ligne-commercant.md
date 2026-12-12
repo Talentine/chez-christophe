@@ -3,7 +3,7 @@ title: "Ouvrir sa boutique en ligne : les obligations légales du commerçant"
 titre_court: "Obligations légales d'une boutique en ligne"
 description: "Mentions légales, CGV, rétractation, allergènes, médiateur, données clients : ce qu'un commerçant doit prévoir pour vendre en ligne, sans jargon."
 date: 2026-10-28
-modified: 2026-11-13
+modified: 2026-12-12
 rubrique: Guide
 emoji: ⚖️
 keywords:
@@ -33,17 +33,21 @@ faq:
     r: "Non. Le code de la consommation exclut les biens qui se détériorent ou se périment rapidement et les produits faits sur mesure, comme un gâteau personnalisé. Vous devez cependant indiquer clairement cette absence de rétractation avant la commande, dans vos conditions de vente."
   - q: "Faut-il un médiateur de la consommation pour un petit commerce ?"
     r: "Oui. Tout professionnel qui vend à des particuliers doit adhérer à un médiateur de la consommation et en donner les coordonnées à ses clients, sur son site et dans ses conditions de vente. L'adhésion coûte en général quelques dizaines d'euros par an selon le médiateur choisi."
+  - q: "Combien coûte la mise en conformité d'une boutique en ligne de commerçant ?"
+    r: "Peu de chose si votre outil prévoit les bonnes pages. Le principal coût obligatoire est l'adhésion à un médiateur de la consommation, en général quelques dizaines d'euros par an. Les mentions légales et les conditions de vente peuvent être rédigées vous-même à partir d'un modèle. Marchéo en fournit un, sans supplément, dans ses formules à 19, 39 ou 59 € par mois sans engagement et sans commission."
   - q: "Faut-il acheter du matériel pour ouvrir une boutique en ligne ?"
     r: "Non. Aucune obligation légale n'impose de matériel. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : la boutique se gère depuis le téléphone ou l'ordinateur que vous avez déjà."
 ---
 
-Un commerçant déjà installé qui ouvre une boutique en ligne n'a en général aucune nouvelle immatriculation à faire, mais il a six obligations : afficher des mentions légales, des conditions générales de vente, les prix TTC, les allergènes des produits alimentaires et les coordonnées d'un médiateur de la consommation, et protéger les données de ses clients. Ces règles valent aussi pour le click and collect, qui est une vente à distance. Un logiciel comme Marchéo prévoit la place de ces informations et fournit un modèle de conditions de vente, mais leur contenu reste sous la responsabilité du commerçant.
+Les obligations légales d'une boutique en ligne de commerçant sont six : mentions légales, conditions générales de vente, prix TTC, allergènes, coordonnées d'un médiateur de la consommation et protection des données clients. Elles valent aussi pour le click and collect, qui est une vente à distance. Marchéo, à 19, 39 ou 59 € par mois sans commission, prévoit la place de ces informations et un modèle de conditions de vente.
+
+Leur contenu reste sous la responsabilité du commerçant, et un commerçant déjà installé n'a en général aucune nouvelle immatriculation à faire.
 
 Ce guide complète notre méthode pour [créer sa boutique en ligne quand on a un commerce](/blog/creer-sa-boutique-en-ligne-commerce). Si vous n'avez pas encore choisi votre outil, notre comparatif [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche) passe en revue les grandes familles de solutions. Cette page résume les règles générales du droit français en langage simple. Il ne remplace pas un conseil juridique : pour un cas particulier, votre chambre de commerce (CCI) ou votre chambre de métiers (CMA) peut vous répondre gratuitement.
 
 ## Faut-il déclarer son activité pour vendre en ligne ?
 
-Non, en règle générale, si vous vendez en ligne les mêmes produits qu'en boutique. La vente en ligne est un nouveau canal, pas une nouvelle activité. Vos règles d'hygiène, vos déclarations sanitaires et votre statut restent les mêmes.
+Non, les obligations légales d'une boutique en ligne ne comprennent pas de nouvelle déclaration quand vous vendez les mêmes produits. C'est la règle générale. La vente en ligne est un nouveau canal, pas une nouvelle activité. Vos règles d'hygiène, vos déclarations sanitaires et votre statut restent les mêmes.
 
 Deux cas demandent une vérification. Si vous ajoutez une activité nouvelle, par exemple des plats cuisinés quand vous étiez primeur, demandez à votre CCI ou CMA si votre activité déclarée doit évoluer. Si vous vendez de l'alcool en ligne, il vous faut une licence à emporter adaptée, et l'interdiction de vente aux mineurs s'applique aussi en ligne.
 
@@ -100,7 +104,7 @@ Le choix vous revient, parmi les médiateurs agréés. L'adhésion coûte en gé
 
 Le RGPD s'applique dès que vous collectez un nom, un téléphone ou un e-mail. Vous devez dire à vos clients ce que vous en faites, combien de temps vous les gardez, et leur permettre de les consulter ou de les faire supprimer.
 
-Deux points concrets. Pour envoyer des promotions par e-mail ou par SMS, il faut l'accord explicite du client, une case non cochée par défaut. Pour les cookies qui ne sont pas nécessaires au fonctionnement du site, il faut aussi son accord. Les données nécessaires à la commande, elles, n'ont pas besoin de consentement.
+Deux points concrets. Pour envoyer des promotions par e-mail ou par SMS, il faut l'accord explicite du client, une case non cochée par défaut. Pour les cookies qui ne sont pas nécessaires au fonctionnement du site, il faut aussi son accord. Les données nécessaires à la commande, elles, n'ont pas besoin de consentement. La page officielle [Faire du commerce en ligne : règles à respecter](https://entreprendre.service-public.gouv.fr/vosdroits/F23455) récapitule l'ensemble de ces obligations.
 
 ## Ce que fait l'outil, ce qui reste à vous : qui fait quoi ?
 
@@ -118,6 +122,8 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 ## Par où commencer ?
 
-Préparez trois choses avant d'ouvrir : vos informations d'entreprise pour les mentions légales, la liste des allergènes de vos produits et l'adhésion à un médiateur. Le reste se règle en une soirée.
+Pour respecter les obligations légales de votre boutique en ligne, préparez trois choses avant d'ouvrir : vos informations d'entreprise pour les mentions légales, la liste des allergènes de vos produits et l'adhésion à un médiateur. Le reste se règle en une soirée.
 
-Pour la partie site, nom de domaine et pages utiles, lisez notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Pour voir votre boutique avant de vous engager, ouvrez [la page d'inscription](/inscription) : choisissez votre métier, tapez le nom de votre commerce, et l'aperçu s'affiche en 30 secondes, gratuitement.
+Pour la partie site, nom de domaine et pages utiles, lisez notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce).
+
+Si vous hésitez entre un créateur de sites et un logiciel de commande, notre comparatif [alternative à Wix pour un commerce de bouche](/blog/alternative-wix-commerce-de-bouche) vous aide à choisir. Et pour prévenir vos clients quand leur commande est prête, reprenez nos [modèles de SMS « commande prête »](/blog/message-commande-prete-modeles-sms-commerce). Pour voir votre boutique avant de vous engager, ouvrez [la page d'inscription](/inscription) : choisissez votre métier, tapez le nom de votre commerce, et l'aperçu s'affiche en 30 secondes, gratuitement.

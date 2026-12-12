@@ -3,7 +3,7 @@ title: "Marchéo ou Uber Eats pour un restaurant : lequel choisir ?"
 titre_court: "Marchéo ou Uber Eats pour un restaurant"
 description: "Marchéo ou Uber Eats pour votre restaurant : ce que fait chacun, ce qu'il coûte, qui livre, à qui appartiennent les clients, et quand utiliser les deux."
 date: 2026-11-05
-modified: 2026-12-10
+modified: 2026-12-12
 rubrique: Comparatif
 emoji: 🍽️
 keywords:
@@ -44,7 +44,8 @@ La différence tient en une phrase : Uber Eats vend vos plats dans son applicati
 | Nature | Place de marché avec des milliers de restaurants | Site de commande à votre nom |
 | Nouveaux clients | Oui, visibilité dans l'application | Non, vos clients viennent de chez vous (Google, Instagram, QR code) |
 | Livraison | Coursiers de la plateforme | Vous livrez vous-même, Marchéo n'a pas de coursiers |
-| Coût | Commission de l'ordre de 14 à 30 % par commande | 0 % de commission, abonnement fixe de 19, 39 ou 59 € par mois |
+| Commission sur chaque commande | De l'ordre de 14 à 30 % | 0 %, aucune commission |
+| Abonnement | Selon le contrat | Fixe : 19, 39 ou 59 € par mois |
 | Frais de départ | Selon le contrat | 249, 399 ou 549 € une seule fois |
 | Engagement | Selon le contrat | Sans engagement |
 | Coordonnées des clients | Restent chez la plateforme | Restent chez vous |

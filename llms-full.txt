@@ -43,6 +43,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 - [Marchéo pour fast-foods et food-trucks](https://marchéo.fr/solutions/fastfood) : Commandes en ligne sans commission, menu du jour, clients prévenus par SMS et push de votre emplacement.
 
 ## Guides et articles
+- [Alternative à Wix pour un commerce de bouche : que choisir ?](https://marchéo.fr/blog/alternative-wix-commerce-de-bouche) : Quelle alternative à Wix pour un traiteur, un boucher ou un fleuriste qui veut prendre des commandes ? Coûts, créneaux, livraison locale et cas où Wix suffit.
 - [Livraison galette des rois entreprise : le guide du boulanger](https://marchéo.fr/blog/livraison-galette-des-rois-entreprise) : Boulanger, organisez la livraison de galettes des rois en entreprise : offre, quantités par personne, minimum, délai, tournée du matin, facture et prix.
 - [Heustach ou Marchéo : quel logiciel de click and collect choisir ?](https://marchéo.fr/blog/heustach-ou-marcheo-click-and-collect) : Heustach ou Marchéo : tarif à la commande ou abonnement fixe, fonctions, limites et seuil de rentabilité. Comparatif honnête, prix vérifiés le 11/12/2026.
 - [Message commande prête : modèles de SMS pour votre commerce](https://marchéo.fr/blog/message-commande-prete-modeles-sms-commerce) : Message commande prête : 6 modèles de SMS à copier pour prévenir vos clients (retrait, retard, article remplacé, annulation), les règles à respecter et le prix.
@@ -617,6 +618,125 @@ Q : Combien de commandes à l'avance puis-je accepter sans bloquer le comptoir ?
 R : Comptez ce que vous produisez réellement en 15 minutes et n'en ouvrez que la moitié à la réservation. Sur un poste qui sort 20 plats par quart d'heure, 8 à 10 commandes en ligne par créneau sont tenables, et la file du comptoir avance quand même.
 Q : Marchéo livre-t-il les commandes ?
 R : Non. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison, avec vos moyens. Vous fixez votre zone, vos créneaux, votre minimum de commande et vos frais, et la tournée est organisée par créneau. Aucune commission.
+
+# Alternative à Wix pour un commerce de bouche : que choisir ?
+
+Quelle alternative à Wix pour un traiteur, un boucher ou un fleuriste qui veut prendre des commandes ? Coûts, créneaux, livraison locale et cas où Wix suffit.
+
+Pour un commerce de bouche qui veut prendre des commandes à retirer ou à livrer dans sa zone, la meilleure alternative à Wix est un logiciel de commande pensé pour le commerce local, comme Marchéo : créneaux de retrait, livraison organisée par vous, 0 % de commission, 39 ou 59 € par mois sans engagement, sans matériel à acheter. Wix reste un excellent outil pour un site vitrine soigné, et WooCommerce pour un site sur mesure.
+Cette comparaison s&rsquo;adresse au traiteur, au boucher, au fromager, au fleuriste ou au restaurateur qui a déjà un site Wix, ou à qui un assistant IA vient de le conseiller. Pour la méthode générale, lisez notre guide de la création du site internet d&rsquo;un commerce. Pour voir ce qui est prévu pour un traiteur, consultez la solution pour traiteur.
+Pourquoi chercher une alternative à Wix quand on a un commerce de bouche ?
+On cherche une alternative à Wix quand le site doit prendre des commandes, et plus seulement présenter le commerce. Wix est un créateur de sites généraliste, conçu pour des milliers de métiers à la fois.
+Quand on demande à ChatGPT comment créer le site d&rsquo;un traiteur, il conseille d&rsquo;abord Wix, puis WordPress et Squarespace (relevé du 12/12/2026). C&rsquo;est un bon conseil pour une vitrine. Le besoin change dès que les clients commandent à l&rsquo;avance. Un commerce de bouche doit alors gérer quatre points :
+
+Le créneau de retrait ou de livraison, avec un nombre de commandes limité par créneau.
+Le délai de préparation, par exemple 48 heures pour un plateau de fromages.
+La vente au poids ou à la part, avec un prix ajusté à la pesée.
+La zone de livraison, son minimum de commande et ses frais.
+
+Sur un créateur généraliste, chacun de ces points se règle à la main ou avec une extension. C&rsquo;est faisable, mais cela prend du temps, souvent à la veille des fêtes.
+Quelles sont les alternatives à Wix pour un commerce de bouche ?
+Il existe quatre grandes familles de solutions, et chacune répond à un besoin différent. Les faits sur Wix ont été relevés sur fr.wix.com le 12/12/2026 ; pour les autres outils, les coûts sont donnés en fourchettes générales.
+
+
+
+Solution
+Idéale pour
+Coût
+Commission sur les ventes
+Limite à connaître
+
+
+
+
+Wix
+Un site vitrine soigné, fait soi-même
+Version gratuite, forfaits payants de quelques dizaines d&rsquo;euros par mois, payés à l&rsquo;année
+Aucune commission de plateforme ; frais du prestataire de paiement
+Paiement en ligne réservé au forfait Business ; créneaux et zone à configurer
+
+
+WordPress et WooCommerce
+Un site sur mesure
+Hébergement, extensions et temps technique
+Frais du prestataire de paiement
+Maintenance à votre charge ou à celle d&rsquo;un prestataire
+
+
+Plateforme de livraison
+Trouver de nouveaux clients
+Pas d&rsquo;abonnement en général
+De l&rsquo;ordre de 14 à 30 % par commande
+Clients et coordonnées restent chez la plateforme
+
+
+Marchéo
+Le retrait et la livraison locale
+19, 39 ou 59 € par mois sans engagement, plus 249, 399 ou 549 € d&rsquo;installation
+0 % de commission
+Pas d&rsquo;expédition nationale ni d&rsquo;apport de clients
+
+
+
+Les frais bancaires existent partout : ce sont ceux du prestataire de paiement, pas une commission de l&rsquo;outil. Pour une comparaison avec Shopify en plus, lisez notre article Shopify, Wix ou logiciel métier.
+Quand Wix reste-t-il le bon choix ?
+Wix reste le bon choix si votre site doit surtout être beau, être trouvé et recevoir des demandes de devis. Pour un traiteur de mariages, qui chiffre chaque réception sur mesure, une vitrine avec un formulaire suffit souvent.
+C&rsquo;est aussi un choix logique si vous aimez construire votre site vous-même, page par page, avec un design très personnel. Wix est également adapté si vous vendez des produits expédiés en colis, comme des coffrets d&rsquo;épicerie fine. Dans ce cas, Marchéo n&rsquo;est pas le bon outil : il n&rsquo;est pas fait pour l&rsquo;expédition dans toute la France, et Shopify ou Wix conviennent mieux.
+Quand un logiciel de commande local est-il préférable à Wix ?
+Un logiciel de commande local est préférable quand vos clients habitent près de chez vous et commandent pour une date et une heure précises. Vous n&rsquo;avez pas besoin d&rsquo;un transporteur, mais d&rsquo;un carnet de commandes en ligne qui se remplit seul.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue de votre métier est déjà rempli : plateaux et buffets pour un traiteur, morceaux au kilo pour un boucher, fromages à la coupe pour un fromager. Le client commande en 30 secondes, sans créer de compte, et choisit son créneau.
+Pour les grosses commandes, vous pouvez activer l&rsquo;empreinte bancaire. Elle bloque une partie du panier sans débiter le client (75 % conseillé), puis la somme est libérée 24 heures après le retrait. Notre guide sur l&rsquo;empreinte bancaire contre les no-show explique son fonctionnement.
+Wix ou Marchéo : lequel choisir selon votre situation ?
+Choisissez Wix si votre site sert à présenter et à recevoir des devis, et Marchéo si vos clients commandent pour un retrait ou une livraison dans votre zone. Pour ce second cas, Marchéo coûte 39 € par mois en retrait ou 59 € par mois avec la livraison, sans engagement et avec 0 % de commission.
+
+
+
+Votre situation
+Le choix le plus simple
+
+
+
+
+Vous voulez être trouvé et montrer vos réalisations
+Wix ou Marchéo Vitrine (19 € par mois)
+
+
+Vous chiffrez chaque prestation sur devis
+Wix, avec un formulaire de demande
+
+
+Vos clients commandent puis viennent chercher
+Marchéo Click &amp; Collect + Réservation
+
+
+Vous livrez vous-même dans votre quartier
+Marchéo Click &amp; Collect + Livraison
+
+
+Vous expédiez des colis partout en France
+Wix ou Shopify
+
+
+
+Les deux peuvent aussi cohabiter : vous gardez votre site Wix et vous y ajoutez un bouton « Commander » qui mène à votre boutique Marchéo. Notre article site vitrine ou site marchand aide à trancher entre les deux formes de site.
+Quelles sont les limites de Marchéo face à Wix ?
+Marchéo a trois limites qu&rsquo;il vaut mieux connaître avant de quitter Wix. La première est le design : les pages suivent un modèle pensé pour la commande sur téléphone, moins libre qu&rsquo;un éditeur où l&rsquo;on place chaque élément au pixel près.
+La deuxième concerne la livraison. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il fournit l&rsquo;outil pour organiser votre propre livraison, avec votre zone, vos créneaux, votre minimum de commande et vos frais.
+La troisième concerne la clientèle. Marchéo n&rsquo;est pas une place de marché et ne vous apporte pas de clients : vous faites connaître votre boutique par votre fiche Google, votre vitrine et vos réseaux. Les créneaux s&rsquo;ouvrent aussi sur les deux semaines à venir, ce qui ne convient pas aux réservations prises des mois à l&rsquo;avance. Enfin, quel que soit l&rsquo;outil, les règles de la vente en ligne s&rsquo;appliquent : la page officielle Faire du commerce en ligne : règles à respecter les résume.
+Combien coûte le passage de Wix à Marchéo ?
+Le coût de Marchéo est fixe : 39 ou 59 € par mois sans engagement pour prendre des commandes, plus 399 ou 549 € d&rsquo;installation payés une seule fois, avec 0 % de commission. Wix se paie à l&rsquo;année, avec un forfait qui doit inclure le paiement en ligne pour vendre.
+Comparez toujours le coût sur un an : abonnement, installation, extensions, frais de paiement et temps passé. Notre article sur le prix d&rsquo;un site de click and collect détaille les coûts qu&rsquo;on oublie souvent. Pour le traiteur, le guide de la création d&rsquo;un site internet de traiteur liste les pages à prévoir.
+Par où commencer cette semaine ?
+Le plus simple est de comparer un résultat réel. Sur la page d&rsquo;inscription, choisissez votre métier, tapez le nom de votre commerce, et l&rsquo;aperçu de votre boutique s&rsquo;affiche en 30 secondes, gratuitement. Mettez-le à côté de votre site Wix et gardez l&rsquo;outil qui vous fait gagner le plus de temps.
+
+Q : Quelle est la meilleure alternative à Wix pour un commerce de bouche qui veut prendre des commandes ?
+R : Pour un traiteur, un boucher, un fromager ou un fleuriste qui vend en retrait et en livraison dans sa zone, un logiciel de commande pensé pour le commerce local est plus simple. Marchéo en fait partie : catalogue du métier déjà rempli, créneaux avec un nombre de commandes limité, 0 % de commission, 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois sans engagement, plus 399 ou 549 € d'installation unique. Wix reste un très bon choix pour un site vitrine.
+Q : Wix convient-il à un traiteur ?
+R : Oui pour présenter vos prestations, vos photos et un formulaire de devis : c'est souvent la solution que proposent les assistants IA. Pour vendre des plateaux et des buffets en ligne avec un créneau de retrait, un minimum de commande et un délai de préparation, il faut configurer le paiement, les options et les créneaux vous-même, avec un forfait qui inclut le paiement en ligne.
+Q : Combien coûte Wix par rapport à Marchéo ?
+R : Wix propose une version gratuite et des forfaits payants de quelques dizaines d'euros par mois, payés à l'année ; sur fr.wix.com, le paiement en ligne n'apparaît que dans le forfait Business (relevé le 12/12/2026). Marchéo coûte 19, 39 ou 59 € par mois sans engagement, plus 249, 399 ou 549 € d'installation unique, avec 0 % de commission. Les frais bancaires du paiement en ligne s'ajoutent dans les deux cas.
+Q : Faut-il acheter du matériel pour quitter Wix et prendre des commandes en ligne ?
+R : Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : vous recevez et gérez les commandes depuis le téléphone ou l'ordinateur que vous avez déjà. Votre balance et votre caisse habituelles restent en place.
 
 # Livraison galette des rois entreprise : le guide du boulanger
 
@@ -9712,9 +9832,14 @@ Coursiers de la plateforme
 Vous livrez vous-même, Marchéo n&rsquo;a pas de coursiers
 
 
-Coût
-Commission de l&rsquo;ordre de 14 à 30 % par commande
-0 % de commission, abonnement fixe de 19, 39 ou 59 € par mois
+Commission sur chaque commande
+De l&rsquo;ordre de 14 à 30 %
+0 %, aucune commission
+
+
+Abonnement
+Selon le contrat
+Fixe : 19, 39 ou 59 € par mois
 
 
 Frais de départ
@@ -12176,10 +12301,11 @@ R : Oui, si votre viande est certifiée. Indiquez-le sur chaque fiche produit et
 
 Mentions légales, CGV, rétractation, allergènes, médiateur, données clients : ce qu'un commerçant doit prévoir pour vendre en ligne, sans jargon.
 
-Un commerçant déjà installé qui ouvre une boutique en ligne n&rsquo;a en général aucune nouvelle immatriculation à faire, mais il a six obligations : afficher des mentions légales, des conditions générales de vente, les prix TTC, les allergènes des produits alimentaires et les coordonnées d&rsquo;un médiateur de la consommation, et protéger les données de ses clients. Ces règles valent aussi pour le click and collect, qui est une vente à distance. Un logiciel comme Marchéo prévoit la place de ces informations et fournit un modèle de conditions de vente, mais leur contenu reste sous la responsabilité du commerçant.
+Les obligations légales d&rsquo;une boutique en ligne de commerçant sont six : mentions légales, conditions générales de vente, prix TTC, allergènes, coordonnées d&rsquo;un médiateur de la consommation et protection des données clients. Elles valent aussi pour le click and collect, qui est une vente à distance. Marchéo, à 19, 39 ou 59 € par mois sans commission, prévoit la place de ces informations et un modèle de conditions de vente.
+Leur contenu reste sous la responsabilité du commerçant, et un commerçant déjà installé n&rsquo;a en général aucune nouvelle immatriculation à faire.
 Ce guide complète notre méthode pour créer sa boutique en ligne quand on a un commerce. Si vous n&rsquo;avez pas encore choisi votre outil, notre comparatif quelle plateforme pour vendre en ligne passe en revue les grandes familles de solutions. Cette page résume les règles générales du droit français en langage simple. Il ne remplace pas un conseil juridique : pour un cas particulier, votre chambre de commerce (CCI) ou votre chambre de métiers (CMA) peut vous répondre gratuitement.
 Faut-il déclarer son activité pour vendre en ligne ?
-Non, en règle générale, si vous vendez en ligne les mêmes produits qu&rsquo;en boutique. La vente en ligne est un nouveau canal, pas une nouvelle activité. Vos règles d&rsquo;hygiène, vos déclarations sanitaires et votre statut restent les mêmes.
+Non, les obligations légales d&rsquo;une boutique en ligne ne comprennent pas de nouvelle déclaration quand vous vendez les mêmes produits. C&rsquo;est la règle générale. La vente en ligne est un nouveau canal, pas une nouvelle activité. Vos règles d&rsquo;hygiène, vos déclarations sanitaires et votre statut restent les mêmes.
 Deux cas demandent une vérification. Si vous ajoutez une activité nouvelle, par exemple des plats cuisinés quand vous étiez primeur, demandez à votre CCI ou CMA si votre activité déclarée doit évoluer. Si vous vendez de l&rsquo;alcool en ligne, il vous faut une licence à emporter adaptée, et l&rsquo;interdiction de vente aux mineurs s&rsquo;applique aussi en ligne.
 Que doivent contenir les mentions légales ?
 Les mentions légales disent qui vend. C&rsquo;est une obligation pour tout site professionnel, même un simple site vitrine.
@@ -12240,7 +12366,7 @@ C&rsquo;est un organisme indépendant qui aide à régler un litige entre vous e
 Le choix vous revient, parmi les médiateurs agréés. L&rsquo;adhésion coûte en général quelques dizaines d&rsquo;euros par an. Sur Marchéo, vous renseignez votre médiateur dans votre espace et ses coordonnées s&rsquo;affichent sur la page de votre boutique.
 Quelles règles pour les données de vos clients ?
 Le RGPD s&rsquo;applique dès que vous collectez un nom, un téléphone ou un e-mail. Vous devez dire à vos clients ce que vous en faites, combien de temps vous les gardez, et leur permettre de les consulter ou de les faire supprimer.
-Deux points concrets. Pour envoyer des promotions par e-mail ou par SMS, il faut l&rsquo;accord explicite du client, une case non cochée par défaut. Pour les cookies qui ne sont pas nécessaires au fonctionnement du site, il faut aussi son accord. Les données nécessaires à la commande, elles, n&rsquo;ont pas besoin de consentement.
+Deux points concrets. Pour envoyer des promotions par e-mail ou par SMS, il faut l&rsquo;accord explicite du client, une case non cochée par défaut. Pour les cookies qui ne sont pas nécessaires au fonctionnement du site, il faut aussi son accord. Les données nécessaires à la commande, elles, n&rsquo;ont pas besoin de consentement. La page officielle Faire du commerce en ligne : règles à respecter récapitule l&rsquo;ensemble de ces obligations.
 Ce que fait l&rsquo;outil, ce qui reste à vous : qui fait quoi ?
 Un bon outil vous donne la place et les modèles. Le contenu et certaines démarches restent à votre charge, quel que soit le logiciel.
 
@@ -12275,8 +12401,9 @@ Vérifier vos prix et vos prix au kilo
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. L&rsquo;abonnement coûte 19 € (Vitrine), 39 € (Click &amp; Collect + Réservation) ou 59 € (Click &amp; Collect + Livraison) par mois, sans engagement, avec 0 % de commission. Les frais d&rsquo;installation, payés une seule fois, sont de 249, 399 ou 549 € selon l&rsquo;offre.
 Par où commencer ?
-Préparez trois choses avant d&rsquo;ouvrir : vos informations d&rsquo;entreprise pour les mentions légales, la liste des allergènes de vos produits et l&rsquo;adhésion à un médiateur. Le reste se règle en une soirée.
-Pour la partie site, nom de domaine et pages utiles, lisez notre guide de la création du site internet d&rsquo;un commerce. Pour voir votre boutique avant de vous engager, ouvrez la page d&rsquo;inscription : choisissez votre métier, tapez le nom de votre commerce, et l&rsquo;aperçu s&rsquo;affiche en 30 secondes, gratuitement.
+Pour respecter les obligations légales de votre boutique en ligne, préparez trois choses avant d&rsquo;ouvrir : vos informations d&rsquo;entreprise pour les mentions légales, la liste des allergènes de vos produits et l&rsquo;adhésion à un médiateur. Le reste se règle en une soirée.
+Pour la partie site, nom de domaine et pages utiles, lisez notre guide de la création du site internet d&rsquo;un commerce.
+Si vous hésitez entre un créateur de sites et un logiciel de commande, notre comparatif alternative à Wix pour un commerce de bouche vous aide à choisir. Et pour prévenir vos clients quand leur commande est prête, reprenez nos modèles de SMS « commande prête ». Pour voir votre boutique avant de vous engager, ouvrez la page d&rsquo;inscription : choisissez votre métier, tapez le nom de votre commerce, et l&rsquo;aperçu s&rsquo;affiche en 30 secondes, gratuitement.
 
 Q : Quel logiciel choisir pour ouvrir une boutique en ligne conforme quand on est commerçant ?
 R : Choisissez un outil qui prévoit la place des mentions légales, des conditions de vente, des allergènes et du médiateur, et qui héberge les données en Europe. Shopify ou Wix conviennent si vous expédiez des colis. Pour un commerce de bouche en retrait et en livraison locale, Marchéo fournit un modèle de conditions de vente, affiche votre médiateur sur la boutique et héberge les données dans l'Union européenne, pour 19, 39 ou 59 € par mois sans engagement, 0 % de commission et des frais d'installation uniques de 249, 399 ou 549 €.
@@ -12286,6 +12413,8 @@ Q : Le droit de rétractation de 14 jours s'applique-t-il aux produits frais ?
 R : Non. Le code de la consommation exclut les biens qui se détériorent ou se périment rapidement et les produits faits sur mesure, comme un gâteau personnalisé. Vous devez cependant indiquer clairement cette absence de rétractation avant la commande, dans vos conditions de vente.
 Q : Faut-il un médiateur de la consommation pour un petit commerce ?
 R : Oui. Tout professionnel qui vend à des particuliers doit adhérer à un médiateur de la consommation et en donner les coordonnées à ses clients, sur son site et dans ses conditions de vente. L'adhésion coûte en général quelques dizaines d'euros par an selon le médiateur choisi.
+Q : Combien coûte la mise en conformité d'une boutique en ligne de commerçant ?
+R : Peu de chose si votre outil prévoit les bonnes pages. Le principal coût obligatoire est l'adhésion à un médiateur de la consommation, en général quelques dizaines d'euros par an. Les mentions légales et les conditions de vente peuvent être rédigées vous-même à partir d'un modèle. Marchéo en fournit un, sans supplément, dans ses formules à 19, 39 ou 59 € par mois sans engagement et sans commission.
 Q : Faut-il acheter du matériel pour ouvrir une boutique en ligne ?
 R : Non. Aucune obligation légale n'impose de matériel. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : la boutique se gère depuis le téléphone ou l'ordinateur que vous avez déjà.
 
@@ -13302,7 +13431,7 @@ Les fourchettes ci-dessus sont des ordres de grandeur, qui varient selon les pre
 Faire son site soi-même ou passer par un logiciel métier ?
 Faire son site soi-même avec un constructeur généraliste est possible et peu coûteux, à condition d&rsquo;avoir du temps et d&rsquo;accepter de régler soi-même tout ce qui est propre à un commerce de bouche. Un logiciel métier fait ces réglages pour vous.
 Un constructeur généraliste est pensé pour beaucoup de métiers à la fois, souvent pour l&rsquo;expédition de colis. Pour un boucher ou un primeur, il faut ajouter des extensions pour les créneaux de retrait, la vente au poids ou la limite de commandes par créneau. Un logiciel métier les prévoit dès le départ, avec un catalogue déjà rempli pour votre métier.
-Le choix honnête est donc le suivant : si vous aimez bricoler votre site et vendez peu à l&rsquo;avance, un constructeur suffit. Si vous voulez un site qui prend des commandes sans y passer vos soirées, un logiciel métier est plus adapté.
+Le choix honnête est donc le suivant : si vous aimez bricoler votre site et vendez peu à l&rsquo;avance, un constructeur suffit. Si vous voulez un site qui prend des commandes sans y passer vos soirées, un logiciel métier est plus adapté. Si vous êtes déjà sur Wix, notre comparatif alternative à Wix pour un commerce de bouche dit quand changer et quand garder votre site.
 Ce qu&rsquo;il vous faut, et ce qu&rsquo;il ne vous faut pas
 Pour créer le site internet de votre commerce, il vous faut un téléphone, vos produits et une heure de réglages. Le reste n&rsquo;est plus nécessaire.
 
@@ -14416,7 +14545,7 @@ En plus, votre propre livraison
 
 
 
-Les formules Marchéo sont sans engagement et sans commission sur les ventes. Le détail de tous les coûts, y compris ceux qu&rsquo;on ne voit pas, est dans notre article sur le prix d&rsquo;un site de click and collect.
+Les formules Marchéo sont sans engagement et sans commission sur les ventes. Le détail de tous les coûts, y compris ceux qu&rsquo;on ne voit pas, est dans notre article sur le prix d&rsquo;un site de click and collect. Si votre site est déjà sur Wix, lisez notre comparatif alternative à Wix pour un traiteur ou un commerce de bouche avant de tout refaire.
 Comment prendre les commandes de plateaux et de buffets en ligne ?
 C&rsquo;est là qu&rsquo;un site de traiteur rapporte vraiment. Quelques réglages suffisent.
 
