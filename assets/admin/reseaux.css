@@ -158,3 +158,8 @@
 .rs-pack h4{margin:12px 0 4px;font-size:13px;color:var(--a-ink-2)}
 .rs-pack .rs-ligne-l{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:6px 0;border-top:1px solid var(--a-line);align-items:baseline}
 .rs-pack .rs-ligne-l .rs-note{grid-column:2}
+
+/* Publication Instagram depuis la fiche */
+.rs-pub{margin-top:12px}
+.rs-pub input[type=file]{width:100%;margin:4px 0}
+.rs-pub-err{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fdecea;color:#a3261b;font-size:13px}

@@ -1,4 +1,4 @@
-// Edge Function — social-meta v2
+// Edge Function — social-meta v3
 // Connexion du CRM réseaux sociaux (admin) à l'API officielle de Meta (Graph API) pour le compte Instagram
 // professionnel marcheo.fr et la Page Facebook Marchéo.fr.
 //
@@ -9,6 +9,7 @@
 //   veille    : lit les comptes surveillés (social_veille) avec « business discovery » (abonnés, dernières
 //               publications avec J'aime et commentaires).
 //   hashtags  : { tags: string[] } meilleures publications du moment pour chaque mot-dièse (tendances).
+//   publier   : publie sur Instagram les réels « programmé » du Studio dont l'heure est passée (toutes les 5 min).
 //
 // Le jeton est rangé dans social_meta_connexion (jamais renvoyé au navigateur) ; il n'est lu qu'ici, avec la clé
 // de service. Appel autorisé : JWT d'un utilisateur admin (roles_utilisateurs.role = 'admin'), ou tâche planifiée
@@ -34,6 +35,19 @@ async function graph(chemin: string, jeton: string, params: Record<string, strin
   const j = await r.json().catch(() => ({}))
   if (!r.ok || j.error) {
     const e = new Error((j.error && j.error.message) || ('HTTP ' + r.status)) as Error & { code?: number }
+    e.code = j.error && j.error.code
+    throw e
+  }
+  return j
+}
+
+// Écriture (publication) : version récente de l'API, paramètres en formulaire.
+async function graphPost(chemin: string, jeton: string, params: Record<string, string>) {
+  const corps = new URLSearchParams({ ...params, access_token: jeton })
+  const r = await fetch('https://graph.facebook.com/v23.0' + chemin, { method: 'POST', body: corps, signal: AbortSignal.timeout(60000) })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok || j.error) {
+    const e = new Error((j.error && (j.error.error_user_msg || j.error.message)) || ('HTTP ' + r.status)) as Error & { code?: number }
     e.code = j.error && j.error.code
     throw e
   }
@@ -221,6 +235,57 @@ Deno.serve(async (req) => {
           return { tag: t, ok: true, medias: (top.data || []).map((m: Record<string, unknown>) => ({ lien: m.permalink, likes: m.like_count ?? null, coms: m.comments_count ?? null, t: m.timestamp, type: m.media_type, leg: String(m.caption || '').slice(0, 220) })) }
         } catch (e) { return { tag: t, ok: false, erreur: String((e as Error).message).slice(0, 160) } }
       })
+      return json(200, { ok: true, resultats: res })
+    }
+
+    if (action === 'publier') {
+      // Réels « programmé » du Studio dont l'heure est passée. Deux temps (Meta traite la vidéo avant de la publier) :
+      // 1) création du conteneur, 2) au passage suivant, publication quand le conteneur est prêt.
+      // Une seule tentative de publication : en cas d'échec, l'état passe à « erreur » et rien n'est renvoyé.
+      const prefixe = url + '/storage/v1/object/public/social-videos/'
+      const { data: aFaire } = await service.from('social_contenus').select('id,titre,legende,hashtags,fichier,format,essai,publication,date_prevue')
+        .eq('statut', 'programme').lte('date_prevue', new Date().toISOString()).is('ig_media_id', null).order('date_prevue').limit(6)
+      const res: Record<string, unknown>[] = []
+      for (const c of aFaire || []) {
+        const pub = (c.publication || {}) as Record<string, unknown>
+        const maj = (p: Record<string, unknown>) => service.from('social_contenus').update({ publication: { ...pub, ...p, le: new Date().toISOString() } }).eq('id', c.id)
+        if (['publie', 'erreur', 'publication'].includes(String(pub.etat || ''))) continue
+        try {
+          if (!pub.conteneur) {
+            if (!c.fichier || !String(c.fichier).startsWith(prefixe)) { await maj({ etat: 'erreur', erreur: 'Aucune vidéo déposée dans la fiche.' }); res.push({ id: c.id, erreur: 'vidéo' }); continue }
+            const legende = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
+            const params: Record<string, string> = { media_type: 'REELS', video_url: String(c.fichier), caption: legende, share_to_feed: 'true' }
+            if (c.format === 'reel_essai') params.trial_params = JSON.stringify({ graduation_strategy: 'MANUAL' })
+            const k = await graphPost('/' + ig + '/media', jeton, params)
+            await maj({ etat: 'conteneur', conteneur: k.id, essai: c.format === 'reel_essai', cree_le: new Date().toISOString() })
+            res.push({ id: c.id, conteneur: k.id }); continue
+          }
+          const st = await graph('/' + pub.conteneur, jeton, { fields: 'status_code,status' })
+          if (st.status_code === 'IN_PROGRESS') {
+            const age = Date.now() - new Date(String(pub.cree_le || pub.le || Date.now())).getTime()
+            if (age > 90 * 60000) await maj({ etat: 'erreur', erreur: 'Meta n’a pas fini de traiter la vidéo en 90 minutes.' })
+            res.push({ id: c.id, attente: true }); continue
+          }
+          if (st.status_code !== 'FINISHED') { await maj({ etat: 'erreur', erreur: 'Vidéo refusée par Meta : ' + String(st.status || st.status_code).slice(0, 200) }); res.push({ id: c.id, erreur: st.status_code }); continue }
+          // verrou : un seul passage peut publier ce conteneur (jamais deux fois la même vidéo)
+          const { data: pris } = await service.from('social_contenus').update({ publication: { ...pub, etat: 'publication', le: new Date().toISOString() } })
+            .eq('id', c.id).eq('publication->>etat', 'conteneur').eq('publication->>conteneur', String(pub.conteneur)).select('id')
+          if (!pris || !pris.length) { res.push({ id: c.id, deja: true }); continue }
+          let m
+          try { m = await graphPost('/' + ig + '/media_publish', jeton, { creation_id: String(pub.conteneur) }) }
+          catch (e) { await maj({ etat: 'erreur', erreur: 'Publication refusée : ' + String((e as Error).message).slice(0, 200) }); res.push({ id: c.id, erreur: 'publish' }); continue }
+          let infos: Record<string, unknown> = {}
+          try { infos = await graph('/' + m.id, jeton, { fields: 'permalink,timestamp,thumbnail_url' }) } catch (_e) { /* facultatif */ }
+          await service.from('social_contenus').update({ ig_media_id: String(m.id), lien: infos.permalink || null, publie_le: infos.timestamp || new Date().toISOString(),
+            couverture: infos.thumbnail_url || null, statut: 'publie', source: 'admin',
+            publication: { ...pub, etat: 'publie', media: m.id, le: new Date().toISOString() } }).eq('id', c.id)
+          res.push({ id: c.id, publie: m.id })
+        } catch (e) {
+          if ((e as { code?: number }).code === 190) throw e
+          await maj({ etat: 'erreur', erreur: String((e as Error).message).slice(0, 240) })
+          res.push({ id: c.id, erreur: String((e as Error).message).slice(0, 120) })
+        }
+      }
       return json(200, { ok: true, resultats: res })
     }
 
