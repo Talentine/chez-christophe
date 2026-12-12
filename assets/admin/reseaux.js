@@ -5,7 +5,7 @@
  *   À valider        les conseils stories du soir, à valider avant 21 h.
  *   Studio           les réels en préparation : à tourner → en montage → prêts → publiés.
  *   Long format      nos vidéos YouTube et les extraits à en tirer.
- *   Tendances        les 10 vidéos de la niche à refaire, choisies chaque lundi (automatique).
+ *   Tendances        les 10 vidéos de la niche à refaire à la manière de Marchéo (sans facecam), choisies chaque lundi.
  *   Connexion        Meta (Instagram + Facebook) et l'extension du PC.
  *
  * Données : fonction serveur public.social_crm (admin), tables social_contenus / social_projets / social_tendances
@@ -343,10 +343,11 @@
         var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0; });
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
           var e = col[0] === 'publie' ? etatPack(c, vDe(c)) : null;
-          return '<div class="rs-carte-c' + (e ? ' rs-etat-' + e[0] : '') + '" draggable="true" data-id="' + c.id + '"' + (e ? ' title="' + esc(e[1]) + '"' : '') + '><b>' + esc((c.script || {}).pack ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
+          return '<div class="rs-carte-c' + (e ? ' rs-etat-' + e[0] : '') + '" draggable="true" data-id="' + c.id + '"' + (e ? ' title="' + esc(e[1]) + '"' : '') + '><b>' + esc((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
             (e ? tag(e[1].length > 48 ? e[1].slice(0, 46) + '…' : e[1], COUL_TAG[e[0]]) : '') +
             ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + (e ? '' : tagVersions(c)) +
             ((c.script || {}).a_refaire && c.statut === 'montage' ? tag('à refaire', 'ko') : '') +
+            ((c.tags || []).indexOf('tendance') >= 0 ? tag('tendance de la semaine', 'or') : '') + (c.format === 'carrousel' ? tag('carrousel', 'bleu') : '') +
             (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
             (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') +
             (c.statut === 'programme' && !vDe(c).length && !e ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' && !e ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
@@ -504,8 +505,9 @@
     var rx = c && c.script && c.script.remix;
     var src = rx ? '<div class="rs-note" style="margin-bottom:8px">Remix ' + (rx.source_lien ? 'de <a href="' + lienSur(rx.source_lien) + '" target="_blank" rel="noopener">ce réel</a>' : '') +
       ' : ' + esc((rx.changements || []).map(function (k) { var d = CHANGEMENTS.find(function (x) { return x[0] === k; }); return d ? d[1].toLowerCase() : k; }).join(', ')) + (rx.consigne ? '. ' + esc(rx.consigne) : '') + '</div>' : '';
-    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src + '<div class="rs-note">Publié' + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
+    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src + '<div class="rs-note">Publié' + (p.repli ? ' en réel normal (essai refusé par Meta : ' + esc(p.erreur_essai || '') + ')' : '') + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
     var etat = p.etat === 'erreur' ? '<div class="rs-pub-err">La publication a échoué : ' + esc(p.erreur || '') + (nouveau ? '' : ' <button class="rs-btn petit" id="fRelancer">Relancer</button>') + '</div>'
+      : p.etat === 'repli' ? '<div class="rs-note">L\'essai a été refusé par Meta (' + esc(p.erreur_essai || '') + ') : la vidéo repart en réel normal au prochain passage.</div>'
       : p.etat === 'conteneur' ? '<div class="rs-note">Meta prépare la vidéo, publication dans quelques minutes.</div>'
       : p.etat === 'publication' ? '<div class="rs-note">Publication en cours…</div>' : '';
     var f = c && c.fichier && p.etat !== 'attente_fichier';
@@ -607,33 +609,55 @@
 
   // ───────────────────────────── Tendances de la semaine ─────────────────────────────
   function lundi(d) { d = new Date(d); var j = (d.getDay() + 6) % 7; d.setDate(d.getDate() - j); d.setHours(0, 0, 0, 0); return d; }
+  // Mode de reproduction (stats.mode, rempli par la tâche du lundi) : rien n'est à tourner, pas de facecam.
+  var MODES = { clic: ['En un clic', 'ok', 'Remix d\'un de nos réels (plans de commerce, voix off, sous-titres, carte DÉMO)'],
+    motion: ['Motion design', 'bleu', 'Animation façon réel de Saïd : maquettes de téléphone, chiffres en orange, carte DÉMO'],
+    carrousel: ['En carrousel', 'or', 'Carrousel de photos avec le texte sur les images, sans voix off, dernière image « Écris DÉMO »'] };
+  MODES.photos = MODES.carrousel; // anciennes sélections
   async function vueTendances(z) {
     var ts = await rest('GET', 'social_tendances?select=*&semaine=not.is.null&order=semaine.desc,rang.asc&limit=60');
     var sem = ts.length ? ts[0].semaine : null;
     var liste = ts.filter(function (t) { return t.semaine === sem; });
+    function interet(t) { var i = Number((t.stats || {}).interet); return isNaN(i) ? -1 : i; }
+    liste.sort(function (a, b) { return (interet(b) - interet(a)) || ((a.rang || 99) - (b.rang || 99)); });
     var prochain = new Date(lundi(new Date()).getTime() + 7 * 86400000);
-    z.innerHTML = '<div class="rs-info">Chaque <b>lundi matin</b>, je passe en revue les dernières vidéos des commerçants de bouche les plus suivis et je choisis les <b>10 à refaire</b> pour Marchéo, avec pourquoi elles marchent et comment les refaire. ' +
+    z.innerHTML = '<div class="rs-info">Chaque <b>lundi matin</b>, je passe en revue les vidéos qui marchent dans la niche et je garde les <b>10 qu\'on peut refaire à la manière de Marchéo</b> : dans notre style (plans de commerce, sous-titres blanc et orange, carte « Écris DÉMO »), <b>sans facecam</b>, en un clic dans le Studio, en motion design ou en carrousel (sans voix off). Elles sont classées par intérêt pour nous. ' +
       (sem ? 'Sélection du ' + new Date(sem).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '. ' : '') + 'Prochaine sélection : lundi ' + prochain.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '.</div>' +
-      (liste.length ? '<div class="rs-tendances">' + liste.map(function (t) {
-        var s = t.stats || {};
-        var etat = t.statut === 'en_test' ? tag('dans le studio', 'bleu') : t.statut === 'abandonne' ? tag('écartée', 'ko') : '';
-        return '<div class="rs-carte rs-tendance' + (t.statut === 'abandonne' ? ' rs-passe' : '') + '"><div class="rs-tendance-tete"><span class="rs-rang">' + esc(t.rang || '') + '</span>' +
+      (liste.length ? '<div class="rs-tendances">' + liste.map(function (t, n) {
+        var s = t.stats || {}, m = MODES[s.mode];
+        var etat = t.statut === 'en_test' ? '<button class="rs-btn petit" data-aller="studio">Dans le Studio, colonne En montage</button>' : t.statut === 'abandonne' ? tag('écartée', 'ko') : '';
+        return '<div class="rs-carte rs-tendance' + (t.statut === 'abandonne' ? ' rs-passe' : '') + '"><div class="rs-tendance-tete"><span class="rs-rang">' + (n + 1) + '</span>' +
           (t.couverture ? '<img src="' + lienSur(t.couverture) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
-          '<div><b>' + esc(t.titre) + '</b><div class="rs-note">@' + esc(String(t.compte || '').replace(/^@/, '')) + (s.likes != null ? ' · ' + nb(s.likes) + ' J\'aime' : '') + (s.coms != null ? ' · ' + nb(s.coms) + ' com.' : '') + (s.surperf ? ' · ' + esc(String(s.surperf).replace('.', ',')) + '× son habitude' : '') + '</div></div></div>' +
+          '<div><b>' + esc(t.titre) + '</b><div class="rs-note">@' + esc(String(t.compte || '').replace(/^@/, '')) + (s.likes != null ? ' · ' + nb(s.likes) + ' J\'aime' : '') + (s.coms != null ? ' · ' + nb(s.coms) + ' com.' : '') + (s.surperf ? ' · ' + esc(String(s.surperf).replace('.', ',')) + '× son habitude' : '') + '</div>' +
+          '<div class="rs-meta" style="margin-top:4px">' + (m ? '<span title="' + esc(m[2]) + '">' + tag(m[0], m[1]) + '</span>' : '') + (s.interet != null ? tag('intérêt ' + s.interet + '/10', s.interet >= 7 ? 'ok' : '') : '') + '</div></div></div>' +
           (t.pourquoi ? '<p><b>Pourquoi ça marche :</b> ' + esc(t.pourquoi) + '</p>' : '') +
-          (t.adaptation ? '<p><b>À refaire chez nous :</b> ' + esc(t.adaptation) + '</p>' : '') +
+          (t.adaptation ? '<p><b>Notre version :</b> ' + esc(t.adaptation) + '</p>' : '') +
+          (s.modele ? '<p><b>Sur le modèle de :</b> ' + esc(s.modele) + '</p>' : '') +
+          (Array.isArray(s.carrousel) && s.carrousel.length ? '<details class="rs-carrousel"><summary>En carrousel (' + s.carrousel.length + ' images, sans voix off)</summary><ol>' + s.carrousel.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol></details>' : '') +
           '<div class="rs-outils" style="margin:8px 0 0">' + (t.lien ? '<a class="rs-btn petit" href="' + lienSur(t.lien) + '" target="_blank" rel="noopener">Voir la vidéo</a>' : '') +
-          (t.statut === 'a_tester' ? '<button class="rs-btn petit or" data-faire="' + t.id + '">On la refait</button><button class="rs-btn petit" data-passer="' + t.id + '">Pas pour nous</button>' : etat) + '</div></div>';
+          (t.statut === 'a_tester' ? '<button class="rs-btn petit or" data-faire="' + t.id + '">On la refait</button>' + (s.mode !== 'carrousel' && s.mode !== 'photos' ? '<button class="rs-btn petit" data-faire="' + t.id + '" data-carrousel="1">En carrousel</button>' : '') + '<button class="rs-btn petit" data-passer="' + t.id + '">Pas pour nous</button>' : etat) + '</div></div>';
       }).join('') + '</div>' : '<div class="rs-carte"><div class="rs-vide">La première sélection arrive lundi matin.<br>Pour lire les comptes de la niche, elle a besoin de l\'autorisation statistiques sur le jeton Meta (onglet Connexion).</div></div>');
     z.querySelectorAll('[data-faire]').forEach(function (b) {
       b.onclick = async function () {
         var t = liste.find(function (x) { return String(x.id) === b.dataset.faire; });
+        var s = t.stats || {}, mode = b.dataset.carrousel ? 'carrousel' : (s.mode === 'photos' ? 'carrousel' : (MODES[s.mode] ? s.mode : 'clic')), modele = Number(s.modele_id) || null;
+        var consigne = 'Tendance de la semaine (@' + String(t.compte || '').replace(/^@/, '') + ', ' + MODES[mode][0].toLowerCase() + ') : ' + (t.adaptation || t.titre) + (t.lien ? '\nModèle externe : ' + t.lien : '');
+        b.disabled = true;
         try {
-          var r = await rest('POST', 'social_contenus', { titre: t.titre, format: 'reel', statut: 'idee', notes: 'Tendance de la semaine (@' + (t.compte || '') + ') : ' + (t.adaptation || '') + (t.lien ? '\nModèle : ' + t.lien : ''), script: {} }, 'return=representation');
-          await rest('PATCH', 'social_tendances?id=eq.' + t.id, { statut: 'en_test', contenu_id: r[0].id }); toast('Ajoutée au studio (À tourner)'); afficher();
-        } catch (e) { toast(e.message); }
+          var car = mode === 'carrousel';
+          var fiche = { titre: 'Tendance : ' + t.titre, accroche: s.accroche || null, format: car ? 'carrousel' : 'reel_essai', essai: !car, statut: 'montage', tags: ['tendance', mode], notes: consigne,
+            script: { tendance: { id: t.id, mode: mode, lien: t.lien || null, adaptation: t.adaptation || null, modele_id: modele } } };
+          if (car) fiche.script.carrousel = { diapos: Array.isArray(s.carrousel) ? s.carrousel : [], voix_off: false };
+          if (mode === 'clic' && modele) {
+            fiche.parent_id = modele; fiche.tags = ['remix', 'tendance', mode];
+            fiche.script.remix = { source_id: modele, changements: ['accroche', 'cadrage', 'couleurs'], consigne: consigne };
+          }
+          var r = await rest('POST', 'social_contenus', fiche, 'return=representation');
+          await rest('PATCH', 'social_tendances?id=eq.' + t.id, { statut: 'en_test', contenu_id: r[0].id }); toast('Ajoutée au Studio, colonne En montage'); afficher();
+        } catch (e) { b.disabled = false; toast(e.message); }
       };
     });
+    z.querySelectorAll('[data-aller]').forEach(function (b) { b.onclick = function () { aller(b.dataset.aller); }; });
     z.querySelectorAll('[data-passer]').forEach(function (b) { b.onclick = async function () { try { await rest('PATCH', 'social_tendances?id=eq.' + b.dataset.passer, { statut: 'abandonne' }); afficher(); } catch (e) { toast(e.message); } }; });
   }
 
