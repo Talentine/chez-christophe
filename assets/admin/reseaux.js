@@ -333,7 +333,7 @@
     return d;
   }
   // Bouton « À revoir » : le réel repart en montage avec ce qui ne va pas (même format que le « À refaire » des lots)
-  var POINTS_REVOIR = [['accroche', 'Accroche'], ['sous_titres', 'Sous-titres / texte à l\'écran'], ['coupe', 'Coupes et rythme'], ['son', 'Son ou musique'], ['charte', 'Logo / charte'], ['legende', 'Légende']];
+  var POINTS_REVOIR = [['texte', 'Le texte à l\'image'], ['voix', 'La voix'], ['visuel', 'Le visuel']];
   function aRevoir(c, apres) {
     var v = panneau('<div class="rs-panneau-tete"><div><h2>À revoir</h2><div class="rs-note">« ' + esc((c.accroche || c.titre || 'Réel').slice(0, 90)) + ' » repart en montage avec vos remarques.</div></div>' +
       '<div class="rs-outils"><button class="rs-btn ko" id="rvOk">Renvoyer en montage</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
@@ -451,10 +451,13 @@
     c = c || { titre: '', format: 'reel', statut: 'idee', script: {} };
     var sc = c.script || {};
     var dv = c.date_prevue ? new Date(new Date(c.date_prevue).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    // réel unique à vérifier : Publier (créneau choisi seul) / À revoir / Supprimer à la place d'Enregistrer
+    var verifier = !nouveau && c.statut === 'pret' && !versions.length;
     var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (nouveau ? 'Nouveau réel' : esc(sc.pack ? c.titre : (c.accroche || c.titre))) + '</h2></div>' +
-      '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (!nouveau && c.statut === 'pret' && !versions.length ? '<button class="rs-btn ko" id="fRevoir">À revoir</button>' : '') + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      (verifier ? '<div class="rs-outils"><button class="rs-btn ok" id="fPublier">Publier</button><button class="rs-btn or" id="fRevoir">À revoir</button><button class="rs-btn ko" id="fSuppr">Supprimer</button><button class="rs-btn petit" data-fermer>Fermer</button></div></div>'
+        : '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>') +
       '<div class="rs-form2"><div><label class="rs-champ">Format</label><select id="fFormat">' + opts([['reel', 'Réel'], ['reel_essai', 'Réel d\'essai'], ['extrait', 'Extrait de vidéo YouTube'], ['carrousel', 'Carrousel'], ['story', 'Story']], c.format) + '</select></div>' +
-      '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '">' + (!nouveau && !versions.length ? '<button class="rs-btn petit" id="fCreneau" style="margin-top:6px">Prochain créneau libre</button>' : '') + '</div></div>' +
+      '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '">' + (!nouveau && !versions.length && !verifier ? '<button class="rs-btn petit" id="fCreneau" style="margin-top:6px">Prochain créneau libre</button>' : '') + '</div></div>' +
       (versions.length ? versionsHtml(c, versions) : '') + (!versions.length && c.fichier && !c.ig_media_id && (c.publication || {}).etat !== 'attente_fichier' ? '<div class="rs-carte rs-fiche-video" style="margin-top:12px"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') + (sc.a_refaire && c.statut === 'montage' ? '<div class="rs-pub-err" style="margin-top:12px">À refaire : ' + esc(sc.a_refaire.commentaire) + '</div>' : '') +
       (sc.pack ? packHtml(sc) : '') +
       '<div class="rs-script" style="margin-top:12px">' +
@@ -502,7 +505,18 @@
         toast('Créneau choisi : ' + dt(d.toISOString(), true) + '. Enregistrez pour valider.');
       } catch (e) { toast(e.message); }
     };
-    v.querySelector('#fSauver').onclick = async function () {
+    var fp = v.querySelector('#fPublier');
+    if (fp) fp.onclick = async function () {
+      var d = lire(); fp.disabled = true;
+      try {
+        // on garde d'abord les retouches faites dans la fiche (légende, accroche…), puis on programme au prochain créneau libre
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, d);
+        var quand = await programmerAuto(Object.assign({}, c, d));
+        toast('Programmé le ' + dt(quand.toISOString(), true)); v.remove(); afficher();
+      } catch (e) { fp.disabled = false; toast(e.message); }
+    };
+    var fs = v.querySelector('#fSauver');
+    if (fs) fs.onclick = async function () {
       var d = lire(); if (nouveau) d.statut = 'idee';
       var auto = v.querySelector('#fAuto');
       if (auto && auto.checked) {
