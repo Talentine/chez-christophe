@@ -1,4 +1,4 @@
-// Edge Function — social-meta v1
+// Edge Function — social-meta v2
 // Connexion du CRM réseaux sociaux (admin) à l'API officielle de Meta (Graph API) pour le compte Instagram
 // professionnel marcheo.fr et la Page Facebook Marchéo.fr.
 //
@@ -161,10 +161,13 @@ Deno.serve(async (req) => {
       // upsert sans écraser le travail fait dans le studio (titre, accroche, script…) : on ne met à jour que les champs Meta
       let crees = 0, maj = 0
       for (const l of lignes) {
-        const { data: ex } = await service.from('social_contenus').select('id,statut').eq('ig_media_id', l.ig_media_id).maybeSingle()
+        const { data: ex } = await service.from('social_contenus').select('id,statut,stats').eq('ig_media_id', l.ig_media_id).maybeSingle()
         let id: number
         if (ex) {
-          await service.from('social_contenus').update({ stats: l.stats, stats_maj: l.stats_maj, lien: l.lien, publie_le: l.publie_le, couverture: l.couverture,
+          // les valeurs absentes chez Meta (null) ne doivent pas effacer celles déjà connues (import CSV, saisie)
+          const fusion: Record<string, unknown> = { ...(ex.stats || {}) }
+          for (const [k, v] of Object.entries(l.stats)) if (v != null) fusion[k] = v
+          await service.from('social_contenus').update({ stats: fusion, stats_maj: l.stats_maj, lien: l.lien, publie_le: l.publie_le, couverture: l.couverture,
             statut: ex.statut === 'analyse' || ex.statut === 'archive' ? ex.statut : 'publie' }).eq('id', ex.id)
           id = ex.id; maj++
         } else {
@@ -177,21 +180,27 @@ Deno.serve(async (req) => {
       }
       let compte = null
       try { compte = await graph('/' + ig, jeton, { fields: 'username,followers_count,follows_count,media_count' }) } catch (_e) { /* facultatif */ }
-      await noter({ derniere_synchro: new Date().toISOString(), statut: 'connecte', detail: { ...cx.detail, instagram: compte || (cx.detail as Record<string, unknown>).instagram } })
-      return json(200, { ok: true, lus: lignes.length, crees, maj, compte })
+      const avecVues = lignes.filter((l) => l.stats.vues != null || l.stats.portee != null).length
+      const statsRefusees = lignes.length > 0 && avecVues === 0
+      await noter({ derniere_synchro: new Date().toISOString(), statut: 'connecte', detail: { ...cx.detail, instagram: compte || (cx.detail as Record<string, unknown>).instagram, stats_refusees: statsRefusees } })
+      return json(200, { ok: true, lus: lignes.length, crees, maj, avec_stats: avecVues, stats_refusees: statsRefusees, compte })
     }
 
     if (action === 'veille') {
-      const { data: comptes } = await service.from('social_veille').select('id,cle').eq('plateforme', 'instagram').eq('actif', true).limit(40)
+      const { data: comptes } = await service.from('social_veille').select('id,cle').eq('plateforme', 'instagram').eq('actif', true).limit(60)
       const res = await parLots(comptes || [], 4, async (c: { id: number; cle: string }) => {
         const u = String(c.cle).replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '').toLowerCase()
         if (!/^[a-z0-9._]{2,30}$/.test(u)) return { id: c.id, ok: false, erreur: 'pseudo invalide' }
         try {
-          const j = await graph('/' + ig, jeton, { fields: `business_discovery.username(${u}){username,name,biography,followers_count,media_count,media.limit(15){id,caption,like_count,comments_count,timestamp,permalink,media_product_type,media_type}}` })
+          const champs = (extra: string) => `business_discovery.username(${u}){username,name,biography,followers_count,media_count,media.limit(25){id,caption,like_count,comments_count,timestamp,permalink,media_product_type,media_type${extra}}}`
+          let j
+          try { j = await graph('/' + ig, jeton, { fields: champs(',media_url,thumbnail_url') }) }
+          catch (e) { if ((e as { code?: number }).code === 190) throw e; j = await graph('/' + ig, jeton, { fields: champs('') }) }
           const b = j.business_discovery || {}
           const pubs = ((b.media && b.media.data) || []).map((m: Record<string, unknown>) => ({
             id: m.id, t: m.timestamp, lien: m.permalink, type: m.media_product_type || m.media_type,
-            likes: m.like_count ?? null, coms: m.comments_count ?? null, leg: String(m.caption || '').slice(0, 300),
+            likes: m.like_count ?? null, coms: m.comments_count ?? null, leg: String(m.caption || '').slice(0, 600),
+            img: m.thumbnail_url || (m.media_type === 'VIDEO' ? null : m.media_url) || null,
           }))
           await service.from('social_veille').update({ nom: b.name || null, profil: { pseudo: b.username, bio: b.biography, abonnes: b.followers_count, publications: b.media_count },
             publications: pubs, maj: new Date().toISOString() }).eq('id', c.id)
