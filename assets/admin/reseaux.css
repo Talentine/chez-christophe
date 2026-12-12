@@ -172,3 +172,9 @@
 .rs-apercu-video .rs-note{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff}
 .rs-legende{font-size:13px;line-height:1.45;color:var(--a-ink-2);max-height:260px;overflow:auto}
 @media (max-width:700px){.rs-apercu{grid-template-columns:1fr}}
+
+.rs-versions-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.rs-version{background:#111;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.rs-version video{width:100%;aspect-ratio:9/16;background:#000;display:block}
+.rs-version-pied{background:var(--a-surface-2,#fff);padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+.rs-version-pied label{display:flex;gap:4px;align-items:center;font-size:12px}
