@@ -449,8 +449,10 @@ def build_articles(arts: list[dict], metiers: list[dict]) -> list[str]:
     urls = []
     for a in arts:
         path = f"/blog/{a['slug']}"
-        # Les vitrines « Nos commerçants » ne prennent pas la place des guides dans « À lire aussi » :
-        # elles sont reliées depuis la liste du blog et depuis les pages et guides de leur métier.
+        # Les vitrines « Nos commerçants » ne prennent pas la place des guides dans « À lire aussi ».
+        # Demande de Paul (12/12/2026) : elles restent indexées (sitemap, llms.txt, IndexNow) mais ne sont
+        # PAS affichées dans la liste du blog ni sur les pages métier ; seuls quelques liens discrets
+        # dans le texte des guides du même métier y mènent.
         guides = [x for x in arts if x["slug"] != a["slug"] and x.get("rubrique") != VITRINE]
         if a.get("rubrique") == VITRINE:
             meme = [x for x in guides if set(x.get("metiers", [])) & set(a.get("metiers", []))]
@@ -492,7 +494,7 @@ def build_blog_index(arts: list[dict]) -> None:
     cards = "".join(
         f'<a class="tuile" href="/blog/{a["slug"]}"><span class="e">{a.get("emoji", "📝")}</span><h3>{esc(a["title"])}</h3>'
         f'<p>{esc(a["description"])}</p><span class="d">{date.fromisoformat(a["date"]).strftime("%d/%m/%Y")} · {a["minutes"]} min</span></a>'
-        for a in arts)
+        for a in arts if a.get("rubrique") != VITRINE)   # vitrines masquées de la liste (indexées quand même)
     bloc = f'<!-- SEO:ARTICLES -->\n<div class="cards">{cards}</div>\n<!-- /SEO:ARTICLES -->'
     if "<!-- SEO:ARTICLES -->" in s:
         s = re.sub(r"<!-- SEO:ARTICLES -->.*?<!-- /SEO:ARTICLES -->", lambda _: bloc, s, flags=re.S)
@@ -657,7 +659,6 @@ def build_metiers(metiers: list[dict], arts: list[dict]) -> list[str]:
         corps = corps_metier(m)
         liens = [(f"Site et click & collect pour {x['pluriel']}", f"/solutions/{x['slug']}") for x in metiers if x["slug"] != m["slug"]][:5]
         liens += [(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in arts if m["slug"] in a.get("metiers", []) and a.get("rubrique") != VITRINE][:3]
-        liens += [(a.get("titre_court") or a["title"], f"/blog/{a['slug']}") for a in arts if m["slug"] in a.get("metiers", []) and a.get("rubrique") == VITRINE][:3]
         ld = [{
             "@type": "Service", "name": f"Marchéo pour {m['pluriel']}", "serviceType": "Boutique en ligne click & collect et livraison locale",
             "provider": {"@id": f"{HOST}/#org"}, "areaServed": "FR", "audience": {"@type": "Audience", "audienceType": m["pluriel"]},

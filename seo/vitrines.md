@@ -3,6 +3,14 @@
 Demandé par Paul le 29/11/2026 : pour chaque nouvelle boutique payée et activée,
 un article de blog est publié **le lendemain** de l'activation.
 
+## Visibilité (demande de Paul, 12/12/2026)
+
+Les vitrines restent **indexées** (sitemap, llms.txt, IndexNow, balise robots index) mais ne sont
+**pas affichées** aux visiteurs : ni dans la liste de `/blog`, ni sur les pages `/solutions/<métier>`,
+ni dans « À lire aussi ». Pas de rubrique ni de page qui les regroupe (on verrait qu'il n'y a que
+quelques boutiques). Au plus un lien discret dans le texte d'un guide du même métier.
+`seo/build.py` s'en charge : ne pas rajouter de lien visible vers elles ailleurs.
+
 ## Quand
 
 À chaque passage de la routine SEO quotidienne, **avant** l'article du jour.
