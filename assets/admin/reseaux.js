@@ -21,8 +21,8 @@
   var COLONNES = [
     ['tourner', 'À tourner', ['idee', 'script', 'tournage'], 'idee'],
     ['montage', 'En montage', ['montage'], 'montage'],
-    ['pret', 'Prêt / programmé', ['pret', 'programme'], 'pret'],
-    ['publie', 'Publié', ['publie', 'analyse'], 'publie']
+    ['pret', 'À vérifier', ['pret'], 'pret'],
+    ['publie', 'Programmé / publié', ['programme', 'publie', 'analyse'], null]
   ];
   var TYPES_ACCROCHE = ['Étiquette', 'Conditionnelle', 'Ordre', 'Affirmation choc', 'Question', 'Chiffre', 'Récit', 'Scène', 'Prix', 'Secret', 'Avant/Après', 'Liste'];
   var R = { onglet: 'apercu', racine: null, cache: {}, periode: 'tout' };
@@ -286,20 +286,29 @@
     cs = cs.filter(function (c) { return !(c.statut === 'publie' || c.statut === 'analyse') || !c.publie_le || Date.now() - new Date(c.publie_le) < 14 * J; });
     function rangPack(c) { var k = c.script || {}; return k.pack ? (k.lot || 9) * 100 + (k.numero || 0) : 0; }
     cs.sort(function (x, y) { var a = rangPack(x), b = rangPack(y); return (a && b) ? a - b : 0; });
+    var versions = await rest('GET', 'social_contenus?select=id,parent_id,statut,date_prevue,ig_media_id,publication,fichier,accroche,legende,script,format,lien&tags=cs.{version}&statut=neq.archive&order=date_prevue.asc.nullslast,id&limit=2000');
+    cs = cs.filter(function (c) { return (c.tags || []).indexOf('version') < 0; });
+    function vDe(c) { return versions.filter(function (x) { return x.parent_id === c.id; }); }
+    function tagVersions(c) {
+      var l = vDe(c); if (!l.length) return '';
+      var pub = l.filter(function (x) { return x.ig_media_id; }).length, err = l.filter(function (x) { return (x.publication || {}).etat === 'erreur'; }).length;
+      return c.statut === 'pret' ? tag(l.length + ' versions à vérifier', 'or') : tag(pub + ' / ' + l.length + ' publiées', pub ? 'ok' : 'bleu') + (err ? tag(err + ' en échec', 'ko') : '');
+    }
     z.innerHTML = '<div class="rs-outils"><button class="rs-btn or" id="sNouveau">+ Nouveau réel</button><span class="rs-note">Glissez une carte d\'une colonne à l\'autre pour la faire avancer.</span></div>' +
       '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
         var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0; });
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
           return '<div class="rs-carte-c" draggable="true" data-id="' + c.id + '"><b>' + esc((c.script || {}).pack ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
-            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + tag('20 versions', 'bleu') : '') +
+            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + tagVersions(c) +
+            ((c.script || {}).a_refaire && c.statut === 'montage' ? tag('à refaire', 'ko') : '') +
             (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
             (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') +
-            (c.statut === 'programme' ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+            (c.statut === 'programme' && !vDe(c).length ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
         }).join('') + (items.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
       }).join('') + '</div>';
     z.querySelector('#sNouveau').onclick = function () { fiche(null); };
     z.querySelectorAll('.rs-carte-c').forEach(function (c) {
-      c.onclick = function (e) { if (e.target.closest('a')) return; fiche(cs.find(function (k) { return String(k.id) === c.dataset.id; })); };
+      c.onclick = function (e) { if (e.target.closest('a')) return; var k = cs.find(function (k) { return String(k.id) === c.dataset.id; }); fiche(k, vDe(k)); };
       c.ondragstart = function (e) { e.dataTransfer.setData('text/plain', c.dataset.id); };
     });
     z.querySelectorAll('.rs-col-k').forEach(function (col) {
@@ -310,6 +319,7 @@
         var id = e.dataTransfer.getData('text/plain'); var def = COLONNES.find(function (x) { return x[0] === col.dataset.col; });
         if (!id || !def) return;
         var c = cs.find(function (k) { return String(k.id) === id; }); if (c && def[2].indexOf(c.statut) >= 0) return;
+        if (!def[3]) { toast('Ouvrez le réel pour le valider et le programmer'); return; }
         try { await rest('PATCH', 'social_contenus?id=eq.' + encodeURIComponent(id), { statut: def[3] }); afficher(); } catch (err) { toast(err.message); }
       };
     });
@@ -325,8 +335,8 @@
       [!!sc.charte, 'Logo marchéo.fr en haut, blanc et orange, une seule police']
     ];
   }
-  function fiche(c) {
-    var nouveau = !c;
+  function fiche(c, versions) {
+    var nouveau = !c; versions = versions || [];
     c = c || { titre: '', format: 'reel', statut: 'idee', script: {} };
     var sc = c.script || {};
     var dv = c.date_prevue ? new Date(new Date(c.date_prevue).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
@@ -334,6 +344,7 @@
       '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>' +
       '<div class="rs-form2"><div><label class="rs-champ">Format</label><select id="fFormat">' + opts([['reel', 'Réel'], ['reel_essai', 'Réel d\'essai'], ['extrait', 'Extrait de vidéo YouTube'], ['carrousel', 'Carrousel'], ['story', 'Story']], c.format) + '</select></div>' +
       '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '"></div></div>' +
+      (versions.length ? versionsHtml(c, versions) : '') + (sc.a_refaire && c.statut === 'montage' ? '<div class="rs-pub-err" style="margin-top:12px">À refaire : ' + esc(sc.a_refaire.commentaire) + '</div>' : '') +
       (sc.pack ? packHtml(sc) : '') +
       '<div class="rs-script" style="margin-top:12px">' +
         '<div><label class="rs-champ">1. Accroche (les 3 premières secondes)</label><input id="fAccroche" value="' + esc(c.accroche || c.titre || '') + '"><div class="rs-outils" style="margin:6px 0 0"><select id="fType"><option value="">Type d\'accroche…</option>' + opts(TYPES_ACCROCHE, c.type_accroche) + '</select><button class="rs-btn petit" id="fIdees">Idées d\'accroches</button></div></div>' +
@@ -343,7 +354,7 @@
         '<div><label class="rs-champ">5. L\'appel doux</label><input id="fAppel" value="' + esc(sc.appel || '') + '" placeholder="Envoie ce réel à un commerçant qui en a besoin."></div>' +
       '</div>' +
       '<label class="rs-champ">Légende</label><textarea id="fLegende" rows="4">' + esc(c.legende || '') + '</textarea>' +
-      publicationHtml(c, nouveau) +
+      (versions.length ? '' : publicationHtml(c, nouveau)) +
       '<label class="rs-champ">Notes de tournage</label><textarea id="fNotes" rows="3">' + esc(c.notes || '') + '</textarea>' +
       '<label class="rs-check"><input type="checkbox" id="fCharte"' + (sc.charte ? ' checked' : '') + '> Charte respectée (logo marchéo.fr en haut, blanc et orange, une seule police)</label>' +
       '<div id="fVerif" class="rs-carte" style="margin-top:12px"></div>');
@@ -362,6 +373,7 @@
     v.querySelectorAll('input,textarea,select').forEach(function (i) { i.addEventListener('input', verif); i.addEventListener('change', verif); });
     verif();
     v.querySelector('#fIdees').onclick = function () { accroches(function (h) { v.querySelector('#fAccroche').value = h; verif(); }); };
+    if (versions.length) brancherVersions(v, c, versions);
     var fr = v.querySelector('#fRelancer');
     if (fr) fr.onclick = async function () {
       if (!confirm('Vérifiez d\'abord sur Instagram que le réel n\'a pas été publié. Relancer la publication ?')) return;
@@ -378,6 +390,68 @@
       try { if (nouveau) await rest('POST', 'social_contenus', d); else await rest('PATCH', 'social_contenus?id=eq.' + c.id, d); toast('Enregistré'); v.remove(); afficher(); } catch (e) { toast(e.message); }
     };
     if (!nouveau) v.querySelector('#fSuppr').onclick = async function () { if (!confirm('Supprimer ce réel du studio ?')) return; try { await rest('DELETE', 'social_contenus?id=eq.' + c.id); v.remove(); afficher(); } catch (e) { toast(e.message); } };
+  }
+  // Versions montées d'un réel (5 accroches × 4 corps) : Paul les regarde, décoche celles qu'il ne veut pas,
+  // puis « Valider et programmer » les répartit (10 réels d'essai par jour au plus, jamais deux versions du même réel le même jour).
+  var CRENEAUX = [[8, 0], [9, 30], [11, 0], [12, 30], [14, 0], [15, 30], [17, 0], [18, 30], [20, 0], [21, 30]];
+  function nomVersion(x) { var k = (x.script || {}).version || {}; return (k.hook || '?') + ' × ' + (k.corps || '?'); }
+  function versionsHtml(c, l) {
+    var aVerifier = c.statut === 'pret';
+    return '<div class="rs-carte rs-versions" style="margin-top:12px"><h3>' + (aVerifier ? 'À vérifier : ' : '') + l.length + ' versions montées</h3>' +
+      (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai, une par jour, entre 8 h et 22 h.</div>' : '') +
+      '<div class="rs-versions-grille">' + l.map(function (x) {
+        var p = x.publication || {};
+        var etat = x.ig_media_id ? tag('publiée', 'ok') + (x.lien ? ' <a href="' + lienSur(x.lien) + '" target="_blank" rel="noopener">voir</a>' : '')
+          : p.etat === 'erreur' ? tag('échec', 'ko') : x.statut === 'programme' ? tag(dt(x.date_prevue, true), 'bleu') : '';
+        return '<div class="rs-version"><video controls preload="metadata" playsinline src="' + lienSur(x.fichier) + (x.fichier ? '#t=0.6' : '') + '"></video>' +
+          '<div class="rs-version-pied"><b>' + esc(nomVersion(x)) + '</b>' + (aVerifier ? '<label><input type="checkbox" data-garder="' + x.id + '" checked> garder</label>' : etat) + '</div></div>';
+      }).join('') + '</div>' +
+      (aVerifier ? '<div class="rs-outils" style="margin-top:12px"><button class="rs-btn ok" id="vValider">Valider et programmer</button></div>' +
+        '<label class="rs-champ">À refaire ? Dites ce qui ne va pas</label><textarea id="vCommentaire" rows="2" placeholder="Ex. : sous-titres trop rapides sur H3, couper le blanc au début du corps B…"></textarea>' +
+        '<div class="rs-outils" style="margin-top:6px"><button class="rs-btn ko petit" id="vRefaire">Renvoyer en montage</button></div>' : '') + '</div>';
+  }
+  function jourDe(d) { var x = new Date(d); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); }
+  async function repartir(parentId, n) {
+    var deja = await rest('GET', 'social_contenus?select=date_prevue,parent_id&statut=eq.programme&date_prevue=gte.' + encodeURIComponent(new Date().toISOString()));
+    var parJour = {}, dejaParent = {};
+    deja.forEach(function (d) { var k = jourDe(d.date_prevue); parJour[k] = (parJour[k] || 0) + 1; if (d.parent_id === parentId) dejaParent[k] = true; });
+    var dates = [], j = 1;
+    while (dates.length < n && j < 400) {
+      var d = new Date(); d.setDate(d.getDate() + j); j++;
+      var k = jourDe(d), pris = parJour[k] || 0;
+      if (dejaParent[k] || pris >= CRENEAUX.length) continue;
+      d.setHours(CRENEAUX[pris][0], CRENEAUX[pris][1] + Math.floor(Math.random() * 20), 0, 0);
+      parJour[k] = pris + 1; dejaParent[k] = true; dates.push(d.toISOString());
+    }
+    return dates;
+  }
+  function brancherVersions(v, c, l) {
+    var bv = v.querySelector('#vValider'), br = v.querySelector('#vRefaire');
+    if (bv) bv.onclick = async function () {
+      var garder = {}; v.querySelectorAll('[data-garder]').forEach(function (i) { garder[i.dataset.garder] = i.checked; });
+      var ok = l.filter(function (x) { return garder[x.id]; }), non = l.filter(function (x) { return !garder[x.id]; });
+      if (!ok.length) { toast('Aucune version gardée : renvoyez plutôt en montage'); return; }
+      if (!confirm(ok.length + ' version' + (ok.length > 1 ? 's' : '') + ' à programmer, une par jour. On y va ?')) return;
+      bv.disabled = true;
+      try {
+        // on alterne accroches et corps pour que les premiers jours testent déjà des combinaisons différentes
+        ok.sort(function (a, b) { var x = (a.script || {}).version || {}, y = (b.script || {}).version || {}; return ((x.rang || 0) - (y.rang || 0)) || (a.id - b.id); });
+        var dates = await repartir(c.id, ok.length);
+        if (dates.length < ok.length) throw new Error('Pas assez de créneaux libres');
+        await Promise.all(ok.map(function (x, i) { return rest('PATCH', 'social_contenus?id=eq.' + x.id, { statut: 'programme', date_prevue: dates[i] }); })
+          .concat(non.map(function (x) { return rest('PATCH', 'social_contenus?id=eq.' + x.id, { statut: 'archive' }); })));
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'programme', date_prevue: null });
+        toast('Programmé : du ' + dt(dates[0]) + ' au ' + dt(dates[dates.length - 1])); v.remove(); afficher();
+      } catch (e) { bv.disabled = false; toast(e.message); }
+    };
+    if (br) br.onclick = async function () {
+      var t = v.querySelector('#vCommentaire').value.trim();
+      if (!t) { toast('Dites ce qu\'il faut changer'); return; }
+      try {
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'montage', script: Object.assign({}, c.script || {}, { a_refaire: { commentaire: t, le: new Date().toISOString() } }) });
+        toast('Renvoyé en montage'); v.remove(); afficher();
+      } catch (e) { toast(e.message); }
+    };
   }
   function publicationHtml(c, nouveau) {
     var p = (c && c.publication) || {};
