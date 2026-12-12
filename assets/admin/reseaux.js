@@ -280,8 +280,34 @@
   }
 
   // ───────────────────────────── Studio ─────────────────────────────
+  // Code couleur de la colonne « Programmé / publié » :
+  // vert = publié et vérifié (Instagram a rendu l'identifiant du média ET son lien public),
+  // orange = programmé, heure pas encore passée (ou publication en cours chez Meta),
+  // rouge = heure passée sans publication (échec signalé, ou retard au-delà du délai normal).
+  function etatPub(x) {
+    var p = x.publication || {}, M = 60000;
+    if (x.ig_media_id && x.lien) return ['vert', 'publié · vérifié sur Instagram'];
+    if (x.ig_media_id) return ['orange', 'publié · vérification en attente'];
+    if (p.etat === 'erreur') return ['rouge', 'non publié : ' + (p.erreur || 'échec')];
+    if (x.statut === 'publie' || x.statut === 'analyse') return ['orange', 'marqué publié · non vérifié'];
+    if (!x.date_prevue) return ['orange', 'programmé'];
+    var retard = Date.now() - new Date(x.date_prevue).getTime();
+    if (retard <= 0) return ['orange', 'programmé'];
+    // le passage toutes les 5 min crée le conteneur, Meta traite la vidéo, puis un passage suivant publie
+    var enCours = p.etat === 'conteneur' || p.etat === 'publication';
+    if (retard < (enCours ? 90 : 20) * M) return ['orange', 'publication en cours'];
+    return ['rouge', 'heure passée · pas publié'];
+  }
+  function etatPack(c, l) {
+    if (!l.length) return etatPub(c);
+    var e = l.map(etatPub), r = e.filter(function (k) { return k[0] === 'rouge'; }).length, v = e.filter(function (k) { return k[0] === 'vert'; }).length;
+    if (r) return ['rouge', r + ' version' + (r > 1 ? 's' : '') + ' pas publiée' + (r > 1 ? 's' : '')];
+    if (v === l.length) return ['vert', 'toutes publiées · vérifiées'];
+    return ['orange', v + ' / ' + l.length + ' publiées · vérifiées'];
+  }
+  var COUL_TAG = { vert: 'ok', orange: 'or', rouge: 'ko' };
   async function vueStudio(z) {
-    var cs = await rest('GET', 'social_contenus?select=*&ig_media_id=is.null&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=500');
+    var cs = await rest('GET', 'social_contenus?select=*&or=(ig_media_id.is.null,source.eq.admin)&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=500');
     var J = 86400000;
     cs = cs.filter(function (c) { return !(c.statut === 'publie' || c.statut === 'analyse') || !c.publie_le || Date.now() - new Date(c.publie_le) < 14 * J; });
     function rangPack(c) { var k = c.script || {}; return k.pack ? (k.lot || 9) * 100 + (k.numero || 0) : 0; }
@@ -298,12 +324,14 @@
       '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
         var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0; });
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
-          return '<div class="rs-carte-c" draggable="true" data-id="' + c.id + '"><b>' + esc((c.script || {}).pack ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
-            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + tagVersions(c) +
+          var e = col[0] === 'publie' ? etatPack(c, vDe(c)) : null;
+          return '<div class="rs-carte-c' + (e ? ' rs-etat-' + e[0] : '') + '" draggable="true" data-id="' + c.id + '"' + (e ? ' title="' + esc(e[1]) + '"' : '') + '><b>' + esc((c.script || {}).pack ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
+            (e ? tag(e[1].length > 48 ? e[1].slice(0, 46) + '…' : e[1], COUL_TAG[e[0]]) : '') +
+            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + (e ? '' : tagVersions(c)) +
             ((c.script || {}).a_refaire && c.statut === 'montage' ? tag('à refaire', 'ko') : '') +
             (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
             (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') +
-            (c.statut === 'programme' && !vDe(c).length ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+            (c.statut === 'programme' && !vDe(c).length && !e ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' && !e ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
         }).join('') + (items.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
       }).join('') + '</div>';
     z.querySelector('#sNouveau').onclick = function () { fiche(null); };
@@ -401,8 +429,8 @@
       (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai, une par jour, entre 8 h et 22 h.</div>' : '') +
       '<div class="rs-versions-grille">' + l.map(function (x) {
         var p = x.publication || {};
-        var etat = x.ig_media_id ? tag('publiée', 'ok') + (x.lien ? ' <a href="' + lienSur(x.lien) + '" target="_blank" rel="noopener">voir</a>' : '')
-          : p.etat === 'erreur' ? tag('échec', 'ko') : x.statut === 'programme' ? tag(dt(x.date_prevue, true), 'bleu') : '';
+        var ep = etatPub(x), libelle = ep[0] === 'vert' ? 'publiée · vérifiée' : ep[0] === 'rouge' ? (p.etat === 'erreur' ? 'échec' : 'pas publiée') : x.ig_media_id ? 'publiée · à vérifier' : dt(x.date_prevue, true);
+        var etat = x.statut === 'programme' || x.ig_media_id || p.etat === 'erreur' ? '<span title="' + esc(ep[1]) + '">' + tag(libelle, COUL_TAG[ep[0]]) + '</span>' + (x.lien ? ' <a href="' + lienSur(x.lien) + '" target="_blank" rel="noopener">voir</a>' : '') : '';
         return '<div class="rs-version"><video controls preload="metadata" playsinline src="' + lienSur(x.fichier) + (x.fichier ? '#t=0.6' : '') + '"></video>' +
           '<div class="rs-version-pied"><b>' + esc(nomVersion(x)) + '</b>' + (aVerifier ? '<label><input type="checkbox" data-garder="' + x.id + '" checked> garder</label>' : etat) + '</div></div>';
       }).join('') + '</div>' +
