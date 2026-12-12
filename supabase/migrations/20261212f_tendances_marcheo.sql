@@ -22,7 +22,7 @@ language sql stable set search_path = public as $$
   )
   select p.compte, p.abonnes, p.lien, p.type, p.publie, p.likes, p.coms,
          round((p.likes + 3 * p.coms) / nullif(p.abonnes, 0) * 100, 2) engagement,
-         round((p.likes + 3 * p.coms) / greatest(m.med, 1), 2) surperf, left(p.legende, 400), p.img
+         round(((p.likes + 3 * p.coms) / greatest(m.med, 1))::numeric, 2) surperf, left(p.legende, 400), p.img
     from p join m using (compte)
    where p.publie > now() - make_interval(days => p_jours)
      and not exists (select 1 from public.social_tendances t where t.lien = p.lien)
