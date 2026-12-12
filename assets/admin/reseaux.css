@@ -178,3 +178,5 @@
 .rs-version video{width:100%;aspect-ratio:9/16;background:#000;display:block}
 .rs-version-pied{background:var(--a-surface-2,#fff);padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
 .rs-version-pied label{display:flex;gap:4px;align-items:center;font-size:12px}
+.rs-fiche-video{display:flex;justify-content:center;background:#111}
+.rs-fiche-video video{height:min(70vh,640px);aspect-ratio:9/16;background:#000;border-radius:8px}
