@@ -11,7 +11,8 @@
 //   hashtags  : { tags: string[] } meilleures publications du moment pour chaque mot-dièse (tendances).
 //   publier   : publie sur Instagram les réels « programmé » du Studio dont l'heure est passée (toutes les 5 min).
 //   media     : { ig_media_id } adresse de lecture fraîche d'une de nos vidéos (aperçu et remix dans l'admin).
-//   depot     : dépôt d'une vidéo depuis le PC (adresse d'envoi à usage unique + fiche du Studio).
+//   depot     : dépôt d'une vidéo depuis le PC (adresse d'envoi à usage unique + fiche du Studio) ;
+//               { couverture: true } renvoie aussi une adresse pour la couverture (JPEG), envoyée à Instagram en cover_url.
 //   original  : { video_id } envoi d'une vidéo d'origine du PC (inventaire social_videos_pc) vers social-rushes.
 //
 // Le jeton est rangé dans social_meta_connexion (jamais renvoyé au navigateur) ; il n'est lu qu'ici, avec la clé
@@ -273,8 +274,17 @@ Deno.serve(async (req) => {
       const chemin = 'pc/reel-' + id + '-' + Date.now() + nomFichier
       const { data: s, error: se } = await service.storage.from('social-videos').createSignedUploadUrl(chemin)
       if (se || !s) return json(500, { error: 'adresse d’envoi : ' + (se && se.message) })
+      // Couverture facultative (image JPEG à part, jamais incrustée dans la vidéo) : 2e adresse d'envoi.
+      let couv: { chemin: string; upload_url: string } | null = null
+      if (corps.couverture === true) {
+        const cheminCouv = 'pc/couv-' + id + '-' + Date.now() + '.jpg'
+        const { data: sc, error: sce } = await service.storage.from('social-videos').createSignedUploadUrl(cheminCouv)
+        if (sce || !sc) return json(500, { error: 'adresse d’envoi de la couverture : ' + (sce && sce.message) })
+        couv = { chemin: cheminCouv, upload_url: sc.signedUrl }
+        champs.couverture = url + '/storage/v1/object/public/social-videos/' + cheminCouv
+      }
       await service.from('social_contenus').update({ ...champs, statut: 'pret', fichier: url + '/storage/v1/object/public/social-videos/' + chemin, publication: { etat: 'attente_fichier', chemin, le: new Date().toISOString() } }).eq('id', id)
-      return json(200, { ok: true, contenu_id: id, chemin, upload_url: s.signedUrl })
+      return json(200, { ok: true, contenu_id: id, chemin, upload_url: s.signedUrl, couverture: couv })
     }
 
     if (action === 'original') {
@@ -296,7 +306,7 @@ Deno.serve(async (req) => {
       // 1) création du conteneur, 2) au passage suivant, publication quand le conteneur est prêt.
       // Une seule tentative de publication : en cas d'échec, l'état passe à « erreur » et rien n'est renvoyé.
       const prefixe = url + '/storage/v1/object/public/social-videos/'
-      const { data: aFaire } = await service.from('social_contenus').select('id,titre,legende,hashtags,fichier,format,essai,publication,date_prevue')
+      const { data: aFaire } = await service.from('social_contenus').select('id,titre,legende,hashtags,fichier,couverture,format,essai,publication,date_prevue')
         .eq('statut', 'programme').lte('date_prevue', new Date().toISOString()).is('ig_media_id', null).order('date_prevue').limit(6)
       const res: Record<string, unknown>[] = []
       for (const c of aFaire || []) {
@@ -308,6 +318,8 @@ Deno.serve(async (req) => {
             if (!c.fichier || !String(c.fichier).startsWith(prefixe)) { await maj({ etat: 'erreur', erreur: 'Aucune vidéo déposée dans la fiche.' }); res.push({ id: c.id, erreur: 'vidéo' }); continue }
             const legende = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
             const params: Record<string, string> = { media_type: 'REELS', video_url: String(c.fichier), caption: legende, share_to_feed: 'true' }
+            // Couverture déposée dans le Studio (image à part) : Instagram l'affiche sans toucher à la vidéo.
+            if (c.couverture && String(c.couverture).startsWith(prefixe) && /\.jpe?g$/i.test(String(c.couverture))) params.cover_url = String(c.couverture)
             if (c.format === 'reel_essai') params.trial_params = JSON.stringify({ graduation_strategy: 'MANUAL' })
             const k = await graphPost('/' + ig + '/media', jeton, params)
             await maj({ etat: 'conteneur', conteneur: k.id, essai: c.format === 'reel_essai', cree_le: new Date().toISOString() })
