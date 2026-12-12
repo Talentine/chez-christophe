@@ -163,3 +163,12 @@
 .rs-pub{margin-top:12px}
 .rs-pub input[type=file]{width:100%;margin:4px 0}
 .rs-pub-err{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fdecea;color:#a3261b;font-size:13px}
+
+/* Aperçu d'un réel */
+.rs-reel{cursor:pointer}
+.rs-apercu{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:18px;align-items:start}
+.rs-apercu-video{background:#000;border-radius:12px;overflow:hidden;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;position:relative}
+.rs-apercu-video video,.rs-apercu-video img{width:100%;height:100%;object-fit:contain;display:block}
+.rs-apercu-video .rs-note{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff}
+.rs-legende{font-size:13px;line-height:1.45;color:var(--a-ink-2);max-height:260px;overflow:auto}
+@media (max-width:700px){.rs-apercu{grid-template-columns:1fr}}

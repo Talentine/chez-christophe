@@ -131,7 +131,7 @@
   async function vueApercu(z) {
     var res = await Promise.all([
       api('tableau'),
-      rest('GET', 'social_contenus?select=id,code,titre,accroche,format,publie_le,lien,couverture,stats,gagnant,parent_id,ig_media_id&statut=in.(publie,analyse)&order=publie_le.desc.nullslast&limit=1000'),
+      rest('GET', 'social_contenus?select=id,code,titre,accroche,legende,format,publie_le,lien,couverture,stats,gagnant,parent_id,ig_media_id&statut=in.(publie,analyse)&order=publie_le.desc.nullslast&limit=1000'),
       api('connexion')
     ]);
     var t = res[0], cs = res[1] || [], cx = res[2] || {};
@@ -154,9 +154,9 @@
       if (s.enregistrements != null) m.push('<b>' + nb(s.enregistrements) + '</b> enreg.');
       m.push('<b>' + nb(s.likes) + '</b> J\'aime');
       if (s.commentaires) m.push('<b>' + nb(s.commentaires) + '</b> com.');
-      return '<a class="rs-reel" ' + (c.lien ? 'href="' + lienSur(c.lien) + '" target="_blank" rel="noopener"' : '') + '>' +
+      return '<div class="rs-reel" role="button" tabindex="0" data-reel="' + c.id + '">' +
         '<div class="rs-reel-img">' + (c.couverture ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<span class="rs-rang">' + (i + 1) + '</span></div>' +
-        '<div class="rs-reel-txt"><b>' + esc(c.accroche || c.titre || 'Réel').slice(0, 90) + '</b><div class="rs-reel-m">' + m.join(' · ') + '</div><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div></a>';
+        '<div class="rs-reel-txt"><b>' + esc(c.accroche || c.titre || 'Réel').slice(0, 90) + '</b><div class="rs-reel-m">' + m.join(' · ') + '</div><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div></div>';
     }).join('');
 
     // 2. Nos performances
@@ -187,6 +187,61 @@
         mini('fb_partage', 'partages dans les groupes') + mini('ig_abonnement', 'abonnements IG') + mini('fb_abonnement', 'abonnements FB') + '</div></section>';
     z.querySelectorAll('[data-aller]').forEach(function (b) { b.onclick = function () { aller(b.dataset.aller); }; });
     z.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { R.periode = b.dataset.p; afficher(); }; });
+    z.querySelectorAll('[data-reel]').forEach(function (d) {
+      d.onclick = function () { var c = top.find(function (x) { return String(x.id) === d.dataset.reel; }); if (c) apercuReel(c, top.indexOf(c) + 1); };
+      d.onkeydown = function (e) { if (e.key === 'Enter') d.onclick(); };
+    });
+  }
+
+  // Aperçu d'un de nos réels (vidéo, chiffres, légende) et remix
+  function statsLigne(s) {
+    s = s || {}; var m = [];
+    [['vues', 'vues'], ['portee', 'comptes touchés'], ['likes', 'J\'aime'], ['commentaires', 'commentaires'], ['partages', 'partages'], ['enregistrements', 'enregistrements']].forEach(function (k) {
+      if (s[k[0]] != null) m.push('<div class="rs-mini"><b>' + nb(s[k[0]]) + '</b><span>' + k[1] + '</span></div>');
+    });
+    return '<div class="rs-minis">' + m.join('') + '</div>';
+  }
+  function apercuReel(c, rang) {
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (rang ? 'N° ' + rang + ' : ' : '') + esc(c.accroche || c.titre || 'Réel').slice(0, 110) + '</h2><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div>' +
+      '<div class="rs-outils"><button class="rs-btn or" id="aRemix">Remixer</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<div class="rs-apercu"><div class="rs-apercu-video" id="aVideo">' + (c.couverture ? '<img referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<div class="rs-note">' + (c.ig_media_id ? 'Chargement de la vidéo…' : 'Vidéo non reliée à Instagram.') + '</div></div>' +
+      '<div><h3>Ses chiffres</h3>' + statsLigne(c.stats) +
+      (c.legende ? '<h3>Légende</h3><div class="rs-legende">' + esc(c.legende).replace(/\n/g, '<br>') + '</div>' : '') +
+      (c.lien ? '<div class="rs-note" style="margin-top:10px"><a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">Ouvrir sur Instagram</a></div>' : '') + '</div></div>');
+    if (c.ig_media_id) meta('media', { ig_media_id: c.ig_media_id }).then(function (r) {
+      var z = v.querySelector('#aVideo'); if (!z) return;
+      if (r.media_url) z.innerHTML = '<video controls playsinline preload="metadata" src="' + esc(r.media_url) + '"' + (c.couverture ? ' poster="' + lienSur(c.couverture) + '"' : '') + '></video>';
+      else z.querySelector('.rs-note').textContent = 'Vidéo indisponible.';
+    }).catch(function (e) { var n = v.querySelector('#aVideo .rs-note'); if (n) n.textContent = 'Vidéo indisponible (' + e.message + ').'; });
+    v.querySelector('#aRemix').onclick = function () { remixer(c, v); };
+  }
+  var CHANGEMENTS = [['accroche', 'Nouvelle accroche (texte et premières secondes)'], ['couverture', 'Nouvelle couverture'], ['cadrage', 'Autre cadrage ou ordre des plans'],
+    ['couleurs', 'Autres couleurs et texte à l\'écran'], ['musique', 'Autre musique'], ['court', 'Version plus courte']];
+  function remixer(c, parent) {
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>Remixer ce réel</h2><div class="rs-note">Une autre version de « ' + esc((c.accroche || c.titre || '').slice(0, 70)) + ' ». Le PC prépare la vidéo, puis elle se publie toute seule.</div></div>' +
+      '<div class="rs-outils"><button class="rs-btn or" id="rOk">Créer la nouvelle version</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<label class="rs-champ">Ce qu\'on change</label>' + CHANGEMENTS.map(function (k, i) { return '<label class="rs-check"><input type="checkbox" data-ch="' + k[0] + '"' + (i < 3 ? ' checked' : '') + '> ' + k[1] + '</label>'; }).join('') +
+      '<label class="rs-champ">Nouvelle accroche</label><input id="rAcc" value="' + esc(c.accroche || (c.titre || '').split('\n')[0]) + '">' +
+      '<div class="rs-outils" style="margin:6px 0 0"><button class="rs-btn petit" id="rIdees">Idées d\'accroches</button></div>' +
+      '<div class="rs-form2"><div><label class="rs-champ">Publier en</label><select id="rFormat"><option value="reel_essai">Réel d\'essai</option><option value="reel">Réel normal</option></select></div>' +
+      '<div><label class="rs-champ">Publication prévue (vide = le PC choisit le prochain créneau)</label><input id="rDate" type="datetime-local"></div></div>' +
+      '<label class="rs-champ">Autre consigne (facultatif)</label><textarea id="rConsigne" rows="2" placeholder="Ex. : garder la scène du rideau, finir sur le chiffre."></textarea>');
+    v.querySelector('#rIdees').onclick = function () { accroches(function (h) { v.querySelector('#rAcc').value = h; }); };
+    v.querySelector('#rOk').onclick = async function () {
+      var ch = [].slice.call(v.querySelectorAll('[data-ch]:checked')).map(function (i) { return i.dataset.ch; });
+      var acc = v.querySelector('#rAcc').value.trim(), f = v.querySelector('#rFormat').value, d = v.querySelector('#rDate').value;
+      if (!ch.length) { toast('Cochez au moins un changement'); return; }
+      var b = this; b.disabled = true;
+      try {
+        await rest('POST', 'social_contenus', {
+          titre: 'Remix : ' + (acc || c.accroche || c.titre || 'réel').slice(0, 100), accroche: acc || null, legende: c.legende || null,
+          format: f, essai: f === 'reel_essai', statut: 'montage', parent_id: c.id, date_prevue: d ? new Date(d).toISOString() : null, tags: ['remix'],
+          script: { remix: { source_id: c.id, source_media_id: c.ig_media_id || null, source_lien: c.lien || null, changements: ch, consigne: v.querySelector('#rConsigne').value.trim() || null } },
+          notes: 'Remix demandé depuis la vue d\'ensemble.'
+        });
+        toast('Nouvelle version dans le Studio (En montage)'); v.remove(); if (parent) parent.remove();
+      } catch (e) { b.disabled = false; toast(e.message); }
+    };
   }
 
   // ───────────────────────────── À valider ─────────────────────────────
@@ -307,28 +362,6 @@
     v.querySelectorAll('input,textarea,select').forEach(function (i) { i.addEventListener('input', verif); i.addEventListener('change', verif); });
     verif();
     v.querySelector('#fIdees').onclick = function () { accroches(function (h) { v.querySelector('#fAccroche').value = h; verif(); }); };
-    var fv = v.querySelector('#fVideo');
-    if (fv) fv.onchange = function () {
-      var f = fv.files && fv.files[0]; if (!f) return;
-      var etat = v.querySelector('#fVideoEtat');
-      var chemin = 'reel-' + (c.id || 'nouveau') + '-' + Date.now() + (/\.mov$/i.test(f.name) ? '.mov' : '.mp4');
-      var x = new XMLHttpRequest();
-      x.open('POST', URL_SB + '/storage/v1/object/social-videos/' + chemin);
-      x.setRequestHeader('apikey', CLE_ANON); x.setRequestHeader('Authorization', 'Bearer ' + (jeton() || CLE_ANON));
-      x.setRequestHeader('Content-Type', f.type || 'video/mp4'); x.setRequestHeader('x-upsert', 'true');
-      x.upload.onprogress = function (e) { if (e.lengthComputable) etat.textContent = 'Envoi… ' + Math.round(e.loaded / e.total * 100) + ' %'; };
-      x.onload = function () {
-        if (x.status >= 200 && x.status < 300) {
-          fichier = URL_SB + '/storage/v1/object/public/social-videos/' + chemin;
-          etat.innerHTML = 'Vidéo déposée (' + Math.round(f.size / 1048576) + ' Mo). <a href="' + fichier + '" target="_blank" rel="noopener">voir</a> — pensez à enregistrer.';
-        } else {
-          var m = ''; try { m = JSON.parse(x.responseText).message || ''; } catch (e) {}
-          etat.textContent = x.status === 413 || /size|exceed/i.test(m) ? 'Vidéo trop lourde pour le stockage (' + Math.round(f.size / 1048576) + ' Mo). Exportez-la plus légère.' : 'Échec de l\'envoi : ' + (m || x.status);
-        }
-      };
-      x.onerror = function () { etat.textContent = 'Échec de l\'envoi (réseau).'; };
-      etat.textContent = 'Envoi… 0 %'; x.send(f);
-    };
     var fr = v.querySelector('#fRelancer');
     if (fr) fr.onclick = async function () {
       if (!confirm('Vérifiez d\'abord sur Instagram que le réel n\'a pas été publié. Relancer la publication ?')) return;
@@ -338,7 +371,6 @@
       var d = lire(); if (nouveau) d.statut = 'idee';
       var auto = v.querySelector('#fAuto');
       if (auto && auto.checked) {
-        if (!d.fichier) { toast('Déposez d\'abord la vidéo'); return; }
         if (!d.date_prevue) { toast('Choisissez la date de publication'); return; }
         if (!d.legende) { toast('Écrivez la légende'); return; }
         d.statut = 'programme';
@@ -349,15 +381,17 @@
   }
   function publicationHtml(c, nouveau) {
     var p = (c && c.publication) || {};
-    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3><div class="rs-note">Publié' + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
+    var rx = c && c.script && c.script.remix;
+    var src = rx ? '<div class="rs-note" style="margin-bottom:8px">Remix ' + (rx.source_lien ? 'de <a href="' + lienSur(rx.source_lien) + '" target="_blank" rel="noopener">ce réel</a>' : '') +
+      ' : ' + esc((rx.changements || []).map(function (k) { var d = CHANGEMENTS.find(function (x) { return x[0] === k; }); return d ? d[1].toLowerCase() : k; }).join(', ')) + (rx.consigne ? '. ' + esc(rx.consigne) : '') + '</div>' : '';
+    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src + '<div class="rs-note">Publié' + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
     var etat = p.etat === 'erreur' ? '<div class="rs-pub-err">La publication a échoué : ' + esc(p.erreur || '') + (nouveau ? '' : ' <button class="rs-btn petit" id="fRelancer">Relancer</button>') + '</div>'
       : p.etat === 'conteneur' ? '<div class="rs-note">Meta prépare la vidéo, publication dans quelques minutes.</div>'
       : p.etat === 'publication' ? '<div class="rs-note">Publication en cours…</div>' : '';
-    var f = c && c.fichier;
-    return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' +
-      '<label class="rs-champ">Vidéo (mp4, format vertical)</label><input type="file" id="fVideo" accept="video/mp4,video/quicktime">' +
-      '<div class="rs-note" id="fVideoEtat">' + (f ? 'Vidéo déposée. <a href="' + esc(f) + '" target="_blank" rel="noopener">voir</a>' : 'Aucune vidéo pour l\'instant.') + '</div>' +
-      '<label class="rs-check"><input type="checkbox" id="fAuto"' + (c && c.statut === 'programme' ? ' checked' : '') + '> Publier automatiquement sur Instagram à la date prévue (réel d\'essai si le format est « Réel d\'essai »)</label>' +
+    var f = c && c.fichier && p.etat !== 'attente_fichier';
+    return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src +
+      '<div class="rs-note">' + (f ? 'Vidéo reçue du PC. <a href="' + esc(c.fichier) + '" target="_blank" rel="noopener">voir</a>' : p.etat === 'attente_fichier' ? 'Le PC est en train d\'envoyer la vidéo…' : 'La vidéo arrivera du PC quand elle sera montée.') + '</div>' +
+      (f ? '<label class="rs-check"><input type="checkbox" id="fAuto"' + (c.statut === 'programme' ? ' checked' : '') + '> Publication automatique à la date prévue</label>' : '') +
       etat + '</div>';
   }
   function packHtml(sc) {
