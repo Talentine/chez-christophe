@@ -12,6 +12,7 @@
 //   publier   : publie sur Instagram les réels « programmé » du Studio dont l'heure est passée (toutes les 5 min).
 //   media     : { ig_media_id } adresse de lecture fraîche d'une de nos vidéos (aperçu et remix dans l'admin).
 //   depot     : dépôt d'une vidéo depuis le PC (adresse d'envoi à usage unique + fiche du Studio).
+//   original  : { video_id } envoi d'une vidéo d'origine du PC (inventaire social_videos_pc) vers social-rushes.
 //
 // Le jeton est rangé dans social_meta_connexion (jamais renvoyé au navigateur) ; il n'est lu qu'ici, avec la clé
 // de service. Appel autorisé : JWT d'un utilisateur admin (roles_utilisateurs.role = 'admin'), ou tâche planifiée
@@ -274,6 +275,20 @@ Deno.serve(async (req) => {
       if (se || !s) return json(500, { error: 'adresse d’envoi : ' + (se && se.message) })
       await service.from('social_contenus').update({ ...champs, statut: 'pret', fichier: url + '/storage/v1/object/public/social-videos/' + chemin, publication: { etat: 'attente_fichier', chemin, le: new Date().toISOString() } }).eq('id', id)
       return json(200, { ok: true, contenu_id: id, chemin, upload_url: s.signedUrl })
+    }
+
+    if (action === 'original') {
+      // Envoi d'une vidéo d'origine depuis le PC (sans toucher au Studio) : adresse d'envoi valable 2 h dans social-rushes,
+      // rattachée à une ligne de social_videos_pc.
+      const vid = Number(corps.video_id) || 0
+      const { data: v } = await service.from('social_videos_pc').select('id,nom').eq('id', vid).maybeSingle()
+      if (!v) return json(404, { error: 'video_id introuvable dans social_videos_pc' })
+      const ext = (String(v.nom || '').toLowerCase().match(/\.(mp4|mov|m4a|mp3|wav|webm)$/) || ['.mp4'])[0]
+      const chemin = 'pc/video-' + vid + '-' + Date.now() + ext
+      const { data: s, error: se } = await service.storage.from('social-rushes').createSignedUploadUrl(chemin)
+      if (se || !s) return json(500, { error: 'adresse d’envoi : ' + (se && se.message) })
+      await service.from('social_videos_pc').update({ url: url + '/storage/v1/object/public/social-rushes/' + chemin }).eq('id', vid)
+      return json(200, { ok: true, video_id: vid, chemin, upload_url: s.signedUrl })
     }
 
     if (action === 'publier') {
