@@ -305,6 +305,7 @@ Deno.serve(async (req) => {
       // Réels « programmé » du Studio dont l'heure est passée. Deux temps (Meta traite la vidéo avant de la publier) :
       // 1) création du conteneur, 2) au passage suivant, publication quand le conteneur est prêt.
       // Une seule tentative de publication : en cas d'échec, l'état passe à « erreur » et rien n'est renvoyé.
+      // Exception (règle de Paul, 12/12) : un réel d'essai qui bloque repart une fois en réel normal (publication.repli).
       const prefixe = url + '/storage/v1/object/public/social-videos/'
       const { data: aFaire } = await service.from('social_contenus').select('id,titre,legende,hashtags,fichier,couverture,format,essai,publication,date_prevue')
         .eq('statut', 'programme').lte('date_prevue', new Date().toISOString()).is('ig_media_id', null).order('date_prevue').limit(6)
@@ -312,6 +313,11 @@ Deno.serve(async (req) => {
       for (const c of aFaire || []) {
         const pub = (c.publication || {}) as Record<string, unknown>
         const maj = (p: Record<string, unknown>) => service.from('social_contenus').update({ publication: { ...pub, ...p, le: new Date().toISOString() } }).eq('id', c.id)
+        const essai = c.format === 'reel_essai' && !pub.repli
+        // Essai bloqué : on repart au passage suivant sans trial_params (réel normal). Sinon : erreur.
+        const echec = (erreur: string) => essai
+          ? maj({ etat: 'repli', repli: true, conteneur: null, erreur_essai: erreur, erreur: null })
+          : maj({ etat: 'erreur', erreur })
         if (['publie', 'erreur', 'publication'].includes(String(pub.etat || ''))) continue
         try {
           if (!pub.conteneur) {
@@ -320,25 +326,25 @@ Deno.serve(async (req) => {
             const params: Record<string, string> = { media_type: 'REELS', video_url: String(c.fichier), caption: legende, share_to_feed: 'true' }
             // Couverture déposée dans le Studio (image à part) : Instagram l'affiche sans toucher à la vidéo.
             if (c.couverture && String(c.couverture).startsWith(prefixe) && /\.jpe?g$/i.test(String(c.couverture))) params.cover_url = String(c.couverture)
-            if (c.format === 'reel_essai') params.trial_params = JSON.stringify({ graduation_strategy: 'MANUAL' })
+            if (essai) params.trial_params = JSON.stringify({ graduation_strategy: 'MANUAL' })
             const k = await graphPost('/' + ig + '/media', jeton, params)
-            await maj({ etat: 'conteneur', conteneur: k.id, essai: c.format === 'reel_essai', cree_le: new Date().toISOString() })
+            await maj({ etat: 'conteneur', conteneur: k.id, essai, cree_le: new Date().toISOString() })
             res.push({ id: c.id, conteneur: k.id }); continue
           }
           const st = await graph('/' + pub.conteneur, jeton, { fields: 'status_code,status' })
           if (st.status_code === 'IN_PROGRESS') {
             const age = Date.now() - new Date(String(pub.cree_le || pub.le || Date.now())).getTime()
-            if (age > 90 * 60000) await maj({ etat: 'erreur', erreur: 'Meta n’a pas fini de traiter la vidéo en 90 minutes.' })
+            if (age > 90 * 60000) await echec('Meta n’a pas fini de traiter la vidéo en 90 minutes.')
             res.push({ id: c.id, attente: true }); continue
           }
-          if (st.status_code !== 'FINISHED') { await maj({ etat: 'erreur', erreur: 'Vidéo refusée par Meta : ' + String(st.status || st.status_code).slice(0, 200) }); res.push({ id: c.id, erreur: st.status_code }); continue }
+          if (st.status_code !== 'FINISHED') { await echec('Vidéo refusée par Meta : ' + String(st.status || st.status_code).slice(0, 200)); res.push({ id: c.id, erreur: st.status_code }); continue }
           // verrou : un seul passage peut publier ce conteneur (jamais deux fois la même vidéo)
           const { data: pris } = await service.from('social_contenus').update({ publication: { ...pub, etat: 'publication', le: new Date().toISOString() } })
             .eq('id', c.id).eq('publication->>etat', 'conteneur').eq('publication->>conteneur', String(pub.conteneur)).select('id')
           if (!pris || !pris.length) { res.push({ id: c.id, deja: true }); continue }
           let m
           try { m = await graphPost('/' + ig + '/media_publish', jeton, { creation_id: String(pub.conteneur) }) }
-          catch (e) { await maj({ etat: 'erreur', erreur: 'Publication refusée : ' + String((e as Error).message).slice(0, 200) }); res.push({ id: c.id, erreur: 'publish' }); continue }
+          catch (e) { await echec('Publication refusée : ' + String((e as Error).message).slice(0, 200)); res.push({ id: c.id, erreur: 'publish' }); continue }
           let infos: Record<string, unknown> = {}
           try { infos = await graph('/' + m.id, jeton, { fields: 'permalink,timestamp,thumbnail_url' }) } catch (_e) { /* facultatif */ }
           await service.from('social_contenus').update({ ig_media_id: String(m.id), lien: infos.permalink || null, publie_le: infos.timestamp || new Date().toISOString(),
@@ -347,7 +353,7 @@ Deno.serve(async (req) => {
           res.push({ id: c.id, publie: m.id })
         } catch (e) {
           if ((e as { code?: number }).code === 190) throw e
-          await maj({ etat: 'erreur', erreur: String((e as Error).message).slice(0, 240) })
+          await echec(String((e as Error).message).slice(0, 240))
           res.push({ id: c.id, erreur: String((e as Error).message).slice(0, 120) })
         }
       }
