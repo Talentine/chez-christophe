@@ -229,11 +229,14 @@
     var cs = await rest('GET', 'social_contenus?select=*&ig_media_id=is.null&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=500');
     var J = 86400000;
     cs = cs.filter(function (c) { return !(c.statut === 'publie' || c.statut === 'analyse') || !c.publie_le || Date.now() - new Date(c.publie_le) < 14 * J; });
+    function rangPack(c) { var k = c.script || {}; return k.pack ? (k.lot || 9) * 100 + (k.numero || 0) : 0; }
+    cs.sort(function (x, y) { var a = rangPack(x), b = rangPack(y); return (a && b) ? a - b : 0; });
     z.innerHTML = '<div class="rs-outils"><button class="rs-btn or" id="sNouveau">+ Nouveau réel</button><span class="rs-note">Glissez une carte d\'une colonne à l\'autre pour la faire avancer.</span></div>' +
       '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
         var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0; });
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
-          return '<div class="rs-carte-c" draggable="true" data-id="' + c.id + '"><b>' + esc(c.accroche || c.titre) + '</b><div class="rs-meta">' +
+          return '<div class="rs-carte-c" draggable="true" data-id="' + c.id + '"><b>' + esc((c.script || {}).pack ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
+            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + tag('20 versions', 'bleu') : '') +
             (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
             (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
         }).join('') + (items.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
@@ -272,10 +275,11 @@
     c = c || { titre: '', format: 'reel', statut: 'idee', script: {} };
     var sc = c.script || {};
     var dv = c.date_prevue ? new Date(new Date(c.date_prevue).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
-    var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (nouveau ? 'Nouveau réel' : esc(c.accroche || c.titre)) + '</h2></div>' +
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (nouveau ? 'Nouveau réel' : esc(sc.pack ? c.titre : (c.accroche || c.titre))) + '</h2></div>' +
       '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>' +
       '<div class="rs-form2"><div><label class="rs-champ">Format</label><select id="fFormat">' + opts([['reel', 'Réel'], ['reel_essai', 'Réel d\'essai'], ['extrait', 'Extrait de vidéo YouTube'], ['carrousel', 'Carrousel'], ['story', 'Story']], c.format) + '</select></div>' +
       '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '"></div></div>' +
+      (sc.pack ? packHtml(sc) : '') +
       '<div class="rs-script" style="margin-top:12px">' +
         '<div><label class="rs-champ">1. Accroche (les 3 premières secondes)</label><input id="fAccroche" value="' + esc(c.accroche || c.titre || '') + '"><div class="rs-outils" style="margin:6px 0 0"><select id="fType"><option value="">Type d\'accroche…</option>' + opts(TYPES_ACCROCHE, c.type_accroche) + '</select><button class="rs-btn petit" id="fIdees">Idées d\'accroches</button></div></div>' +
         '<div><label class="rs-champ">2. Le problème (ce qui retient)</label><textarea id="fRetenir" rows="2">' + esc(sc.retenir || '') + '</textarea></div>' +
@@ -289,7 +293,7 @@
       '<div id="fVerif" class="rs-carte" style="margin-top:12px"></div>');
     function lire() {
       var d = v.querySelector('#fDate').value, acc = v.querySelector('#fAccroche').value.trim(), f = v.querySelector('#fFormat').value;
-      return { titre: acc || 'Réel sans titre', accroche: acc || null, type_accroche: v.querySelector('#fType').value || null, format: f,
+      return { titre: sc.pack ? c.titre : (acc || 'Réel sans titre'), accroche: acc || null, type_accroche: v.querySelector('#fType').value || null, format: f,
         essai: f === 'reel_essai' || f === 'extrait' || !!c.essai, date_prevue: d ? new Date(d).toISOString() : null,
         script: Object.assign({}, sc, { retenir: v.querySelector('#fRetenir').value, valeur: v.querySelector('#fValeur').value, preuve: v.querySelector('#fPreuve').value, appel: v.querySelector('#fAppel').value, charte: v.querySelector('#fCharte').checked }),
         legende: v.querySelector('#fLegende').value || null, notes: v.querySelector('#fNotes').value || null };
@@ -306,6 +310,18 @@
       try { if (nouveau) await rest('POST', 'social_contenus', d); else await rest('PATCH', 'social_contenus?id=eq.' + c.id, d); toast('Enregistré'); v.remove(); afficher(); } catch (e) { toast(e.message); }
     };
     if (!nouveau) v.querySelector('#fSuppr').onclick = async function () { if (!confirm('Supprimer ce réel du studio ?')) return; try { await rest('DELETE', 'social_contenus?id=eq.' + c.id); v.remove(); afficher(); } catch (e) { toast(e.message); } };
+  }
+  function packHtml(sc) {
+    var cs = sc.corps || {};
+    return '<div class="rs-carte rs-pack" style="margin-top:12px"><h3>Pack : 5 accroches × 4 corps = 20 versions</h3>' +
+      '<div class="rs-note">Lot ' + esc(sc.lot) + ' (' + esc(sc.theme_lot || '') + '). Accroche face caméra (5 s), corps en voix off (20 à 25 s), appel face caméra (5 s). Toutes les accroches se raccordent à tous les corps.</div>' +
+      '<h4>Accroches, face caméra</h4>' + (sc.hooks || []).map(function (h) {
+        return '<div class="rs-ligne-l"><b>' + esc(h.n) + '</b><span>« ' + esc(h.texte) + ' »</span><span class="rs-note">' + esc(h.accessoire || '') + '</span></div>';
+      }).join('') +
+      '<h4>Corps, en voix off</h4>' + ['A', 'B', 'C', 'D'].filter(function (k) { return cs[k]; }).map(function (k) {
+        return '<div class="rs-ligne-l"><b>' + k + '</b><span><b>' + esc(cs[k].type) + '.</b> ' + esc(cs[k].texte) + '</span></div>';
+      }).join('') +
+      '<h4>Appel, face caméra</h4><div class="rs-note">« ' + esc(sc.cta || '') + ' »</div></div>';
   }
   async function accroches(choisir) {
     var b = R.cache.biblio || (R.cache.biblio = await rest('GET', 'social_bibliotheque?select=*&type=eq.accroche&order=id'));
