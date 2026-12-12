@@ -3110,6 +3110,7 @@ async function chargerAnalytics() {
       // Marchéo (toutes variantes : punycode, sous-domaines, www)
       if (h === 'marchéo.fr' || h === 'xn--marcho-cta.fr' || h === 'xn--marcho-fva.fr' || h.endsWith('.marchéo.fr') || h.endsWith('.xn--marcho-cta.fr') || h.endsWith('.xn--marcho-fva.fr')) return 'marchéo.fr';
       if (h === 'marcheo.fr' || h.endsWith('.marcheo.fr')) return 'marchéo.fr';
+      if (h === 'gemini.google.com') return 'Gemini';
       // Google (google.fr, google.com, google.co.uk, etc.)
       if (h === 'google' || h.startsWith('google.') || h.includes('.google.') || h === 'com.google.android.googlequicksearchbox') return 'Google';
       if (h === 'com.google.android.gm' || h.includes('mail.') || h.startsWith('outlook.')) return 'E-mail';
@@ -3129,6 +3130,12 @@ async function chargerAnalytics() {
       if (h === 'bing.com' || h.endsWith('.bing.com')) return 'Bing';
       if (h.includes('yahoo.')) return 'Yahoo';
       if (h === 'duckduckgo.com' || h.endsWith('.duckduckgo.com')) return 'DuckDuckGo';
+      // Assistants IA
+      if (h === 'chatgpt.com' || h.endsWith('.chatgpt.com') || h.endsWith('openai.com')) return 'ChatGPT';
+      if (h.includes('perplexity.')) return 'Perplexity';
+      if (h === 'claude.ai') return 'Claude';
+      if (h.includes('copilot.microsoft.com')) return 'Copilot';
+      if (h === 'chat.mistral.ai') return 'Mistral';
       return h;
     }
     afficherOrigines(visitesListe, normaliserSource);
@@ -3267,8 +3274,8 @@ function afficherDetailLanding(events, visitesListe, normaliserSource) {
   visitesIns.forEach(v => {
     let src = normaliserSource(v.vue1.referrer);
     if (src === 'marchéo.fr') src = 'Direct';
-    const utm = v.vue1.meta && v.vue1.meta.utm;
-    if (utm && utm.utm_campaign) src += ' · ' + utm.utm_campaign;
+    const cl = anaClasserUtm(anaUtmVisite(v));
+    if (cl) src = cl.lib + (cl.fam === 'pub' && (anaUtmVisite(v) || {}).utm_campaign ? ' · ' + anaUtmVisite(v).utm_campaign : '');
     const x = sources[src] = sources[src] || { n: 0, demos: 0 };
     x.n++; if (aDemo(v)) x.demos++;
   });
@@ -3401,27 +3408,56 @@ let _anaNbVisites = 0;
 function anaUtmVisite(v) { return ((v.evs.find(e => e.meta && e.meta.utm) || {}).meta || {}).utm || null; }
 function anaVisiteInscription(v) { return v.evs.some(e => (e.event === 'page_view' && /inscription/.test(e.page || '')) || e.event === 'inscription_etape' || e.event === 'demo_creee'); }
 function anaVisiteDemo(v) { return v.evs.some(e => e.event === 'demo_creee'); }
-// Publicité payante : lien étiqueté « paid » ou emplacement rempli par Meta (fb, ig, an, msg)
-function anaEstPub(utm) {
-  if (!utm) return false;
+// ── Lecture des étiquettes de lien (UTM) : une seule règle pour tout le tableau de bord ──
+// Renvoie { fam, plateforme, lib } ou null si le lien n'a pas d'étiquette utile.
+//   fam : 'pub' (payé), 'social' (lien gratuit d'un réseau), 'ia', 'email', 'campagne' (lien étiqueté à la main)
+const ANA_IA_RX = /chatgpt|openai|perplexity|claude|gemini|copilot|mistral/i;
+const ANA_PLATEFORMES = { ig: 'Instagram', instagram: 'Instagram', fb: 'Facebook', facebook: 'Facebook', meta: 'Facebook / Instagram', an: 'Audience Network', msg: 'Messenger', google: 'Google', youtube: 'YouTube', tiktok: 'TikTok', linkedin: 'LinkedIn', bing: 'Bing', chatgpt: 'ChatGPT', 'chatgpt.com': 'ChatGPT' };
+function anaClasserUtm(utm) {
+  if (!utm || !(utm.utm_source || utm.utm_medium || utm.utm_campaign)) return null;
   const src = String(utm.utm_source || '').toLowerCase();
-  return /paid|cpc|ppc|ads|pub/i.test(utm.utm_medium || '') || ['fb', 'ig', 'an', 'msg'].includes(src);
+  const med = String(utm.utm_medium || '').toLowerCase();
+  const cont = String(utm.utm_content || '').toLowerCase();
+  if (src === 'test' || /^test/.test(String(utm.utm_campaign || ''))) return null; // essais internes
+  const plateforme = ANA_PLATEFORMES[src] || utm.utm_source || 'Inconnue';
+  // 1. Liens gratuits posés automatiquement par les réseaux (ex. lien en bio Instagram : ig / social / link_in_bio)
+  if (/^(social|organic|bio|profile|story|post)$/.test(med) || cont === 'link_in_bio')
+    return { fam: 'social', plateforme, lib: plateforme + (cont === 'link_in_bio' ? ' · lien en bio' : '') + ' (hors publicité)' };
+  // 2. Publicité payante : Google Ads (cpc, demandgen…), Meta (paid, paid_social, lead_form), ChatGPT Ads…
+  const typeGoogle = { cpc: 'Recherche Google', ppc: 'Recherche Google', demandgen: 'YouTube / Discover / Gmail', display: 'Display', video: 'YouTube', pmax: 'Performance Max' };
+  if (/paid|cpc|ppc|ads|pub|demandgen|display|video|pmax|lead_form|sponsor/.test(med) || ['fb', 'an', 'msg'].includes(src) && /^\d{6,}$/.test(String(utm.utm_campaign || ''))) {
+    let lib;
+    if (src === 'google') lib = 'Google Ads · ' + (typeGoogle[med] || med);
+    else if (/^(meta|fb|ig|facebook|instagram|an|msg)$/.test(src)) lib = 'Meta (Facebook / Instagram)' + (med === 'lead_form' ? ' · formulaire' : '');
+    else if (ANA_IA_RX.test(src)) lib = 'Publicité ChatGPT';
+    else lib = 'Publicité ' + plateforme;
+    return { fam: 'pub', plateforme, lib };
+  }
+  // 3. Assistants IA (ChatGPT ajoute lui-même utm_source=chatgpt.com)
+  if (ANA_IA_RX.test(src)) return { fam: 'ia', plateforme, lib: plateforme };
+  // 4. E-mail
+  if (/mail|newsletter/.test(med + ' ' + src)) return { fam: 'email', plateforme, lib: 'E-mail' + (utm.utm_campaign ? ' · ' + utm.utm_campaign : '') };
+  // 5. Lien étiqueté à la main (flyer, partenaire, QR code…)
+  return { fam: 'campagne', plateforme, lib: 'Lien étiqueté · ' + (utm.utm_source || utm.utm_campaign) + (utm.utm_campaign && utm.utm_source ? ' (' + utm.utm_campaign + ')' : '') };
 }
+function anaEstPub(utm) { const c = anaClasserUtm(utm); return !!c && c.fam === 'pub'; }
 
 function afficherOrigines(visitesListe, normaliserSource) {
   const pct = (n, total) => total > 0 ? Math.round(n / total * 100) + ' %' : '—';
   const pl = (n, mot) => n.toLocaleString('fr-FR') + ' ' + mot + (n > 1 ? 's' : '');
   const FAMILLES = [
-    { id: 'pub', nom: 'Publicités', desc: 'Ils ont cliqué sur une de vos publicités Facebook ou Instagram.' },
+    { id: 'pub', nom: 'Publicités payantes', desc: 'Ils ont cliqué sur une de vos publicités : Google (recherche, YouTube), Facebook, Instagram, ChatGPT…' },
     { id: 'recherche', nom: 'Recherche Google', desc: 'Ils ont cherché sur Google (ou Bing, Yahoo…) et cliqué sur votre site dans les résultats. Gratuit.' },
-    { id: 'social', nom: 'Réseaux sociaux (hors publicité)', desc: 'Ils ont cliqué sur un lien dans une publication, un profil ou un message Facebook, Instagram, TikTok… Gratuit.' },
+    { id: 'social', nom: 'Réseaux sociaux (hors publicité)', desc: 'Ils ont cliqué sur le lien en bio, une publication ou un message Facebook, Instagram, TikTok… Gratuit.' },
+    { id: 'ia', nom: 'Assistants IA', desc: 'ChatGPT, Perplexity, Gemini… ont cité marchéo.fr dans une réponse et la personne a cliqué. Gratuit.' },
     { id: 'direct', nom: 'Accès direct', desc: 'Ils ont tapé l\'adresse, utilisé un favori ou cliqué un lien dont on ne connaît pas l\'origine (SMS, WhatsApp, QR code).' },
     { id: 'email', nom: 'E-mail', desc: 'Ils ont cliqué sur un lien reçu par e-mail.' },
-    { id: 'campagne', nom: 'Liens de campagne (hors publicité)', desc: 'Ils ont suivi un lien que vous avez étiqueté : newsletter, partenaire, flyer…' },
+    { id: 'campagne', nom: 'Liens étiquetés (hors publicité)', desc: 'Ils ont suivi un lien que vous avez étiqueté vous-même (utm_…) : flyer, QR code, partenaire, signature… Gratuit.' },
     { id: 'autre', nom: 'Autres sites', desc: 'Ils ont cliqué sur un lien présent sur un autre site internet.' },
   ];
   const RECHERCHE = ['Google', 'Bing', 'Yahoo', 'DuckDuckGo'];
   const SOCIAL = ['Facebook', 'Instagram', 'TikTok', 'LinkedIn', 'YouTube', 'X (Twitter)'];
+  const IA = ['ChatGPT', 'Perplexity', 'Gemini', 'Claude', 'Copilot', 'Mistral'];
   const stats = {}, detail = {};
   const ajoute = (obj, cle, v) => {
     const x = obj[cle] = obj[cle] || { n: 0, insc: 0, demo: 0, mobile: 0 };
@@ -3433,21 +3469,17 @@ function afficherOrigines(visitesListe, normaliserSource) {
     const utm = anaUtmVisite(v);
     let src = normaliserSource(v.vue1.referrer);
     if (src === 'marchéo.fr') src = 'Direct'; // onglet ouvert depuis le site : pas une origine extérieure
-    let fam;
-    if (anaEstPub(utm)) { fam = 'pub'; _anaVisitesPub.push(v); }
-    else if (utm && (utm.utm_source || utm.utm_campaign)) fam = /mail|newsletter/i.test((utm.utm_medium || '') + ' ' + (utm.utm_source || '')) ? 'email' : 'campagne';
-    else if (RECHERCHE.includes(src)) fam = 'recherche';
-    else if (SOCIAL.includes(src)) fam = 'social';
-    else if (src === 'E-mail') fam = 'email';
-    else if (src === 'Direct') fam = 'direct';
-    else fam = 'autre';
+    const c = anaClasserUtm(utm);
+    let fam, lib;
+    if (c) { fam = c.fam; lib = c.lib; }
+    else if (RECHERCHE.includes(src)) { fam = 'recherche'; lib = src; }
+    else if (SOCIAL.includes(src)) { fam = 'social'; lib = src + ' (hors publicité)'; }
+    else if (IA.includes(src)) { fam = 'ia'; lib = src; }
+    else if (src === 'E-mail') { fam = 'email'; lib = 'E-mail'; }
+    else if (src === 'Direct') { fam = 'direct'; lib = 'Accès direct'; }
+    else { fam = 'autre'; lib = src; }
+    if (fam === 'pub') _anaVisitesPub.push(v);
     ajoute(stats, fam, v);
-    const NOMS_PUB = { fb: 'Facebook', ig: 'Instagram', an: 'Audience Network', msg: 'Messenger' };
-    const lib = fam === 'pub' ? 'Publicité ' + (NOMS_PUB[String(utm.utm_source || '').toLowerCase()] || utm.utm_source || 'Meta')
-      : fam === 'campagne' ? 'Lien de campagne · ' + (utm.utm_source || utm.utm_campaign)
-      : fam === 'direct' ? 'Accès direct'
-      : fam === 'email' ? 'E-mail'
-      : fam === 'social' ? src + ' (hors publicité)' : src;
     ajoute(detail, lib, v);
   });
   const total = visitesListe.length;
@@ -3520,10 +3552,11 @@ function afficherPublicites() {
   visites.forEach(v => {
     const utm = anaUtmVisite(v) || {};
     const camp = utm.utm_campaign || '(campagne sans nom)';
-    const id = utm.utm_content || '(publicité sans identifiant)';
+    const id = utm.utm_content || (utm.utm_term ? 'mot-clé : ' + utm.utm_term : 'toutes les annonces');
     const p = pubs[camp + '|' + id] = pubs[camp + '|' + id] || { camp, id, n: 0, insc: 0, demo: 0, ou: {} };
     p.n++; if (anaVisiteInscription(v)) p.insc++; if (anaVisiteDemo(v)) p.demo++;
-    const ou = NOMS[String(utm.utm_source || '').toLowerCase()] || utm.utm_source || 'Meta';
+    const cl = anaClasserUtm(utm);
+    const ou = (cl && cl.lib) || NOMS[String(utm.utm_source || '').toLowerCase()] || utm.utm_source || 'Meta';
     p.ou[ou] = (p.ou[ou] || 0) + 1;
   });
   const liste = Object.values(pubs);
@@ -3880,8 +3913,8 @@ function afficherBlog(events, articles, boutiqueParSid) {
     const utm = premiere.meta && premiere.meta.utm;
     let arrivee;
     if (iBlog > 0) arrivee = 'site';
-    else if (BLOG_RX.pub.test(ref) || (utm && /paid|cpc|ads/i.test(utm.utm_medium || ''))) arrivee = 'pub';
-    else if (BLOG_RX.ia.test(ref) || (utm && BLOG_RX.ia.test(utm.utm_source || ''))) arrivee = 'ia';
+    else if (BLOG_RX.pub.test(ref) || anaEstPub(utm)) arrivee = 'pub';
+    else if (BLOG_RX.ia.test(ref) || (anaClasserUtm(utm) || {}).fam === 'ia') arrivee = 'ia';
     else if (BLOG_RX.recherche.test(ref)) arrivee = 'recherche';
     else if (BLOG_RX.reseaux.test(ref) || utm) arrivee = 'reseaux';
     else if (ref && !/marchéo|xn--marcho-fva|marcheo/i.test(ref)) arrivee = 'autre';
