@@ -96,6 +96,8 @@
 .crm-pro .crm-gd-sens b { font-weight: 700; color: var(--a-ink); }
 .crm-pro .crm-gd-limite { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border: 1px solid var(--crm-alerte-trait); border-radius: 12px; background: var(--crm-alerte-fond); font-size: 13px; line-height: 1.45; color: var(--a-ink); }
 .crm-pro .crm-gd-limite .crm-ic { flex: none; margin-top: 2px; color: var(--crm-alerte); }
+.crm-pro .crm-gd-aaa { display: flex; align-items: flex-start; gap: 9px; padding: 8px 12px; border-radius: 12px; background: var(--a-surface-2, rgba(0,0,0,.035)); font-size: 13px; line-height: 1.45; color: var(--a-ink); }
+.crm-pro .crm-gd-aaa .crm-ic { flex: none; margin-top: 2px; opacity: .7; }
 .crm-pro .crm-gd-avert { font-size: 12.5px; line-height: 1.5; color: var(--a-ink-2); }
 .crm-pro .crm-gd-avert summary { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; font-weight: 700; color: var(--crm-surveiller); cursor: pointer; border-radius: 6px; }
 .crm-pro .crm-gd-avert p { margin-top: 6px; }

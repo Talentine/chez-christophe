@@ -19,8 +19,11 @@
     "Une seule preuve : « primeur pendant 19 ans ». C'est ce qui sépare cet appel de tous les autres de la semaine.",
     "Chaque réplique tient en moins de 20 secondes et finit par une question simple. Après la question, on se tait.",
     "On propose deux jours, jamais « quand vous voulez » ni « est-ce que ça vous intéresse ? ».",
-    "Objection : donner raison sur ce qui est vrai, une phrase de réponse, une relance vers les deux jours. Une relance par objection.",
-    "Deux objections traitées sans oui : sortie propre. Un non bien quitté peut devenir un oui dans six mois.",
+    "Tout ce qui n'est pas un oui se relance. Celui qui redemande le plus de fois prend le plus de rendez-vous : le travail, c'est de pouvoir redemander sans agacer.",
+    "Ce qui n'est pas un oui : 1) confirmer la valeur (« ça vous aiderait ? »), 2) demander ce qui le retient, 3) une relance universelle, puis redemander les deux jours. Jusqu'à cinq relances tant que le ton reste bon.",
+    "Entre deux relances, AAA : on acquiesce, on associe ce qu'il dit à ce que disent les commerçants qui avancent, puis on redemande. Jamais « oui mais », jamais d'affirmation à défendre : des questions.",
+    "Il s'agace, il veut raccrocher, ou il dit de ne plus appeler : on s'arrête net, sans dernière relance. Un non bien quitté peut devenir un oui dans six mois.",
+    "On ne raccroche jamais sans prochaine étape datée. Pas de rendez-vous : une date de rappel. Refus : on demande pourquoi, puis une recommandation.",
     "Rien de faux, rien d'invérifiable : pas de client cité, pas de chiffre sans source, pas de « démo préparée » si elle n'existe pas."
    ],
    "sources_numero": {
@@ -351,7 +354,7 @@
     {
      "id": "rdv",
      "titre": "4. Proposer les cinq minutes",
-     "objectif": "Obtenir un jour. On propose deux jours, on se tait. On vend cinq minutes, pas un site.",
+     "objectif": "Obtenir un jour. On propose deux jours, le plus proches possible (aujourd'hui ou demain, quatre jours au plus), et on se tait au moins huit secondes. On vend cinq minutes, pas un site.",
      "defaut": "rdv_court",
      "variantes": [
       {
@@ -392,6 +395,20 @@
        "quand": "Il a vraiment cinq minutes tout de suite.",
        "texte": "Avec plaisir. Je vous envoie le lien de la démo par SMS tout de suite, vous l'ouvrez sur votre téléphone et je vous guide. Je l'envoie sur quel numéro de portable ?",
        "texte_sans_demo": "Je préfère vous montrer une démo à votre nom plutôt qu'un exemple. Laissez-moi jusqu'à {jour1}, et on la regarde ensemble, cinq minutes. Ça vous va ?"
+      },
+      {
+       "id": "rdv_trois_raisons",
+       "nom": "Il ne veut pas fixer de date",
+       "origine": "variante",
+       "quand": "« Je vous redis », « je regarde mon planning », « rappelez-moi ». Trois raisons en une phrase : plus simple, rien à penser, et on peut décaler.",
+       "texte": "Je comprends. Le plus simple, c'est de le caler maintenant : comme ça vous n'avez pas un truc de plus à penser, et si ça tombe mal, vous m'envoyez un message et on décale. Plutôt {jour1} ou {jour2} ?"
+      },
+      {
+       "id": "rdv_quand_reponse",
+       "nom": "Il refuse encore de fixer : « vous comptiez me répondre quand ? »",
+       "origine": "variante",
+       "quand": "Après les trois raisons, s'il ne veut toujours pas de date. Le moment où il comptait vous répondre devient le rendez-vous.",
+       "texte": "Pas de souci. Et vous pensiez me donner une réponse plutôt quand ? … Très bien, alors je vous appelle à ce moment-là, cinq minutes, et vous me dites. C'est noté."
       }
      ],
      "reactions": [
@@ -422,9 +439,22 @@
        "conseil": "Répondez, puis revenez aux deux jours."
       },
       {
-       "libelle": "Non",
-       "vers": "pas_interesse",
-       "conseil": "Une relance, pas deux. Si c'est déjà la deuxième objection de l'appel : sortie directe."
+       "libelle": "Non, ou il hésite sans dire pourquoi",
+       "vers": "boucle",
+       "variante": "boucle_valeur",
+       "conseil": "Ce n'est pas un oui, donc on relance. D'abord confirmer la valeur, puis lui demander ce qui le retient."
+      },
+      {
+       "libelle": "Il ne veut pas fixer de date",
+       "vers": "rdv",
+       "variante": "rdv_trois_raisons",
+       "conseil": "Un rendez-vous se prend pendant l'appel, jamais « je vous redis ». Ignorez le premier refus et proposez deux heures."
+      },
+      {
+       "libelle": "Toujours pas de date après les trois raisons",
+       "vers": "rdv",
+       "variante": "rdv_quand_reponse",
+       "conseil": "Le moment où il comptait vous répondre devient l'heure du rappel. Notez-le avant de raccrocher."
       },
       {
        "libelle": "Rappelez plus tard",
@@ -457,6 +487,103 @@
        "vers": "rdv",
        "variante": "rdv_maintenant",
        "conseil": "Si une démo existe, faites-le tout de suite. Sinon ne montrez pas un exemple au hasard : prenez la date."
+      }
+     ]
+    },
+    {
+     "id": "boucle",
+     "titre": "Ce n'est pas un oui : relancer",
+     "objectif": "Les objections sont rarement vraies : souvent, il faut juste lui redemander en le rassurant. Entre chaque relance, AAA : acquiescer, associer ce qu'il dit à ce que disent les commerçants qui avancent, redemander les deux jours. Que des questions, aucune affirmation à défendre. S'il s'agace : sortie tout de suite.",
+     "defaut": "boucle_valeur",
+     "variantes": [
+      {
+       "id": "boucle_valeur",
+       "nom": "1. Confirmer la valeur",
+       "origine": "variante",
+       "quand": "Toujours en premier, quoi qu'il ait répondu. Une question « ça vous rapprocherait », pas « ça va tout régler » : le oui est facile. Un quart des hésitants disent oui ici.",
+       "texte": "Je vous entends, et c'est normal. Juste une question : vous pensez que ça pourrait vous aider, que vos clients puissent commander à l'avance sans vous appeler ? … Alors le plus simple, c'est de regarder cinq minutes. Plutôt {jour1} ou {jour2} ?"
+      },
+      {
+       "id": "boucle_triage",
+       "nom": "2. Ce qui le retient",
+       "origine": "variante",
+       "quand": "Il a dit que ça pourrait aider, mais il n'avance pas. Sa réponse est presque toujours le temps, le moment, l'argent, quelqu'un d'autre, ou un détail qui ne lui plaît pas : ouvrez l'objection qui correspond.",
+       "texte": "D'accord. Et qu'est-ce qui vous retient, qu'est-ce qui vous fait peur là-dedans ?"
+      },
+      {
+       "id": "boucle_raison",
+       "nom": "3. La raison devient la raison de le faire",
+       "origine": "variante",
+       "quand": "Première relance universelle. Ce qu'il donne comme raison de ne pas le faire devient la raison de le faire : reprenez ses mots à lui (« vous êtes débordé », « c'est la période des fêtes »).",
+       "texte": "Je comprends, et c'est souvent ce que me disent ceux qui avancent. Mais justement, ce que vous venez de me dire, c'est peut-être la meilleure raison de regarder. Cinq minutes, {jour1} ou {jour2} ?"
+      },
+      {
+       "id": "boucle_hypothese",
+       "nom": "4. Si ce point était réglé",
+       "origine": "variante",
+       "quand": "Isoler le vrai frein : s'il dit oui, il n'y a plus que ce point à régler.",
+       "texte": "C'est une bonne question, les commerçants les plus carrés me la posent aussi. Imaginons que ce point-là soit réglé : vous seriez partant pour regarder cinq minutes ?"
+      },
+      {
+       "id": "boucle_recul",
+       "nom": "5. Prendre du recul",
+       "origine": "variante",
+       "quand": "La conversation part dans les détails ou tourne en rond. On sort du détail sans chercher à avoir raison.",
+       "texte": "Attendez, prenons du recul deux secondes. Vous voulez plus de commandes sans passer votre vie au téléphone, et moi c'est exactement ce que je fais. Qu'est-ce qui me manque pour qu'on se voie cinq minutes ?"
+      },
+      {
+       "id": "boucle_echelle",
+       "nom": "6. De 1 à 10",
+       "origine": "variante",
+       "quand": "Il est tiède. Ce qui manque pour arriver à 10 est la vraie objection.",
+       "texte": "Je comprends tout à fait. De 1 à 10, regarder cinq minutes, vous êtes où ? … Et qu'est-ce qui en ferait un 10 ?"
+      },
+      {
+       "id": "boucle_meilleur_pire",
+       "nom": "7. Meilleur cas, pire cas",
+       "origine": "variante",
+       "quand": "Dernière relance. Ne rien faire paraît moins risqué : on montre que c'est l'inverse.",
+       "texte": "C'est normal d'hésiter, ceux qui réussissent hésitent aussi. Regardons le pire : vous perdez cinq minutes. Le meilleur : vous trouvez une façon de prendre plus de commandes. Et si on ne regarde pas, rien ne change. Plutôt {jour1} ou {jour2} ?"
+      }
+     ],
+     "reactions": [
+      {
+       "libelle": "Oui, il choisit un jour",
+       "vers": "rdv",
+       "variante": "rdv_heure",
+       "conseil": "Ne revenez plus sur rien. Fixez l'heure, puis verrouillez."
+      },
+      {
+       "libelle": "Ça l'aiderait, mais il n'avance pas",
+       "vers": "boucle",
+       "variante": "boucle_triage",
+       "conseil": "Demandez ce qui le retient. Dès qu'il le dit, ouvrez l'objection qui correspond dans la liste et notez ses mots exacts."
+      },
+      {
+       "libelle": "Encore non, le ton reste bon : relance suivante",
+       "vers": "boucle",
+       "variante": "_suivante",
+       "conseil": "AAA d'abord : vous acquiescez, vous associez, puis la relance."
+      },
+      {
+       "libelle": "Il s'agace ou veut raccrocher",
+       "vers": "sortie",
+       "variante": "sortie_agace",
+       "resultat": "pas_interesse",
+       "conseil": "On s'arrête net, sans dernière relance."
+      },
+      {
+       "libelle": "Non ferme après les relances",
+       "vers": "sortie",
+       "variante": "sortie_non",
+       "conseil": "Demandez pourquoi, puis une recommandation, sans relancer."
+      },
+      {
+       "libelle": "Ne me rappelez plus",
+       "vers": "sortie",
+       "variante": "sortie_plus_appeler",
+       "resultat": "pas_interesse",
+       "conseil": "On obéit. « NE PLUS APPELER » dans la note."
       }
      ]
     },
@@ -539,7 +666,7 @@
        "nom": "Sortie après un refus",
        "origine": "variante",
        "quand": "Non net, ou deuxième objection non levée.",
-       "texte": "Pas de souci, je n'insiste pas. Merci de m'avoir écouté, je sais que ce n'est jamais le bon moment dans un commerce. Si un jour le sujet revient, vous tapez Marchéo et vous me trouvez. Bonne journée, et bon courage pour le service."
+       "texte": "Pas de souci, je n'insiste pas. Par curiosité, qu'est-ce qui fait que ça ne vous parle pas ? … Merci, c'est utile pour moi. Si un jour le sujet revient, vous tapez Marchéo et vous me trouvez. Bonne journée, et bon courage pour le service."
       },
       {
        "id": "sortie_recommandation",
@@ -913,7 +1040,7 @@
     },
     {
      "theme": "Silence",
-     "texte": "Après « plutôt {jour1} ou {jour2} ? », taisez-vous. Comptez jusqu'à quatre. Pas de troisième jour, pas d'argument en plus."
+     "texte": "Après « plutôt {jour1} ou {jour2} ? », taisez-vous. Comptez jusqu'à huit, même si c'est long : celui qui parle en premier perd. Pas de troisième jour, pas d'argument en plus."
     },
     {
      "theme": "Écoute",
@@ -925,7 +1052,7 @@
     },
     {
      "theme": "Objections",
-     "texte": "Deux objections, pas trois. Après la deuxième réponse sans rendez-vous, sortie propre. Un commerçant forcé ne rappelle jamais, et il en parle à ses voisins."
+     "texte": "Une objection n'est pas un non : c'est qu'il s'intéresse. Relancez tant que le ton reste bon (cinq relances au plus), avec AAA entre chaque. Au premier signe d'agacement, sortie propre : un commerçant forcé ne rappelle jamais, et il en parle à ses voisins."
     },
     {
      "theme": "Objections",
@@ -1684,9 +1811,9 @@
   // ───────────────────────────── Script personnalisé ─────────────────────────────
 
   var LIMITE_TEXTE = 700, LIMITE_SMS = 320;
-  var ORDRE_ETAPES = ['ouverture', 'raison', 'rdv', 'conclusion', 'barrage', 'sortie'];
+  var ORDRE_ETAPES = ['ouverture', 'raison', 'rdv', 'boucle', 'conclusion', 'barrage', 'sortie'];
   var TITRES_GROUPE = {
-    ouverture: 'Ouverture', raison: 'Raison de l\'appel', rdv: 'Proposition de rendez-vous', conclusion: 'Conclusion',
+    ouverture: 'Ouverture', raison: 'Raison de l\'appel', rdv: 'Proposition de rendez-vous', boucle: 'Relances (pas un oui)', conclusion: 'Conclusion',
     barrage: 'Quelqu\'un d\'autre décroche', sortie: 'Sortie', objections: 'Objections', messagerie: 'Messagerie', sms: 'SMS'
   };
 

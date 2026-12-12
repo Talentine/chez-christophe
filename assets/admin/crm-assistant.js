@@ -22,9 +22,11 @@
   var OBJECTIF_MAX = 500;
   // Le fil de l'appel. Barrage, messagerie, rappel et sortie sont des branches : elles s'affichent à côté.
   var FIL = [['qui', 'Qui décroche ?'], ['ouverture', 'Ouverture'], ['raison', 'Raison'], ['rdv', 'Rendez-vous'], ['conclusion', 'Conclusion']];
-  var RANG = { qui: 0, messagerie: 0, barrage: 1, ouverture: 2, raison: 3, rdv: 4, conclusion: 5 };
-  var BRANCHES = { barrage: 'Barrage', messagerie: 'Messagerie', rappel: 'Rappel à noter', sortie: 'Sortie' };
-  var COURTS = { barrage: 'Barrage', ouverture: 'Ouverture', raison: 'Raison', rdv: 'Rendez-vous', conclusion: 'Conclusion', sortie: 'Sortie' };
+  var RANG = { qui: 0, messagerie: 0, barrage: 1, ouverture: 2, raison: 3, rdv: 4, boucle: 4, conclusion: 5 };
+  var BRANCHES = { barrage: 'Barrage', messagerie: 'Messagerie', rappel: 'Rappel à noter', sortie: 'Sortie', boucle: 'Relances' };
+  /* Relances universelles, dans l'ordre : chaque « encore non » passe à la suivante, jamais deux fois la même. */
+  var UNIVERSELLES = ['boucle_raison', 'boucle_hypothese', 'boucle_recul', 'boucle_echelle', 'boucle_meilleur_pire'];
+  var COURTS = { barrage: 'Barrage', ouverture: 'Ouverture', raison: 'Raison', rdv: 'Rendez-vous', conclusion: 'Conclusion', sortie: 'Sortie', boucle: 'Relances' };
   var QUI = [
     { id: 'patron', libelle: 'Le patron, la patronne', aide: 'la personne qui décide' },
     { id: 'barrage', libelle: 'Un vendeur, une vendeuse', aide: 'quelqu\'un d\'autre' },
@@ -74,7 +76,7 @@
     function appelNeuf(id) {
       return {
         id: id, seance: ++seances, interlocuteur: null, etape: 'qui', atteinte: 'qui', variantes: {}, ouverture: null,
-        conseil: '', objection: null, origine: null, baseObjection: null, objections: [], insister: false, propose: null, pose: null,
+        conseil: '', objection: null, origine: null, baseObjection: null, objections: [], boucles: [], insister: false, propose: null, pose: null,
         recherche: '', prenom: null, conseils: false, sms: false, retour: [],
         rdv: { jour: '', heure: '', canal: 'telephone', envoi: false, fait: false, tache: '', erreur: '' },
         rappel: { jour: '', heure: '', envoi: false, fait: false, erreur: '' }
@@ -397,11 +399,12 @@
       var tete = '<div class="crm-gd-etape crm-gd-objection" id="crmGdEtape"><div class="crm-gd-etape-tete">' +
         '<button type="button" class="crm-gd-retour" data-gd="objection-fermer" data-touche="Escape" aria-keyshortcuts="Escape" title="Revenir à l\'étape (touche Échap)">' + ic('chevronGauche', 15) + '<span>Retour</span></button>' +
         '<h3 id="crmGdTitre" tabindex="-1">« ' + esc(o.libelle) + ' »</h3></div>';
-      var limite = n >= 2 ? '<p class="crm-gd-limite" role="status">' + ic('alerte', 15) + '<span><b>' + (n === 2 ? 'Deuxième objection de cet appel.' : n + ' objections sur cet appel.') +
-        '</b> ' + (n === 2 ? 'Une réponse, pas plus : s\'il ne dit pas oui, n\'insistez pas et sortez proprement.' : 'N\'insistez pas : laissez la porte ouverte, et demandez une recommandation si le ton s\'y prête.') + '</span></p>' : '';
+      var limite = n >= 4 ? '<p class="crm-gd-limite" role="status">' + ic('alerte', 15) + '<span><b>' + n + ' objections sur cet appel.</b> ' +
+        (n === 4 ? 'Dernière réponse si le ton reste bon. Au moindre agacement, sortie propre.' : 'N\'insistez plus : demandez pourquoi, laissez la porte ouverte et demandez une recommandation.') + '</span></p>'
+        : '<p class="crm-gd-aaa">' + ic('note', 14) + '<span><b>AAA avant de répondre :</b> acquiescer (« je comprends »), associer (« c\'est ce que me disent ceux qui avancent »), puis la réponse.</span></p>';
 
-      // À partir de la troisième objection, la sortie propre passe devant la réponse.
-      if (n >= 3 && !a.insister) {
+      // À partir de la cinquième objection, la sortie propre passe devant la réponse.
+      if (n >= 5 && !a.insister) {
         var sortie = G.varianteDe(g, 'sortie', 'sortie_non'), reco = G.varianteDe(g, 'sortie', 'sortie_recommandation');
         return tete + limite + (sortie ? htmlScript(sortie.texte, v) : '') +
           (reco ? '<p class="crm-gd-etiquette">Si le ton s\'y prête : demander une recommandation</p>' + htmlScript(reco.texte, v, 'crm-gd-script-suite') : '') +
@@ -424,7 +427,7 @@
         '<button type="button" class="crm-gd-reaction crm-gd-reaction-oui" data-gd="objection-passe" data-touche="1" aria-keyshortcuts="1">' + kbd('1') +
           '<span class="crm-gd-reaction-l">' + esc(libelleSuite) + '</span><small>' + esc(versSuite) + '</small></button>' +
         '<button type="button" class="crm-gd-reaction crm-gd-reaction-non" data-gd="objection-refus" data-touche="2" aria-keyshortcuts="2">' + kbd('2') +
-          '<span class="crm-gd-reaction-l">Toujours non</span><small>' + esc(libelleResultat(o.si_refus)) + '</small></button>';
+          '<span class="crm-gd-reaction-l">Toujours non</span><small>' + esc(o.si_refus === 'pas_interesse' && prochaineRelance(a) ? 'Relance suivante' : libelleResultat(o.si_refus)) + '</small></button>';
       if (o.sinon) {
         html += '<button type="button" class="crm-gd-reaction" data-gd="objection-sinon" data-touche="3" aria-keyshortcuts="3">' + kbd('3') +
           '<span class="crm-gd-reaction-l">' + esc(o.sinon.quand) + '</span><small>' + esc(libelleResultat(o.sinon.resultat)) + '</small></button>';
@@ -432,6 +435,8 @@
         html += '<button type="button" class="crm-gd-reaction" data-gd="objection-sortie" data-touche="3" aria-keyshortcuts="3">' + kbd('3') +
           '<span class="crm-gd-reaction-l">Sortie propre</span><small>' + esc(libelleResultat('pas_interesse')) + '</small></button>';
       }
+      html += '<button type="button" class="crm-gd-reaction crm-gd-reaction-non" data-gd="objection-agace" data-touche="9" aria-keyshortcuts="9">' + kbd('9') +
+        '<span class="crm-gd-reaction-l">Il s\'agace ou veut raccrocher</span><small>' + esc(libelleResultat('pas_interesse')) + '</small></button>';
       return html + '</div></div>';
     }
 
@@ -539,11 +544,20 @@
       a.objection = null;
       a.baseObjection = null;
       a.insister = false;
+      if (variante === '_suivante') variante = prochaineRelance(a);
+      if (!variante && id === 'boucle' && a.variantes.boucle === undefined) variante = 'boucle_valeur';
+      if (id === 'boucle' && !variante) { id = 'sortie'; variante = 'sortie_non'; a.etape = id; }
       if (variante) a.variantes[id] = variante;
+      if (id === 'boucle' && a.boucles.indexOf(variante) < 0) a.boucles.push(variante);
       if (id === 'barrage') a.interlocuteur = 'barrage';
-      else if (id === 'ouverture' || id === 'raison' || id === 'rdv' || id === 'conclusion') a.interlocuteur = 'patron';
+      else if (id === 'ouverture' || id === 'raison' || id === 'rdv' || id === 'boucle' || id === 'conclusion') a.interlocuteur = 'patron';
       if (id in RANG && RANG[id] > (RANG[a.atteinte] || 0)) a.atteinte = id;
       if (id === 'ouverture' || a.variantes.ouverture) a.ouverture = (a.variantes.ouverture || (G.etapeDe(guide(), 'ouverture') || {}).defaut) || a.ouverture;
+    }
+    /* La prochaine relance universelle pas encore dite dans cet appel ; aucune : null (on sort proprement). */
+    function prochaineRelance(a) {
+      for (var i = 0; i < UNIVERSELLES.length; i++) if (a.boucles.indexOf(UNIVERSELLES[i]) < 0) return UNIVERSELLES[i];
+      return null;
     }
     function ouvrirObjection(a, id) {
       if (!G.objectionDe(guide(), id)) return;
@@ -789,7 +803,16 @@
           a.conseil = '';
           if (o.si_refus === 'a_rappeler') { allerEtape(a, 'rappel'); a.variantes.rappel = 'sortie_pas_maintenant'; a.propose = 'a_rappeler'; }
           else if (o.si_refus === 'interesse') { a.propose = 'interesse'; rendre(false); foyer('crmGdPoser'); break; }
+          // Pas un oui, mais pas d'agacement : la relance universelle suivante, tant qu'il en reste.
+          else if (o.si_refus === 'pas_interesse' && prochaineRelance(a)) { allerEtape(a, 'boucle', '_suivante'); a.propose = null; }
           else { allerEtape(a, 'sortie', o.si_refus === 'deja_site' ? 'sortie_deja_equipe' : 'sortie_non'); a.propose = o.si_refus; }
+          rendre(true);
+          break;
+        case 'objection-agace':
+          memoriser(a);
+          a.conseil = '';
+          allerEtape(a, 'sortie', 'sortie_agace');
+          a.propose = 'pas_interesse';
           rendre(true);
           break;
         case 'objection-sinon':
