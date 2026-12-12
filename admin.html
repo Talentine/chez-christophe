@@ -3485,6 +3485,8 @@ function afficherOrigines(visitesListe, normaliserSource) {
   const total = visitesListe.length;
   _anaCtx.origines = FAMILLES.filter(f => stats[f.id]).map(f => Object.assign({ id: f.id, nom: f.nom }, stats[f.id]));
   const vide = '<div class="a-att">Pas encore de visite sur cette période</div>';
+  // « Assistants IA » reste toujours affiché, même à zéro, pour suivre son évolution
+  if (total && !stats.ia) stats.ia = { n: 0, insc: 0, demo: 0, mobile: 0 };
   const familles = FAMILLES.filter(f => stats[f.id]).sort((a, b) => stats[b.id].n - stats[a.id].n);
 
   // Résumé en une phrase
