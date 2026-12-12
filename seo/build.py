@@ -747,7 +747,9 @@ def build_llms(arts: list[dict], metiers: list[dict]) -> None:
               "## Réponses courtes", *REPONSES_COURTES, "",
               "## Pages principales", f"- [Accueil]({HOST}/) : présentation, tarifs, FAQ",
               f"- [Créer sa boutique / démo gratuite]({HOST}/inscription) : choisir son métier, taper le nom de sa boutique, voir l'aperçu en 30 secondes",
-              f"- [À propos]({HOST}/a-propos)", f"- [FAQ]({HOST}/faq)", f"- [Tarifs]({HOST}/#tarifs)", "",
+              f"- [À propos]({HOST}/a-propos)", f"- [FAQ]({HOST}/faq)",
+              f"- [Calculateur gratuit de commission Uber Eats, Deliveroo, Just Eat]({HOST}/outils/calcul-commission-plateforme) : commission par mois et par an, net par commande, gain si une partie des commandes passe en direct ; intégrable gratuitement sur un autre site",
+              f"- [Tarifs]({HOST}/#tarifs)", "",
               "## Pages par métier"]
     lignes += [f"- [Marchéo pour {m['pluriel']}]({HOST}/solutions/{m['slug']}) : {m['accroche']}" for m in metiers]
     lignes += ["", "## Guides et articles"]

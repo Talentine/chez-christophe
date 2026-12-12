@@ -32,6 +32,8 @@ Une plateforme de livraison prend en général 14 à 30 % de chaque commande. Su
 
 Ce calcul complète notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser). Il s'adresse aux restaurateurs, pizzaiolos et gérants de fast-food qui travaillent avec une plateforme comme Uber Eats ou Deliveroo et veulent savoir ce que la commission leur coûte vraiment. Tous les chiffres sont des exemples, hors taxes pour rester lisibles, à remplacer par les vôtres. Pour voir à quoi ressemble une boutique en ligne de [restaurant avec commande et réservation](/solutions/restaurant), la démonstration est gratuite.
 
+Pour faire le calcul avec vos propres chiffres (plateforme, taux, nombre de commandes, panier moyen), utilisez notre [calculateur gratuit de commission Uber Eats, Deliveroo et Just Eat](/outils/calcul-commission-plateforme) : il donne la commission par mois et par an, et ce que vous gardez si une partie de vos habitués commande en direct.
+
 ## Combien une commission coûte-t-elle sur une commande de 25 € ?
 
 Sur une commande de 25 €, une commission de 14 % coûte 3,50 € et une commission de 30 % coûte 7,50 €.

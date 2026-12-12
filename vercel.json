@@ -16,7 +16,8 @@
     { "source": "/blog/:slug.html", "destination": "/blog/:slug", "permanent": true },
     { "source": "/solutions/:metier.html", "destination": "/solutions/:metier", "permanent": true },
     { "source": "/solutions/index", "destination": "/solutions/", "permanent": true },
-    { "source": "/a-propos.html", "destination": "/a-propos", "permanent": true }
+    { "source": "/a-propos.html", "destination": "/a-propos", "permanent": true },
+    { "source": "/outils/calcul-commission-plateforme.html", "destination": "/outils/calcul-commission-plateforme", "permanent": true }
   ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
@@ -40,6 +41,7 @@
     { "source": "/blog", "destination": "/blog.html" },
     { "source": "/faq", "destination": "/faq.html" },
     { "source": "/sans-commission", "destination": "/sans-commission.html" },
+    { "source": "/outils/calcul-commission-plateforme", "destination": "/outils/calcul-commission-plateforme.html" },
     { "source": "/unsubscribe", "destination": "/unsubscribe.html" },
     { "source": "/contester", "destination": "/contester.html" },
     { "source": "/litige", "destination": "/contester.html" },

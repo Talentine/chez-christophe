@@ -39,6 +39,8 @@ Pour proposer le click and collect sans commission, il faut prendre les commande
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Pour la vue d'ensemble, lisez aussi notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce).
 
+Pour chiffrer votre cas en 10 secondes, essayez le [calculateur gratuit de commission des plateformes](/outils/calcul-commission-plateforme).
+
 ## Comment proposer le click and collect sans commission ?
 
 Il existe cinq façons de proposer le click and collect sans commission, de la plus artisanale à la plus complète. Toutes évitent le pourcentage prélevé par une plateforme ; elles diffèrent par le temps qu'elles vous coûtent.
