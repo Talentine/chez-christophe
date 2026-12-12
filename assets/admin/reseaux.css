@@ -152,6 +152,7 @@
 .rs-tendance-tete .rs-rang { position: static; }
 .rs-tendance-tete img { width: 54px; height: 72px; object-fit: cover; border-radius: 8px; }
 .rs-tendance-tete b { color: var(--a-ink); font-size: 14px; }
+.rs-tendance .rs-meta { display: flex; gap: 4px; flex-wrap: wrap; }
 .rs-passe { opacity: .55; }
 
 /* Pack de réels (5 accroches × 4 corps) */
