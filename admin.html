@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/assets/admin/crm.css?v=crm7">
 <link rel="stylesheet" href="/assets/admin/crm-prospection.css?v=crm7">
 <link rel="stylesheet" href="/assets/admin/crm-assistant.css?v=crm7">
+<link rel="stylesheet" href="/assets/admin/reseaux.css?v=rs1">
 <style>
   :root {
     /* Marchéo brand v2 — admin foncé */
@@ -743,6 +744,9 @@
     </div>
     <a class="nav-link" href="#crm" onclick="allerPage('crm');return false;" id="nav-crm">
       <span class="nav-link-icon crm-nav-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="11" rx="1.5"/></svg></span> CRM <span class="nav-pastille" id="navPastilleCrm" hidden></span>
+    </a>
+    <a class="nav-link" href="#reseaux" onclick="allerPage('reseaux');return false;" id="nav-reseaux">
+      <span class="nav-link-icon">📱</span> Réseaux sociaux <span class="nav-pastille" id="navPastilleReseaux" hidden></span>
     </a>
     <div class="nav-link" onclick="allerPage('commercants')" id="nav-commercants">
       <span class="nav-link-icon">🏪</span> Commerçants
@@ -1578,6 +1582,7 @@
 
     <!-- PAGE CRM (rendue par /assets/admin/crm-*.js) -->
     <div class="page" id="page-crm"></div>
+    <div class="page" id="page-reseaux"></div>
 
   </div>
 </div>
@@ -1727,6 +1732,7 @@ async function seConnecterAdmin() {
     document.getElementById('dashboard').classList.add('actif');
     chargerDashboard();
     window.crmPrecharger && window.crmPrecharger();
+    window.reseauxPrecharger && window.reseauxPrecharger();
   } else {
     alert('Email ou mot de passe incorrect');
   }
@@ -1753,6 +1759,7 @@ function allerPage(id) {
   if (id === 'commandes') chargerCommandes();
   if (id === 'revenus') chargerRevenus();
   if (id === 'crm') window.crmOuvrirPage && window.crmOuvrirPage();
+  if (id === 'reseaux') window.reseauxOuvrirPage && window.reseauxOuvrirPage();
 
   // Fermer le drawer mobile après navigation
   fermerSidebar();
@@ -4871,6 +4878,7 @@ function exporterCommercantsCsv() {
     document.getElementById('dashboard').classList.add('actif');
     chargerDashboard();
     window.crmPrecharger && window.crmPrecharger();
+    window.reseauxPrecharger && window.reseauxPrecharger();
   } catch (e) {}
 })();
 // Entrée dans le champ mot de passe = connexion
@@ -4884,6 +4892,7 @@ document.getElementById('adminMdp')?.addEventListener('keydown', e => { if (e.ke
 <script src="/assets/admin/crm-guide.js?v=crm7"></script>
 <script src="/assets/admin/crm-assistant.js?v=crm7"></script>
 <script src="/assets/admin/crm-prospection.js?v=crm7"></script>
+<script src="/assets/admin/reseaux.js?v=rs1"></script>
 
 </body>
 </html>
