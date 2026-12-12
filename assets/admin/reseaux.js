@@ -238,7 +238,8 @@
           return '<div class="rs-carte-c" draggable="true" data-id="' + c.id + '"><b>' + esc((c.script || {}).pack ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
             ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + tag('20 versions', 'bleu') : '') +
             (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
-            (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+            (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') +
+            (c.statut === 'programme' ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
         }).join('') + (items.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
       }).join('') + '</div>';
     z.querySelector('#sNouveau').onclick = function () { fiche(null); };
@@ -265,7 +266,6 @@
       [acc && acc.split(/\s+/).length <= 12, 'Accroche courte (12 mots au plus), dite et écrite à l\'écran'],
       [!!(sc.retenir || '').trim() && !!(sc.valeur || '').trim(), 'Le problème, puis la valeur donnée (la promesse est tenue)'],
       [!!(sc.preuve || '').trim(), 'Une preuve : chiffre, vrai commerçant, avant/après'],
-      [!/DÉMO|DEMO/i.test((sc.appel || '') + ' ' + (d.legende || '')), 'Appel doux, pas de « écris DÉMO »'],
       [tags.length <= 5, '5 mots-dièse au plus'],
       [!!sc.charte, 'Logo marchéo.fr en haut, blanc et orange, une seule police']
     ];
@@ -288,15 +288,17 @@
         '<div><label class="rs-champ">5. L\'appel doux</label><input id="fAppel" value="' + esc(sc.appel || '') + '" placeholder="Envoie ce réel à un commerçant qui en a besoin."></div>' +
       '</div>' +
       '<label class="rs-champ">Légende</label><textarea id="fLegende" rows="4">' + esc(c.legende || '') + '</textarea>' +
-      '<label class="rs-champ">Notes de tournage, fichier vidéo</label><textarea id="fNotes" rows="3">' + esc(c.notes || '') + '</textarea>' +
+      publicationHtml(c, nouveau) +
+      '<label class="rs-champ">Notes de tournage</label><textarea id="fNotes" rows="3">' + esc(c.notes || '') + '</textarea>' +
       '<label class="rs-check"><input type="checkbox" id="fCharte"' + (sc.charte ? ' checked' : '') + '> Charte respectée (logo marchéo.fr en haut, blanc et orange, une seule police)</label>' +
       '<div id="fVerif" class="rs-carte" style="margin-top:12px"></div>');
+    var fichier = c.fichier || null;
     function lire() {
       var d = v.querySelector('#fDate').value, acc = v.querySelector('#fAccroche').value.trim(), f = v.querySelector('#fFormat').value;
       return { titre: sc.pack ? c.titre : (acc || 'Réel sans titre'), accroche: acc || null, type_accroche: v.querySelector('#fType').value || null, format: f,
         essai: f === 'reel_essai' || f === 'extrait' || !!c.essai, date_prevue: d ? new Date(d).toISOString() : null,
         script: Object.assign({}, sc, { retenir: v.querySelector('#fRetenir').value, valeur: v.querySelector('#fValeur').value, preuve: v.querySelector('#fPreuve').value, appel: v.querySelector('#fAppel').value, charte: v.querySelector('#fCharte').checked }),
-        legende: v.querySelector('#fLegende').value || null, notes: v.querySelector('#fNotes').value || null };
+        legende: v.querySelector('#fLegende').value || null, notes: v.querySelector('#fNotes').value || null, fichier: fichier || null };
     }
     function verif() {
       var l = controles(lire()); var ok = l.filter(function (x) { return x[0]; }).length;
@@ -305,11 +307,58 @@
     v.querySelectorAll('input,textarea,select').forEach(function (i) { i.addEventListener('input', verif); i.addEventListener('change', verif); });
     verif();
     v.querySelector('#fIdees').onclick = function () { accroches(function (h) { v.querySelector('#fAccroche').value = h; verif(); }); };
+    var fv = v.querySelector('#fVideo');
+    if (fv) fv.onchange = function () {
+      var f = fv.files && fv.files[0]; if (!f) return;
+      var etat = v.querySelector('#fVideoEtat');
+      var chemin = 'reel-' + (c.id || 'nouveau') + '-' + Date.now() + (/\.mov$/i.test(f.name) ? '.mov' : '.mp4');
+      var x = new XMLHttpRequest();
+      x.open('POST', URL_SB + '/storage/v1/object/social-videos/' + chemin);
+      x.setRequestHeader('apikey', CLE_ANON); x.setRequestHeader('Authorization', 'Bearer ' + (jeton() || CLE_ANON));
+      x.setRequestHeader('Content-Type', f.type || 'video/mp4'); x.setRequestHeader('x-upsert', 'true');
+      x.upload.onprogress = function (e) { if (e.lengthComputable) etat.textContent = 'Envoi… ' + Math.round(e.loaded / e.total * 100) + ' %'; };
+      x.onload = function () {
+        if (x.status >= 200 && x.status < 300) {
+          fichier = URL_SB + '/storage/v1/object/public/social-videos/' + chemin;
+          etat.innerHTML = 'Vidéo déposée (' + Math.round(f.size / 1048576) + ' Mo). <a href="' + fichier + '" target="_blank" rel="noopener">voir</a> — pensez à enregistrer.';
+        } else {
+          var m = ''; try { m = JSON.parse(x.responseText).message || ''; } catch (e) {}
+          etat.textContent = x.status === 413 || /size|exceed/i.test(m) ? 'Vidéo trop lourde pour le stockage (' + Math.round(f.size / 1048576) + ' Mo). Exportez-la plus légère.' : 'Échec de l\'envoi : ' + (m || x.status);
+        }
+      };
+      x.onerror = function () { etat.textContent = 'Échec de l\'envoi (réseau).'; };
+      etat.textContent = 'Envoi… 0 %'; x.send(f);
+    };
+    var fr = v.querySelector('#fRelancer');
+    if (fr) fr.onclick = async function () {
+      if (!confirm('Vérifiez d\'abord sur Instagram que le réel n\'a pas été publié. Relancer la publication ?')) return;
+      try { await rest('PATCH', 'social_contenus?id=eq.' + c.id, { publication: {} }); toast('Relancée : publication dans les 5 minutes si la date est passée'); v.remove(); afficher(); } catch (e) { toast(e.message); }
+    };
     v.querySelector('#fSauver').onclick = async function () {
       var d = lire(); if (nouveau) d.statut = 'idee';
+      var auto = v.querySelector('#fAuto');
+      if (auto && auto.checked) {
+        if (!d.fichier) { toast('Déposez d\'abord la vidéo'); return; }
+        if (!d.date_prevue) { toast('Choisissez la date de publication'); return; }
+        if (!d.legende) { toast('Écrivez la légende'); return; }
+        d.statut = 'programme';
+      } else if (auto && c.statut === 'programme') d.statut = 'pret';
       try { if (nouveau) await rest('POST', 'social_contenus', d); else await rest('PATCH', 'social_contenus?id=eq.' + c.id, d); toast('Enregistré'); v.remove(); afficher(); } catch (e) { toast(e.message); }
     };
     if (!nouveau) v.querySelector('#fSuppr').onclick = async function () { if (!confirm('Supprimer ce réel du studio ?')) return; try { await rest('DELETE', 'social_contenus?id=eq.' + c.id); v.remove(); afficher(); } catch (e) { toast(e.message); } };
+  }
+  function publicationHtml(c, nouveau) {
+    var p = (c && c.publication) || {};
+    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3><div class="rs-note">Publié' + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
+    var etat = p.etat === 'erreur' ? '<div class="rs-pub-err">La publication a échoué : ' + esc(p.erreur || '') + (nouveau ? '' : ' <button class="rs-btn petit" id="fRelancer">Relancer</button>') + '</div>'
+      : p.etat === 'conteneur' ? '<div class="rs-note">Meta prépare la vidéo, publication dans quelques minutes.</div>'
+      : p.etat === 'publication' ? '<div class="rs-note">Publication en cours…</div>' : '';
+    var f = c && c.fichier;
+    return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' +
+      '<label class="rs-champ">Vidéo (mp4, format vertical)</label><input type="file" id="fVideo" accept="video/mp4,video/quicktime">' +
+      '<div class="rs-note" id="fVideoEtat">' + (f ? 'Vidéo déposée. <a href="' + esc(f) + '" target="_blank" rel="noopener">voir</a>' : 'Aucune vidéo pour l\'instant.') + '</div>' +
+      '<label class="rs-check"><input type="checkbox" id="fAuto"' + (c && c.statut === 'programme' ? ' checked' : '') + '> Publier automatiquement sur Instagram à la date prévue (réel d\'essai si le format est « Réel d\'essai »)</label>' +
+      etat + '</div>';
   }
   function packHtml(sc) {
     var cs = sc.corps || {};
