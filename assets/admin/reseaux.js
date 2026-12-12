@@ -132,9 +132,11 @@
     var res = await Promise.all([
       api('tableau'),
       rest('GET', 'social_contenus?select=id,code,titre,accroche,legende,format,publie_le,lien,couverture,stats,gagnant,parent_id,ig_media_id&statut=in.(publie,analyse)&order=publie_le.desc.nullslast&limit=1000'),
-      api('connexion')
+      api('connexion'),
+      rest('GET', 'social_contenus?select=id,parent_id,statut,ig_media_id,date_prevue,maj&tags=cs.{remix}&parent_id=not.is.null&statut=neq.archive&order=id.desc&limit=1000').catch(function () { return []; })
     ]);
     var t = res[0], cs = res[1] || [], cx = res[2] || {};
+    R.remix = {}; (res[3] || []).forEach(function (x) { (R.remix[x.parent_id] = R.remix[x.parent_id] || []).push(x); });
     pastilleMenu(t.a_valider);
     var maintenant = Date.now(), J = 86400000;
     var publies = cs.filter(function (c) { return c.publie_le; });
@@ -155,7 +157,7 @@
       m.push('<b>' + nb(s.likes) + '</b> J\'aime');
       if (s.commentaires) m.push('<b>' + nb(s.commentaires) + '</b> com.');
       return '<div class="rs-reel" role="button" tabindex="0" data-reel="' + c.id + '">' +
-        '<div class="rs-reel-img">' + (c.couverture ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<span class="rs-rang">' + (i + 1) + '</span></div>' +
+        '<div class="rs-reel-img">' + (c.couverture ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<span class="rs-rang">' + (i + 1) + '</span>' + badgeRemix(c) + '</div>' +
         '<div class="rs-reel-txt"><b>' + esc(c.accroche || c.titre || 'Réel').slice(0, 90) + '</b><div class="rs-reel-m">' + m.join(' · ') + '</div><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div></div>';
     }).join('');
 
@@ -193,6 +195,22 @@
     });
   }
 
+  // Indicateur « déjà remixé » sur les réels qui ont marché (remix = fiche enfant taguée remix, hors archivées)
+  function resumeRemix(c) {
+    var l = (R.remix || {})[c.id] || []; if (!l.length) return null;
+    var pub = l.filter(function (x) { return x.ig_media_id || x.statut === 'publie' || x.statut === 'analyse'; }).length;
+    var prog = l.filter(function (x) { return x.statut === 'programme' && !x.ig_media_id; }).length;
+    var reste = l.length - pub - prog, m = [];
+    if (pub) m.push(pub + ' publié' + (pub > 1 ? 's' : ''));
+    if (prog) m.push(prog + ' programmé' + (prog > 1 ? 's' : ''));
+    if (reste) m.push(reste + ' en préparation');
+    return { n: l.length, pub: pub, texte: 'Déjà remixé ' + (l.length > 1 ? l.length + ' fois' : 'une fois') + ' : ' + m.join(', ') };
+  }
+  function badgeRemix(c) {
+    var r = resumeRemix(c); if (!r) return '';
+    return '<span class="rs-remixe' + (r.pub ? ' ok' : '') + '" title="' + esc(r.texte) + '">↻ Remixé' + (r.n > 1 ? ' ×' + r.n : '') + '</span>';
+  }
+
   // Aperçu d'un de nos réels (vidéo, chiffres, légende) et remix
   function statsLigne(s) {
     s = s || {}; var m = [];
@@ -203,9 +221,9 @@
   }
   function apercuReel(c, rang) {
     var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (rang ? 'N° ' + rang + ' : ' : '') + esc(c.accroche || c.titre || 'Réel').slice(0, 110) + '</h2><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div>' +
-      '<div class="rs-outils"><button class="rs-btn or" id="aRemix">Remixer</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<div class="rs-outils"><button class="rs-btn or" id="aRemix">' + (resumeRemix(c) ? 'Remixer encore' : 'Remixer') + '</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
       '<div class="rs-apercu"><div class="rs-apercu-video" id="aVideo">' + (c.couverture ? '<img referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<div class="rs-note">' + (c.ig_media_id ? 'Chargement de la vidéo…' : 'Vidéo non reliée à Instagram.') + '</div></div>' +
-      '<div><h3>Ses chiffres</h3>' + statsLigne(c.stats) +
+      '<div>' + (resumeRemix(c) ? '<div class="rs-info">' + esc(resumeRemix(c).texte) + '. Les remix sont dans le Studio.</div>' : '') + '<h3>Ses chiffres</h3>' + statsLigne(c.stats) +
       (c.legende ? '<h3>Légende</h3><div class="rs-legende">' + esc(c.legende).replace(/\n/g, '<br>') + '</div>' : '') +
       (c.lien ? '<div class="rs-note" style="margin-top:10px"><a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">Ouvrir sur Instagram</a></div>' : '') + '</div></div>');
     if (c.ig_media_id) meta('media', { ig_media_id: c.ig_media_id }).then(function (r) {
@@ -239,7 +257,7 @@
           script: { remix: { source_id: c.id, source_media_id: c.ig_media_id || null, source_lien: c.lien || null, changements: ch, consigne: v.querySelector('#rConsigne').value.trim() || null } },
           notes: 'Remix demandé depuis la vue d\'ensemble.'
         });
-        toast('Nouvelle version dans le Studio (En montage)'); v.remove(); if (parent) parent.remove();
+        toast('Nouvelle version dans le Studio (En montage)'); v.remove(); if (parent) parent.remove(); if (R.onglet === 'apercu') afficher();
       } catch (e) { b.disabled = false; toast(e.message); }
     };
   }
@@ -280,8 +298,85 @@
   }
 
   // ───────────────────────────── Studio ─────────────────────────────
+  // Code couleur de la colonne « Programmé / publié » :
+  // vert = publié et vérifié (Instagram a rendu l'identifiant du média ET son lien public),
+  // orange = programmé, heure pas encore passée (ou publication en cours chez Meta),
+  // rouge = heure passée sans publication (échec signalé, ou retard au-delà du délai normal).
+  // Bouton « Programmer » des réels à vérifier : prend le premier créneau libre de la grille du jour (heure de Paris),
+  // en tenant compte de tout ce qui est déjà programmé (un réel par créneau, jamais deux enfants du même réel le même jour).
+  var GRILLE = [[10, 15], [12, 30], [16, 15], [18, 30], [21, 0]];
+  function videoPrete(c) { return !!c.fichier && String(c.fichier).indexOf('/storage/v1/object/public/social-videos/') >= 0 && (c.publication || {}).etat !== 'attente_fichier'; }
+  async function prochainCreneau(c) {
+    var deja = await rest('GET', 'social_contenus?select=id,date_prevue,parent_id&statut=eq.programme&date_prevue=gte.' + encodeURIComponent(new Date().toISOString()) + '&limit=2000');
+    deja = (deja || []).filter(function (x) { return x.id !== c.id && x.date_prevue; });
+    var M = 60000, debut = Date.now() + 30 * M;
+    for (var j = 0; j < 90; j++) {
+      for (var i = 0; i < GRILLE.length; i++) {
+        var d = new Date(); d.setDate(d.getDate() + j); d.setHours(GRILLE[i][0], GRILLE[i][1], 0, 0);
+        if (d.getTime() < debut) continue;
+        var t = d.getTime(), jour = d.toDateString();
+        var pris = deja.some(function (x) {
+          var u = new Date(x.date_prevue);
+          return Math.abs(u.getTime() - t) < 45 * M || (c.parent_id && x.parent_id === c.parent_id && u.toDateString() === jour);
+        });
+        if (!pris) return d;
+      }
+    }
+    return null;
+  }
+  async function programmerAuto(c) {
+    if (!videoPrete(c)) throw new Error('La vidéo n\'est pas encore arrivée du PC');
+    if (!(c.legende || '').trim()) throw new Error('Écrivez d\'abord la légende (ouvrez le réel)');
+    var d = await prochainCreneau(c);
+    if (!d) throw new Error('Aucun créneau libre dans les 90 prochains jours');
+    await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'programme', date_prevue: d.toISOString(), publication: {} });
+    return d;
+  }
+  // Bouton « À revoir » : le réel repart en montage avec ce qui ne va pas (même format que le « À refaire » des lots)
+  var POINTS_REVOIR = [['texte', 'Le texte à l\'image'], ['voix', 'La voix'], ['visuel', 'Le visuel']];
+  function aRevoir(c, apres) {
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>À revoir</h2><div class="rs-note">« ' + esc((c.accroche || c.titre || 'Réel').slice(0, 90)) + ' » repart en montage avec vos remarques.</div></div>' +
+      '<div class="rs-outils"><button class="rs-btn ko" id="rvOk">Renvoyer en montage</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      (videoPrete(c) ? '<div class="rs-carte rs-fiche-video"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') +
+      '<label class="rs-champ">Ce qui ne va pas</label>' + POINTS_REVOIR.map(function (k) { return '<label class="rs-check"><input type="checkbox" data-pt="' + k[0] + '"> ' + k[1] + '</label>'; }).join('') +
+      '<label class="rs-champ">Précisez</label><textarea id="rvTxt" rows="3" placeholder="Ex. : enlever l\'accroche du début, elle est en trop."></textarea>');
+    v.querySelector('#rvTxt').focus();
+    v.querySelector('#rvOk').onclick = async function () {
+      var pts = [].slice.call(v.querySelectorAll('[data-pt]:checked')).map(function (i) { return i.dataset.pt; });
+      var t = v.querySelector('#rvTxt').value.trim();
+      if (!t && !pts.length) { toast('Dites ce qui ne va pas'); return; }
+      var lib = pts.map(function (p) { return (POINTS_REVOIR.find(function (k) { return k[0] === p; }) || [p, p])[1]; });
+      var b = this; b.disabled = true;
+      try {
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'montage', script: Object.assign({}, c.script || {}, { a_refaire: { commentaire: (lib.length ? lib.join(', ') + (t ? ' : ' : '') : '') + t, points: pts, le: new Date().toISOString() } }) });
+        toast('Renvoyé en montage'); v.remove(); if (apres) apres(); afficher();
+      } catch (e) { b.disabled = false; toast(e.message); }
+    };
+  }
+  function etatPub(x) {
+    var p = x.publication || {}, M = 60000;
+    if (x.ig_media_id && x.lien) return ['vert', 'publié · vérifié sur Instagram'];
+    if (x.ig_media_id) return ['orange', 'publié · vérification en attente'];
+    if (p.etat === 'erreur') return ['rouge', 'non publié : ' + (p.erreur || 'échec')];
+    if (x.statut === 'publie' || x.statut === 'analyse') return ['orange', 'marqué publié · non vérifié'];
+    if (!x.date_prevue) return ['orange', 'programmé'];
+    var retard = Date.now() - new Date(x.date_prevue).getTime();
+    if (retard <= 0) return ['orange', 'programmé'];
+    // le passage toutes les 5 min crée le conteneur, Meta traite la vidéo, puis un passage suivant publie
+    var enCours = p.etat === 'conteneur' || p.etat === 'publication';
+    if (retard < (enCours ? 90 : 20) * M) return ['orange', 'publication en cours'];
+    return ['rouge', 'heure passée · pas publié'];
+  }
+  function etatPack(c, l) {
+    if (!l.length) return etatPub(c);
+    var e = l.map(etatPub), r = e.filter(function (k) { return k[0] === 'rouge'; }).length, v = e.filter(function (k) { return k[0] === 'vert'; }).length;
+    if (r) return ['rouge', r + ' version' + (r > 1 ? 's' : '') + ' pas publiée' + (r > 1 ? 's' : '')];
+    if (v === l.length) return ['vert', 'toutes publiées · vérifiées'];
+    return ['orange', v + ' / ' + l.length + ' publiées · vérifiées'];
+  }
+  var COUL_TAG = { vert: 'ok', orange: 'or', rouge: 'ko' };
   async function vueStudio(z) {
-    var cs = await rest('GET', 'social_contenus?select=*&ig_media_id=is.null&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=500');
+    var cs = await rest('GET', 'social_contenus?select=*&or=(ig_media_id.is.null,source.eq.admin)&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=500');
     var J = 86400000;
     cs = cs.filter(function (c) { return !(c.statut === 'publie' || c.statut === 'analyse') || !c.publie_le || Date.now() - new Date(c.publie_le) < 14 * J; });
     function rangPack(c) { var k = c.script || {}; return k.pack ? (k.lot || 9) * 100 + (k.numero || 0) : 0; }
@@ -298,16 +393,31 @@
       '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
         var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0; });
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
-          return '<div class="rs-carte-c" draggable="true" data-id="' + c.id + '"><b>' + esc((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
-            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + tagVersions(c) +
+          var e = col[0] === 'publie' ? etatPack(c, vDe(c)) : null;
+          return '<div class="rs-carte-c' + (e ? ' rs-etat-' + e[0] : '') + '" draggable="true" data-id="' + c.id + '"' + (e ? ' title="' + esc(e[1]) + '"' : '') + '><b>' + esc((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
+            (e ? tag(e[1].length > 48 ? e[1].slice(0, 46) + '…' : e[1], COUL_TAG[e[0]]) : '') +
+            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + (e ? '' : tagVersions(c)) + (col[0] === 'pret' ? '<span class="rs-carte-act"><button class="rs-btn petit ok" data-programmer="' + c.id + '">Programmer</button><button class="rs-btn petit ko" data-revoir="' + c.id + '">À revoir</button></span>' : '') +
             ((c.script || {}).a_refaire && c.statut === 'montage' ? tag('à refaire', 'ko') : '') +
             ((c.tags || []).indexOf('tendance') >= 0 ? tag('tendance de la semaine', 'or') : '') + (c.format === 'carrousel' ? tag('carrousel', 'bleu') : '') +
             (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
             (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') +
-            (c.statut === 'programme' && !vDe(c).length ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+            (c.statut === 'programme' && !vDe(c).length && !e ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' && !e ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
         }).join('') + (items.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
       }).join('') + '</div>';
     z.querySelector('#sNouveau').onclick = function () { fiche(null); };
+    z.querySelectorAll('[data-revoir]').forEach(function (b) {
+      b.onclick = function (ev) { ev.stopPropagation(); var c = cs.find(function (k) { return String(k.id) === b.dataset.revoir; }); if (c) aRevoir(c); };
+    });
+    z.querySelectorAll('[data-programmer]').forEach(function (b) {
+      b.onclick = async function (ev) {
+        ev.stopPropagation();
+        var c = cs.find(function (k) { return String(k.id) === b.dataset.programmer; }); if (!c) return;
+        // un lot à versions se valide dans sa fiche (on décoche les versions ratées avant de programmer)
+        if (vDe(c).length) { fiche(c, vDe(c)); return; }
+        b.disabled = true;
+        try { var d = await programmerAuto(c); toast('Programmé le ' + dt(d.toISOString(), true)); afficher(); } catch (err) { b.disabled = false; toast(err.message); }
+      };
+    });
     z.querySelectorAll('.rs-carte-c').forEach(function (c) {
       c.onclick = function (e) { if (e.target.closest('a')) return; var k = cs.find(function (k) { return String(k.id) === c.dataset.id; }); fiche(k, vDe(k)); };
       c.ondragstart = function (e) { e.dataTransfer.setData('text/plain', c.dataset.id); };
@@ -341,10 +451,13 @@
     c = c || { titre: '', format: 'reel', statut: 'idee', script: {} };
     var sc = c.script || {};
     var dv = c.date_prevue ? new Date(new Date(c.date_prevue).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    // réel unique à vérifier : Publier (créneau choisi seul) / À revoir / Supprimer à la place d'Enregistrer
+    var verifier = !nouveau && c.statut === 'pret' && !versions.length;
     var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (nouveau ? 'Nouveau réel' : esc(sc.pack ? c.titre : (c.accroche || c.titre))) + '</h2></div>' +
-      '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      (verifier ? '<div class="rs-outils"><button class="rs-btn ok" id="fPublier">Publier</button><button class="rs-btn or" id="fRevoir">À revoir</button><button class="rs-btn ko" id="fSuppr">Supprimer</button><button class="rs-btn petit" data-fermer>Fermer</button></div></div>'
+        : '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>') +
       '<div class="rs-form2"><div><label class="rs-champ">Format</label><select id="fFormat">' + opts([['reel', 'Réel'], ['reel_essai', 'Réel d\'essai'], ['extrait', 'Extrait de vidéo YouTube'], ['carrousel', 'Carrousel'], ['story', 'Story']], c.format) + '</select></div>' +
-      '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '"></div></div>' +
+      '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '">' + (!nouveau && !versions.length && !verifier ? '<button class="rs-btn petit" id="fCreneau" style="margin-top:6px">Prochain créneau libre</button>' : '') + '</div></div>' +
       (versions.length ? versionsHtml(c, versions) : '') + (!versions.length && c.fichier && !c.ig_media_id && (c.publication || {}).etat !== 'attente_fichier' ? '<div class="rs-carte rs-fiche-video" style="margin-top:12px"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') + (sc.a_refaire && c.statut === 'montage' ? '<div class="rs-pub-err" style="margin-top:12px">À refaire : ' + esc(sc.a_refaire.commentaire) + '</div>' : '') +
       (sc.pack ? packHtml(sc) : '') +
       '<div class="rs-script" style="margin-top:12px">' +
@@ -380,7 +493,30 @@
       if (!confirm('Vérifiez d\'abord sur Instagram que le réel n\'a pas été publié. Relancer la publication ?')) return;
       try { await rest('PATCH', 'social_contenus?id=eq.' + c.id, { publication: {} }); toast('Relancée : publication dans les 5 minutes si la date est passée'); v.remove(); afficher(); } catch (e) { toast(e.message); }
     };
-    v.querySelector('#fSauver').onclick = async function () {
+    var frv = v.querySelector('#fRevoir');
+    if (frv) frv.onclick = function () { aRevoir(c, function () { v.remove(); }); };
+    var fc = v.querySelector('#fCreneau');
+    if (fc) fc.onclick = async function () {
+      try {
+        var d = await prochainCreneau(c); if (!d) { toast('Aucun créneau libre'); return; }
+        var z2 = function (n) { return String(n).padStart(2, '0'); };
+        v.querySelector('#fDate').value = d.getFullYear() + '-' + z2(d.getMonth() + 1) + '-' + z2(d.getDate()) + 'T' + z2(d.getHours()) + ':' + z2(d.getMinutes());
+        var a = v.querySelector('#fAuto'); if (a) a.checked = true;
+        toast('Créneau choisi : ' + dt(d.toISOString(), true) + '. Enregistrez pour valider.');
+      } catch (e) { toast(e.message); }
+    };
+    var fp = v.querySelector('#fPublier');
+    if (fp) fp.onclick = async function () {
+      var d = lire(); fp.disabled = true;
+      try {
+        // on garde d'abord les retouches faites dans la fiche (légende, accroche…), puis on programme au prochain créneau libre
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, d);
+        var quand = await programmerAuto(Object.assign({}, c, d));
+        toast('Programmé le ' + dt(quand.toISOString(), true)); v.remove(); afficher();
+      } catch (e) { fp.disabled = false; toast(e.message); }
+    };
+    var fs = v.querySelector('#fSauver');
+    if (fs) fs.onclick = async function () {
       var d = lire(); if (nouveau) d.statut = 'idee';
       var auto = v.querySelector('#fAuto');
       if (auto && auto.checked) {
@@ -402,8 +538,8 @@
       (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai, une par jour, entre 8 h et 22 h.</div>' : '') +
       '<div class="rs-versions-grille">' + l.map(function (x) {
         var p = x.publication || {};
-        var etat = x.ig_media_id ? tag('publiée', 'ok') + (x.lien ? ' <a href="' + lienSur(x.lien) + '" target="_blank" rel="noopener">voir</a>' : '')
-          : p.etat === 'erreur' ? tag('échec', 'ko') : x.statut === 'programme' ? tag(dt(x.date_prevue, true), 'bleu') : '';
+        var ep = etatPub(x), libelle = ep[0] === 'vert' ? 'publiée · vérifiée' : ep[0] === 'rouge' ? (p.etat === 'erreur' ? 'échec' : 'pas publiée') : x.ig_media_id ? 'publiée · à vérifier' : dt(x.date_prevue, true);
+        var etat = x.statut === 'programme' || x.ig_media_id || p.etat === 'erreur' ? '<span title="' + esc(ep[1]) + '">' + tag(libelle, COUL_TAG[ep[0]]) + '</span>' + (x.lien ? ' <a href="' + lienSur(x.lien) + '" target="_blank" rel="noopener">voir</a>' : '') : '';
         return '<div class="rs-version"><video controls preload="metadata" playsinline src="' + lienSur(x.fichier) + (x.fichier ? '#t=0.6' : '') + '"></video>' +
           '<div class="rs-version-pied"><b>' + esc(nomVersion(x)) + '</b>' + (aVerifier ? '<label><input type="checkbox" data-garder="' + x.id + '" checked> garder</label>' : etat) + '</div></div>';
       }).join('') + '</div>' +
