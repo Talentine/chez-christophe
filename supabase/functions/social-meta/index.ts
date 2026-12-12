@@ -10,6 +10,8 @@
 //               publications avec J'aime et commentaires).
 //   hashtags  : { tags: string[] } meilleures publications du moment pour chaque mot-dièse (tendances).
 //   publier   : publie sur Instagram les réels « programmé » du Studio dont l'heure est passée (toutes les 5 min).
+//   media     : { ig_media_id } adresse de lecture fraîche d'une de nos vidéos (aperçu et remix dans l'admin).
+//   depot     : dépôt d'une vidéo depuis le PC (adresse d'envoi à usage unique + fiche du Studio).
 //
 // Le jeton est rangé dans social_meta_connexion (jamais renvoyé au navigateur) ; il n'est lu qu'ici, avec la clé
 // de service. Appel autorisé : JWT d'un utilisateur admin (roles_utilisateurs.role = 'admin'), ou tâche planifiée
@@ -236,6 +238,42 @@ Deno.serve(async (req) => {
         } catch (e) { return { tag: t, ok: false, erreur: String((e as Error).message).slice(0, 160) } }
       })
       return json(200, { ok: true, resultats: res })
+    }
+
+    if (action === 'media') {
+      // Adresse de lecture fraîche d'une de nos vidéos (l'adresse de Meta expire au bout de quelques heures).
+      const id = String(corps.ig_media_id || '')
+      if (!/^\d{5,25}$/.test(id)) return json(400, { error: 'ig_media_id invalide' })
+      const m = await graph('/' + id, jeton, { fields: 'media_url,thumbnail_url,permalink,caption,media_type,owner{id}' })
+      if (m.owner && String(m.owner.id) !== ig) return json(403, { error: 'pas une de nos publications' })
+      return json(200, { ok: true, media_url: m.media_url || null, thumbnail_url: m.thumbnail_url || null, permalink: m.permalink || null })
+    }
+
+    if (action === 'depot') {
+      // Dépôt d'une vidéo depuis le PC : renvoie une adresse d'envoi à usage unique (valable 2 h) pour le fichier,
+      // crée ou complète la fiche du Studio. Le réel passe en « programmé » seulement quand le fichier est arrivé
+      // (social_prive.reel_programmer, appelée après l'envoi).
+      const nomFichier = String(corps.nom || 'video.mp4').toLowerCase().endsWith('.mov') ? '.mov' : '.mp4'
+      let id = Number(corps.contenu_id) || 0
+      const champs: Record<string, unknown> = {}
+      for (const k of ['titre', 'accroche', 'legende', 'hashtags', 'notes']) if (typeof corps[k] === 'string') champs[k] = String(corps[k]).slice(0, 5000)
+      if (corps.format === 'reel' || corps.format === 'reel_essai') { champs.format = corps.format; champs.essai = corps.format === 'reel_essai' }
+      if (typeof corps.date_prevue === 'string' && !isNaN(Date.parse(String(corps.date_prevue)))) champs.date_prevue = new Date(String(corps.date_prevue)).toISOString()
+      if (typeof corps.parent_id === 'number') champs.parent_id = corps.parent_id
+      if (!id) {
+        const { data: c, error } = await service.from('social_contenus').insert({ titre: champs.titre || 'Réel du PC', format: 'reel', statut: 'pret', source: 'pc', ...champs }).select('id').single()
+        if (error || !c) return json(500, { error: 'fiche non créée : ' + (error && error.message) })
+        id = c.id
+      } else {
+        const { data: ex } = await service.from('social_contenus').select('id,ig_media_id,statut').eq('id', id).maybeSingle()
+        if (!ex) return json(404, { error: 'fiche introuvable' })
+        if (ex.ig_media_id) return json(409, { error: 'déjà publié' })
+      }
+      const chemin = 'pc/reel-' + id + '-' + Date.now() + nomFichier
+      const { data: s, error: se } = await service.storage.from('social-videos').createSignedUploadUrl(chemin)
+      if (se || !s) return json(500, { error: 'adresse d’envoi : ' + (se && se.message) })
+      await service.from('social_contenus').update({ ...champs, statut: 'pret', fichier: url + '/storage/v1/object/public/social-videos/' + chemin, publication: { etat: 'attente_fichier', chemin, le: new Date().toISOString() } }).eq('id', id)
+      return json(200, { ok: true, contenu_id: id, chemin, upload_url: s.signedUrl })
     }
 
     if (action === 'publier') {
