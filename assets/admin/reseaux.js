@@ -458,8 +458,9 @@
     var rx = c && c.script && c.script.remix;
     var src = rx ? '<div class="rs-note" style="margin-bottom:8px">Remix ' + (rx.source_lien ? 'de <a href="' + lienSur(rx.source_lien) + '" target="_blank" rel="noopener">ce réel</a>' : '') +
       ' : ' + esc((rx.changements || []).map(function (k) { var d = CHANGEMENTS.find(function (x) { return x[0] === k; }); return d ? d[1].toLowerCase() : k; }).join(', ')) + (rx.consigne ? '. ' + esc(rx.consigne) : '') + '</div>' : '';
-    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src + '<div class="rs-note">Publié' + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
+    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src + '<div class="rs-note">Publié' + (p.repli ? ' en réel normal (essai refusé par Meta : ' + esc(p.erreur_essai || '') + ')' : '') + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
     var etat = p.etat === 'erreur' ? '<div class="rs-pub-err">La publication a échoué : ' + esc(p.erreur || '') + (nouveau ? '' : ' <button class="rs-btn petit" id="fRelancer">Relancer</button>') + '</div>'
+      : p.etat === 'repli' ? '<div class="rs-note">L\'essai a été refusé par Meta (' + esc(p.erreur_essai || '') + ') : la vidéo repart en réel normal au prochain passage.</div>'
       : p.etat === 'conteneur' ? '<div class="rs-note">Meta prépare la vidéo, publication dans quelques minutes.</div>'
       : p.etat === 'publication' ? '<div class="rs-note">Publication en cours…</div>' : '';
     var f = c && c.fichier && p.etat !== 'attente_fichier';
