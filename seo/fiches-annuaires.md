@@ -2,7 +2,7 @@
 
 Les IA (ChatGPT, Perplexity, l'aperçu IA de Google) citent surtout ce que d'autres sites disent d'une marque. Ces fiches sont le levier le plus fort pour que Marchéo soit cité. Chaque texte est prêt à coller, avec les mêmes faits partout : la répétition à l'identique aide les IA à reconnaître Marchéo comme une entité fiable.
 
-Ordre conseillé (du plus utile au moins utile) : 1. Fiche Google Business, 2. Page LinkedIn, 3. Capterra (qui alimente aussi GetApp et Software Advice), 4. Appvizer, 5. Trustpilot, puis demander 3 à 5 avis à des commerçants clients sur Capterra et Trustpilot.
+Ordre conseillé (du plus utile au moins utile) : 0. Bing Webmaster Tools (fait le 27/10/2026 ; bing.com/webmasters, « Importer depuis Google Search Console », 2 minutes : la recherche web de ChatGPT s'appuie en grande partie sur Bing), 1. Fiche Google Business (faite le 27/10/2026), 2. Page LinkedIn (créée le 13/11/2026), 3. Capterra (qui alimente aussi GetApp et Software Advice), 4. Appvizer, 5. Trustpilot, puis demander 3 à 5 avis à des commerçants clients sur Capterra et Trustpilot.
 
 ## Les faits à reprendre partout (ne pas les modifier)
 
@@ -52,14 +52,29 @@ Tarifs : 19 € par mois (Vitrine), 39 € par mois (Click & Collect + Réservat
 
 Ne jamais rédiger de faux avis ni en demander contre une contrepartie : c'est interdit par ces plateformes et par la loi française.
 
+## Annuaires français à ajouter (repérés le 2026-11-02)
+
+À faire après LinkedIn, Capterra, Appvizer et Trustpilot. Ces inscriptions passent par un compte et se font par Paul, avec les textes ci-dessus. Vérifier les conditions sur chaque site avant de valider : plusieurs proposent une option payante, inutile au départ.
+
+| Ordre | Site | Adresse | Ce qu'on sait | Pourquoi |
+|---|---|---|---|---|
+| 1 | Tool Advisor | tool-advisor.fr/contact (annuaire : tool-advisor.fr/annuaire-logiciel-saas-b2b) | Procédure d'ajout non détaillée : passer par le contact | 1er résultat Google sur « Quel logiciel de click and collect pour une boucherie ? » le 28/10 |
+| 2 | Logiciels.pro | logiciels.pro/referencer-un-logiciel | Référencement gratuit, option Premium payante à partir de 299 € par an : prendre le gratuit | Comparateurs français |
+| 3 | LEPTIDIGITAL | leptidigital.fr/mon-compte | Annonce un référencement gratuit, avec captures et texte | Média français du numérique |
+| 4 | TrouveMonSaaS | à rechercher, adresse non vérifiée | Annonces gratuites, vérifiées avant publication d'après sa fiche Les Pépites Tech | Annuaire français de SaaS |
+| 5 | G2 | sell.g2.com | Inscription éditeur | Souvent lu par les assistants américains |
+
+Appvizer annonce un référencement de base gratuit, mais avec une sélection : préparer une démo qui fonctionne et 3 captures d'écran. L'adresse capterra.fr/vendors refuse les requêtes automatiques : à vérifier dans un navigateur.
+
 ## Ensuite
 
 Quand une fiche est en ligne, colle son adresse ici. Je l'ajouterai dans les données structurées du site (champ `sameAs`), ce qui relie le site et les fiches dans l'esprit des moteurs et des IA.
 
 | Fiche | Adresse | Date |
 |---|---|---|
-| Google Business | | |
-| LinkedIn | | |
+| Google Business | créée par Paul (lien à ajouter) | 2026-10-27 |
+| Bing Webmaster Tools | site ajouté par Paul, sitemaps soumis et valides (vérifié le 2026-11-01) | 2026-10-27 |
+| LinkedIn | https://www.linkedin.com/company/146944714/ (page « Marchéo.fr » créée par Paul ; description longue et site à compléter) | 2026-11-13 |
 | Capterra | | |
 | Appvizer | | |
 | Trustpilot | | |

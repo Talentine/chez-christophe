@@ -2,13 +2,23 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Site internet pour boulangerie : commandes en ligne · Marchéo</title>
-<meta name="description" content="Prendre les commandes de pains, gâteaux et bûches en ligne : ce qu'il faut sur un site de boulangerie, les créneaux, les acomptes et le prix.">
+<title>Création site internet boulangerie : commandes en ligne · Marchéo</title>
+<meta name="description" content="Création du site internet d'une boulangerie pâtisserie : pages, commandes de gâteaux et de bûches en ligne, créneaux de retrait et prix, sans commission.">
 <link rel="canonical" href="https://marchéo.fr/blog/site-internet-boulangerie-commandes-en-ligne">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
-<meta property="og:title" content="Site internet pour boulangerie : commandes en ligne · Marchéo"><meta property="og:description" content="Prendre les commandes de pains, gâteaux et bûches en ligne : ce qu'il faut sur un site de boulangerie, les créneaux, les acomptes et le prix.">
+<meta property="og:title" content="Création site internet boulangerie : commandes en ligne · Marchéo"><meta property="og:description" content="Création du site internet d'une boulangerie pâtisserie : pages, commandes de gâteaux et de bûches en ligne, créneaux de retrait et prix, sans commission.">
 <meta property="og:url" content="https://marchéo.fr/blog/site-internet-boulangerie-commandes-en-ligne"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F2C52">
@@ -23,6 +33,9 @@
    "name": "Marchéo",
    "url": "https://marchéo.fr/",
    "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
    "founder": {
     "@type": "Person",
     "name": "Paul Merieult"
@@ -111,23 +124,30 @@
   },
   {
    "@type": "Article",
-   "headline": "Site internet pour boulangerie : prendre les commandes de gâteaux et de pains en ligne",
+   "headline": "Site internet pour boulangerie : prendre les commandes en ligne",
    "description": "Ce qu'un site de boulangerie doit faire en 2026 : commandes de gâteaux et de pains spéciaux à l'avance, créneaux de retrait, protection contre les gâteaux non récupérés, photos, fiche Google. Avec les prix et un plan de mise en place en une semaine.",
    "inLanguage": "fr-FR",
    "datePublished": "2026-08-30",
-   "dateModified": "2026-09-28",
+   "dateModified": "2026-12-10",
    "author": {
     "@type": "Person",
     "name": "Paul Merieult",
     "jobTitle": "Fondateur de Marchéo",
-    "url": "https://marchéo.fr/a-propos"
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
    },
    "publisher": {
     "@id": "https://marchéo.fr/#org"
    },
    "mainEntityOfPage": "https://marchéo.fr/blog/site-internet-boulangerie-commandes-en-ligne",
    "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
-   "keywords": "site internet boulangerie, commande en ligne boulangerie, click and collect boulangerie pâtisserie, commander gâteau en ligne boulangerie",
+   "keywords": "site internet boulangerie, création site internet boulangerie, site internet boulangerie pâtisserie, commande en ligne boulangerie, click and collect boulangerie pâtisserie, commander gâteau en ligne boulangerie, application commande en ligne boulangerie, boulangerie click and collect",
    "articleSection": "Métier"
   },
   {
@@ -135,18 +155,34 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Que doit-on pouvoir commander en ligne dans une boulangerie ?",
+     "name": "Quelle application de commande en ligne pour une boulangerie ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ce qui se commande naturellement à l'avance : gâteaux d'anniversaire et de cérémonie, pains spéciaux, brioches et viennoiseries du week-end, plateaux pour le bureau, galettes et bûches en saison. Le pain quotidien reste au comptoir."
+      "text": "Tout dépend de ce que vous vendez à l'avance. Pour des gâteaux, des pains spéciaux et des précommandes de fêtes à retirer en boutique, prenez un outil à abonnement fixe avec créneaux de retrait. Marchéo coûte 39 € par mois sans engagement, à 0 % de commission, avec 399 € d'installation unique et un catalogue boulangerie déjà rempli. Si vous tenez à une application à télécharger à votre nom, d'autres outils conviennent mieux. Pour expédier des colis de biscuits, regardez plutôt Shopify."
      }
     },
     {
      "@type": "Question",
-     "name": "Comment gérer les gâteaux sur mesure ?",
+     "name": "Faut-il une application à son nom pour prendre des commandes en boulangerie ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Avec un produit par taille ou par nombre de parts, et un champ de précisions pour le parfum, le message et la décoration. Le client choisit, vous confirmez, l'empreinte bancaire garantit la commande."
+      "text": "Non. Un lien et un QR code suffisent pour la plupart des boulangeries : le client ouvre la boutique dans son navigateur et commande en 30 secondes, sans compte ni téléchargement. C'est ce que fait Marchéo, qui ne propose pas d'application mobile au nom du commerçant. Une application à votre nom sert surtout si vos habitués commandent plusieurs fois par semaine et que vous voulez leur envoyer des notifications."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour prendre les commandes en ligne dans une boulangerie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment gérer les gâteaux sur mesure et l'acompte ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Créez un produit par taille ou par nombre de parts, et demandez le parfum, le message et la décoration dans la note de commande. Avec Marchéo, une empreinte bancaire facultative de 10 à 100 % du panier garantit la commande, sans débit si le client vient. Marchéo n'encaisse pas d'acompte des semaines à l'avance : les créneaux s'ouvrent sur deux semaines au maximum. Pour une pièce montée commandée deux mois avant, gardez votre bon de commande habituel."
      }
     },
     {
@@ -154,7 +190,7 @@
      "name": "Combien coûte un site de commande pour une boulangerie ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Avec une solution spécialisée comme Marchéo, 39 € par mois sans commission, plus 399 € d'installation unique. Un site sur mesure coûte plusieurs milliers d'euros, une plateforme de livraison prend 25 à 30 % par commande."
+      "text": "De quelques euros à plus de 100 € par mois selon l'outil. Marchéo coûte 39 € par mois sans commission ni engagement, plus 399 € d'installation unique. D'autres éditeurs affichent 0,25 € HT par commande sans abonnement, ou 47 à 89 € par mois. Un site sur mesure coûte plusieurs milliers d'euros, et une plateforme de livraison prend en général 14 à 30 % par commande."
      }
     },
     {
@@ -162,7 +198,7 @@
      "name": "Faut-il ouvrir les précommandes de bûches et de galettes en ligne ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Oui, ce sont les produits qui profitent le plus d'un site : ils se commandent à l'avance, ils demandent une production planifiée et ils créent la file d'attente. Ouvrez les bûches début novembre avec une date limite ferme, et la galette juste après Noël pour la première semaine de janvier."
+      "text": "Oui, ce sont les produits qui profitent le plus d'un site : ils se commandent à l'avance et créent la file d'attente. Annoncez votre carte de bûches dès novembre, avec une date limite ferme. Sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir : ceux du 24 décembre sont réservables vers le 11 décembre, et la galette se commande juste après Noël pour la première semaine de janvier."
      }
     }
    ]
@@ -179,12 +215,13 @@ a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
 .logo span{color:var(--vert)}
 .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
-.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}
-.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav a{padding:8px 10px}}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
 main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
 .crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
 h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
 .lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
 .meta{font-size:13px;color:var(--gris);margin:0 0 28px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
@@ -201,6 +238,12 @@ article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(-
 .faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
 .faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
 aside{position:sticky;top:76px}
 .card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
 .btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
@@ -213,6 +256,16 @@ aside{position:sticky;top:76px}
 .tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
 .tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
 .tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
 footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
 </style>
 </head>
@@ -220,8 +273,8 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <header class="header"><div class="header-in">
   <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
   <nav class="nav" aria-label="Navigation">
-    <a href="/solutions">Par métier</a>
-    <a href="/#tarifs" class="hide-m">Tarifs</a>
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
     <a href="/faq" class="hide-m">FAQ</a>
     <a href="/inscription" class="cta">Créer ma boutique</a>
   </nav></div></header>
@@ -230,87 +283,135 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <div class="grid">
 <article>
 <p class="eyebrow">Métier</p>
-<h1>Site internet pour boulangerie : prendre les commandes de gâteaux et de pains en ligne</h1>
+<h1>Site internet pour boulangerie : prendre les commandes en ligne</h1>
 <p class="lead">Ce qu'un site de boulangerie doit faire en 2026 : commandes de gâteaux et de pains spéciaux à l'avance, créneaux de retrait, protection contre les gâteaux non récupérés, photos, fiche Google. Avec les prix et un plan de mise en place en une semaine.</p>
-<p class="meta">Par Paul Merieult · 30/08/2026 · 5 min de lecture</p>
-<p>Une boulangerie n&rsquo;a pas besoin d&rsquo;un site internet pour vendre des baguettes. Elle en a besoin pour tout ce qui se commande à l&rsquo;avance : le gâteau d&rsquo;anniversaire du samedi, les brioches du dimanche, les pains spéciaux, les plateaux pour une réunion, la galette en janvier, la bûche en décembre. C&rsquo;est là que le carnet au comptoir montre ses limites, et c&rsquo;est là qu&rsquo;un site bien fait change les matinées.</p>
-<h2>Ce que le carnet coûte</h2>
-<p>Le samedi à 10 h, une cliente commande un fraisier pour huit personnes pour le lendemain. La vendeuse note sur le carnet, pendant que cinq personnes attendent. Le lendemain, la cliente ne vient pas : le fraisier finit en vitrine à moitié prix. Multipliez par les semaines, ajoutez les erreurs de lecture et les oublis, et vous avez le coût réel d&rsquo;une prise de commande manuelle.</p>
-<h2>Ce que le site doit faire</h2>
-<p><strong>Prendre la commande sans vous interrompre.</strong> La cliente choisit le fraisier, la taille, laisse le message pour la plaque, choisit l&rsquo;heure de retrait dimanche, laisse son nom et son numéro. Trente secondes, sans créer de compte, depuis son téléphone. Vous voyez la commande dans la liste du dimanche matin.</p>
-<p><strong>Garantir la commande.</strong> Avec une empreinte bancaire, jusqu&rsquo;à 75 % du panier est pré-autorisé à la commande. Si elle vient, rien n&rsquo;est débité. Si elle ne vient pas, vous décidez de ce que vous prélevez. Les gâteaux fantômes disparaissent dès la première saison.</p>
-<p><strong>Respecter votre production.</strong> Des créneaux de retrait par jour et par heure, avec une capacité : dix gâteaux maximum le samedi, cinq le dimanche. Quand c&rsquo;est complet, le client voit le prochain créneau. Vous ne promettez que ce que le fournil peut faire.</p>
-<p><strong>Se gérer depuis le fournil.</strong> Masquer un produit épuisé, changer un prix, fermer un créneau : tout depuis le téléphone, en quelques secondes.</p>
-<p><strong>Être trouvé sur Google.</strong> Une adresse à votre nom, référencée, avec vos horaires, votre adresse et vos photos.</p>
-<h2>Ce qu&rsquo;il faut mettre en ligne, et ce qu&rsquo;il faut laisser au comptoir</h2>
+<p class="meta">Par Paul Merieult · 30/08/2026 · mis à jour le 10/12/2026 · 8 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte pour votre boulangerie</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Gâteaux, viennoiseries du dimanche, bûches et galettes : les commandes arrivent jour et nuit, vous vendez plus de commandes spéciales et produisez le juste nécessaire. Zéro commission.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Les clients qui cherchent une boulangerie où commander en ligne près de chez eux vous trouvent sur Google. Un lien pour Instagram, des SMS pour annoncer la galette ou la bûche.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Plus de cahier de commandes ni d'appels pendant la file du matin : tout est écrit, avec l'heure de retrait, et le client récupère sans attendre.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription?metier=boulangerie">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#quelle-application-de-commande-en-ligne-pour-une-boulangerie">Quelle application de commande en ligne pour une boulangerie ?</a></li><li><a href="#application-ou-lien-a-votre-nom-que-faut-il-vraiment">Application ou lien à votre nom : que faut-il vraiment ?</a></li><li><a href="#quelle-carte-de-fidelite-pour-les-commandes-en-ligne">Quelle carte de fidélité pour les commandes en ligne ?</a></li><li><a href="#comment-gerer-les-gateaux-sur-mesure-l-acompte-et-l-empreint">Comment gérer les gâteaux sur mesure, l&rsquo;acompte et l&rsquo;empreinte ?</a></li><li><a href="#comment-creer-le-site-internet-d-une-boulangerie-patisserie">Comment créer le site internet d&rsquo;une boulangerie pâtisserie ?</a></li><li><a href="#que-doit-faire-le-site-de-commande-d-une-boulangerie">Que doit faire le site de commande d&rsquo;une boulangerie ?</a></li><li><a href="#combien-coute-une-application-de-commande-en-ligne-pour-boul">Combien coûte une application de commande en ligne pour boulangerie ?</a></li><li><a href="#quels-sont-les-temps-forts-de-l-annee-pour-les-commandes">Quels sont les temps forts de l&rsquo;année pour les commandes ?</a></li><li><a href="#comment-mettre-en-place-les-commandes-en-ligne-en-une-semain">Comment mettre en place les commandes en ligne en une semaine ?</a></li></ol></nav><p>Le site internet d&rsquo;une boulangerie sert à prendre les commandes de gâteaux, de pains spéciaux et de produits de fêtes à l&rsquo;avance, avec une heure de retrait choisie par le client. Il lui faut des créneaux de retrait avec une capacité, des gâteaux faciles à commander et aucune commission. Marchéo, logiciel français pour les commerces de bouche, le fait pour 39 € par mois sans engagement, avec 0 % de commission, 399 € d&rsquo;installation unique et sans matériel à acheter.</p>
+<p>Une boulangerie n&rsquo;a pas besoin d&rsquo;un site internet pour vendre des baguettes. Elle en a besoin pour ce qui se commande à l&rsquo;avance : le gâteau d&rsquo;anniversaire du samedi, les brioches du dimanche, la galette en janvier, la bûche en décembre. C&rsquo;est là que le carnet au comptoir montre ses limites. Pour les entremets et les gâteaux sur commande, notre guide du <a href="/blog/click-and-collect-patisserie">click and collect en pâtisserie</a> détaille les tailles, le délai et le paiement.</p>
+<h2 id="quelle-application-de-commande-en-ligne-pour-une-boulangerie">Quelle application de commande en ligne pour une boulangerie ?</h2>
+<p>Pour une boulangerie qui prend des gâteaux, des pains spéciaux et des commandes de fêtes à l&rsquo;avance, le plus simple est une boutique en ligne à abonnement fixe, avec créneaux de retrait. Marchéo coûte 39 € par mois sans engagement, à 0 % de commission, avec 399 € d&rsquo;installation unique, un catalogue boulangerie déjà rempli et aucun matériel à acheter.</p>
+<p>Voici des outils que ChatGPT et Google citent pour cette question, avec ce que chaque éditeur affiche sur son propre site (vérifié le 06/12/2026).</p>
 <table>
 <thead>
 <tr>
-<th>En ligne, à l&rsquo;avance</th>
-<th>Au comptoir</th>
+<th>Outil</th>
+<th>Prix affiché</th>
+<th>Application</th>
+<th>Fidélité</th>
+<th>À savoir</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Gâteaux d&rsquo;anniversaire, de cérémonie, sur mesure</td>
-<td>Pain du jour</td>
+<td>BDN Collect</td>
+<td>47 € TTC par mois, plus 97 € d&rsquo;installation</td>
+<td>Application à vos couleurs, installable sans passer par un store</td>
+<td>Incluse (points, tampons)</td>
+<td>0,50 € de frais de service par commande, payés par le client</td>
 </tr>
 <tr>
-<td>Pains spéciaux, brioches, viennoiseries du week-end</td>
-<td>Viennoiseries à l&rsquo;unité</td>
+<td>Heustach</td>
+<td>0,25 € HT par commande payée en ligne, sans abonnement</td>
+<td>Non précisé</td>
+<td>Non précisé</td>
+<td>Commandes réglées au retrait gratuites</td>
 </tr>
 <tr>
-<td>Plateaux et sandwichs pour les entreprises</td>
-<td>Snacking du midi</td>
+<td>EasyOrder</td>
+<td>89 € par mois et par emplacement</td>
+<td>Applications iOS et Android, pages web de commande</td>
+<td>Carte de fidélité dans l&rsquo;application</td>
+<td>0 % de commission</td>
 </tr>
 <tr>
-<td>Galettes, bûches, produits de saison en précommande</td>
-<td>Achats d&rsquo;impulsion</td>
-</tr>
-</tbody>
-</table>
-<p>Commencez par la colonne de gauche. C&rsquo;est là que le site rapporte tout de suite.</p>
-<h2>Les prix</h2>
-<table>
-<thead>
-<tr>
-<th>Solution</th>
-<th>Ce que ça coûte</th>
-<th>Ce que ça implique</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Plateforme de livraison</td>
-<td>25 à 30 % de commission</td>
-<td>Le client n&rsquo;est pas à vous, peu adapté aux gâteaux sur mesure</td>
+<td>Kazalendar</td>
+<td>39,99 € par mois, gratuit jusqu&rsquo;à 3 commandes par mois</td>
+<td>Application pour le pâtissier, pas de boutique en ligne</td>
+<td>Non précisé</td>
+<td>Agenda et suivi des acomptes, que vous encaissez vous-même</td>
 </tr>
 <tr>
-<td>Constructeur généraliste (Wix, Shopify)</td>
-<td>30 à 80 € par mois</td>
-<td>Plusieurs jours de paramétrage, applications à ajouter pour les créneaux</td>
-</tr>
-<tr>
-<td>Site sur mesure</td>
-<td>2 000 à 8 000 €</td>
-<td>Maintenance, chaque évolution se paie</td>
+<td>Toporder</td>
+<td>Caisse à partir de 59 € HT par mois</td>
+<td>Non précisé</td>
+<td>Non précisé</td>
+<td>D&rsquo;abord un logiciel de caisse</td>
 </tr>
 <tr>
 <td>Marchéo</td>
-<td>39 € par mois, 399 € d&rsquo;installation, 0 % de commission</td>
-<td>Catalogue boulangerie déjà rempli, créneaux, empreinte, SMS</td>
+<td>39 € par mois, plus 399 € d&rsquo;installation</td>
+<td>Boutique par lien et QR code, rien à télécharger</td>
+<td>Carte à tampons sur les commandes en ligne</td>
+<td>Créneaux avec capacité, empreinte bancaire, 0 % de commission</td>
 </tr>
 </tbody>
 </table>
-<p>Une commande de gâteau à 40 € par semaine rembourse l&rsquo;abonnement. Le détail des offres et des options propres au métier est sur la page <a href="/solutions/boulangerie">click &amp; collect pour boulangerie</a>.</p>
-<h2>Les temps forts de l&rsquo;année</h2>
-<p>Une boulangerie vit sur un calendrier très régulier, et c&rsquo;est précisément ce qui rend la commande en ligne rentable. Quatre moments comptent plus que les autres :</p>
+<p>Trois cas où un autre outil convient mieux que Marchéo : vous voulez une application à télécharger à votre nom (BDN Collect, EasyOrder), vous cherchez une caisse avec la commande en ligne (un éditeur de caisse), ou vous suivez surtout des acomptes sur des pièces de cérémonie commandées des mois à l&rsquo;avance (Kazalendar).</p>
+<h2 id="application-ou-lien-a-votre-nom-que-faut-il-vraiment">Application ou lien à votre nom : que faut-il vraiment ?</h2>
+<p>Un lien et un QR code suffisent dans la plupart des boulangeries. Le client ouvre votre boutique dans son navigateur et commande en 30 secondes, sans créer de compte et sans rien télécharger. C&rsquo;est le choix de Marchéo.</p>
+<ul>
+<li><strong>Ce que Marchéo fait.</strong> Une boutique en ligne à l&rsquo;adresse de votre boulangerie, un QR code pour le comptoir et la vitrine, des SMS aux clients.</li>
+<li><strong>Ce qu&rsquo;il ne fait pas.</strong> Pas d&rsquo;application mobile à télécharger au nom de votre boulangerie, donc pas de notifications envoyées par une application.</li>
+</ul>
+<p>La différence est expliquée dans notre comparatif <a href="/blog/application-mobile-ou-site-de-commande-commerce">application mobile ou site de commande</a>.</p>
+<h2 id="quelle-carte-de-fidelite-pour-les-commandes-en-ligne">Quelle carte de fidélité pour les commandes en ligne ?</h2>
+<p>Marchéo comprend une carte de fidélité à tampons : chaque commande en ligne retirée ajoute un tampon, sans carton à tamponner. Elle compte seulement les commandes passées en ligne, pas les achats au comptoir. Il n&rsquo;y a ni points, ni carte dans le Wallet du téléphone.</p>
+<p>Si vous voulez récompenser aussi la baguette du matin, il vous faut la fidélité de votre caisse ou une application de fidélité dédiée. Notre guide de la <a href="/blog/carte-de-fidelite-digitale-commerce-de-bouche">carte de fidélité digitale pour un commerce de bouche</a> compare les familles d&rsquo;outils.</p>
+<h2 id="comment-gerer-les-gateaux-sur-mesure-l-acompte-et-l-empreint">Comment gérer les gâteaux sur mesure, l&rsquo;acompte et l&rsquo;empreinte ?</h2>
+<p>Créez un produit par taille ou par nombre de parts, et laissez le client écrire le parfum, le message et la décoration dans la note de commande. Marchéo n&rsquo;a qu&rsquo;un seul champ de note par commande : il suffit pour une plaque « Joyeux anniversaire Léa », pas pour un devis de pièce montée.</p>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Avec Marchéo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garantir un entremets du week-end</td>
+<td>Empreinte bancaire facultative, de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait</td>
+</tr>
+<tr>
+<td>Encaisser un acompte des semaines avant</td>
+<td>Non : les créneaux s&rsquo;ouvrent sur 2 semaines au maximum, et une empreinte tient environ 7 jours</td>
+</tr>
+<tr>
+<td>Pièce montée de mariage sur devis</td>
+<td>Gardez votre bon de commande et votre acompte habituels</td>
+</tr>
+</tbody>
+</table>
+<p>La différence entre ces protections est détaillée dans <a href="/blog/acompte-arrhes-ou-empreinte-bancaire-commande">acompte, arrhes ou empreinte bancaire</a>.</p>
+<h2 id="comment-creer-le-site-internet-d-une-boulangerie-patisserie">Comment créer le site internet d&rsquo;une boulangerie pâtisserie ?</h2>
+<p>La création du site internet d&rsquo;une boulangerie pâtisserie tient en quatre étapes, et la première prend 30 secondes. Vous n&rsquo;avez besoin ni d&rsquo;un développeur ni de matériel à acheter : votre téléphone ou votre ordinateur suffit.</p>
+<ol>
+<li><strong>Choisir l&rsquo;outil.</strong> Un constructeur généraliste (Wix, WordPress, Shopify), une agence, ou un logiciel métier.</li>
+<li><strong>Préparer quatre pages.</strong> Accueil avec horaires et bouton « Commander », les gâteaux et pains à commander, la boulangerie (votre histoire, vos farines), les infos pratiques et mentions légales.</li>
+<li><strong>Mettre en ligne ce qui se commande à l&rsquo;avance.</strong> Entremets par nombre de parts, pains spéciaux, viennoiseries du week-end, bûches et galettes en saison, avec vos vraies photos. Le pain du jour et les achats d&rsquo;impulsion restent au comptoir.</li>
+<li><strong>Relier le site à votre fiche Google</strong> et afficher un QR code au comptoir.</li>
+</ol>
+<p>La méthode complète, valable pour tous les commerces, est dans notre guide de la <a href="/blog/creation-site-internet-commerce">création du site internet d&rsquo;un commerce</a>.</p>
+<h2 id="que-doit-faire-le-site-de-commande-d-une-boulangerie">Que doit faire le site de commande d&rsquo;une boulangerie ?</h2>
+<p>Il doit prendre la commande sans vous interrompre, la garantir, respecter votre production et se gérer depuis le fournil. Le carnet, lui, coûte du temps au comptoir le samedi à 10 h, et un fraisier en vitrine à moitié prix quand la cliente ne vient pas.</p>
+<ul>
+<li><strong>Prendre la commande sans vous interrompre.</strong> La cliente choisit le fraisier, la taille et l&rsquo;heure de retrait du dimanche, en 30 secondes, sans créer de compte.</li>
+<li><strong>Respecter votre production.</strong> Des créneaux de retrait avec une capacité : dix gâteaux au maximum le samedi, cinq le dimanche. Quand c&rsquo;est complet, le client voit le créneau suivant.</li>
+<li><strong>Se gérer depuis le fournil.</strong> Masquer un produit épuisé, changer un prix, fermer un créneau, depuis le téléphone.</li>
+<li><strong>Être trouvé sur Google.</strong> Une adresse en ligne avec vos horaires et vos photos, reliée à votre fiche Google : les réglages sont dans notre guide de <a href="/blog/fiche-google-business-commerce-bouche">la fiche Google Business pour un commerce de bouche</a>.</li>
+</ul>
+<h2 id="combien-coute-une-application-de-commande-en-ligne-pour-boul">Combien coûte une application de commande en ligne pour boulangerie ?</h2>
+<p>De 0,25 € HT par commande à plus de 100 € par mois selon l&rsquo;outil, et c&rsquo;est surtout la commission qui fait la différence sur un an. Une plateforme de livraison prend en général 14 à 30 % par commande.</p>
+<p>Un exemple : 20 gâteaux à 40 € commandés en ligne dans le mois, soit 800 € de ventes. À 20 % de commission, une plateforme garde 160 €. Avec Marchéo, l&rsquo;abonnement reste à 39 €. Les frais bancaires du paiement par carte s&rsquo;ajoutent quel que soit l&rsquo;outil : voyez <a href="/blog/commission-ou-frais-bancaires-vente-en-ligne">commission ou frais bancaires en vente en ligne</a>. Le détail des offres est sur la page <a href="/solutions/boulangerie">click &amp; collect pour boulangerie</a>.</p>
+<p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Avant d&rsquo;ouvrir, affichez les allergènes de chaque gâteau, comme le demande <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32192">la fiche allergènes de Service Public Entreprendre</a>, et relisez les <a href="/blog/obligations-legales-boutique-en-ligne-commercant">obligations légales d&rsquo;une boutique en ligne</a>.</p>
+<h2 id="quels-sont-les-temps-forts-de-l-annee-pour-les-commandes">Quels sont les temps forts de l&rsquo;année pour les commandes ?</h2>
+<p>Épiphanie, Pâques, fête des mères et fin d&rsquo;année. Quatre moments comptent plus que les autres :</p>
 <table>
 <thead>
 <tr>
 <th>Moment</th>
 <th>Ce qui se commande</th>
-<th>Quand ouvrir</th>
+<th>Quand l&rsquo;annoncer</th>
 </tr>
 </thead>
 <tbody>
@@ -322,32 +423,23 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <tr>
 <td>Pâques</td>
 <td>Œufs, sujets en chocolat, brioches</td>
-<td>Trois semaines avant</td>
+<td>Trois semaines avant, commandes en ligne deux semaines avant</td>
 </tr>
 <tr>
 <td>Fête des mères, communions</td>
 <td>Gâteaux de cérémonie, pièces montées</td>
-<td>Un mois avant</td>
+<td>Un mois avant, commandes en ligne deux semaines avant</td>
 </tr>
 <tr>
 <td>Fin d&rsquo;année</td>
 <td>Bûches, pains spéciaux, plateaux</td>
-<td>Début novembre, date limite ferme mi-décembre</td>
+<td>Carte annoncée en novembre, commandes en ligne vers le 11 décembre pour le 24</td>
 </tr>
 </tbody>
 </table>
-<p>Sur chacun de ces pics, la logique est la même : une offre courte, une date limite qui ne bouge pas, un créneau de retrait choisi par le client et une capacité maximum par tranche horaire. C&rsquo;est ce qui évite les trente personnes qui attendent toutes à 11 h le 24 décembre. La méthode complète, valable aussi pour les bouchers et les traiteurs, est détaillée dans <a href="/blog/precommandes-fetes-noel-commerce-bouche">organiser ses précommandes des fêtes</a>.</p>
-<h2>La fiche Google, l&rsquo;autre moitié du travail</h2>
-<p>Un site de commande ne sert à rien si personne ne le trouve. Pour une boulangerie, la majorité des recherches sont locales : « boulangerie ouverte dimanche », « gâteau anniversaire » plus le nom de la ville. Ce qui répond à ces recherches, c&rsquo;est d&rsquo;abord votre fiche Google Business.</p>
-<p>Trois réglages font la différence, et ils sont gratuits :</p>
-<ul>
-<li><strong>Le lien de commande</strong> dans la fiche pointe vers votre boutique, pas vers une plateforme. Le bouton « Commander » apparaît directement dans les résultats.</li>
-<li><strong>Les horaires exacts</strong>, y compris les fermetures exceptionnelles. Une fiche qui affiche « fermé » un dimanche où vous êtes ouvert vous coûte une matinée.</li>
-<li><strong>Les photos récentes</strong>, prises au téléphone en lumière du jour, remplacées deux ou trois fois par an.</li>
-</ul>
-<p>Ajoutez à cela les avis clients : demandez-les au comptoir, simplement, aux habitués. Une boulangerie avec quarante avis récents passe devant une boulangerie avec six avis de 2021.</p>
-<p>Le détail de tous les réglages, catégorie principale, horaires exceptionnels, photos et champ de commande en ligne, est dans notre guide de <a href="/blog/fiche-google-business-commerce-bouche">la fiche Google Business pour un commerce de bouche</a>.</p>
-<h2>Le plan en une semaine</h2>
+<p>Sur Marchéo, les créneaux de retrait s&rsquo;ouvrent sur les deux semaines à venir : annoncez la carte plus tôt, et donnez la date d&rsquo;ouverture des commandes. La logique est la même à chaque pic : une offre courte, une date limite ferme et une capacité maximum par créneau. La méthode complète est détaillée dans <a href="/blog/precommandes-fetes-noel-commerce-bouche">organiser ses précommandes des fêtes</a>.</p>
+<h2 id="comment-mettre-en-place-les-commandes-en-ligne-en-une-semain">Comment mettre en place les commandes en ligne en une semaine ?</h2>
+<p>Une étape par jour suffit, sans matériel à acheter.</p>
 <ol>
 <li><strong>Lundi.</strong> Sur <a href="/inscription">la page de création</a>, choisissez « Boulangerie », tapez le nom de votre boulangerie : la boutique apparaît avec le catalogue. Cochez ce que vous vendez, corrigez les prix.</li>
 <li><strong>Mardi.</strong> Dix photos au téléphone, en lumière du jour : vos gâteaux, vos pains spéciaux, la vitrine. Ajoutez-les.</li>
@@ -355,18 +447,18 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <li><strong>Jeudi.</strong> Ajoutez le lien sur votre fiche Google et sur Instagram. Imprimez le QR code pour le comptoir et la vitrine.</li>
 <li><strong>Vendredi.</strong> Un mot à chaque client au comptoir : « Pour le week-end prochain, vous pouvez commander votre gâteau ici, il sera prêt à l&rsquo;heure que vous voulez. »</li>
 </ol>
-<p>Les premières commandes arrivent en général le week-end suivant. En un mois, la liste du samedi matin est faite la veille, et personne n&rsquo;attend plus pendant qu&rsquo;on note un fraisier sur un carnet.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Que doit-on pouvoir commander en ligne dans une boulangerie ?</summary><p>Ce qui se commande naturellement à l'avance : gâteaux d'anniversaire et de cérémonie, pains spéciaux, brioches et viennoiseries du week-end, plateaux pour le bureau, galettes et bûches en saison. Le pain quotidien reste au comptoir.</p></details><details><summary>Comment gérer les gâteaux sur mesure ?</summary><p>Avec un produit par taille ou par nombre de parts, et un champ de précisions pour le parfum, le message et la décoration. Le client choisit, vous confirmez, l'empreinte bancaire garantit la commande.</p></details><details><summary>Combien coûte un site de commande pour une boulangerie ?</summary><p>Avec une solution spécialisée comme Marchéo, 39 € par mois sans commission, plus 399 € d'installation unique. Un site sur mesure coûte plusieurs milliers d'euros, une plateforme de livraison prend 25 à 30 % par commande.</p></details><details><summary>Faut-il ouvrir les précommandes de bûches et de galettes en ligne ?</summary><p>Oui, ce sont les produits qui profitent le plus d'un site : ils se commandent à l'avance, ils demandent une production planifiée et ils créent la file d'attente. Ouvrez les bûches début novembre avec une date limite ferme, et la galette juste après Noël pour la première semaine de janvier.</p></details></div>
+<p>Au bout de quelques semaines, la liste du samedi matin est faite la veille, et personne n&rsquo;attend plus pendant qu&rsquo;on note un fraisier sur un carnet.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quelle application de commande en ligne pour une boulangerie ?</summary><p>Tout dépend de ce que vous vendez à l'avance. Pour des gâteaux, des pains spéciaux et des précommandes de fêtes à retirer en boutique, prenez un outil à abonnement fixe avec créneaux de retrait. Marchéo coûte 39 € par mois sans engagement, à 0 % de commission, avec 399 € d'installation unique et un catalogue boulangerie déjà rempli. Si vous tenez à une application à télécharger à votre nom, d'autres outils conviennent mieux. Pour expédier des colis de biscuits, regardez plutôt Shopify.</p></details><details><summary>Faut-il une application à son nom pour prendre des commandes en boulangerie ?</summary><p>Non. Un lien et un QR code suffisent pour la plupart des boulangeries : le client ouvre la boutique dans son navigateur et commande en 30 secondes, sans compte ni téléchargement. C'est ce que fait Marchéo, qui ne propose pas d'application mobile au nom du commerçant. Une application à votre nom sert surtout si vos habitués commandent plusieurs fois par semaine et que vous voulez leur envoyer des notifications.</p></details><details><summary>Faut-il acheter du matériel pour prendre les commandes en ligne dans une boulangerie ?</summary><p>Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels.</p></details><details><summary>Comment gérer les gâteaux sur mesure et l'acompte ?</summary><p>Créez un produit par taille ou par nombre de parts, et demandez le parfum, le message et la décoration dans la note de commande. Avec Marchéo, une empreinte bancaire facultative de 10 à 100 % du panier garantit la commande, sans débit si le client vient. Marchéo n'encaisse pas d'acompte des semaines à l'avance : les créneaux s'ouvrent sur deux semaines au maximum. Pour une pièce montée commandée deux mois avant, gardez votre bon de commande habituel.</p></details><details><summary>Combien coûte un site de commande pour une boulangerie ?</summary><p>De quelques euros à plus de 100 € par mois selon l'outil. Marchéo coûte 39 € par mois sans commission ni engagement, plus 399 € d'installation unique. D'autres éditeurs affichent 0,25 € HT par commande sans abonnement, ou 47 à 89 € par mois. Un site sur mesure coûte plusieurs milliers d'euros, et une plateforme de livraison prend en général 14 à 30 % par commande.</p></details><details><summary>Faut-il ouvrir les précommandes de bûches et de galettes en ligne ?</summary><p>Oui, ce sont les produits qui profitent le plus d'un site : ils se commandent à l'avance et créent la file d'attente. Annoncez votre carte de bûches dès novembre, avec une date limite ferme. Sur Marchéo, les créneaux de retrait s'ouvrent sur les deux semaines à venir : ceux du 24 décembre sont réservables vers le 11 décembre, et la galette se commande juste après Noël pour la première semaine de janvier.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
 <section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
   <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
 </article>
 <aside>
   <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
-  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/click-and-collect-commercant-guide-complet">Click &amp; collect : le guide complet</a><a href="/blog/creer-sa-boutique-en-ligne-commerce">Créer sa boutique en ligne</a><a href="/blog/click-and-collect-primeur">Le click &amp; collect pour un primeur</a><a href="/blog/poissonnerie-livraison-a-domicile">Livrer à domicile quand on est poissonnier</a><a href="/solutions/boulangerie">Click &amp; collect pour boulangeries et pâtisseries</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/click-and-collect-patisserie">Le click &amp; collect pour une pâtisserie</a><a href="/blog/boulangerie-livraison-a-domicile">Livrer à domicile quand on est boulanger</a><a href="/blog/commande-buche-de-noel-en-ligne">Commandes de bûches de Noël en ligne</a><a href="/blog/livraison-galette-des-rois-entreprise">Livrer des galettes des rois aux entreprises</a><a href="/solutions/boulangerie">Site et click &amp; collect pour boulangeries et pâtisseries</a></div>
 </aside>
 </div>
 </main>
-<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
-<script src="/assets/core/meta-pixel.js?v=1" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
 </body>
 </html>

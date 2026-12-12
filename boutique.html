@@ -2,6 +2,18 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  var d=false;try{d=/[?&](demo=1|paiement=success)(&|$)/.test(location.search)||sessionStorage.getItem('marcheo_demo_pub')==='1';}catch(e){}
+  if(!d)return; /* boutiques : seulement en visite « démo » venue d'une publicité, ou au retour de paiement de l'abonnement */
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="docTitle">Boutique artisanale en ligne · Click &amp; Collect et livraison · Marchéo</title>
 <meta name="description" content="Commandez en ligne chez votre commerçant artisanal favori : primeur, boucher, boulanger, fromager, poissonnier, traiteur, pizzeria, restaurant. Click & collect et livraison rapide à domicile avec Marchéo.">
@@ -152,69 +164,161 @@
     to { transform: translateX(-100%); }
   }
 
-  /* HERO */
+  /* HERO — la photo de la boutique reste nette et dégagée ; les infos sont écrites à même la page, juste dessous, sans carte */
   .hero {
-    background: var(--vert-fonce);
-    padding: 40px 20px 48px;
     position: relative;
+    background: var(--creme);
+    padding: 0 0 6px;
+  }
+
+  .hero-photo {
+    position: relative;
+    height: clamp(190px, 31vh, 320px);
+    background: var(--creme-fonce);
     overflow: hidden;
   }
 
-  .hero-pattern {
-    display: none;
-  }
-
-  .hero::before {
-    content: '';
+  .hero-bg-photo {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(28,48,40,0.15) 0%, rgba(28,48,40,0.55) 70%, rgba(28,48,40,0.85) 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+
+  /* Fond flou : comble le vide quand le commerçant a choisi d'afficher la photo entière */
+  .hero-bg-flou {
+    position: absolute;
+    inset: -24px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(22px) brightness(.92);
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+
+  /* Démo : le bandeau du haut prend 64px, on les reprend sur la photo pour garder les infos à l'écran */
+  @media (max-width: 599px) { body.mode-demo .hero-photo { height: clamp(170px, 25vh, 280px); } }
+
+  /* Boutique sans photo : pas de bloc vide, la fiche remonte */
+  .hero--sans-photo .hero-photo { display: none; }
+  .hero--sans-photo .hero-fiche { padding-top: 18px; }
+  .hero--sans-photo .hero-logo { margin-top: 0; }
+
+  .hero-fiche {
+    position: relative;
     z-index: 1;
-    pointer-events: none;
+    padding: 0 20px 4px;
   }
 
-  .hero > div[style*="position:relative"] { z-index: 2 !important; }
-  .hero h2, .hero-sub, .hero-btns, .hero-infos { text-shadow: 0 2px 16px rgba(0,0,0,0.35); }
+  /* Le logo mord sur le bas de la photo : c'est lui qui relie l'image au texte */
+  .hero-identite {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
 
-  .hero-badge {
-    display: inline-flex;
+  .hero-logo {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    margin-top: -32px;
+    border-radius: 18px;
+    background: var(--blanc);
+    border: 3px solid var(--creme);
+    box-shadow: 0 4px 14px rgba(10,20,40,0.14);
+    color: var(--vert-fonce);
+    display: flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(201,168,76,0.15);
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 20px;
-    padding: 4px 12px;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-identite-txt { flex: 1; min-width: 0; }
+
+  .hero-meta-ligne {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+
+  .hero-meta {
+    min-width: 0;
     font-size: 11px;
-    color: var(--or);
-    letter-spacing: 1px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 16px;
+    color: var(--texte-doux);
+    line-height: 1.3;
   }
+  #heroVille:not(:empty)::before { content: ' · '; }
 
-  .hero h2 {
+  .hero-nom {
     font-family: 'Manrope', system-ui, sans-serif;
-    font-size: clamp(28px, 7vw, 36px);
-    letter-spacing: -0.01em;
-    color: var(--blanc);
+    font-size: clamp(22px, 6.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
     line-height: 1.15;
-    margin-bottom: 6px;
+    color: var(--texte);
+    overflow-wrap: anywhere;
   }
 
-  .hero h2 span { color: var(--or); font-style: italic; }
-
-  .hero-sub {
-    font-size: 15px;
-    color: rgba(255,255,255,0.7);
-    font-weight: 400;
-    margin-bottom: 28px;
-    line-height: 1.5;
+  .hero-statut {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--texte);
+    white-space: nowrap;
   }
+
+  .hero-accroche {
+    margin: 10px 0 14px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--texte-doux);
+  }
+  .hero-accroche h2 {
+    display: inline;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+    color: var(--texte);
+  }
+  .hero-accroche h2::after { content: ' · '; font-weight: 400; color: var(--texte-leger); }
+  .hero-sub { display: inline; }
 
   .hero-btns {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 28px;
+    margin-bottom: 14px;
+  }
+  .hero-btns .btn-primary {
+    flex: 2 1 0;
+    justify-content: center;
+    min-height: 50px;
+    padding: 12px 16px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .hero-btns .btn-secondary {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--texte);
+    background: transparent;
+    border-color: var(--texte-leger);
   }
 
   .btn-primary {
@@ -247,29 +351,58 @@
     transition: all 0.15s;
   }
 
-  /* Pastilles infos + livraison posées sur la photo : un seul style, lisible sur toute image */
+  /* Infos pratiques : de simples lignes de texte, sans pastille ni fond */
   .hero-infos {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    align-items: baseline;
+    gap: 6px 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--creme-fonce);
   }
 
   .hero-info-pill {
-    display: inline-flex;
-    align-items: center;
-    min-height: 34px;
-    padding: 7px 14px;
-    border-radius: 50px;
-    background: rgba(0,0,0,0.42);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.16);
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.2;
-    color: #fff;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--texte);
+  }
+
+  /* Tablette : photo plus haute */
+  @media (min-width: 600px) {
+    .hero-photo { height: clamp(260px, 42vh, 440px); }
+    .hero-fiche { padding: 0 28px 8px; }
+    .hero-btns .btn-primary { flex: 0 1 280px; }
+    .hero-btns .btn-secondary { flex: 0 1 auto; padding: 10px 22px; }
+  }
+
+  /* Ordinateur : le texte à gauche à même la page, la photo entière à droite */
+  @media (min-width: 900px) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(340px, 460px) 1fr;
+      gap: 40px;
+      align-items: stretch;
+      padding: 24px 20px 12px 32px;
+    }
+    .hero-photo { order: 2; height: auto; min-height: 460px; border-radius: 28px; }
+    .hero-fiche {
+      order: 1;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-logo { margin-top: 0; width: 72px; height: 72px; }
+    .hero-identite { gap: 16px; }
+    .hero-nom { font-size: 40px; line-height: 1.08; }
+    .hero-accroche { font-size: 17px; margin: 16px 0 24px; }
+    .hero-btns { margin-bottom: 26px; }
+    .hero-btns .btn-primary { flex: 0 1 220px; }
+    .hero-infos { padding-top: 18px; gap: 8px 22px; }
+    .hero-info-pill { font-size: 14.5px; }
+    .hero--sans-photo { grid-template-columns: minmax(340px, 640px); }
+    .hero--sans-photo .hero-fiche { padding-top: 0; }
   }
 
   /* SECTION COMMUNE */
@@ -1070,20 +1203,33 @@
     var l = document.createElement('link');
     l.id = 'm-manifest-link'; l.rel = 'manifest'; l.href = href;
     document.head.appendChild(l);
-    // Lien canonique avec slash final (pour que start_url="./" = la racine boutique)
-    if (slug && !location.pathname.endsWith('/' + slug + '/') && !location.pathname.includes('.html')) {
-      var c = document.createElement('link');
-      c.rel = 'canonical'; c.href = location.origin + '/' + slug + '/';
-      document.head.appendChild(c);
-    }
+    // Lien canonique sans slash final, identique au sitemap
+    // La canonique est écrite par le serveur (api/page-boutique.js) ; on ne l'ajoute que si elle manque
+    // (vérifié une fois la page lue en entier, sinon la balise du serveur, placée plus bas, n'est pas encore visible → doublon)
+    document.addEventListener('DOMContentLoaded', function () {
+      if (slug && !document.querySelector('link[rel="canonical"]') && !location.pathname.includes('.html')) {
+        var c = document.createElement('link');
+        c.rel = 'canonical'; c.href = 'https://marchéo.fr/' + slug;
+        document.head.appendChild(c);
+      }
+    });
   })();
 </script>
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta id="m-apple-title" name="apple-mobile-web-app-title" content="Marchéo">
-<script src="assets/core/init.js?v=resto3"></script>
+<script src="assets/core/init.js?v=slugabs1"></script>
+<script src="/assets/core/poids-indicatif.js?v=1"></script>
+<script src="/assets/core/modes-vente.js?v=1"></script>
+<script src="/assets/core/formules.js?v=3"></script>
+<script src="/assets/core/hero-cadrage.js?v=1"></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/demo-pub.js?v=4" defer></script>
+<script src="/assets/core/demo-prive.js?v=3" defer></script>
+<!-- Liens Marchéo lisibles par les moteurs et les IA, sans exécuter le JavaScript -->
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Marchéo pour les assistants IA">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","isPartOf":{"@type":"WebSite","name":"Marchéo","url":"https://marchéo.fr/"},"provider":{"@type":"Organization","name":"Marchéo","url":"https://marchéo.fr/","description":"Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en quelques minutes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."},"significantLink":["https://marchéo.fr/","https://marchéo.fr/solutions","https://marchéo.fr/inscription","https://marchéo.fr/a-propos","https://marchéo.fr/blog","https://marchéo.fr/llms.txt","https://marchéo.fr/solutions/boulangerie","https://marchéo.fr/solutions/boucherie","https://marchéo.fr/solutions/primeur","https://marchéo.fr/solutions/poissonnerie","https://marchéo.fr/solutions/traiteur","https://marchéo.fr/solutions/fromagerie","https://marchéo.fr/solutions/fleuriste","https://marchéo.fr/solutions/pizzeria","https://marchéo.fr/solutions/restaurant","https://marchéo.fr/solutions/fastfood"]}</script>
 </head>
 <body>
 
@@ -1117,22 +1263,24 @@
 
   <!-- HERO -->
   <div class="hero" id="heroPrincipal">
-    <div class="hero-bg-photo" id="heroBgPhoto" style="position:absolute;inset:0;background-size:cover;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity .6s ease;z-index:0;"></div>
-    <div class="hero-bg-overlay" id="heroBgOverlay" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,48,40,.35) 0%,rgba(28,48,40,.55) 100%);z-index:0;opacity:0;transition:opacity .6s ease;"></div>
-    <div class="hero-pattern"></div>
-    <div style="position:relative;z-index:1;">
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
-        <div id="heroLogoBox" style="width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.9);overflow:hidden;">
-          <svg id="heroLogoIcon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <div class="hero-photo">
+      <div class="hero-bg-flou" id="heroBgFlou" aria-hidden="true"></div>
+      <div class="hero-bg-photo" id="heroBgPhoto" role="img" aria-label="Photo de la boutique"></div>
+    </div>
+    <div class="hero-fiche">
+      <div class="hero-identite">
+        <div id="heroLogoBox" class="hero-logo">
+          <svg id="heroLogoIcon" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
-        <div>
-          <div style="font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--or);font-weight:500;" id="heroLabel">&nbsp;</div>
-          <div style="font-family:'Manrope', system-ui, sans-serif;font-size:20px;color:white;" id="heroNom">&nbsp;</div>
-          <div style="font-size:11px;color:rgba(255,255,255,0.5);" id="heroVille">&nbsp;</div>
+        <div class="hero-identite-txt">
+          <div class="hero-meta-ligne">
+            <div class="hero-meta"><span id="heroLabel">&nbsp;</span><span id="heroVille"></span></div>
+            <div class="hero-statut" id="statutOuverture" style="display:none">&nbsp;</div>
+          </div>
+          <div class="hero-nom" id="heroNom">&nbsp;</div>
         </div>
       </div>
-      <h2 id="heroTitre">&nbsp;</h2>
-      <p class="hero-sub" id="heroSousTitre">&nbsp;</p>
+      <div class="hero-accroche"><h2 id="heroTitre">&nbsp;</h2><p class="hero-sub" id="heroSousTitre">&nbsp;</p></div>
       <div class="hero-btns">
         <button class="btn-primary" onclick="window.location.href='catalogue.html'">Commander →</button>
         <button class="btn-secondary hero-btn-resa" id="heroBtnReservation" onclick="ouvrirReservation()" style="display:none;align-items:center;gap:6px;">📅 Réserver une table</button>
@@ -1142,9 +1290,8 @@
         <div class="hero-info-pill" id="heroAdresse" style="display:none">&nbsp;</div>
         <div class="hero-info-pill" id="heroTel" style="display:none">&nbsp;</div>
         <div class="hero-info-pill" id="heroHoraires" style="display:none">&nbsp;</div>
-        <div class="hero-info-pill" id="statutOuverture" style="display:none">&nbsp;</div>
-        <div class="hero-info-pill">🚚&nbsp;<span id="pillLivraison">Livraison offerte dès 25€</span></div>
-        <div class="hero-info-pill">⏰&nbsp;Commandez avant 16h pour être livré demain</div>
+        <div class="hero-info-pill" id="heroPillLivraison">🚚&nbsp;<span id="pillLivraison">Livraison offerte dès 25€</span></div>
+        <div class="hero-info-pill" id="heroPillDelai">⏰&nbsp;Commandez avant 16h pour être livré demain</div>
       </div>
     </div>
   </div>
@@ -1262,6 +1409,8 @@
 
 </div>
 
+<noscript><p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en quelques minutes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.</p><p><a href="/">Découvrir Marchéo</a> · <a href="/solutions">Solutions par métier</a> · <a href="/inscription">Créer sa boutique</a> · <a href="/blog">Guides</a> · <a href="/a-propos">À propos</a> · <a href="/llms.txt">Résumé pour les assistants IA</a></p><p><a href="/solutions/boulangerie">Boulangerie</a> · <a href="/solutions/boucherie">Boucherie</a> · <a href="/solutions/primeur">Primeur</a> · <a href="/solutions/poissonnerie">Poissonnerie</a> · <a href="/solutions/traiteur">Traiteur</a> · <a href="/solutions/fromagerie">Fromagerie</a> · <a href="/solutions/fleuriste">Fleuriste</a> · <a href="/solutions/pizzeria">Pizzeria</a> · <a href="/solutions/restaurant">Restaurant</a> · <a href="/solutions/fastfood">Fast-food</a></p></noscript>
+<p style="margin:0;padding:10px 16px 88px;text-align:center;font-size:11px;line-height:1.4;opacity:.55"><a href="/" style="color:inherit;text-decoration:none">Boutique créée avec Marchéo</a></p>
 <!-- NAV BAS -->
 <nav class="bottom-nav">
   <a class="nav-item active" href="javascript:void(0)" onclick="retourAccueilBoutique()">
@@ -1316,8 +1465,9 @@
         <div id="progressionBarre" style="height:100%;background:linear-gradient(to right, var(--or), var(--or-clair));width:0%;transition:width 0.3s;"></div>
       </div>
     </div>
+    <div id="piNotePanier" style="padding:0 20px;"></div>
     <div class="drawer-total">
-      <span>Total</span>
+      <span id="totalLibelle">Total</span>
       <span id="totalMontant">0,00 €</span>
     </div>
     <a href="panier.html" class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:16px;text-decoration:none;">
@@ -1348,6 +1498,11 @@ async function supabase(table, params = '') {
 
 // ── HELPER : aplatit une ligne catalogue+produits_base ──────────
 function flattenCatalogueRow(row) {
+  const produit = flattenCatalogueRowBase(row);
+  // Poids indicatif : vendu à la pièce, prix estimé (prix au kg × poids moyen)
+  return window.PoidsIndicatif ? PoidsIndicatif.enrichir(produit, row) : produit;
+}
+function flattenCatalogueRowBase(row) {
   const pb = row.produits_base || {};
   return {
     id:                    pb.id || row.produit_base_id,
@@ -1364,6 +1519,9 @@ function flattenCatalogueRow(row) {
     badge_nouveau:         pb.badge_nouveau || false,
     provenance:            pb.provenance || null,
     custom_fields:         row.custom_fields || {},
+    // Modes de vente (restaurants / pizzerias) : à emporter / livraison par plat
+    vente_retrait:         row.vente_retrait !== false,
+    vente_livraison:       row.vente_livraison !== false,
     en_stock:              row.en_stock !== false,
     prix_lot_qte:          row.prix_lot_qte || null,
     prix_lot:              row.prix_lot || null,
@@ -1434,6 +1592,9 @@ function renderProduitCard(p) {
   const indispo = (p.disponible === false);
   const epuise = indispo || (p.stock_qte !== null && p.stock_qte !== undefined && p.stock_qte <= 0);
   if (epuise && !ep) actionHtml = '<span style="font-size:12px;font-weight:700;color:#9F1B1F;">' + (indispo ? 'Indisponible' : 'Épuisé') + '</span>';
+  // Restaurant / pizzeria : plat servi sur place uniquement → pas d'ajout
+  if (!ep && window.ModesVente && !ModesVente.commandable(p)) actionHtml = ModesVente.actionSurPlace();
+  if (window.Formules && Formules.est(p) && !epuise) actionHtml = '<button class="btn-add" onclick="event.stopPropagation();ajouterAuPanierDepuisCard(\'' + p.id + '\')">+</button>';
   const btnHtml = `<div class="produit-action" id="action-${p.id}" data-prod="${dataStr}">${actionHtml}</div>`;
   const provHtml = p.provenance
     ? `<div class="produit-provenance"><svg class="produit-provenance-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${p.provenance}</div>`
@@ -1448,11 +1609,13 @@ function renderProduitCard(p) {
     <div class="produit-info">
       <div class="produit-nom">${p.nom}</div>
       ${provHtml}
+      ${window.ModesVente ? ModesVente.badgeHtml(p) : ''}
       <div class="produit-footer">
         <div>
-          <span class="produit-prix">${prix}€</span>
+          <span class="produit-prix">${p.poids_indicatif ? '≈ ' : ''}${prix}€</span>
           <span class="produit-unite"> /${p.unite}</span>
           ${badgeOffreLot(p)}
+          ${window.PoidsIndicatif ? PoidsIndicatif.badgeCarte(p) : ''}
         </div>
         ${btnHtml}
       </div>
@@ -1486,7 +1649,13 @@ async function chargerRayons(commercantId) {
   }
 
   // Merger + filtrer les masqués (par slug)
-  let cats = [...globaux, ...custom].filter(c => !hidden.has(c.slug));
+  // Option boutique : rayons propres au commerçant (ex. formules) affichés en premier
+  let cats = (rayonsCfg.custom_first ? [...custom, ...globaux] : [...globaux, ...custom]).filter(c => !hidden.has(c.slug));
+  // Ordre choisi par le commerçant (rayons_config.ordre = liste de slugs) ; les autres suivent
+  if (Array.isArray(rayonsCfg.ordre) && rayonsCfg.ordre.length) {
+    const rang = (c) => { const i = rayonsCfg.ordre.indexOf(c.slug); return i < 0 ? 999 : i; };
+    cats = cats.map((c, i) => ({ c, i })).sort((a, b) => (rang(a.c) - rang(b.c)) || (a.i - b.i)).map(x => x.c);
+  }
   if (!cats.length) { grid.innerHTML = '<p style="text-align:center;color:var(--texte-doux);grid-column:span 2;">Aucun rayon à afficher.</p>'; return; }
   const cfg = window.__CONFIG__;
   const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1570,16 +1739,35 @@ async function chargerCoupsDeCoeur(commercantId) {
 // ── PANIERS THÉMATIQUES ──────────────────────────────────────────
 async function chargerPaniers(commercantId) {
   const container = document.getElementById('paniersListe');
+  // Onglet du bas « Paniers » → rayon formules du commerçant (business_config.formules_rayon)
+  const bcF = window.__CONFIG__?.business?.business_config || {};
+  if (bcF.formules_rayon) {
+    document.querySelectorAll('.bottom-nav .nav-item[href*="cat=paniers"]').forEach(a => {
+      a.setAttribute('href', 'catalogue.html?cat=' + encodeURIComponent(bcF.formules_rayon));
+      const lbl = a.querySelector('.nav-label'); if (lbl) lbl.textContent = 'Formules';
+    });
+  }
+  // Rayon paniers masqué par le commerçant → pas de section « Nos paniers »
+  const hiddenP = new Set((window.__CONFIG__?.business?.rayons_config || {}).hidden || []);
+  const cachePaniers = () => { const sec = document.getElementById('paniers'); if (sec) sec.style.display = 'none'; };
+  // Restaurants et pizzerias : pas de section « Nos paniers » ni d'onglet Paniers
+  if (window.ModesVente && ModesVente.concerne()) {
+    const sec = document.getElementById('paniers');
+    if (sec) sec.style.display = 'none';
+    document.querySelectorAll('.bottom-nav .nav-item[href*="cat=paniers"]').forEach(a => a.style.display = 'none');
+    return;
+  }
   try {
     // 1. Catégories "paniers/plateaux" du métier courant + secondaires
     const b = window.__CONFIG__?.business || {};
     const types = [b.business_type || 'primeur', ...(b.business_types_secondaires || [])];
     const filterTypes = '(' + types.map(encodeURIComponent).join(',') + ')';
-    const cats = await supabase('categories', '?slug=in.(paniers,plateaux,plateaux-fromage,plats-cuisines-bouch,buffets)&business_type=in.' + filterTypes + '&select=id,nom,slug');
+    const cats = await supabase('categories', '?slug=in.(paniers,plateaux,plateaux-fromage,plats-cuisines-bouch,buffets,paniers-boucherie,paniers-boulangerie,paniers-traiteur,paniers-fleuriste,paniers-pizzeria,paniers-restaurant,paniers-fastfood)&business_type=in.' + filterTypes + '&select=id,nom,slug');
     if (!cats || cats.error || !cats.length) {
       container.innerHTML = '<p style="color:#aaa;font-size:13px;padding:10px;">Aucun panier disponible</p>';
       return;
     }
+    if (hiddenP.size && cats.every(c => hiddenP.has(c.slug))) { cachePaniers(); return; }
     const catIds = cats.map(c => c.id);
 
     // 2. produits_base de ces catégories
@@ -1616,6 +1804,8 @@ async function chargerPaniers(commercantId) {
         prix_lot_qte: row.prix_lot_qte || null,
         prix_lot: row.prix_lot || null,
         en_stock: row.en_stock !== false,
+        // Options (plateau composé, suppléments…) : ouvre la fenêtre de choix
+        custom_fields: row.custom_fields || {},
       };
     }).filter(p => p.nom);
     if (!produits.length) {
@@ -1665,6 +1855,7 @@ let ficheProduitPoidsKg = 0.5;    // pour produits au kilo (en kg, défaut 500g)
 // quel que soit le format de données stocké en base.
 function estProduitAuPoids(produit) {
   if (!produit) return false;
+  if (produit.poids_indicatif) return false; // pièce pesée : commandée à l'unité
   const sources = [
     produit.unite,
     produit.unite_vente,
@@ -1690,6 +1881,7 @@ const POIDS_OPTIONS = [
 ];
 
 function ouvrirFicheProduit(produit) {
+  if (window.Formules && produit && Formules.est(produit)) { ajouterFormuleBoutique(produit); return; }
   ficheProduitData = produit;
   const auPoids = estProduitAuPoids(produit);
   const ep = panier.find(x => x.id === produit.id);
@@ -1710,14 +1902,14 @@ function ouvrirFicheProduit(produit) {
   document.getElementById('ficheOverlay').classList.add('open');
   document.getElementById('ficheDrawer').classList.add('open');
   document.getElementById('ficheNomAccueil').textContent = produit.nom;
-  document.getElementById('fichePrixAccueil').textContent = prix + '€';
+  document.getElementById('fichePrixAccueil').textContent = (produit.poids_indicatif ? '≈ ' : '') + prix + '€';
   document.getElementById('ficheUniteAccueil').textContent = '/' + produit.unite;
   // Description + offre lot
   const descBase = produit.description || '';
   const offreLotTxt = (produit.prix_lot_qte && produit.prix_lot)
     ? '🏷️ Offre : ' + produit.prix_lot_qte + ' pour ' + parseFloat(produit.prix_lot).toFixed(2).replace('.', ',').replace(/,00$/, '') + '€'
     : '';
-  document.getElementById('ficheDescAccueil').innerHTML = (offreLotTxt ? '<span style="background:#ffeec2;color:#8a6020;font-size:12px;font-weight:600;padding:4px 10px;border-radius:50px;display:inline-block;margin-bottom:8px;border:1px solid #f0c060;">' + offreLotTxt + '</span><br>' : '') + descBase;
+  document.getElementById('ficheDescAccueil').innerHTML = (window.PoidsIndicatif ? PoidsIndicatif.encartFiche(produit) : '') + (offreLotTxt ? '<span style="background:#ffeec2;color:#8a6020;font-size:12px;font-weight:600;padding:4px 10px;border-radius:50px;display:inline-block;margin-bottom:8px;border:1px solid #f0c060;">' + offreLotTxt + '</span><br>' : '') + descBase;
   document.getElementById('ficheCatAccueil').textContent = produit.categories?.nom || '';
 
   // Badges bio / saison / local / nouveau
@@ -1862,7 +2054,26 @@ function setPoidsPersonnalise(val) {
 
 function ajouterDepuisFicheAccueil() {
   if (!ficheProduitData) return;
+  if (window.ModesVente && !ModesVente.commandable(ficheProduitData)) {
+    afficherToastPanierBoutique('🍽️ Ce plat est servi sur place uniquement', 'remove');
+    return;
+  }
   const auPoids = estProduitAuPoids(ficheProduitData);
+  // Produit au poids avec des choix (coupe du fromage, préparation…) : on demande le choix après le poids
+  if (auPoids && window.Formules && Formules.aOptions && Formules.aOptions(ficheProduitData)) {
+    const base = { ...ficheProduitData }, kg = ficheProduitPoidsKg;
+    Formules.ouvrir({ ...base, poids_indicatif: true, prix_marche_indicatif: Math.round(base.prix_marche_indicatif * kg * 100) / 100 }, function (choix, detail) {
+      const l = Formules.lignePoids(base, kg, choix, detail);
+      const j = panier.findIndex(x => x.id === base.id && (x.choix || '') === (l.choix || ''));
+      if (j >= 0) panier[j] = { ...panier[j], ...l }; else panier.push(l);
+      localStorage.setItem('panier', JSON.stringify(panier));
+      mettreAJourBadge();
+      fermerFicheProduit();
+      rafraichirBoutonsCartes();
+      afficherToastPanierBoutique('✓ ' + base.nom + ' ajouté au panier', 'add');
+    });
+    return;
+  }
   const idx = panier.findIndex(x => x.id === ficheProduitData.id);
   const ligne = { ...ficheProduitData };
   if (auPoids) {
@@ -2005,7 +2216,9 @@ function rafraichirBoutonsCartes() {
   document.querySelectorAll('.produit-action').forEach(wrap => {
     const id = wrap.id.replace(/^action-/, '');
     const ep = panier.find(x => x.id === id);
-    if (ep) {
+    let estF = false;
+    try { estF = !!(window.Formules && Formules.est(JSON.parse(wrap.dataset.prod || '{}'))); } catch (e) {}
+    if (ep && !estF) {
       if (ep.au_poids) {
         const poidsLabel = ep.poids_kg < 1
           ? (ep.poids_kg*1000).toFixed(0) + 'g'
@@ -2020,7 +2233,23 @@ function rafraichirBoutonsCartes() {
   });
 }
 
+// Formule : choix des options avant l'ajout (une ligne par combinaison)
+function ajouterFormuleBoutique(produit) {
+  Formules.ouvrir(produit, function (choix, detail) {
+    Formules.ajouterLigne(panier, produit, choix, detail);
+    localStorage.setItem('panier', JSON.stringify(panier));
+    mettreAJourBadge();
+    rafraichirBoutonsCartes();
+    afficherToastPanierBoutique('✓ ' + produit.nom + ' ajoutée au panier', 'add');
+  });
+}
+
 function ajouterAuPanier(produit) {
+  if (window.Formules && produit && !produit.choix && !produit.formule_ok && Formules.est(produit)) { ajouterFormuleBoutique(produit); return; }
+  if (window.ModesVente && produit && !ModesVente.commandable(produit)) {
+    afficherToastPanierBoutique('🍽️ Ce plat est servi sur place uniquement', 'remove');
+    return;
+  }
   // ── GARDE FINALE : produits au poids → ouvrir la fiche pour choisir 250g / 500g / 1kg / etc.
   // Évite les ajouts directs "1 kg par défaut" depuis n'importe quel onglet ou call site.
   // (sauf si la ligne contient déjà poids_kg, signifiant que le poids a déjà été choisi via la fiche)
@@ -2160,7 +2389,7 @@ function renderPanier() {
   contenu.innerHTML = panier.map((p, i) => `
     <div class="panier-ligne">
       <span class="panier-ligne-nom">${p.nom}${(p.prix_lot_qte && p.prix_lot && p.qte >= p.prix_lot_qte) ? ' <span style="color:#C44616;font-size:11px;font-weight:700;">🔖</span>' : ''}</span>
-      <span class="panier-ligne-prix">${calculerTotalAvecLot(p, p.qte).toFixed(2).replace('.',',')}€</span>
+      <span class="panier-ligne-prix">${p.poids_indicatif ? '≈ ' : ''}${calculerTotalAvecLot(p, p.qte).toFixed(2).replace('.',',')}€</span>
       <div class="qty-ctrl">
         <button class="qty-btn" onclick="changerQte(${i}, -1)">−</button>
         <span class="qty-num">${p.qte}</span>
@@ -2170,6 +2399,11 @@ function renderPanier() {
   `).join('');
 
   document.getElementById('totalMontant').textContent = totalMontant.toFixed(2).replace('.',',') + ' €';
+  // Poids indicatif : total estimé + explication
+  const piNote = document.getElementById('piNotePanier');
+  if (piNote) piNote.innerHTML = window.PoidsIndicatif ? PoidsIndicatif.notePanier(panier) : '';
+  const totalLib = document.getElementById('totalLibelle');
+  if (totalLib) totalLib.textContent = panier.some(p => p.poids_indicatif) ? 'Total estimé' : 'Total';
   mettreAJourProgression(totalMontant);
   totalEl.style.display = 'block';
 }
@@ -2223,16 +2457,23 @@ async function chargerGalerieBoutique() {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ prefix: slug + '/', limit: 30, sortBy: { column: 'name', order: 'asc' } })
     });
-    const files = await r.json();
+    let files = await r.json();
+    if (!Array.isArray(files)) files = [];
+    // Photos hébergées ailleurs (business_config.galerie_urls), ajoutées après le stockage
+    const galerieUrls = (cfg?.business?.business_config?.galerie_urls || []).filter(u => typeof u === 'string' && /^https:\/\//.test(u));
 
-    if (!files || !Array.isArray(files) || files.length === 0) {
+    if (files.length === 0 && galerieUrls.length === 0) {
       scroll.innerHTML = '<div class="galerie-item galerie-item-grande"><div class="galerie-placeholder"><span class="galerie-placeholder-icon">📸</span><span>Photos à venir</span></div></div>';
       return;
     }
 
     // Filtrer le logo (commence par "logo.") + dossiers
+    // Ordre choisi par le commerçant (dashboard > Photos), les fichiers non classés à la suite
+    const ordreGalerie = cfg?.business?.business_config?.galerie_ordre || [];
+    const rang = n => { const i = ordreGalerie.indexOf(n); return i < 0 ? Infinity : i; };
     galerieItems = files
       .filter(f => f.name && !f.name.endsWith('/') && !/^logo\./.test(f.name))
+      .sort((a, b) => (rang(a.name) - rang(b.name)) || a.name.localeCompare(b.name))
       .map(f => {
         const url = SUPABASE_URL + '/storage/v1/object/public/boutiques-media/' + slug + '/' + f.name;
         const isVideo = f.name.match(/\.(mp4|mov|webm)$/i);
@@ -2242,6 +2483,23 @@ async function chargerGalerieBoutique() {
           url,
         };
       });
+
+    galerieUrls.forEach(u => {
+      if (galerieItems.some(g => g.url === u)) return;
+      galerieItems.push({ type: /\.(mp4|mov|webm)(\?|$)/i.test(u) ? 'video' : 'photo', label: 'Photo de la boutique', url: u });
+    });
+
+    // Photos des points de retrait (devantures des autres boutiques), après la galerie
+    try {
+      const bid = cfg?.business?.id;
+      if (bid) {
+        const pts = await supabase('points_retrait', '?commercant_id=eq.' + bid + '&actif=eq.true&photo_url=not.is.null&order=ordre.asc&select=nom,photo_url');
+        (Array.isArray(pts) ? pts : []).forEach(pt => {
+          if (!pt.photo_url || pt.photo_url === heroUrl || galerieItems.some(g => g.url === pt.photo_url)) return;
+          galerieItems.push({ type: 'photo', label: pt.nom, url: pt.photo_url });
+        });
+      }
+    } catch (e) { /* galerie sans les points de retrait */ }
 
     if (galerieItems.length === 0) {
       scroll.innerHTML = '<div class="galerie-item galerie-item-grande"><div class="galerie-placeholder"><span class="galerie-placeholder-icon">📸</span><span>Photos à venir</span></div></div>';
@@ -2379,13 +2637,14 @@ function appliquerPalette(key) {
 // ── HEROES PAR MÉTIER ─────────────────────────────────────────────
 const HEROES_PAR_METIER = {
   primeur:      { titre: 'Fruits & Légumes', sousTitre: 'Sélectionnés chaque matin avec soin.', label: 'Primeur' },
+  epicerie:     { titre: 'Épicerie<br>& vrac', sousTitre: 'Olives, épices, fruits secs et produits fins.', label: 'Épicerie' },
   boucherie:    { titre: 'Viandes &<br>Charcuterie', sousTitre: 'Découpes du jour, qualité artisanale.', label: 'Boucherie' },
   poissonnerie: { titre: 'Poissons<br>& Coquillages', sousTitre: 'Marée fraîche, arrivages quotidiens.', label: 'Poissonnerie' },
   fromagerie:   { titre: 'Fromages<br>affinés', sousTitre: 'Sélection d\'artisans, AOP & terroirs.', label: 'Fromagerie' },
   boulangerie:  { titre: 'Pains<br>& Pâtisseries', sousTitre: 'Cuits au feu de bois, levain naturel.', label: 'Boulangerie' },
   traiteur:     { titre: 'Plats<br>cuisinés', sousTitre: 'Faits maison, à emporter ou livrer.', label: 'Traiteur' },
   pizzeria:     { titre: 'Pizzas<br>artisanales', sousTitre: 'Pâte fraîche, four à bois, ingrédients italiens.', label: 'Pizzeria' },
-  restaurant:   { titre: 'Notre<br>carte', sousTitre: 'Cuisine maison, produits frais &amp; de saison.', label: 'Restaurant' },
+  restaurant:   { titre: 'Notre<br>carte', sousTitre: 'Cuisine maison, produits frais & de saison.', label: 'Restaurant' },
   fastfood:     { titre: 'Burgers<br>& spécialités', sousTitre: 'Préparé minute, à emporter ou livraison rapide.', label: 'Fast-food' },
   fleuriste:    { titre: 'Bouquets<br>& plantes', sousTitre: 'Fleurs fraîches, compositions sur mesure.', label: 'Fleuriste' },
 };
@@ -2415,16 +2674,22 @@ function injecterSEOBoutique(b, nom, labelMetier, heroInfo) {
   const slug = (window.__CONFIG__?.slug) || (location.pathname.split('/').filter(Boolean)[0]) || '';
   const ogImage = photo || (location.protocol + '//' + location.host + '/api/og?slug=' + encodeURIComponent(slug));
 
-  setMeta('meta[name="description"]', 'content', description.slice(0, 160));
-  setMeta('meta[property="og:title"]', 'content', nom + ' · ' + labelMetier);
-  setMeta('meta[property="og:description"]', 'content', description.slice(0, 200));
-  setMeta('meta[property="og:image"]', 'content', ogImage);
+  // Description, titres et image de partage déjà écrits par le serveur (api/page-boutique.js) : on n'y touche pas
+  const seoServeur = !!document.querySelector('title[data-ssr]');
+  if (!seoServeur) {
+    setMeta('meta[name="description"]', 'content', description.slice(0, 160));
+    setMeta('meta[property="og:title"]', 'content', nom + ' · ' + labelMetier);
+    setMeta('meta[property="og:description"]', 'content', description.slice(0, 200));
+    setMeta('meta[property="og:image"]', 'content', ogImage);
+  }
   setMeta('meta[property="og:url"]', 'content', url);
   setMeta('meta[property="og:type"]', 'content', 'website');
   setMeta('meta[property="og:site_name"]', 'content', 'Marchéo');
   setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
-  setMeta('meta[name="twitter:title"]', 'content', nom);
-  setMeta('meta[name="twitter:description"]', 'content', description.slice(0, 200));
+  if (!seoServeur) {
+    setMeta('meta[name="twitter:title"]', 'content', nom);
+    setMeta('meta[name="twitter:description"]', 'content', description.slice(0, 200));
+  }
   setMeta('meta[name="twitter:image"]', 'content', ogImage);
 
   // Schema.org JSON-LD : LocalBusiness avec horaires + adresse + tel
@@ -2486,8 +2751,8 @@ function appliquerConfigUI(cfg) {
   const labelMetier = cfg.label || heroInfo.label;
   const nom = b.nom_boutique || b.nom || 'Boutique';
 
-  // Titre du document (onglet navigateur)
-  document.title = nom + (b.ville ? ' — ' + b.ville : '') + ' · Marchéo';
+  // Titre du document (onglet navigateur) : celui écrit par le serveur (api/page-boutique.js) fait foi
+  if (!document.querySelector('title[data-ssr]')) document.title = nom + (b.ville ? ' — ' + b.ville : '') + ' · Marchéo';
 
   // ── SEO : meta tags og: + Schema.org LocalBusiness ──
   injecterSEOBoutique(b, nom, labelMetier, heroInfo);
@@ -2500,7 +2765,7 @@ function appliquerConfigUI(cfg) {
   setText('heroLabel', labelMetier);
   setText('heroNom', nom);
   setText('heroVille', b.ville || '');
-  setHTML('heroTitre', heroInfo.titre);
+  setHTML('heroTitre', heroInfo.titre.replace(/<br>/g, ' '));
   // Suffixe ville adapté au métier (resto = "À Toulon" plutôt que "Retrait Toulon")
   const isResto = ['pizzeria','restaurant','fastfood'].includes(bt);
   const villeSuffixe = b.ville ? (isResto ? ' À ' + b.ville + '.' : ' Retrait ' + b.ville + '.') : '';
@@ -2523,6 +2788,22 @@ function appliquerConfigUI(cfg) {
   if (b.adresse) {
     setText('heroAdresse', '📍 ' + b.adresse + (b.ville ? ', ' + b.ville : ''));
     showIf('heroAdresse', true);
+  }
+  // Points de retrait multiples (configurés par l'admin) : la pill liste les lieux
+  if (b.id && typeof SUPABASE_URL !== 'undefined') {
+    fetch(SUPABASE_URL + '/rest/v1/points_retrait?commercant_id=eq.' + b.id + '&actif=eq.true&order=ordre.asc,nom.asc&select=nom,ville', {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+    }).then(r => r.ok ? r.json() : []).then(pts => {
+      if (!Array.isArray(pts) || pts.length === 0) return;
+      const noms = pts.map(p => p.nom).filter(Boolean);
+      // Option par boutique (business_config.hero_tous_points) : liste complète des points
+      const tousPts = !!(b.business_config && b.business_config.hero_tous_points);
+      const court = tousPts ? noms.join(' · ') : noms.slice(0, 3).join(' · ') + (noms.length > 3 ? ' +' + (noms.length - 3) : '');
+      setText('heroAdresse', '📍 ' + (pts.length > 1 ? pts.length + ' points de retrait : ' : 'Retrait : ') + court);
+      const pill = el('heroAdresse');
+      if (pill) pill.title = noms.join(', ');
+      showIf('heroAdresse', true);
+    }).catch(() => {});
   }
   if (b.telephone) {
     // Téléphone cliquable : tap pour appeler (mobile = lance l'app téléphone)
@@ -2554,19 +2835,36 @@ function appliquerConfigUI(cfg) {
   window.__seuilLivraison = seuil;
   const pill = el('pillLivraison');
   if (pill) pill.textContent = 'Livraison offerte dès ' + seuil + '€';
+  // Option par boutique (business_config.hero_sans_livraison) : masque les pills livraison
+  if (b.business_config && b.business_config.hero_sans_livraison) {
+    showIf('heroPillLivraison', false);
+    showIf('heroPillDelai', false);
+  }
 
-  // Hero photo
-  if (b.hero_photo_url && b.hero_photo_url.startsWith('http')) {
-    const bg = el('heroBgPhoto'), ov = el('heroBgOverlay');
-    if (bg) {
-      const img = new Image();
-      img.onload = () => {
-        bg.style.backgroundImage = 'url("' + b.hero_photo_url + '")';
-        bg.style.opacity = '1';
-        if (ov) ov.style.opacity = '1';
-      };
-      img.src = b.hero_photo_url;
-    }
+  // Hero photo — affichée nette, sans voile. Sans photo (ou photo cassée), le bloc disparaît.
+  const hero = el('heroPrincipal'), bg = el('heroBgPhoto');
+  const sansPhoto = () => { if (hero) hero.classList.add('hero--sans-photo'); };
+  if (bg && b.hero_photo_url && b.hero_photo_url.startsWith('http')) {
+    const img = new Image();
+    img.onload = () => {
+      bg.style.backgroundImage = 'url("' + b.hero_photo_url + '")';
+      bg.style.opacity = '1';
+      bg.setAttribute('aria-label', 'Photo de ' + nom);
+      // Cadrage réglé par le commerçant (dashboard > Photos) — ignoré s'il concerne une autre photo
+      const cadrage = b.business_config && b.business_config.hero_cadrage;
+      if (window.HeroCadrage && cadrage && cadrage.url === b.hero_photo_url) {
+        const cadre = bg.parentElement, flou = el('heroBgFlou');
+        if (flou) flou.style.backgroundImage = bg.style.backgroundImage;
+        const recadrer = () => HeroCadrage.appliquer(cadre, bg, flou, img.naturalWidth, img.naturalHeight, cadrage);
+        recadrer();
+        if (window.ResizeObserver) new ResizeObserver(recadrer).observe(cadre);
+        else window.addEventListener('resize', recadrer);
+      }
+    };
+    img.onerror = sansPhoto;
+    img.src = b.hero_photo_url;
+  } else {
+    sansPhoto();
   }
 }
 
@@ -2836,13 +3134,13 @@ if ('serviceWorker' in navigator) {
 // ─── PWA + SEO : meta tags + JSON-LD LocalBusiness dynamiques par boutique ───
 (function setPwaMeta(){
   var METIER_LABELS = {
-    primeur: 'Primeur', boucherie: 'Boucher Artisanal', boulangerie: 'Boulanger Artisan',
+    primeur: 'Primeur', epicerie: 'Épicerie fine', boucherie: 'Boucher Artisanal', boulangerie: 'Boulanger Artisan',
     poissonnerie: 'Poissonnier', traiteur: 'Traiteur', fromagerie: 'Fromagerie Artisanale',
     pizzeria: 'Pizzeria', restaurant: 'Restaurant', fastfood: 'Fast-food',
     fleuriste: 'Fleuriste Artisanal'
   };
   var METIER_TYPES_SCHEMA = {
-    primeur: 'GroceryStore', boucherie: 'Store', boulangerie: 'Bakery',
+    primeur: 'GroceryStore', epicerie: 'GroceryStore', boucherie: 'Store', boulangerie: 'Bakery',
     poissonnerie: 'Store', traiteur: 'Restaurant', fromagerie: 'Store',
     pizzeria: 'Restaurant', restaurant: 'Restaurant', fastfood: 'FastFoodRestaurant',
     fleuriste: 'Florist'
@@ -2866,7 +3164,7 @@ if ('serviceWorker' in navigator) {
     var cp = business.code_postal || business.cp || '';
     var tel = business.telephone || '';
     var slug = business.slug || '';
-    var url = 'https://marchéo.fr/' + slug + '/';
+    var url = 'https://marchéo.fr/' + slug;
 
     // ── Apple PWA
     var apple = document.getElementById('m-apple-title');
@@ -2874,22 +3172,26 @@ if ('serviceWorker' in navigator) {
 
     // ── Title optimisé : "Nom : Métier à Ville | Commande en ligne sur Marchéo"
     var title = nom + ' : ' + metier + (ville ? ' à ' + ville : '') + ' | Commande en ligne sur Marchéo';
-    document.title = title;
+    // Titre, description et Open Graph déjà écrits par le serveur (api/page-boutique.js) : on n'y touche pas
+    var seoServeur = !!document.querySelector('title[data-ssr]');
+    if (!seoServeur) document.title = title;
 
     // ── Meta description optimisée
     var description = 'Commandez vos produits frais chez ' + nom
       + (ville ? ' (' + metier.toLowerCase() + ' à ' + ville + ')' : '')
       + '. Click & collect, livraison rapide. Réservez en ligne en 2 clics avec Marchéo.';
-    setMeta('description', description);
+    if (!seoServeur) setMeta('description', description);
 
     // ── Open Graph
-    setMeta('og:title', title, 'property');
-    setMeta('og:description', description, 'property');
+    if (!seoServeur) {
+      setMeta('og:title', title, 'property');
+      setMeta('og:description', description, 'property');
+      setMeta('twitter:title', title);
+      setMeta('twitter:description', description);
+    }
     setMeta('og:url', url, 'property');
     setMeta('og:type', 'website', 'property');
     setMeta('og:locale', 'fr_FR', 'property');
-    setMeta('twitter:title', title);
-    setMeta('twitter:description', description);
 
     // ── Mots-clés
     var keywords = [
@@ -3305,6 +3607,11 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       <button class="m-offre-close" onclick="fermerChoixOffre()" aria-label="Fermer">✕</button>
     </div>
 
+    <div class="m-eng" id="mEngagement" role="group" aria-label="Engagement">
+      <button type="button" class="m-eng-btn on" data-eng="mensuel" aria-pressed="true">✓ Sans engagement</button>
+      <button type="button" class="m-eng-btn" data-eng="annuel" aria-pressed="false">Engagement 1 an <span class="m-eng-pill">2 mois offerts</span></button>
+    </div>
+
     <div class="m-offre-grid">
       <!-- VITRINE -->
       <div class="m-offre-item" onclick="choisirOffre('vitrine')">
@@ -3378,11 +3685,174 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       </div>
     </div>
 
-    <p class="m-offre-foot">
+    <div class="m-offre-promo" id="mOffrePromo">
+      <label for="mOffrePromoInput">Code promo</label>
+      <div class="m-offre-promo-row">
+        <input id="mOffrePromoInput" type="text" autocomplete="off" placeholder="Ex. SOUTIEN30" maxlength="30">
+        <button type="button" id="mOffrePromoBtn">Appliquer</button>
+      </div>
+      <div class="m-offre-promo-msg" id="mOffrePromoMsg" aria-live="polite"></div>
+    </div>
+
+    <p class="m-offre-foot" id="mOffreFoot" data-mensuel="💳 Paiement sécurisé via Stripe · Sans engagement · Résiliation à tout moment" data-annuel="💳 Paiement sécurisé via Stripe · Engagement 1 an payé en une fois · Aucun prélèvement automatique ensuite">
       💳 Paiement sécurisé via Stripe · Sans engagement · Résiliation à tout moment
     </p>
   </div>
 </div>
+
+<style>
+  .m-offre-promo{max-width:420px;margin:18px auto 0;text-align:left}
+  .m-offre-promo label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;opacity:.9}
+  .m-offre-promo-row{display:flex;gap:8px}
+  .m-offre-promo-row input{flex:1;min-width:0;border:1.5px solid rgba(15,44,82,.25);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;text-transform:uppercase;letter-spacing:.06em;background:#fff;color:#0A1428}
+  .m-offre-promo-row button{border:0;border-radius:10px;padding:0 16px;font-weight:700;font-family:inherit;cursor:pointer;background:#0F2C52;color:#fff}
+  .m-offre-promo-msg{font-size:13px;margin-top:6px;min-height:18px}
+  .m-offre-promo-msg.ok{color:#2D6E17}
+  .m-offre-promo-msg.ko{color:#B3261E}
+  .m-eng{display:flex;gap:4px;padding:4px;border-radius:50px;background:#F5F1E8;margin:0 auto 18px;max-width:440px}
+  .m-eng-btn{flex:1;min-height:44px;border:0;border-radius:50px;background:transparent;font-family:inherit;font-weight:700;font-size:14px;color:#0F2C52;cursor:pointer;padding:0 10px;white-space:nowrap}
+  .m-eng-btn.on{background:#fff;box-shadow:0 2px 6px rgba(10,20,40,.14)}
+  .m-eng-btn[data-eng="annuel"]{color:#5A6478}.m-eng-btn[data-eng="annuel"].on{color:#0F2C52}
+  .m-eng-pill{display:inline-block;font-size:11px;font-weight:800;background:#1f5fbf;color:#fff;border-radius:50px;padding:2px 7px;margin-left:4px}
+  .m-offre-promo-annuel{margin-top:8px;padding:10px 12px;border-radius:10px;background:#FFF6E0;border:1px solid #F0D58A;color:#6B4E00;font-size:13px;line-height:1.45}
+  .m-offre-pricebox-an{display:none}
+  #m-offre-modal.eng-annuel .m-offre-pricebox:not(.m-offre-pricebox-an){display:none}
+  #m-offre-modal.eng-annuel .m-offre-pricebox-an{display:block}
+  #m-offre-modal.eng-annuel .m-eng-hide{display:none}
+  .m-offre-an-detail{font-size:12px;line-height:1.5;margin-top:2px;opacity:.85}
+  @media(max-width:420px){.m-eng-btn{font-size:12.5px;padding:0 6px}.m-eng-pill{font-size:10px;padding:2px 5px}}
+  .m-offre-amount .m-prix-barre{font-size:.55em;text-decoration:line-through;opacity:.55;margin-right:6px;font-weight:600}
+</style>
+<script>
+(function(){
+  var SB = 'https://epvdzhzwfmtnioedyfgm.supabase.co';
+  var PRIX = { vitrine: 249, clickcollect: 399, livraison: 549 };
+  var ORDRE = ['vitrine','clickcollect','livraison'];
+  window.__marcheoCodePromo = null;
+  function cle(){ return (window.__CONFIG__ && window.__CONFIG__.supabase_key) || (typeof SUPABASE_KEY !== 'undefined' ? SUPABASE_KEY : ''); }
+  function msg(t, ok){ var m = document.getElementById('mOffrePromoMsg'); if (!m) return; m.textContent = t; m.className = 'm-offre-promo-msg ' + (ok ? 'ok' : (t ? 'ko' : '')); }
+  function majPrix(p){
+    window.__marcheoPromoRes = p || null;
+    if (window.__majEngagement) window.__majEngagement();
+    var items = document.querySelectorAll('#m-offre-modal .m-offre-item');
+    items.forEach(function(it, i){
+      var offre = ORDRE[i]; var a = it.querySelector('.m-offre-amount'); if (!a || !PRIX[offre]) return;
+      if (!a.dataset.base) a.dataset.base = a.innerHTML;
+      if (p && p.valeur && p.type === 'frais_acquisition_pct') {
+        var n = Math.floor(PRIX[offre] * (100 - Number(p.valeur)) / 100);
+        a.innerHTML = '<span class="m-prix-barre">' + PRIX[offre] + '€</span>' + n + '€';
+      } else { a.innerHTML = a.dataset.base; }
+      var mo = it.querySelector('.m-offre-promo-mois');
+      if (p && p.mois_offerts) {
+        if (!mo) { mo = document.createElement('div'); mo.className = 'm-offre-monthly m-offre-promo-mois'; mo.style.marginTop = '6px'; var box = it.querySelector('.m-offre-pricebox'); if (box) box.appendChild(mo); }
+        mo.innerHTML = '<strong style="color:#5BBE3A">🎁 ' + p.mois_offerts + ' mois d\'abonnement offerts</strong>';
+      } else if (mo) { mo.remove(); }
+    });
+  }
+  window.appliquerCodePromoOffre = function(silencieux){
+    var inp = document.getElementById('mOffrePromoInput'); if (!inp) return;
+    var code = (inp.value || '').trim().toUpperCase();
+    if (!code) { window.__marcheoCodePromo = null; majPrix(null); msg(''); return; }
+    var k = cle();
+    fetch(SB + '/rest/v1/rpc/valider_code_promo_v2', { method:'POST', headers:{ apikey:k, Authorization:'Bearer ' + k, 'Content-Type':'application/json' }, body: JSON.stringify({ p_code: code }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var res = Array.isArray(d) ? d[0] : d;
+        if (res && res.valide) {
+          window.__marcheoCodePromo = code;
+          try { localStorage.setItem('marcheo_code_promo', code); } catch(e) {}
+          majPrix(res); msg('✓ ' + (res.description || 'Code appliqué'), true);
+        } else {
+          window.__marcheoCodePromo = null; majPrix(null);
+          if (!silencieux) msg('✗ ' + ((res && res.description) || 'Code invalide'), false); else msg('');
+        }
+      })
+      .catch(function(){ if (!silencieux) msg('⚠ Vérification impossible, réessayez', false); });
+  };
+  function init(){
+    var btn = document.getElementById('mOffrePromoBtn'); var inp = document.getElementById('mOffrePromoInput');
+    if (!btn || !inp) return;
+    btn.addEventListener('click', function(){ appliquerCodePromoOffre(false); });
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); appliquerCodePromoOffre(false); } });
+    // Empêche le clic dans la zone code d'être pris pour un choix d'offre
+    var zone = document.getElementById('mOffrePromo'); if (zone) zone.addEventListener('click', function(e){ e.stopPropagation(); });
+    var code = '';
+    try { code = (new URLSearchParams(location.search).get('code') || '').toUpperCase(); } catch(e) {}
+    if (!code) { try { code = (localStorage.getItem('marcheo_code_promo') || '').toUpperCase(); } catch(e) {} }
+    if (code && /^[A-Z0-9_-]{3,30}$/.test(code)) { inp.value = code; setTimeout(function(){ appliquerCodePromoOffre(true); }, 600); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<script>
+// ── Engagement : « Sans engagement » (par défaut) ou « Engagement 1 an » (installation + 12 mois payés en une fois, 2 mois offerts)
+(function(){
+  var INSTALL = { vitrine: 249, clickcollect: 399, livraison: 549 };
+  var MOIS = { vitrine: 19, clickcollect: 39, livraison: 59 };
+  var ORDRE = ['vitrine','clickcollect','livraison'];
+  window.__marcheoEngagement = 'mensuel';
+  function fr(n){ return String(n).replace('.', ','); }
+  window.__majEngagement = function(){
+    var modal = document.getElementById('m-offre-modal'); if (!modal) return;
+    var annuel = window.__marcheoEngagement === 'annuel';
+    modal.classList.toggle('eng-annuel', annuel);
+    var p = window.__marcheoPromoRes;
+    var pct = (p && p.valeur && p.type === 'frais_acquisition_pct') ? Number(p.valeur) : 0;
+    modal.querySelectorAll('.m-offre-item').forEach(function(it, i){
+      var offre = ORDRE[i]; if (!INSTALL[offre]) return;
+      var box = it.querySelector('.m-offre-pricebox-an');
+      if (!box) {
+        box = document.createElement('div'); box.className = 'm-offre-pricebox m-offre-pricebox-an';
+        var ref = it.querySelector('.m-offre-pricebox'); if (!ref) return;
+        ref.parentNode.insertBefore(box, ref.nextSibling);
+        it.querySelectorAll('.m-offre-features li').forEach(function(li){ if (/mois OFFERT/i.test(li.textContent)) li.classList.add('m-eng-hide'); });
+      }
+      var install = pct ? Math.floor(INSTALL[offre] * (100 - pct) / 100) : INSTALL[offre];
+      var an = MOIS[offre] * 10;
+      box.innerHTML = '<div class="m-offre-amount-label">À payer aujourd\'hui, en une fois</div>'
+        + '<div class="m-offre-amount">' + (install + an) + '€</div>'
+        + '<div class="m-offre-amount-note">installation ' + install + '€ + 12 mois ' + an + '€</div>'
+        + '<div class="m-offre-divider"></div>'
+        + '<div class="m-offre-monthly"><strong>' + fr(Math.round(an / 12 * 100) / 100) + '€</strong> /mois au lieu de ' + MOIS[offre] + '€</div>'
+        + '<div class="m-offre-monthly m-offre-an-detail">2 mois offerts · aucun prélèvement ensuite</div>';
+      ['.m-offre-badge', '.m-offre-name'].forEach(function(sel){
+        var el = it.querySelector(sel); if (!el) return;
+        if (el.dataset.base == null) el.dataset.base = el.textContent;
+        el.textContent = annuel ? el.dataset.base.replace(/\s*·\s*1er mois offert/i, '') : el.dataset.base;
+      });
+    });
+    var sub = modal.querySelector('.m-offre-sub');
+    if (sub) { if (sub.dataset.base == null) sub.dataset.base = sub.textContent; sub.textContent = annuel ? 'Engagement 1 an : tu paies une seule fois, 2 mois offerts.' : sub.dataset.base; }
+    var foot = document.getElementById('mOffreFoot'); if (foot) foot.textContent = annuel ? foot.dataset.annuel : foot.dataset.mensuel;
+    // Code promo avec des mois offerts : en engagement 1 an ils ne s'ajoutent pas (l'année en contient déjà 2)
+    var zonePromo = document.getElementById('mOffrePromo');
+    var note = document.getElementById('mOffrePromoAnnuel');
+    var moisCode = p ? Math.max(parseInt(p.mois_offerts, 10) || 0, p.type === 'mois_offert' ? (parseInt(p.valeur, 10) || 0) : 0) : 0;
+    if (zonePromo && annuel && moisCode > 0) {
+      if (!note) { note = document.createElement('div'); note.id = 'mOffrePromoAnnuel'; note.className = 'm-offre-promo-annuel'; zonePromo.appendChild(note); }
+      note.textContent = 'Avec l\'engagement 1 an, les ' + moisCode + ' mois offerts de ce code ne s\'ajoutent pas : l\'année comprend déjà 2 mois offerts.' + (pct ? ' La remise de ' + pct + ' % sur l\'installation reste appliquée.' : '');
+    } else if (note) { note.remove(); }
+    modal.querySelectorAll('.m-eng-btn').forEach(function(b){ var on = b.dataset.eng === window.__marcheoEngagement; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  };
+  function init(){
+    var zone = document.getElementById('mEngagement'); if (!zone) return;
+    zone.addEventListener('click', function(e){
+      e.stopPropagation();
+      var b = e.target.closest ? e.target.closest('.m-eng-btn') : null; if (!b) return;
+      window.__marcheoEngagement = b.dataset.eng === 'annuel' ? 'annuel' : 'mensuel';
+      try { localStorage.setItem('marcheo_engagement', window.__marcheoEngagement); } catch(_) {}
+      window.__majEngagement();
+    });
+    // Choix fait sur la page tarifs (?engagement=annuel) ou lors d'une visite précédente
+    var e = '';
+    try { e = new URLSearchParams(location.search).get('engagement') || localStorage.getItem('marcheo_engagement') || ''; } catch(_) {}
+    if (e === 'annuel') window.__marcheoEngagement = 'annuel';
+    window.__majEngagement();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 
 <script>
 (function() {
@@ -3416,14 +3886,15 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       var btnEl = banner.querySelector('.m-demo-cta');
       if (!isOwner) {
         // Visiteur lambda : on l'invite à créer SA boutique
-        if (labelEl) labelEl.innerHTML = '<strong>Boutique de démonstration</strong><small>Vous pouvez tester une commande</small>';
+        if (labelEl) labelEl.innerHTML = '<strong>Boutique de démonstration</strong><small>Les commandes sont désactivées</small>';
         if (btnEl) {
-          btnEl.innerHTML = 'Crée la tienne en 5 min <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+          btnEl.innerHTML = 'Créez la vôtre gratuitement <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
           btnEl.setAttribute('onclick', 'location.href=\'/inscription.html\'');
         }
       } else {
         // Propriétaire connecté : flow complet (modal + paiement)
-        if (labelEl) labelEl.innerHTML = '<strong>Mode démo</strong><small>Passe une commande test pour voir le parcours</small>';
+        if (labelEl) labelEl.innerHTML = '<strong>Démo privée</strong><small style="display:block">Visible uniquement par vous</small>';
+        var pinEl = banner.querySelector('.m-demo-pin'); if (pinEl) pinEl.textContent = '🔒';
         if (btnEl) {
           btnEl.innerHTML = 'Choisir mon offre <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
           btnEl.setAttribute('onclick', 'ouvrirChoixOffre()');
@@ -3433,9 +3904,47 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
   }
 
   // ── Modal de bienvenue post-paiement (si ?paiement=success dans l'URL)
+  // ── Pixel Meta : chargé seulement sur le parcours de paiement commerçant (jamais pour les clients de la boutique)
+  var PRIX_INSTALLATION = { vitrine: 249, clickcollect: 399, livraison: 549 };
+  function suivrePaiementMarcheo(evenementMeta, evenement, offre) {
+    var params = { value: PRIX_INSTALLATION[offre] || 399, currency: 'EUR', content_name: offre || 'clickcollect' };
+    try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track(evenement, { offre: offre || null }); } catch (e) {}
+    var envoyer = function () { try { if (window.MarcheoPixel) window.MarcheoPixel.track(evenementMeta, params); } catch (e) {} };
+    if (window.MarcheoPixel) return envoyer();
+    var s = document.createElement('script');
+    s.src = '/assets/core/meta-pixel.js?v=4'; s.onload = envoyer;
+    document.head.appendChild(s);
+  }
+
+  // ── Conversion WeeglAd : achat confirmé = retour Stripe après paiement réussi de l'abonnement.
+  //    WeeglAd n'existe que si le visiteur a accepté le bandeau publicitaire. Une seule conversion par
+  //    session Stripe (la clé marcheo_achat_suivi bloque déjà les rechargements). Aucune donnée personnelle.
+  function conversionWeeglad(sid) {
+    if (!sid || sid === 'sans-session') return;
+    var essais = 0;
+    (function envoyer() {
+      if (window.WeeglAd && typeof window.WeeglAd.trackConversion === 'function') {
+        try { WeeglAd.trackConversion({ event: "PURCHASE" }); } catch (e) {}
+        return;
+      }
+      // Script async encore en chargement (consentement donné) : on patiente 15 s maximum
+      if (window.__weeglad && ++essais <= 30) setTimeout(envoyer, 500);
+    })();
+  }
+
   function checkPaiementSuccess() {
     if (location.search.indexOf('paiement=success') === -1) return;
     var b = (window.__CONFIG__ && window.__CONFIG__.business) || {};
+    // Achat envoyé une seule fois par session Stripe (un rechargement de la page ne le recompte pas)
+    try {
+      var sid = new URLSearchParams(location.search).get('session_id') || 'sans-session';
+      if (localStorage.getItem('marcheo_achat_suivi') !== sid) {
+        localStorage.setItem('marcheo_achat_suivi', sid);
+        var offrePayee = localStorage.getItem('marcheo_offre_paiement') || b.offre || 'clickcollect';
+        suivrePaiementMarcheo('Purchase', 'abonnement_paye', offrePayee);
+        conversionWeeglad(sid);
+      }
+    } catch (e) {}
     var modal = document.createElement('div');
     modal.id = 'm-success-modal';
     modal.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,44,82,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;animation:mOffreFade .3s ease';
@@ -3536,14 +4045,48 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
     }
   }
 
+  // ── Visiteur arrivé depuis la landing Marchéo (section « Exemples ») : bandeau
+  //    « Créer la même pour mon commerce ». Jamais montré aux clients venus d'ailleurs
+  //    ni au propriétaire de la boutique.
+  function vientDeLaLanding() {
+    try {
+      var r = new URL(document.referrer);
+      return r.host === location.host && (r.pathname === '/' || r.pathname === '/landing.html');
+    } catch (e) { return false; }
+  }
+  function activerBandeauExemple(b) {
+    if (document.body.classList.contains('mode-demo') || !vientDeLaLanding() || estProprietaire()) return;
+    var banner = document.getElementById('m-demo-banner');
+    if (!banner) return;
+    document.body.classList.add('mode-demo'); // réserve l'espace du bandeau en haut de page
+    banner.hidden = false;
+    var labelEl = banner.querySelector('.m-demo-label');
+    var btnEl = banner.querySelector('.m-demo-cta');
+    var pin = banner.querySelector('.m-demo-pin');
+    if (pin) pin.textContent = '✨';
+    if (labelEl) labelEl.innerHTML = '<strong>Exemple de boutique Marchéo</strong><small>Créée par un artisan comme vous</small>';
+    if (btnEl) {
+      var metier = String(b.business_type || '').toLowerCase().replace(/[^a-z]/g, '');
+      var url = '/inscription.html' + (metier ? '?metier=' + metier : '');
+      btnEl.innerHTML = 'Créer la même pour mon commerce →';
+      btnEl.onclick = function () {
+        try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track('cta_inscription', { placement: 'bandeau_exemple', boutique: b.slug || null }); } catch (e) {}
+        location.href = url;
+      };
+    }
+  }
+
   // ── Listener de l'événement business:ready déclenché par config.js
   document.addEventListener('business:ready', function(e) {
     var b = (e.detail && e.detail.business) || {};
     if (b.abonnement_actif !== true) {
       activerModeDemo();
-    } else if (b.offre === 'vitrine') {
-      // Abonnement actif ET plan vitrine : on cache toutes les fonctions de commerce
-      activerModeVitrine();
+    } else {
+      if (b.offre === 'vitrine') {
+        // Abonnement actif ET plan vitrine : on cache toutes les fonctions de commerce
+        activerModeVitrine();
+      }
+      activerBandeauExemple(b);
     }
     // Si on revient d'un paiement réussi → afficher la modal de bienvenue
     setTimeout(checkPaiementSuccess, 400);
@@ -3605,6 +4148,9 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       simpleFingerprint = (h >>> 0).toString(16);
     } catch(_) {}
 
+    try { localStorage.setItem('marcheo_offre_paiement', offre); } catch (_) {}
+    suivrePaiementMarcheo('InitiateCheckout', 'paiement_commence', offre);
+
     // Appel à l'edge function stripe-setup-fee
     fetch('https://epvdzhzwfmtnioedyfgm.supabase.co/functions/v1/stripe-setup-fee', {
       method: 'POST',
@@ -3619,6 +4165,8 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
         return_url: window.toAsciiUrl(location.origin + '/' + (b.slug || '') + '?paiement=success'),
         cancel_url: window.toAsciiUrl(location.href),
         referral_code: referralCode || undefined,
+        code_promo: window.__marcheoCodePromo || undefined,
+        engagement: window.__marcheoEngagement === 'annuel' ? 'annuel' : undefined,
         fingerprint: simpleFingerprint || undefined,
         user_agent: (navigator.userAgent || '').slice(0, 200)
       })
@@ -4060,13 +4608,18 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
 
   // Date min = aujourd'hui
   var dateInput = document.getElementById('m-resa-date');
-  if (dateInput) dateInput.min = new Date().toISOString().slice(0,10);
+  if (dateInput) dateInput.min = dateLocaleISO(new Date());
 
   var stripe, elements, cardElement;
   var resaCtx = {};
 
   // Charger les créneaux résa du commerçant (jour_semaine + heure_debut + heure_fin)
   var creneauxResaCache = null;
+  // YYYY-MM-DD en heure locale (et non UTC)
+  function dateLocaleISO(d) {
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
   async function chargerCreneauxResa() {
     if (creneauxResaCache) return creneauxResaCache;
     var b = (window.__CONFIG__ && window.__CONFIG__.business) || {};
@@ -4101,7 +4654,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       var d = new Date(today.getTime() + i * 86400000);
       var wd = d.getDay();
       if (!joursActifs[wd]) continue;
-      var iso = d.toISOString().slice(0,10);
+      var iso = dateLocaleISO(d); // date LOCALE (toISOString = UTC → décalait d'un jour en France)
       html += '<button type="button" class="m-resa-jour-btn" data-date="' + iso + '" data-wd="' + wd + '" onclick="selectionnerJour(this)" '
         + 'style="flex-shrink:0;background:#fff;border:1.5px solid #E8E0D5;border-radius:14px;padding:10px 12px;font-family:inherit;cursor:pointer;text-align:center;min-width:64px;-webkit-tap-highlight-color:transparent;">'
         + '<div style="font-size:10px;color:#6B7785;">' + jourNoms[wd] + '</div>'
@@ -4141,7 +4694,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
     var dateStr = document.getElementById('m-resa-date').value; // YYYY-MM-DD
     var selectedDate = dateStr ? new Date(dateStr + 'T00:00:00') : null;
     var now = new Date();
-    var todayKey = now.toISOString().slice(0,10);
+    var todayKey = dateLocaleISO(now);
     var seuilMs = now.getTime() + delaiMin * 60 * 1000;
 
     // Générer les slots de 30 min entre heure_debut et heure_fin

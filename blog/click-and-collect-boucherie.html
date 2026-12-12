@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click and collect pour boucherie · Marchéo</title>
+<meta name="description" content="Click and collect boucherie : colis, découpes, vente au kilo, créneaux et fêtes. Comment un boucher de quartier s'organise sans matériel ni commission.">
+<link rel="canonical" href="https://marchéo.fr/blog/click-and-collect-boucherie">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="Click and collect pour boucherie · Marchéo"><meta property="og:description" content="Click and collect boucherie : colis, découpes, vente au kilo, créneaux et fêtes. Comment un boucher de quartier s'organise sans matériel ni commission.">
+<meta property="og:url" content="https://marchéo.fr/blog/click-and-collect-boucherie"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Click and collect pour boucherie",
+     "item": "https://marchéo.fr/blog/click-and-collect-boucherie"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Click and collect boucherie : prendre les commandes de viande en ligne",
+   "description": "Click and collect boucherie : colis, découpes, vente au kilo, créneaux et fêtes. Comment un boucher de quartier s'organise sans matériel ni commission.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-10-28",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/click-and-collect-boucherie",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "click and collect boucherie, click and collect viande, boucherie click and collect, boucherie commande en ligne, quel logiciel de click and collect pour une boucherie, commande boucherie halal",
+   "articleSection": "Métier"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quel logiciel de click and collect pour une boucherie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Prenez un outil qui gère la vente au kilo avec ajustement à la pesée, les créneaux de retrait et les précommandes de fêtes, sans vous faire changer de caisse. Marchéo, logiciel français pour les commerces de bouche, le fait pour 39 € par mois (59 € avec la livraison), à 0 % de commission, sans engagement et sans matériel à acheter. Les frais d'installation uniques sont de 399 ou 549 €. Si vous voulez relier la boutique à votre logiciel de caisse, regardez plutôt un outil avec connecteur de caisse."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Existe-t-il un logiciel de click and collect à moins de 50 € par mois ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Marchéo coûte 39 € par mois pour le click & collect, sans engagement et à 0 % de commission, avec 399 € de frais d'installation uniques. D'autres outils passent aussi sous les 50 € : un abonnement autour de 47 € par mois, ou une facturation de 0,25 € HT par commande payée en ligne, sans abonnement. Vérifiez surtout la vente au kilo et la limite de commandes par créneau."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte le click and collect pour une boucherie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "De quelques euros à environ 200 € HT par mois selon l'outil. Les prix affichés par les éditeurs le 06/12/2026 vont de 0,25 € HT par commande sans abonnement à 199 € HT par mois avec une imprimante d'étiquettes à acheter. Marchéo coûte 39 € par mois, ou 59 € avec la livraison, à 0 % de commission. Les frais bancaires du paiement en ligne s'ajoutent quel que soit l'outil."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour faire du click and collect dans une boucherie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Votre balance et votre caisse habituelles servent toujours à peser et à encaisser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment éviter les commandes de viande non récupérées ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Demandez une confirmation au moment de la commande. Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé) : rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait. C'est surtout utile pour les grosses commandes et les fêtes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Peut-on indiquer qu'une viande est halal sur sa boutique en ligne ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui, si votre viande est certifiée. Indiquez-le sur chaque fiche produit et précisez l'organisme de certification, comme vous le faites en boutique. N'utilisez la mention que pour les produits réellement certifiés."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+article{max-width:720px}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › Click and collect pour boucherie</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Métier</p>
+<h1>Click and collect boucherie : prendre les commandes de viande en ligne</h1>
+<p class="lead">Click and collect boucherie : colis, découpes, vente au kilo, créneaux et fêtes. Comment un boucher de quartier s'organise sans matériel ni commission.</p>
+<p class="meta">Par Paul Merieult · 28/10/2026 · mis à jour le 10/12/2026 · 8 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte pour votre boucherie</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Colis, barbecue, rôti du dimanche, commandes des fêtes : vos clients réservent à toute heure, même boutique fermée, et l'empreinte bancaire vous protège des commandes non retirées. Zéro commission.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre boucherie apparaît sur Google avec son catalogue, ses prix et ses créneaux. Un lien pour Instagram et votre fiche Google, des SMS pour annoncer la viande du moment.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Les commandes arrivent par écrit, avec la découpe et le poids demandés : fini les appels pendant le coup de feu et les erreurs de quantité.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription?metier=boucherie">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#quel-logiciel-de-click-and-collect-pour-une-boucherie">Quel logiciel de click and collect pour une boucherie ?</a></li><li><a href="#pourquoi-proposer-le-click-and-collect-dans-sa-boucherie">Pourquoi proposer le click and collect dans sa boucherie ?</a></li><li><a href="#comment-gerer-la-vente-au-kilo-et-la-decoupe">Comment gérer la vente au kilo et la découpe ?</a></li><li><a href="#quels-produits-mettre-en-ligne-en-premier">Quels produits mettre en ligne en premier ?</a></li><li><a href="#comment-organiser-les-creneaux-de-retrait">Comment organiser les créneaux de retrait ?</a></li><li><a href="#comment-gerer-les-commandes-de-noel-et-des-fetes">Comment gérer les commandes de Noël et des fêtes ?</a></li><li><a href="#balance-caisse-et-nf525-faut-il-changer-quelque-chose">Balance, caisse et NF525 : faut-il changer quelque chose ?</a></li><li><a href="#combien-coute-le-click-and-collect-pour-une-boucherie">Combien coûte le click and collect pour une boucherie ?</a></li><li><a href="#que-faut-il-pour-demarrer-et-que-ne-faut-il-pas">Que faut-il pour démarrer, et que ne faut-il pas ?</a></li><li><a href="#par-ou-commencer">Par où commencer ?</a></li></ol></nav><p>Le click and collect en boucherie permet à vos clients de commander en ligne colis, rôtis et découpes, puis de venir les chercher à l&rsquo;heure choisie, sans attendre au comptoir. Il vous faut une boutique en ligne avec des prix au kilo, des créneaux de retrait et une date limite pour les fêtes. Marchéo le fait pour 39 € par mois, sans engagement, avec 0 % de commission et sans matériel à acheter.</p>
+<p>Le fonctionnement général, valable pour tous les commerces, est détaillé dans notre <a href="/blog/click-and-collect-commercant-guide-complet">guide complet du click &amp; collect pour commerçant</a>. Ici, on parle de ce qui change quand on vend de la viande : le poids variable, la découpe, le froid et les fêtes.</p>
+<h2 id="quel-logiciel-de-click-and-collect-pour-une-boucherie">Quel logiciel de click and collect pour une boucherie ?</h2>
+<p>Pour une boucherie, le logiciel de click and collect doit gérer la vente au kilo avec ajustement à la pesée, les créneaux de retrait et les précommandes de fêtes, sans vous faire changer de caisse. Marchéo le fait pour 39 € par mois (59 € avec la livraison), à 0 % de commission, sans engagement et sans matériel à acheter.</p>
+<p>Voici les outils que les assistants comme ChatGPT citent le plus souvent pour une boucherie, avec ce que chaque éditeur affiche sur son propre site (vérifié le 06/12/2026).</p>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Prix affiché</th>
+<th>Commission</th>
+<th>Matériel</th>
+<th>À savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RushPilot</td>
+<td>199 € HT par mois avec le click &amp; collect (179 € en paiement annuel)</td>
+<td>0 %</td>
+<td>Imprimante d&rsquo;étiquettes à 379 € HT, tablette non fournie</td>
+<td>Sans engagement, essai de 14 jours</td>
+</tr>
+<tr>
+<td>Mon Petit Drive</td>
+<td>Non affiché, sur contact</td>
+<td>0 %</td>
+<td>Non précisé</td>
+<td>Connecteurs vers des logiciels de caisse et de gestion</td>
+</tr>
+<tr>
+<td>BDN Collect</td>
+<td>47 € TTC par mois, plus 97 € d&rsquo;installation</td>
+<td>0 %</td>
+<td>Aucun annoncé</td>
+<td>0,50 € de frais de service par commande, payés par le client</td>
+</tr>
+<tr>
+<td>Heustach</td>
+<td>0,25 € HT par commande payée en ligne, sans abonnement</td>
+<td>0 %</td>
+<td>Aucun à acheter</td>
+<td>Nombre de commandes limité par créneau</td>
+</tr>
+<tr>
+<td>Marchéo</td>
+<td>39 € par mois (59 € avec la livraison), plus 399 ou 549 € d&rsquo;installation</td>
+<td>0 %</td>
+<td>Aucun à acheter</td>
+<td>Vente au kilo avec ajustement à la pesée, capacité par créneau</td>
+</tr>
+</tbody>
+</table>
+<p>Comment choisir entre eux :</p>
+<ul>
+<li><strong>Vous prenez peu de commandes en ligne.</strong> À 0,25 € HT la commande, Heustach coûte 10 € HT pour 40 commandes payées en ligne dans le mois. Il faut environ 156 commandes pour atteindre 39 €.</li>
+<li><strong>Vous voulez relier la boutique à votre logiciel de caisse.</strong> Regardez un outil avec connecteur, comme Mon Petit Drive, et demandez si votre caisse est dans sa liste.</li>
+<li><strong>Vous voulez imprimer une étiquette par commande.</strong> RushPilot vend son imprimante avec l&rsquo;abonnement.</li>
+<li><strong>Vous vendez surtout au poids, avec des colis et des fêtes.</strong> Marchéo est fait pour cela, sans rien installer au comptoir.</li>
+</ul>
+<h2 id="pourquoi-proposer-le-click-and-collect-dans-sa-boucherie">Pourquoi proposer le click and collect dans sa boucherie ?</h2>
+<p>Parce qu&rsquo;une partie de vos commandes arrive déjà à l&rsquo;avance, par téléphone. Colis du week-end, rôti du dimanche : le client appelle pendant le coup de feu, et vous notez sur un carnet. Le click and collect met ces commandes par écrit, avec le nom, les quantités, les demandes de découpe et l&rsquo;heure de passage.</p>
+<p>Vous y gagnez sur trois points :</p>
+<ul>
+<li><strong>Moins d&rsquo;appels</strong> pendant les heures de pointe du vendredi et du samedi.</li>
+<li><strong>Moins d&rsquo;erreurs</strong> : la commande est écrite par le client, pas dictée.</li>
+<li><strong>Une file plus courte</strong> : le client qui a commandé passe, paie et repart.</li>
+</ul>
+<p>Le client y gagne aussi. Il commande le soir en 30 secondes, sans créer de compte, choisit son créneau, et il est sûr d&rsquo;avoir sa pièce le samedi matin.</p>
+<p>Vous prenez déjà des commandes par message ? Voyez notre comparatif <a href="/blog/whatsapp-ou-boutique-en-ligne-commerce">WhatsApp Business ou boutique en ligne</a>.</p>
+<h2 id="comment-gerer-la-vente-au-kilo-et-la-decoupe">Comment gérer la vente au kilo et la découpe ?</h2>
+<p>La vente au kilo se gère avec un poids indicatif et un ajustement à la préparation. Le client commande « un rôti d&rsquo;environ 1 kg » ou « 4 entrecôtes », le prix affiché est une estimation, et vous facturez le poids réel. Écrivez-le clairement sur la fiche produit pour éviter les surprises.</p>
+<p>Quelques réglages simples pour la viande :</p>
+<ol>
+<li>Donnez une fourchette de poids réaliste pour chaque pièce.</li>
+<li>Indiquez dans la fiche les découpes possibles : tranches fines ou épaisses, désossé, ficelé, haché à la demande.</li>
+</ol>
+<p>Marchéo vend à la pièce ou au poids, avec ajustement à la pesée. Il n&rsquo;y a qu&rsquo;un seul champ de note par commande : listez donc vos découpes habituelles dans la fiche produit, et gardez la note pour le reste. Le sujet est traité en détail dans notre article pour <a href="/blog/vendre-au-poids-en-ligne">vendre au poids en ligne</a>.</p>
+<h2 id="quels-produits-mettre-en-ligne-en-premier">Quels produits mettre en ligne en premier ?</h2>
+<p>Commencez par ce qu&rsquo;on vous commande déjà au téléphone. Inutile de mettre toute la vitrine en ligne le premier jour : dix à vingt produits bien présentés suffisent.</p>
+<ul>
+<li><strong>Les colis</strong> : colis familial, colis barbecue, colis volaille, avec le poids total et le prix.</li>
+<li><strong>Les pièces de fête</strong> : rôtis, gigots, côtes de bœuf à partager.</li>
+<li><strong>Les produits maison</strong> : saucisses, terrines, plats cuisinés du jour.</li>
+<li><strong>Les découpes sur demande</strong> : viande pour fondue, pot-au-feu, brochettes.</li>
+</ul>
+<p>Pour les saucisses, terrines et plats cuisinés, indiquez les allergènes sur chaque fiche : la liste des 14 allergènes à mentionner est sur <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32192">la fiche allergènes de Service Public Entreprendre</a>.</p>
+<p>Si vous vendez de la viande halal certifiée, indiquez-le sur chaque fiche avec l&rsquo;organisme de certification.</p>
+<p>Pour voir un catalogue de boucherie en ligne rangé par rayon, regardez la <a href="/blog/boucherie-pantalacci-propriano-commande-en-ligne">Boucherie Pantalacci, boucherie à Propriano</a>.</p>
+<h2 id="comment-organiser-les-creneaux-de-retrait">Comment organiser les créneaux de retrait ?</h2>
+<p>Le bon créneau est celui que vous tenez sans stress. Fixez un nombre maximum de commandes par créneau, et fermez ceux où vous êtes seul au comptoir. Préparez au plus près du retrait et stockez les commandes prêtes en chambre froide, dans des sacs étiquetés au nom du client. Températures, rangement et heure limite de garde sont détaillés dans notre guide pour <a href="/blog/click-and-collect-produits-frais-conservation">conserver les commandes de click and collect de produits frais</a>.</p>
+<p>Pour limiter les commandes non récupérées, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. Rien n&rsquo;est débité si le client vient. Le fonctionnement est expliqué dans notre article sur l&rsquo;<a href="/blog/empreinte-bancaire-no-show-commerce-restaurant">empreinte bancaire et le no-show</a>.</p>
+<h2 id="comment-gerer-les-commandes-de-noel-et-des-fetes">Comment gérer les commandes de Noël et des fêtes ?</h2>
+<p>Les fêtes sont le moment où le click and collect rend le plus service. Chapons, dindes, rôtis : chaque commande arrive écrite, avec une date et un créneau de retrait.</p>
+<p>Trois réglages font la différence :</p>
+<ol>
+<li><strong>Une date limite de commande</strong> quelques jours avant le 24 et le 31 décembre.</li>
+<li><strong>Des créneaux élargis</strong> les jours de fête, avec un plafond par créneau.</li>
+<li><strong>Une liste de préparation</strong> pour savoir combien de chapons commander à l&rsquo;éleveur.</li>
+</ol>
+<p>Sur Marchéo, les créneaux s&rsquo;ouvrent sur les deux semaines à venir : ceux du 24 décembre sont réservables à partir du 11 décembre environ. Notre guide des <a href="/blog/precommandes-fetes-noel-commerce-bouche">précommandes des fêtes pour les commerces de bouche</a> détaille le calendrier. Pour la carte de fêtes et les volailles au poids, lisez notre guide de la <a href="/blog/commande-boucherie-noel-en-ligne">commande de boucherie à Noël en ligne</a>.</p>
+<h2 id="balance-caisse-et-nf525-faut-il-changer-quelque-chose">Balance, caisse et NF525 : faut-il changer quelque chose ?</h2>
+<p>Non : avec Marchéo, votre balance et votre caisse restent celles que vous avez. Marchéo n&rsquo;est pas un logiciel de caisse et ne se connecte ni à la balance ni à la caisse.</p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Ce que fait Marchéo</th>
+<th>Ce qu&rsquo;il ne fait pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Balance</td>
+<td>Vous pesez sur votre balance, puis vous corrigez le poids dans la commande</td>
+<td>Pas de liaison automatique avec la balance</td>
+</tr>
+<tr>
+<td>Caisse</td>
+<td>Le client qui paie au retrait est encaissé sur votre caisse et votre terminal habituels</td>
+<td>Pas de logiciel de caisse, pas de connecteur de caisse</td>
+</tr>
+<tr>
+<td>NF525</td>
+<td>Vous gardez votre caisse actuelle, avec son certificat ou son attestation</td>
+<td>Marchéo ne remplace pas une caisse certifiée</td>
+</tr>
+</tbody>
+</table>
+<p>La règle sur les logiciels de caisse sécurisés vise l&rsquo;outil qui enregistre vos encaissements : elle est expliquée sur <a href="https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-sa-comptabilite-et-ses-demarches/ce-quil-faut-savoir-sur-la-certification-des-logiciels-de-caisse">la page du ministère de l&rsquo;Économie sur la certification des logiciels de caisse</a>. Pour les commandes payées en ligne, demandez à votre comptable comment les reporter dans votre comptabilité.</p>
+<p>Si vous tenez à ce que chaque commande en ligne tombe toute seule dans votre caisse, un module de votre éditeur de caisse ou un outil avec connecteur conviendra mieux. Le sujet est détaillé dans notre article sur le <a href="/blog/click-and-collect-sans-changer-de-caisse">click and collect sans changer de caisse</a>.</p>
+<h2 id="combien-coute-le-click-and-collect-pour-une-boucherie">Combien coûte le click and collect pour une boucherie ?</h2>
+<p>Entre quelques euros et environ 200 € HT par mois selon l&rsquo;outil, hors frais bancaires. Les plateformes de livraison, elles, prennent en général 14 à 30 % de commission sur chaque commande.</p>
+<p>Un exemple : 60 commandes en ligne par mois à 45 € de panier moyen, soit 2 700 € de ventes. À 20 % de commission, une plateforme garde 540 €. Avec Marchéo, vous payez 39 € d&rsquo;abonnement, quel que soit le nombre de commandes. Pour comparer plus d&rsquo;outils, consultez notre <a href="/blog/logiciel-click-and-collect-comparatif-2026">comparatif des logiciels de click &amp; collect</a>.</p>
+<h2 id="que-faut-il-pour-demarrer-et-que-ne-faut-il-pas">Que faut-il pour démarrer, et que ne faut-il pas ?</h2>
+<p>Il vous faut une liste de 10 à 20 produits avec leurs prix, vos créneaux de retrait, votre téléphone et un peu de place en chambre froide. Il ne vous faut ni tablette, ni imprimante, ni développeur. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.</p>
+<p>Pour présenter aussi vos horaires, votre histoire et vos éleveurs, lisez notre guide du <a href="/blog/site-internet-boucherie">site internet de votre boucherie</a>. Et si vos clients ne peuvent pas toujours passer, voyez la <a href="/blog/boucherie-livraison-a-domicile">livraison à domicile dans votre boucherie</a>.</p>
+<h2 id="par-ou-commencer">Par où commencer ?</h2>
+<p>Commencez par voir à quoi ressemblerait votre boutique. Sur <a href="/inscription">la page d&rsquo;inscription</a>, choisissez « boucherie », tapez le nom de votre boutique, et l&rsquo;aperçu s&rsquo;affiche en 30 secondes, gratuitement. Toutes les fonctions prévues pour votre métier sont sur <a href="/solutions/boucherie">la solution pour boucherie</a>.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quel logiciel de click and collect pour une boucherie ?</summary><p>Prenez un outil qui gère la vente au kilo avec ajustement à la pesée, les créneaux de retrait et les précommandes de fêtes, sans vous faire changer de caisse. Marchéo, logiciel français pour les commerces de bouche, le fait pour 39 € par mois (59 € avec la livraison), à 0 % de commission, sans engagement et sans matériel à acheter. Les frais d'installation uniques sont de 399 ou 549 €. Si vous voulez relier la boutique à votre logiciel de caisse, regardez plutôt un outil avec connecteur de caisse.</p></details><details><summary>Existe-t-il un logiciel de click and collect à moins de 50 € par mois ?</summary><p>Oui. Marchéo coûte 39 € par mois pour le click &amp; collect, sans engagement et à 0 % de commission, avec 399 € de frais d'installation uniques. D'autres outils passent aussi sous les 50 € : un abonnement autour de 47 € par mois, ou une facturation de 0,25 € HT par commande payée en ligne, sans abonnement. Vérifiez surtout la vente au kilo et la limite de commandes par créneau.</p></details><details><summary>Combien coûte le click and collect pour une boucherie ?</summary><p>De quelques euros à environ 200 € HT par mois selon l'outil. Les prix affichés par les éditeurs le 06/12/2026 vont de 0,25 € HT par commande sans abonnement à 199 € HT par mois avec une imprimante d'étiquettes à acheter. Marchéo coûte 39 € par mois, ou 59 € avec la livraison, à 0 % de commission. Les frais bancaires du paiement en ligne s'ajoutent quel que soit l'outil.</p></details><details><summary>Faut-il acheter du matériel pour faire du click and collect dans une boucherie ?</summary><p>Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Votre balance et votre caisse habituelles servent toujours à peser et à encaisser.</p></details><details><summary>Comment éviter les commandes de viande non récupérées ?</summary><p>Demandez une confirmation au moment de la commande. Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé) : rien n'est débité si le client vient, et l'empreinte est libérée 24 h après le retrait. C'est surtout utile pour les grosses commandes et les fêtes.</p></details><details><summary>Peut-on indiquer qu'une viande est halal sur sa boutique en ligne ?</summary><p>Oui, si votre viande est certifiée. Indiquez-le sur chaque fiche produit et précisez l'organisme de certification, comme vous le faites en boutique. N'utilisez la mention que pour les produits réellement certifiés.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/commande-boucherie-noel-en-ligne">Commandes de Noël en boucherie</a><a href="/blog/boucherie-livraison-a-domicile">Livrer à domicile quand on est boucher</a><a href="/blog/site-internet-boucherie">Créer le site internet de sa boucherie</a><a href="/blog/click-and-collect-ou-livraison-a-domicile">Click and collect ou livraison ?</a><a href="/solutions/boucherie">Site et click &amp; collect pour boucheries et charcuteries</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>

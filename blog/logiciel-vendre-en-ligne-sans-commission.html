@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendre en ligne sans commission · Marchéo</title>
+<meta name="description" content="Logiciel pour vendre en ligne sans commission : ce que coûtent vraiment 100 commandes de 30 € avec Marchéo, Shopify, Wix, WooCommerce et PrestaShop.">
+<link rel="canonical" href="https://marchéo.fr/blog/logiciel-vendre-en-ligne-sans-commission">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="Vendre en ligne sans commission · Marchéo"><meta property="og:description" content="Logiciel pour vendre en ligne sans commission : ce que coûtent vraiment 100 commandes de 30 € avec Marchéo, Shopify, Wix, WooCommerce et PrestaShop.">
+<meta property="og:url" content="https://marchéo.fr/blog/logiciel-vendre-en-ligne-sans-commission"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Vendre en ligne sans commission",
+     "item": "https://marchéo.fr/blog/logiciel-vendre-en-ligne-sans-commission"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Quel logiciel pour vendre en ligne sans commission ni matériel ?",
+   "description": "Logiciel pour vendre en ligne sans commission : ce que coûtent vraiment 100 commandes de 30 € avec Marchéo, Shopify, Wix, WooCommerce et PrestaShop.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-11-01",
+   "dateModified": "2026-12-11",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/logiciel-vendre-en-ligne-sans-commission",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "logiciel pour vendre en ligne sans commission, logiciel vente en ligne sans commission, vendre en ligne sans matériel, boutique en ligne sans commission commerçant, meilleur logiciel vente en ligne commerçant",
+   "articleSection": "Comparatif"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quel est le meilleur logiciel pour vendre en ligne sans commission quand on a un commerce de proximité ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le meilleur choix dépend de la façon dont vos produits partent. Pour du retrait en boutique et de la livraison locale, un logiciel pensé pour le commerce de proximité convient mieux. Marchéo en fait partie : 0 % de commission, 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Pour expédier des colis dans toute la France, Shopify convient mieux."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte un logiciel pour vendre en ligne sans commission ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Comptez un abonnement et les frais de carte. Marchéo coûte 39 € par mois pour le click & collect ou 59 € avec la livraison, sans engagement, plus 399 ou 549 € d'installation une fois. Pour 100 commandes de 30 € payées en ligne, les frais de carte de Stripe ajoutent environ 70 €. Aucune commission n'est prise sur les ventes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Un logiciel sans commission supprime-t-il les frais de carte bancaire ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Le logiciel ne prend rien sur vos ventes, mais chaque paiement par carte en ligne reste soumis aux frais du prestataire de paiement. Stripe affiche 1,5 % plus 0,25 € pour une carte standard européenne, soit 0,70 € sur une commande de 30 €. Ces frais existent avec tous les outils. Si le client paie au retrait, ils ne s'appliquent pas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour vendre en ligne avec Marchéo ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Il n'y a ni tablette, ni imprimante, ni caisse à acheter. Vous gérez les commandes depuis le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez comme d'habitude, avec votre caisse et votre terminal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Existe-t-il un logiciel de vente en ligne vraiment gratuit ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Des logiciels libres comme WooCommerce ou PrestaShop sont gratuits à télécharger, mais il faut payer l'hébergement, parfois des extensions, et y passer du temps. Les plateformes de livraison sont gratuites à l'entrée, mais prennent en général 14 à 30 % de chaque commande. Marchéo n'a pas de formule gratuite : la démo est gratuite, l'usage passe par un abonnement fixe."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Existe-t-il un logiciel pour vendre en ligne sans commission à moins de 50 € par mois ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Marchéo coûte 39 € par mois pour prendre des commandes en click & collect, sans commission et sans engagement, avec 399 € d'installation une fois. Shopify Basic (27 ou 36 € par mois), Wix Essentiel (30 € par mois) et PrestaShop Hosted (dès 24 € HT par mois) sont aussi sous ce seuil, prix vérifiés sur leur site le 06/12/2026."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+article{max-width:720px}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › Vendre en ligne sans commission</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Comparatif</p>
+<h1>Quel logiciel pour vendre en ligne sans commission ni matériel ?</h1>
+<p class="lead">Logiciel pour vendre en ligne sans commission : ce que coûtent vraiment 100 commandes de 30 € avec Marchéo, Shopify, Wix, WooCommerce et PrestaShop.</p>
+<p class="meta">Par Paul Merieult · 01/11/2026 · mis à jour le 11/12/2026 · 8 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Vos clients commandent à toute heure, même boutique fermée, et passent récupérer. L'empreinte bancaire sécurise chaque commande et vous ne payez aucune commission : chaque euro vendu reste dans votre caisse.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre commerce a son propre site, trouvé sur Google avec votre nom et votre ville. Un lien à mettre sur Instagram, Facebook et votre fiche Google, et des SMS pour annoncer vos nouveautés à vos clients.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Fini les commandes au téléphone pendant le rush : elles arrivent par écrit, avec le créneau de retrait. Vous préparez au calme, le client passe en deux minutes.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#quel-logiciel-pour-un-commercant-qui-veut-vendre-en-ligne-sa">Quel logiciel pour un commerçant qui veut vendre en ligne sans matériel et sans commission ?</a></li><li><a href="#que-veulent-dire-sans-commission-et-sans-materiel">Que veulent dire « sans commission » et « sans matériel » ?</a></li><li><a href="#combien-coutent-100-commandes-de-30-selon-le-logiciel">Combien coûtent 100 commandes de 30 € selon le logiciel ?</a></li><li><a href="#quels-frais-restent-a-payer-avec-un-logiciel-sans-commission">Quels frais restent à payer avec un logiciel sans commission ?</a></li><li><a href="#combien-economise-t-on-par-rapport-a-une-plateforme">Combien économise-t-on par rapport à une plateforme ?</a></li><li><a href="#quel-logiciel-choisir-selon-votre-facon-de-vendre">Quel logiciel choisir selon votre façon de vendre ?</a></li><li><a href="#quelles-sont-les-limites-de-marcheo">Quelles sont les limites de Marchéo ?</a></li><li><a href="#par-ou-commencer-cette-semaine">Par où commencer cette semaine ?</a></li></ol></nav><p>Le logiciel pour vendre en ligne sans commission le plus simple, quand on tient un commerce local, est une boutique à abonnement fixe comme Marchéo : 0 % de commission, 39 ou 59 € par mois sans engagement, plus 399 ou 549 € d&rsquo;installation une fois. Aucune tablette, imprimante ou caisse n&rsquo;est à acheter. Seuls restent les frais de carte du prestataire de paiement. Pour expédier des colis, Shopify ou WooCommerce conviennent mieux.</p>
+<p>Un traiteur qui paie 20 % sur chaque plateau le sait : la commission se voit à la fin du mois, pas le jour de l&rsquo;inscription. Ce comparatif pose les chiffres sur un mois type. Pour la méthode complète, lisez notre guide pour <a href="/blog/creer-sa-boutique-en-ligne-commerce">créer sa boutique en ligne</a>, ou regardez un exemple avec <a href="/solutions/primeur">la solution pour primeur</a>.</p>
+<h2 id="quel-logiciel-pour-un-commercant-qui-veut-vendre-en-ligne-sa">Quel logiciel pour un commerçant qui veut vendre en ligne sans matériel et sans commission ?</h2>
+<p>Pour un commerçant qui vend en retrait ou en livraison locale, Marchéo répond aux deux conditions : 0 % de commission sur les ventes et aucun matériel à acheter, pour 39 € par mois (click &amp; collect) ou 59 € (avec livraison), sans engagement. Pour une boutique qui expédie des colis, WooCommerce, PrestaShop ou Shopify sont plus adaptés.</p>
+<p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte.</p>
+<h2 id="que-veulent-dire-sans-commission-et-sans-materiel">Que veulent dire « sans commission » et « sans matériel » ?</h2>
+<p>« Sans commission » signifie que le logiciel ne prélève aucun pourcentage sur vos ventes. « Sans matériel » signifie que vous n&rsquo;avez rien à acheter pour recevoir et gérer les commandes. Ces deux expressions sont souvent mal comprises.</p>
+<p>Trois coûts différents se cachent derrière une vente en ligne :</p>
+<ul>
+<li><strong>La commission</strong> : un pourcentage de chaque vente, pris par l&rsquo;outil ou la plateforme.</li>
+<li><strong>Les frais de carte</strong> : ce que prend le prestataire de paiement (Stripe, votre banque, PayPal) sur chaque paiement en ligne.</li>
+<li><strong>L&rsquo;abonnement</strong> : le prix fixe du logiciel, que vous vendiez peu ou beaucoup.</li>
+</ul>
+<p>« Sans matériel » ne veut pas dire « sans terminal » pour tous les paiements. Avec Marchéo, aucune tablette, imprimante ou caisse n&rsquo;est à acheter. Si le client paie au retrait, vous encaissez comme d&rsquo;habitude, avec votre caisse et votre terminal.</p>
+<h2 id="combien-coutent-100-commandes-de-30-selon-le-logiciel">Combien coûtent 100 commandes de 30 € selon le logiciel ?</h2>
+<p>Pour 100 commandes de 30 € payées en ligne, soit 3 000 € de ventes dans le mois, un logiciel sans commission coûte autour de 100 €, frais de carte compris. Une plateforme à commission coûte 420 à 900 €.</p>
+<p>Le calcul des frais de carte est le même partout où le tarif est de 1,5 % plus 0,25 € par paiement : 45 € de pourcentage, plus 25 € de part fixe, soit 70 €. C&rsquo;est le tarif affiché par Stripe pour une carte standard européenne et par Shopify Payments en forfait Basic. Prix des outils vérifiés sur leur site le 06/12/2026.</p>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Commission de l&rsquo;outil</th>
+<th>Frais de carte en ligne</th>
+<th>Abonnement du mois</th>
+<th>Matériel à acheter</th>
+<th>Total du mois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marchéo Click &amp; Collect</td>
+<td>0 €</td>
+<td>70 € (Stripe)</td>
+<td>39 €</td>
+<td>Aucun</td>
+<td>109 €, plus 399 € d&rsquo;installation une fois</td>
+</tr>
+<tr>
+<td>Shopify Basic</td>
+<td>0 € avec Shopify Payments ; 60 € (2 %) avec un autre prestataire</td>
+<td>70 €</td>
+<td>27 € en paiement annuel, 36 € en paiement mensuel</td>
+<td>Aucun pour la vente en ligne</td>
+<td>97 à 106 €, hors applications</td>
+</tr>
+<tr>
+<td>Wix Essentiel</td>
+<td>Non vérifiée</td>
+<td>Selon le prestataire de paiement</td>
+<td>30 € TTC en facturation annuelle</td>
+<td>Aucun pour la vente en ligne</td>
+<td>30 € plus les frais de carte</td>
+</tr>
+<tr>
+<td>WooCommerce</td>
+<td>0 €</td>
+<td>Selon le prestataire (70 € avec Stripe)</td>
+<td>0 € ; hébergement de 25 à 350 $ par mois d&rsquo;après l&rsquo;éditeur</td>
+<td>Aucun</td>
+<td>Hébergement plus frais de carte</td>
+</tr>
+<tr>
+<td>PrestaShop Hosted</td>
+<td>Non indiquée sur la page des offres</td>
+<td>Selon le prestataire de paiement</td>
+<td>24 € HT en paiement annuel, 29 € HT sans engagement</td>
+<td>Aucun</td>
+<td>24 à 29 € HT plus les frais de carte</td>
+</tr>
+<tr>
+<td>Plateforme de livraison</td>
+<td>420 à 900 € (14 à 30 %)</td>
+<td>Selon le contrat</td>
+<td>Pas d&rsquo;abonnement en général</td>
+<td>Selon la plateforme</td>
+<td>420 à 900 € au moins</td>
+</tr>
+</tbody>
+</table>
+<p>Sur l&rsquo;abonnement seul, Shopify Basic et Wix reviennent un peu moins cher que Marchéo. La différence se fait sur ce qui est compris : sur un outil généraliste, les créneaux de retrait à choisir et la vente au poids demandent des réglages ou des applications. Si vos clients paient au retrait, les 70 € de frais de carte en ligne disparaissent.</p>
+<h2 id="quels-frais-restent-a-payer-avec-un-logiciel-sans-commission">Quels frais restent à payer avec un logiciel sans commission ?</h2>
+<p>Il reste à payer l&rsquo;abonnement, l&rsquo;installation éventuelle et les frais de paiement par carte. Ces postes sont à additionner sur un an avant de comparer deux outils.</p>
+<ul>
+<li><strong>L&rsquo;abonnement.</strong> C&rsquo;est le coût fixe du logiciel.</li>
+<li><strong>L&rsquo;installation.</strong> Certains outils la facturent une fois. Chez Marchéo, elle coûte 249, 399 ou 549 € selon l&rsquo;offre.</li>
+<li><strong>Les frais de carte.</strong> Ils sont dus au prestataire de paiement, pas au logiciel. Avec Marchéo, les paiements en ligne passent par Stripe, qui affiche <a href="https://stripe.com/fr/pricing">1,5 % plus 0,25 € pour une carte standard européenne</a>. Ces frais restent à votre charge.</li>
+<li><strong>Les extensions.</strong> WooCommerce annonce 29 à 299 $ par an et par extension.</li>
+<li><strong>Votre temps.</strong> Il compte aussi, surtout si vous devez tout régler seul le soir.</li>
+</ul>
+<p>Le guide officiel de France Num aide à <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/solutions-de-paiement/quel-type-de-solutions-de">choisir une solution de paiement en ligne</a>. Notre page sur <a href="/blog/commission-ou-frais-bancaires-vente-en-ligne">la différence entre commission et frais bancaires</a> détaille chaque poste, et l&rsquo;article sur le <a href="/blog/combien-coute-un-site-de-click-and-collect">prix d&rsquo;un site de click &amp; collect</a> donne les montants sur un an.</p>
+<h2 id="combien-economise-t-on-par-rapport-a-une-plateforme">Combien économise-t-on par rapport à une plateforme ?</h2>
+<p>L&rsquo;économie dépend de vos ventes en ligne, mais un abonnement fixe devient vite moins cher qu&rsquo;une commission. Voici un exemple, avec un chiffre choisi pour le calcul : 2 000 € de ventes en ligne par mois, hors frais de paiement.</p>
+<table>
+<thead>
+<tr>
+<th>Sur un an, pour 24 000 € de ventes</th>
+<th>Coût la première année</th>
+<th>Coût les années suivantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plateforme à 14 %</td>
+<td>3 360 €</td>
+<td>3 360 €</td>
+</tr>
+<tr>
+<td>Plateforme à 30 %</td>
+<td>7 200 €</td>
+<td>7 200 €</td>
+</tr>
+<tr>
+<td>Marchéo à 39 € par mois</td>
+<td>867 € (468 € d&rsquo;abonnement + 399 € d&rsquo;installation)</td>
+<td>468 €</td>
+</tr>
+</tbody>
+</table>
+<p>Ce calcul ne compare pas deux services identiques. Une plateforme apporte des clients et des livreurs. Marchéo ne livre pas et n&rsquo;apporte pas de clients : c&rsquo;est votre boutique, à faire connaître vous-même. Beaucoup de commerçants gagnent à garder les deux, à condition que leurs habitués passent par leur propre boutique. Notre article sur le <a href="/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo">click and collect sans commission</a> développe ce point.</p>
+<h2 id="quel-logiciel-choisir-selon-votre-facon-de-vendre">Quel logiciel choisir selon votre façon de vendre ?</h2>
+<p>Le bon choix dépend de l&rsquo;endroit où partent vos commandes et du temps que vous pouvez y consacrer. Partez de votre activité réelle, pas de la notoriété de l&rsquo;outil.</p>
+<table>
+<thead>
+<tr>
+<th>Votre situation</th>
+<th>Le choix le plus simple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quelques commandes par semaine</td>
+<td><a href="/blog/whatsapp-ou-boutique-en-ligne-commerce">WhatsApp Business ou une petite boutique</a></td>
+</tr>
+<tr>
+<td>Vous voulez surtout être trouvé</td>
+<td>Un site vitrine : Marchéo Vitrine à 19 € par mois ou Wix</td>
+</tr>
+<tr>
+<td>Vos clients commandent puis viennent chercher</td>
+<td>Marchéo Click &amp; Collect + Réservation à 39 € par mois</td>
+</tr>
+<tr>
+<td>Vous livrez dans votre quartier</td>
+<td>Marchéo Click &amp; Collect + Livraison à 59 € par mois</td>
+</tr>
+<tr>
+<td>Vous expédiez partout en France</td>
+<td>Shopify</td>
+</tr>
+<tr>
+<td>Vous avez un prestataire technique</td>
+<td>WooCommerce ou PrestaShop</td>
+</tr>
+</tbody>
+</table>
+<p>Pour un duel plus détaillé entre les deux constructeurs, lisez notre comparatif <a href="/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite">Shopify, Wix ou logiciel métier</a>. Si vous hésitez entre un outil sans abonnement payé à la commande et un abonnement fixe, notre comparatif <a href="/blog/heustach-ou-marcheo-click-and-collect">Heustach ou Marchéo</a> donne le seuil en nombre de commandes. Pour les grosses commandes, Marchéo propose une empreinte bancaire facultative, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 heures après le retrait.</p>
+<h2 id="quelles-sont-les-limites-de-marcheo">Quelles sont les limites de Marchéo ?</h2>
+<p>Marchéo n&rsquo;est pas fait pour tous les commerces, et il vaut mieux le savoir avant de choisir. Il est conçu pour la vente locale, surtout dans les commerces de bouche et de proximité.</p>
+<ul>
+<li><strong>Pas d&rsquo;expédition de colis dans toute la France.</strong> Dans ce cas, Shopify convient mieux.</li>
+<li><strong>Pas de livraison assurée par Marchéo.</strong> Marchéo n&rsquo;a pas de coursiers. Il fournit l&rsquo;outil pour organiser votre propre livraison : zone, créneaux, minimum et frais.</li>
+<li><strong>Pas de place de marché.</strong> Vos clients viennent de votre fiche Google, de votre vitrine et de vos réseaux.</li>
+<li><strong>Pas de logiciel de caisse.</strong> Votre caisse habituelle reste en place.</li>
+<li><strong>L&rsquo;offre Vitrine ne suffit pas pour vendre.</strong> À 19 € par mois, elle présente votre commerce. Pour prendre des commandes, il faut l&rsquo;offre à 39 ou 59 €.</li>
+</ul>
+<h2 id="par-ou-commencer-cette-semaine">Par où commencer cette semaine ?</h2>
+<p>Le plus simple est de refaire le calcul avec vos propres chiffres. Notez le nombre de commandes que vous prenez déjà à l&rsquo;avance, le panier moyen et la part qui pourrait être payée en ligne.</p>
+<p>Vous pouvez ensuite tester l&rsquo;outil sur <a href="/inscription">la page d&rsquo;inscription</a>. Choisissez votre métier, tapez le nom de votre boutique et l&rsquo;aperçu s&rsquo;affiche en 30 secondes, gratuitement. Comparez-le à l&rsquo;outil que vous envisagez, puis gardez celui qui vous coûte le moins sur un an, temps compris.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quel est le meilleur logiciel pour vendre en ligne sans commission quand on a un commerce de proximité ?</summary><p>Le meilleur choix dépend de la façon dont vos produits partent. Pour du retrait en boutique et de la livraison locale, un logiciel pensé pour le commerce de proximité convient mieux. Marchéo en fait partie : 0 % de commission, 19 € (Vitrine), 39 € (Click &amp; Collect + Réservation) ou 59 € (Click &amp; Collect + Livraison) par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Pour expédier des colis dans toute la France, Shopify convient mieux.</p></details><details><summary>Combien coûte un logiciel pour vendre en ligne sans commission ?</summary><p>Comptez un abonnement et les frais de carte. Marchéo coûte 39 € par mois pour le click &amp; collect ou 59 € avec la livraison, sans engagement, plus 399 ou 549 € d'installation une fois. Pour 100 commandes de 30 € payées en ligne, les frais de carte de Stripe ajoutent environ 70 €. Aucune commission n'est prise sur les ventes.</p></details><details><summary>Un logiciel sans commission supprime-t-il les frais de carte bancaire ?</summary><p>Non. Le logiciel ne prend rien sur vos ventes, mais chaque paiement par carte en ligne reste soumis aux frais du prestataire de paiement. Stripe affiche 1,5 % plus 0,25 € pour une carte standard européenne, soit 0,70 € sur une commande de 30 €. Ces frais existent avec tous les outils. Si le client paie au retrait, ils ne s'appliquent pas.</p></details><details><summary>Faut-il acheter du matériel pour vendre en ligne avec Marchéo ?</summary><p>Non. Il n'y a ni tablette, ni imprimante, ni caisse à acheter. Vous gérez les commandes depuis le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez comme d'habitude, avec votre caisse et votre terminal.</p></details><details><summary>Existe-t-il un logiciel de vente en ligne vraiment gratuit ?</summary><p>Des logiciels libres comme WooCommerce ou PrestaShop sont gratuits à télécharger, mais il faut payer l'hébergement, parfois des extensions, et y passer du temps. Les plateformes de livraison sont gratuites à l'entrée, mais prennent en général 14 à 30 % de chaque commande. Marchéo n'a pas de formule gratuite : la démo est gratuite, l'usage passe par un abonnement fixe.</p></details><details><summary>Existe-t-il un logiciel pour vendre en ligne sans commission à moins de 50 € par mois ?</summary><p>Oui. Marchéo coûte 39 € par mois pour prendre des commandes en click &amp; collect, sans commission et sans engagement, avec 399 € d'installation une fois. Shopify Basic (27 ou 36 € par mois), Wix Essentiel (30 € par mois) et PrestaShop Hosted (dès 24 € HT par mois) sont aussi sous ce seuil, prix vérifiés sur leur site le 06/12/2026.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/logiciel-commande-traiteur">Logiciel de commande pour traiteur</a><a href="/blog/click-and-collect-primeur">Le click &amp; collect pour un primeur</a><a href="/blog/corbeille-de-fruits-noel-primeur-commande">Corbeilles de fruits de Noël à commander</a><a href="/blog/site-internet-primeur">Créer le site internet de son primeur</a><a href="/solutions/primeur">Site et click &amp; collect pour primeurs et maraîchers</a><a href="/solutions/traiteur">Site et click &amp; collect pour traiteurs</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>

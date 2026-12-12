@@ -2,21 +2,37 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <!-- iPhone : une icône d'écran d'accueil ajoutée depuis l'accueil s'ouvre en mode app → on envoie vers l'app commerçant -->
+  <script>(function(){try{if(window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches){location.replace('/app');}}catch(e){}})();</script>
+  <!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+       (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+  <script data-weeglad-gate>(function(){try{
+    if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+    var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+    if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+    window.__weeglad='head';
+    document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+      +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+  }catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="facebook-domain-verification" content="pgd2v7v9velsbgzcffj3zghig0adxe" />
   <!-- Redirect Supabase Auth recovery/invite links vers la page reset dédiée -->
   <script>(function(){var h=location.hash||'',s=location.search||'';var reFrag=/(?:^|[#&])type=(recovery|invite|magiclink|signup)(?:&|$)/,reQuery=/(?:^|[?&])type=(recovery|invite|magiclink|signup)(?:&|$)/;if(reFrag.test(h)){location.replace('/reset-password.html'+h);return;}if(reQuery.test(s)){location.replace('/reset-password.html'+s+h);return;}})();</script>
-  <title>Boutique en ligne et click & collect sans matériel · Marchéo</title>
-  <meta name="description" content="Créez la boutique en ligne et le site de votre commerce : click & collect et livraison à domicile, sans matériel à acheter, 0 % de commission, dès 19 €/mois.">
+  <title>Création de site internet pour commerces de bouche · Marchéo</title>
+  <meta name="author" content="Paul Merieult">
+  <meta property="article:published_time" content="2026-04-25T00:00:00+02:00">
+  <meta property="article:modified_time" content="2026-12-07T16:20:00+01:00">
+  <meta name="description" content="Agence web des commerces de bouche : on crée le site de votre boucherie, boulangerie, fromagerie ou primeur, avec click & collect. Démo gratuite.">
   <meta name="keywords" content="digitaliser son commerce de bouche, application commerçant marché, logiciel gestion food-truck, fidéliser clients marché local, click and collect marché, alerter clients absence marché, producteurs locaux vente directe, manger local, panier primeur, réservation pizzeria en ligne, fleuriste en ligne, bouquet livraison, marché horaires, où trouver un food-truck">
-  <meta property="og:title" content="Marchéo · Boutique en ligne, click & collect et livraison, sans matériel">
-  <meta property="og:description" content="Boutique en ligne avec retrait boutique et livraison à domicile. Protection anti no-show incluse. À partir de 249€ · 19€/mois sans engagement.">
+  <meta property="og:title" content="Marchéo · On crée le site internet de votre commerce de bouche">
+  <meta property="og:description" content="Agence web des commerces de bouche : on crée le site de votre boucherie, boulangerie, fromagerie ou primeur, avec click & collect. Démo gratuite.">
   <meta property="og:image" content="https://marchéo.fr/api/og">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://marchéo.fr/">
   <meta property="og:site_name" content="Marchéo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Marchéo · Vendez sans perdre un panier">
-  <meta name="twitter:description" content="Click & collect et livraison pour artisans français. Zéro no-show, 0% commission.">
+  <meta name="twitter:title" content="Marchéo · On crée le site internet de votre commerce de bouche">
+  <meta name="twitter:description" content="Agence web des commerces de bouche : on crée le site de votre boucherie, boulangerie, fromagerie ou primeur, avec click & collect. Démo gratuite.">
   <meta name="twitter:image" content="https://marchéo.fr/api/og">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://marchéo.fr/">
@@ -30,7 +46,11 @@
 
   <!-- Police critique en preload pour FCP rapide -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Police chargée sans bloquer le premier affichage (display=swap : le texte est visible tout de suite) -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <!-- Grande capture du haut de page : téléchargée dès le début (LCP) -->
+  <link rel="preload" as="image" href="/assets/demos/boucherie-pantalacci-desktop.webp" type="image/webp" fetchpriority="high">
 
   <!-- Favicon multi-format pour navigateurs et mobiles -->
   <link rel="icon" type="image/svg+xml" href="/assets/brand/monogram.svg">
@@ -55,10 +75,10 @@
         "alternateName": "Marchéo.fr",
         "url": "https://marchéo.fr/",
         "logo": "https://marchéo.fr/assets/brand/logo.svg",
-        "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.",
+        "description": "Marchéo est une agence web spécialisée dans les commerces de bouche et le click-and-collect : elle crée le site internet et la boutique en ligne des bouchers, boulangers, fromagers, primeurs et traiteurs, avec retrait en boutique et livraison, sans matériel et sans commission.",
         "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
-        "sameAs": [],
-        "founder": { "@type": "Person", "name": "Paul Merieult" },
+        "sameAs": ["https://www.instagram.com/marcheo.fr/", "https://www.youtube.com/@March%C3%A9opro"],
+        "founder": { "@type": "Person", "@id": "https://marchéo.fr/#paul-merieult", "name": "Paul Merieult", "jobTitle": "Fondateur de Marchéo", "description": "Fondateur de Marchéo, primeur pendant 19 ans et fils de primeur.", "url": "https://marchéo.fr/a-propos" },
         "contactPoint": {
           "@type": "ContactPoint",
           "email": "marcheo.contact@gmail.com",
@@ -73,6 +93,19 @@
         "url": "https://marchéo.fr/",
         "name": "Marchéo",
         "publisher": { "@id": "https://marchéo.fr/#org" },
+        "inLanguage": "fr-FR"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://marchéo.fr/#webpage",
+        "url": "https://marchéo.fr/",
+        "name": "Création de site internet pour commerces de bouche · Marchéo",
+        "isPartOf": { "@id": "https://marchéo.fr/#website" },
+        "about": { "@id": "https://marchéo.fr/#org" },
+        "author": { "@id": "https://marchéo.fr/#paul-merieult" },
+        "publisher": { "@id": "https://marchéo.fr/#org" },
+        "datePublished": "2026-04-25",
+        "dateModified": "2026-12-07",
         "inLanguage": "fr-FR"
       },
       {
@@ -170,13 +203,27 @@
     .nav-cta:hover { background: var(--brand-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(28,61,46,.3); }
 
     .nav-mobile-cta { display: none; }
+    .nav-offres {
+      display: inline-flex; align-items: center; white-space: nowrap;
+      padding: 9px 20px; border-radius: 50px; font-size: 14px; font-weight: 700;
+      color: var(--brand); background: #fff; border: 2px solid var(--brand);
+      transition: all .15s; margin-left: auto; margin-right: 10px;
+    }
+    .nav-offres:hover { background: var(--brand); color: #fff; }
+    .nav-offres:focus-visible, .btn-offres:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .btn-offres {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 28px; border-radius: 50px; font-size: 16px; font-weight: 700;
+      color: var(--brand); background: #fff; border: 2px solid var(--brand); transition: all .15s;
+    }
+    .btn-offres:hover { background: var(--brand); color: #fff; }
 
     /* ── HERO ───────────────────────────────────────────── */
     .hero {
       min-height: 100dvh;
       display: flex; align-items: center; justify-content: center;
       padding: 120px 24px 80px;
-      background: linear-gradient(160deg, var(--cream) 0%, #fff 60%, #F0F7F3 100%);
+      background: linear-gradient(180deg, #fff 0%, #F4F8F1 45%, var(--cream) 100%);
       position: relative; overflow: hidden;
     }
 
@@ -197,6 +244,64 @@
 
     .hero-inner {
       max-width: 760px; text-align: center; position: relative; z-index: 1;
+    }
+    .hero-grid { display: block; }
+    .hero-kicker {
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; line-height: 1.25;
+      color: var(--brand); margin: -8px 0 18px;
+    }
+    .hero-kicker em { font-style: normal; color: var(--gold); }
+    .hero-points { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: -14px 0 26px; padding: 0; }
+    .hero-points li { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--brand); background: #fff; border: 1px solid rgba(15,44,82,.12); border-radius: 50px; padding: 6px 12px; }
+    .hero-points li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .hero-note { font-size: 13px; color: var(--text-muted); margin: 14px auto 0; max-width: 520px; }
+    .hero-liens { margin: 10px auto 0; font-size: 14px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .hero-liens a { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .hero-liens span { color: var(--text-muted); }
+    @media (min-width: 1024px) { .hero-grid .hero-points, .hero-grid .hero-liens { justify-content: flex-start; } }
+    .hero-sub .hero-sub-lead { display: block; color: var(--brand); font-weight: 700; margin-bottom: 6px; }
+
+    /* Aperçu de la boutique Chez Christophe (ordi + téléphone) */
+    .hero-devices {
+      position: relative; display: block; max-width: 440px;
+      margin: 44px auto 8px; padding: 0 0 34px 0; text-decoration: none; color: inherit;
+    }
+    .device-laptop { width: 90%; position: relative; z-index: 1; }
+    .device-laptop-screen {
+      background: #0B1220; border-radius: 12px 12px 4px 4px; padding: 7px 7px 9px;
+      box-shadow: 0 18px 50px rgba(15,44,82,.18);
+    }
+    .device-laptop-screen img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border-radius: 4px; }
+    .device-laptop-base {
+      height: 10px; margin: 0 -7%; border-radius: 0 0 14px 14px;
+      background: linear-gradient(180deg, #D8DCE3 0%, #AEB4BF 100%);
+    }
+    .device-phone {
+      position: absolute; right: 0; bottom: 0; width: 34%; z-index: 2;
+      background: #0B1220; border-radius: 26px; padding: 6px;
+      box-shadow: 0 20px 44px rgba(15,44,82,.28);
+    }
+    .device-phone img { width: 100%; aspect-ratio: 9 / 18.5; object-fit: cover; object-position: top; border-radius: 20px; }
+    .device-caption {
+      display: block; margin-top: 16px; padding-right: 38%; text-align: left;
+      font-size: 12.5px; line-height: 1.45; color: var(--text-muted); font-weight: 500;
+    }
+    .device-caption b { color: var(--brand); }
+    .hero-devices:hover .device-caption b { text-decoration: underline; }
+
+    @media (min-width: 1024px) {
+      .hero-inner { max-width: 1200px; }
+      .hero-grid {
+        display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 56px; align-items: center; text-align: left;
+      }
+      .hero-grid .hero-sub { margin-left: 0; }
+      .hero-grid .hero-actions { justify-content: flex-start; }
+      .hero-grid .hero-note { margin-left: 0 !important; }
+      .hero .hero-grid h1 { font-size: clamp(36px, 3.4vw, 48px); }
+      .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+      .hero-devices { max-width: none; margin: 0; }
     }
 
     .hero-badge {
@@ -225,6 +330,7 @@
     }
 
     .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-actions-offres { margin-top: 14px; }
 
     .btn-primary {
       display: inline-flex; align-items: center; gap: 10px;
@@ -246,8 +352,7 @@
 
     .hero-stats {
       display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
-      margin-top: 64px; padding-top: 48px;
-      border-top: 1px solid var(--cream-dark);
+      margin-top: 56px;
     }
     .hero-stat-num { font-family: 'Manrope', system-ui, sans-serif; font-size: 32px; font-weight: 700; color: var(--brand); }
     .hero-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
@@ -501,12 +606,12 @@
     /* Features */
     .pricing-features { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
     .pricing-features li {
-      display: flex; align-items: flex-start; gap: 10px;
+      position: relative; padding-left: 28px; text-align: left;
       font-size: 13.5px; line-height: 1.4;
     }
     .pricing-features li::before {
-      content: '';
-      width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;
+      content: ''; position: absolute; left: 0; top: 0;
+      width: 18px; height: 18px;
       border-radius: 50%;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C3D2E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat;
       background-color: rgba(28,61,46,.1);
@@ -598,6 +703,8 @@
       transition: opacity .6s ease, transform .6s ease;
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Le haut de page s'affiche sans attendre le script (LCP) */
+    .hero .reveal { opacity: 1; transform: none; transition: none; }
     .reveal-delay-1 { transition-delay: .1s; }
     .reveal-delay-2 { transition-delay: .2s; }
     .reveal-delay-3 { transition-delay: .3s; }
@@ -747,8 +854,13 @@
     /* ── RESPONSIVE ─────────────────────────────────────── */
     @media (max-width: 768px) {
       .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-offres { padding: 0 16px; min-height: 44px; font-size: 13.5px; margin-right: 0; }
+      .nav-mobile-cta { margin-left: 8px; }
+      @media (max-width: 560px) { .nav-mobile-cta { display: none !important; } }
+      .btn-offres { width: 100%; max-width: 340px; }
       .nav-mobile-cta {
-        display: inline-flex; padding: 10px 20px; min-height: 44px;
+        display: inline-flex; align-items: center; white-space: nowrap; padding: 10px 20px; min-height: 44px;
         background: var(--brand); color: #fff;
         border-radius: 50px; font-size: 13px; font-weight: 600; border: none; cursor: pointer;
       }
@@ -760,7 +872,7 @@
       .hero-sub { font-size: 15px; margin-bottom: 36px; }
       .hero-actions { flex-direction: column; align-items: center; }
       .btn-primary, .btn-secondary { width: 100%; max-width: 340px; justify-content: center; min-height: 52px; padding: 14px 28px; }
-      .hero-stats { gap: 16px; margin-top: 40px; padding-top: 32px; }
+      .hero-stats { gap: 16px; margin-top: 32px; }
       .hero-stat-num { font-size: 26px; }
 
       /* Sections */
@@ -809,17 +921,97 @@
       .step-arrow { display: flex; }
       .steps-grid { grid-template-columns: 1fr auto 1fr auto 1fr; }
     }
-  .metier-more{position:relative;z-index:2;display:inline-block;margin-top:12px;font-weight:700;font-size:13.5px;color:var(--gold-dark,#46A02A);text-decoration:none}.metier-more:hover{text-decoration:underline}
+  .metier-more{position:relative;z-index:2;display:inline-block;margin-top:12px;font-weight:700;font-size:13.5px;color:var(--gold-dark,#46A02A);text-decoration:none}.metier-more:hover{text-decoration:underline}.metier-more.metier-demo{display:inline-block;margin-top:12px;padding:9px 16px;border-radius:50px;background:#fff;color:var(--brand,#0F2C52);font-size:13px}.metier-more.metier-demo:hover{text-decoration:none;background:var(--cream,#F7F2E8)}
 </style>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
-<script src="/assets/core/meta-pixel.js?v=1" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "La démo est-elle vraiment gratuite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, 100 % gratuite et sans carte bancaire. Vous créez votre boutique, vous la personnalisez et vous voyez exactement ce que verront vos clients. Les frais d'installation ne sont payés qu'au moment où vous décidez de mettre votre boutique en ligne pour recevoir des commandes. Si elle ne vous convient pas, vous ne payez rien."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment fonctionne la « garantie de réservation » (anti-absence client) ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quand un client commande, sa carte est enregistrée comme garantie, comme à l'hôtel. Aucun débit immédiat. Si le client vient chercher sa commande, la garantie est libérée automatiquement 24 h après. Si le client ne vient pas sans prévenir, vous pouvez débiter jusqu'à 75 % du panier en 1 clic pour compenser les produits frais préparés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de temps pour mettre ma boutique en ligne ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 5 minutes. Vous choisissez votre métier, le nom de votre boutique, vos horaires et 2 photos. Le catalogue de votre métier est pré-rempli automatiquement (pommes pour primeur, entrecôte pour boucher, etc.). Vous ajustez les prix et vous êtes en ligne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien ça coûte vraiment ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Frais d'installation unique entre 249 € et 549 € selon votre offre, payés uniquement à la mise en ligne (la démo est gratuite), puis 19 à 59 € par mois sans engagement. 0 % de commission sur vos ventes : vous gardez 100 % du panier. Pas de frais cachés, pas d'augmentation surprise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment est-ce que je récupère l'argent des ventes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les paiements vont directement sur votre compte bancaire via Stripe Connect (l'intégration prend 5 minutes avec votre RIB et une pièce d'identité). Marchéo ne touche jamais à votre argent, c'est Stripe qui le verse chaque semaine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Et si mon métier n'est pas dans la liste ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Marchéo crée le site internet de 10 métiers : primeur, boucher, boulanger, poissonnier, fromager, traiteur, fleuriste, pizzeria, restaurant et fast-food / food-truck. Vous pouvez aussi cocher des métiers complémentaires (ex : un primeur qui propose aussi du fromage). Si votre activité n'est pas listée, contactez-nous."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Suis-je engagé ? Puis-je arrêter quand je veux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aucun engagement. Vous arrêtez quand vous voulez depuis votre dashboard. Les frais d'installation ne sont pas remboursables, mais vous gardez l'accès à vos données."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes clients peuvent-ils payer en boutique au retrait ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, recommandé pour les métiers au poids (boucher, primeur, poissonnier, fromager). La garantie de réservation enregistre la carte sans débit, vos clients viennent et règlent au comptoir avec le poids exact. Pour les produits à prix fixe (boulangerie, traiteur, fleuriste), le paiement en ligne est possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes données et celles de mes clients sont-elles protégées ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Conforme RGPD. Hébergement en Europe (Supabase EU-West), données bancaires jamais stockées chez nous (Stripe certifié PCI-DSS), aucune donnée revendue. Vous restez propriétaire de votre catalogue et de votre fichier client."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
 <!-- NAV -->
 <nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
   <a href="/" class="nav-logo" aria-label="Marchéo.fr — Accueil" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;">
-    <img src="/assets/brand/logo-marcheo.png?v=1" alt="Marchéo" width="44" height="44"
+    <img src="/assets/brand/logo-marcheo-132.webp" alt="Marchéo" width="44" height="44"
          style="display:block;height:44px;width:44px;border-radius:50%;object-fit:cover;flex-shrink:0;"
          decoding="async"
          onerror="this.onerror=null;this.src='/assets/brand/monogram.svg?v=brandv3';">
@@ -830,33 +1022,59 @@
     <a href="#exemples" class="nav-link">Exemples</a>
     <a href="#fonctionnement" class="nav-link">Comment ça marche</a>
     <a href="/sans-commission" class="nav-link">Sans commission</a>
-    <a href="#tarifs" class="nav-link">Tarifs</a>
     <a href="/faq" class="nav-link">FAQ</a>
     <a href="#contact" class="nav-link">Contact</a>
   </div>
-  <a href="#tarifs" class="nav-cta" role="button">Voir les offres</a>
-  <a href="inscription.html" class="nav-mobile-cta" role="button" data-track="cta_inscription" data-track-meta=\'{"placement":"nav-mobile-cta"}\'>S'inscrire</a>
+  <a href="#tarifs" class="nav-offres" data-track="voir_offres" data-track-meta='{"placement":"nav"}'>Voir les offres</a>
+  <a href="inscription.html" class="nav-cta" role="button" data-track="cta_inscription" data-track-meta='{"placement":"nav_desktop"}'>Créer ma démo gratuite</a>
+  <a href="inscription.html" class="nav-mobile-cta" role="button" data-track="cta_inscription" data-track-meta='{"placement":"nav_mobile"}'>Ma démo gratuite</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-inner">
+    <div class="hero-grid">
+    <div class="hero-copy">
     <h1 id="hero-title" class="reveal reveal-delay-1">
-      Vendez en ligne,<br><em>retrait ou livraison</em>
+      Plus de commandes pour votre <em>commerce de bouche</em>
     </h1>
     <p class="hero-sub reveal reveal-delay-2">
-      La <b>boutique en ligne</b> et le <b>site internet</b> de votre commerce, avec <b>click &amp; collect</b> et <b>livraison à domicile</b>. <b>Sans matériel à acheter</b> et <b>sans commission</b> : tout se gère depuis votre téléphone. Une <b>empreinte bancaire</b> protège vos commandes contre les clients qui ne viennent pas.
+      Le site internet de votre commerce, avec <b>click &amp; collect et livraison</b>. Vos clients commandent en ligne, vous préparez. Prêt en 5 minutes, tout se gère depuis votre téléphone.
     </p>
+    <ul class="hero-points reveal reveal-delay-2" aria-label="Les engagements Marchéo">
+      <li>Sans commission</li><li>Sans matériel</li><li>Sans engagement</li>
+    </ul>
     <div class="hero-actions reveal reveal-delay-3">
-      <a href="inscription.html" class="btn-primary" role="button" data-track="cta_inscription" data-track-meta=\'{"placement":"btn-primary"}\'>
+      <a href="inscription.html" class="btn-primary" role="button" data-track="cta_inscription" data-track-meta='{"placement":"hero"}'>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        Voir une démo gratuite
+        Créer ma démo gratuite
       </a>
-      <a href="#tarifs" class="btn-secondary" role="button">Voir les offres</a>
     </div>
-    <p class="reveal reveal-delay-3" style="font-size:13px;color:var(--text-muted);margin-top:18px;max-width:520px;margin-left:auto;margin-right:auto;">
-      💡 La démo est <strong>gratuite et sans engagement</strong>. Pour mettre votre boutique <strong>réellement en ligne</strong> et recevoir des commandes, choisissez une offre ci-dessous.
+    <p class="hero-note reveal reveal-delay-3">
+      <strong>Gratuit, sans carte bancaire.</strong> Vous ne payez qu'au moment de mettre votre boutique en ligne.
     </p>
+    <p class="hero-liens reveal reveal-delay-3">
+      <a href="/boucherie-pantalacci" target="_blank" rel="noopener" data-track="hero_apercu_boutique" data-track-meta='{"placement":"lien_hero"}'>Voir une vraie boutique</a>
+      <span aria-hidden="true">·</span>
+      <a href="#tarifs" data-track="voir_offres" data-track-meta='{"placement":"hero"}'>Voir les tarifs</a>
+    </p>
+    </div>
+
+    <!-- Aperçu réel : Boucherie Pantalacci (accueil sur ordi + panier rempli sur téléphone) -->
+    <a href="/boucherie-pantalacci" target="_blank" rel="noopener" class="hero-devices reveal reveal-delay-3" aria-label="Voir la boutique de la Boucherie Pantalacci" data-track="hero_apercu_boutique">
+      <div class="device-laptop">
+        <div class="device-laptop-screen">
+          <img src="/assets/demos/boucherie-pantalacci-desktop.webp" width="800" height="500" alt="Page d'accueil de la boutique en ligne de la Boucherie Pantalacci sur ordinateur" fetchpriority="high" decoding="async">
+        </div>
+        <div class="device-laptop-base" aria-hidden="true"></div>
+      </div>
+      <div class="device-phone">
+        <img src="/assets/demos/boucherie-pantalacci-panier-mobile.webp" width="750" height="1624" alt="Panier rempli sur téléphone : blanc de poulet, bavette, boudin aux oignons" decoding="async">
+      </div>
+      <span class="device-caption">🥩 Boutique : <b>Boucherie Pantalacci</b></span>
+    </a>
+    </div>
+
     <div class="hero-stats reveal reveal-delay-4">
       <div class="hero-stat">
         <div class="hero-stat-num">5 min</div>
@@ -900,21 +1118,45 @@
   <div class="container">
     <p class="section-label reveal">Ils l'utilisent déjà</p>
     <h2 id="exemples-title" class="reveal reveal-delay-1">Exemples de sites<br>en fonctionnement</h2>
-    <p class="section-sub reveal reveal-delay-2">Cliquez pour découvrir des boutiques Marchéo créées par de vrais artisans. Chacune en moins de 10 minutes.</p>
+    <p class="section-sub reveal reveal-delay-2">Cliquez pour découvrir des boutiques Marchéo créées par de vrais artisans. Chacune créée en quelques minutes.</p>
 
     <div class="examples-grid">
 
-      <!-- ─── 1. Chez Christophe (Primeur · Blonville-sur-Mer) ─── -->
-      <a href="/chez-christophe" target="_blank" rel="noopener" class="example-card reveal" style="text-decoration:none;color:inherit;display:block;">
+      <!-- ─── 1. Boucherie Pantalacci (Boucherie · Propriano) ─── -->
+      <a href="/boucherie-pantalacci" target="_blank" rel="noopener" class="example-card reveal" style="text-decoration:none;color:inherit;display:block;">
+        <div class="example-bar">
+          <div class="example-dots"><span></span><span></span><span></span></div>
+          <div class="example-url">marchéo.fr/boucherie-pantalacci</div>
+          <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
+        </div>
+        <div class="example-screenshot">
+          <img src="https://epvdzhzwfmtnioedyfgm.supabase.co/storage/v1/object/public/boutiques-media/boucherie-pantalacci/extra-3.webp" loading="lazy" alt="Boutique Boucherie Pantalacci" decoding="async">
+          <div class="example-shop-overlay">
+            <img src="https://epvdzhzwfmtnioedyfgm.supabase.co/storage/v1/object/public/boutiques-media/boucherie-pantalacci/logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async" onerror="this.style.display='none'">
+            <div>
+              <div class="example-shop-name">Boucherie Pantalacci</div>
+              <div class="example-shop-meta">🥩 Boucher · Propriano</div>
+            </div>
+          </div>
+        </div>
+        <div class="example-info">
+          <div class="example-shop-title">Boucherie Pantalacci</div>
+          <div class="example-location">📍 Propriano · Boucher 🥩</div>
+          <span class="example-link" role="button">Visiter la boutique →</span>
+        </div>
+      </a>
+
+      <!-- ─── 2. Chez Christophe (Primeur · Blonville-sur-Mer) ─── -->
+      <a href="/chez-christophe" target="_blank" rel="noopener" class="example-card reveal reveal-delay-1" style="text-decoration:none;color:inherit;display:block;">
         <div class="example-bar">
           <div class="example-dots"><span></span><span></span><span></span></div>
           <div class="example-url">marchéo.fr/chez-christophe</div>
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/chez-christophe-hero.png" loading="lazy" alt="Boutique Chez Christophe" decoding="async">
+          <img src="/assets/demos/chez-christophe-hero.webp" loading="lazy" alt="Boutique Chez Christophe" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/chez-christophe-logo.png" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/chez-christophe-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Chez Christophe</div>
               <div class="example-shop-meta">🌿 Primeur · Blonville-sur-Mer</div>
@@ -928,17 +1170,17 @@
         </div>
       </a>
 
-      <!-- ─── 2. Le pétrin (Boulangerie · Cabourg) ─── -->
-      <a href="/le-petrin" target="_blank" rel="noopener" class="example-card reveal reveal-delay-1" style="text-decoration:none;color:inherit;display:block;">
+      <!-- ─── 3. Le pétrin (Boulangerie · Cabourg) ─── -->
+      <a href="/le-petrin" target="_blank" rel="noopener" class="example-card reveal reveal-delay-2" style="text-decoration:none;color:inherit;display:block;">
         <div class="example-bar">
           <div class="example-dots"><span></span><span></span><span></span></div>
           <div class="example-url">marchéo.fr/le-petrin</div>
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/le-petrin-hero.jpg" loading="lazy" alt="Boutique Le pétrin" decoding="async">
+          <img src="/assets/demos/le-petrin-hero.webp" loading="lazy" alt="Boutique Le pétrin" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/le-petrin-logo.png" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/le-petrin-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Le pétrin</div>
               <div class="example-shop-meta">🥖 Boulanger · Cabourg</div>
@@ -952,17 +1194,22 @@
         </div>
       </a>
 
-      <!-- ─── 3. Boucherie Classique (Boucherie · Toulon) ─── -->
-      <a href="/boucherie-classique" target="_blank" rel="noopener" class="example-card reveal reveal-delay-2" style="text-decoration:none;color:inherit;display:block;">
+    </div>
+
+    <!-- BOUTIQUES SUPPLÉMENTAIRES (cachées par défaut) -->
+    <div id="examplesPlus" class="examples-grid" style="display:none;margin-top:24px;">
+
+      <!-- ─── 4. Boucherie Classique (Boucherie · Toulon) ─── -->
+      <a href="/boucherie-classique" target="_blank" rel="noopener" class="example-card reveal" style="text-decoration:none;color:inherit;display:block;">
         <div class="example-bar">
           <div class="example-dots"><span></span><span></span><span></span></div>
           <div class="example-url">marchéo.fr/boucherie-classique</div>
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/boucherie-classique-hero.jpg" loading="lazy" alt="Boucherie Classique" decoding="async">
+          <img src="/assets/demos/boucherie-classique-hero.webp" loading="lazy" alt="Boucherie Classique" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/boucherie-classique-logo.jpg" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/boucherie-classique-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Boucherie Classique</div>
               <div class="example-shop-meta">🥩 Boucher · Toulon</div>
@@ -976,11 +1223,6 @@
         </div>
       </a>
 
-    </div>
-
-    <!-- BOUTIQUES SUPPLÉMENTAIRES (cachées par défaut) -->
-    <div id="examplesPlus" class="examples-grid" style="display:none;margin-top:24px;">
-
       <!-- 4. Fromagerie des Conquérants -->
       <a href="/fromagerie-conquerant" target="_blank" rel="noopener" class="example-card reveal" style="text-decoration:none;color:inherit;display:block;">
         <div class="example-bar">
@@ -989,9 +1231,9 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/fromagerie-conquerant-hero.jpg" loading="lazy" alt="Fromagerie des Conquérants" decoding="async">
+          <img src="/assets/demos/fromagerie-conquerant-hero.webp" loading="lazy" alt="Fromagerie des Conquérants" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/fromagerie-conquerant-logo.png" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/fromagerie-conquerant-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Fromagerie des Conquérants</div>
               <div class="example-shop-meta">🧀 Fromager · Toulon</div>
@@ -1013,9 +1255,9 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/maree-d-or-hero.jpg" loading="lazy" alt="Marée d'or" decoding="async">
+          <img src="/assets/demos/maree-d-or-hero.webp" loading="lazy" alt="Marée d'or" decoding="async">
           <div class="example-shop-overlay">
-            <img src="/assets/demos/maree-d-or-logo.png" alt="" loading="lazy" class="example-shop-logo" decoding="async">
+            <img src="/assets/demos/maree-d-or-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async">
             <div>
               <div class="example-shop-name">Marée d'or</div>
               <div class="example-shop-meta">🐟 Poissonnier · Harfleur</div>
@@ -1037,7 +1279,7 @@
           <span class="example-live-badge-small"><span class="example-live-dot" aria-hidden="true"></span> Live</span>
         </div>
         <div class="example-screenshot">
-          <img src="/assets/demos/mb-primeur-hero.png" loading="lazy" alt="Primeur du Cours Lafayette" decoding="async">
+          <img src="/assets/demos/mb-primeur-hero.webp" loading="lazy" alt="Primeur du Cours Lafayette" decoding="async">
           <div class="example-shop-overlay">
             <img src="/assets/demos/mb-primeur-logo.webp" alt="" loading="lazy" class="example-shop-logo" decoding="async" onerror="this.style.display='none'">
             <div>
@@ -1061,9 +1303,9 @@
         <span>+ Voir 3 autres boutiques</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" id="iconVoirPlus"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
-      <a href="inscription.html" class="btn-primary" role="button" data-track="cta_inscription" data-track-meta=\'{"placement":"btn-primary"}\' style="display:inline-flex;align-items:center;gap:10px;">
+      <a href="inscription.html" class="btn-primary" role="button" data-track="cta_inscription" data-track-meta='{"placement":"exemples"}' style="display:inline-flex;align-items:center;gap:10px;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        Créer ma boutique en 5 minutes
+        Créer ma démo gratuite
       </a>
     </div>
   </div>
@@ -1106,7 +1348,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Bio</span>
             <span class="metier-tag">Provenance</span>
           </div>
-          <a class="metier-more" href="/solutions/primeur">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/primeur">Création de site pour primeur →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=primeur" data-track="cta_inscription" data-track-meta='{"placement":"metier_primeur"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal reveal-delay-1" data-type="boucherie">
@@ -1119,7 +1362,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Cuisson</span>
             <span class="metier-tag">Programmation</span>
           </div>
-          <a class="metier-more" href="/solutions/boucherie">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/boucherie">Création de site pour boucherie →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=boucherie" data-track="cta_inscription" data-track-meta='{"placement":"metier_boucherie"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal reveal-delay-2" data-type="boulangerie">
@@ -1132,7 +1376,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Programmation</span>
             <span class="metier-tag">Bio</span>
           </div>
-          <a class="metier-more" href="/solutions/boulangerie">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/boulangerie">Création de site pour boulangerie →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=boulangerie" data-track="cta_inscription" data-track-meta='{"placement":"metier_boulangerie"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal" data-type="poissonnerie">
@@ -1145,7 +1390,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Découpe</span>
             <span class="metier-tag">DLC</span>
           </div>
-          <a class="metier-more" href="/solutions/poissonnerie">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/poissonnerie">Création de site pour poissonnerie →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=poissonnerie" data-track="cta_inscription" data-track-meta='{"placement":"metier_poissonnerie"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal reveal-delay-1" data-type="traiteur">
@@ -1158,7 +1404,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Buffets</span>
             <span class="metier-tag">Cocktails</span>
           </div>
-          <a class="metier-more" href="/solutions/traiteur">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/traiteur">Création de site pour traiteur →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=traiteur" data-track="cta_inscription" data-track-meta='{"placement":"metier_traiteur"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal reveal-delay-2" data-type="fromagerie">
@@ -1171,7 +1418,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">AOP</span>
             <span class="metier-tag">Plateaux</span>
           </div>
-          <a class="metier-more" href="/solutions/fromagerie">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/fromagerie">Création de site pour fromagerie →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=fromagerie" data-track="cta_inscription" data-track-meta='{"placement":"metier_fromagerie"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal" data-type="fleuriste">
@@ -1184,7 +1432,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Mariages</span>
             <span class="metier-tag">Livraison</span>
           </div>
-          <a class="metier-more" href="/solutions/fleuriste">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/fleuriste">Création de site pour fleuriste →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=fleuriste" data-track="cta_inscription" data-track-meta='{"placement":"metier_fleuriste"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal" data-type="pizzeria">
@@ -1197,7 +1446,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Réservation</span>
             <span class="metier-tag">Empreinte</span>
           </div>
-          <a class="metier-more" href="/solutions/pizzeria">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/pizzeria">Création de site pour pizzeria →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=pizzeria" data-track="cta_inscription" data-track-meta='{"placement":"metier_pizzeria"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal reveal-delay-1" data-type="restaurant">
@@ -1210,7 +1460,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Anti no-show</span>
             <span class="metier-tag">Couverts</span>
           </div>
-          <a class="metier-more" href="/solutions/restaurant">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/restaurant">Création de site pour restaurant →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=restaurant" data-track="cta_inscription" data-track-meta='{"placement":"metier_restaurant"}'>Créer ma démo →</a>
         </div>
       </div>
       <div class="metier-card reveal reveal-delay-2" data-type="fastfood">
@@ -1223,7 +1474,8 @@ function afficherPlusDeSites() {
             <span class="metier-tag">Géoloc</span>
             <span class="metier-tag">Push</span>
           </div>
-          <a class="metier-more" href="/solutions/fastfood">En savoir plus pour votre métier →</a>
+          <a class="metier-more" href="/solutions/fastfood">Création de site pour fast-food →</a>
+          <a class="metier-more metier-demo" href="inscription.html?metier=fastfood" data-track="cta_inscription" data-track-meta='{"placement":"metier_fastfood"}'>Créer ma démo →</a>
         </div>
       </div>
     </div>
@@ -1354,13 +1606,13 @@ function afficherPlusDeSites() {
   <div class="container">
     <p class="section-label reveal">Simple &amp; rapide</p>
     <h2 id="how-title" class="reveal reveal-delay-1">Lancez-vous en 3 étapes</h2>
-    <p class="section-sub reveal reveal-delay-2">Pas besoin de développeur, ni de compétences techniques. Votre boutique est en ligne en moins de 5 minutes.</p>
+    <p class="section-sub reveal reveal-delay-2">Pas besoin de développeur, ni de compétences techniques. Votre démo est prête en 5 minutes environ.</p>
 
     <div class="steps-grid">
       <div class="step reveal">
         <div class="step-num" aria-hidden="true">1</div>
         <h3>Choisissez votre métier</h3>
-        <p>Sélectionnez parmi nos 9 profils (artisans &amp; restauration). Le thème, les catégories et les fonctionnalités s'adaptent automatiquement.</p>
+        <p>Sélectionnez parmi nos 10 métiers (artisans &amp; restauration). Le thème, les catégories et les fonctionnalités s'adaptent automatiquement.</p>
       </div>
       <div class="step-arrow reveal" aria-hidden="true">→</div>
       <div class="step reveal reveal-delay-1">
@@ -1379,13 +1631,13 @@ function afficherPlusDeSites() {
     <!-- CALL TO ACTION ÉTAPES -->
     <div class="reveal reveal-delay-3" style="margin-top:48px;text-align:center;">
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="inscription.html" data-track="cta_inscription" data-track-meta='{"placement":"how-it-works"}'
+        <a href="inscription.html" data-track="cta_inscription" data-track-meta='{"placement":"etapes"}'
            style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#5BBE3A,#2A6F3F);color:#fff;padding:16px 36px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 24px rgba(91,190,58,.4);transition:transform .15s;min-width:240px;white-space:nowrap;">
-          🚀 Créer ma boutique
+          🚀 Créer ma démo gratuite
         </a>
-        <a href="/chez-christophe/" target="_blank" rel="noopener"
+        <a href="/boucherie-pantalacci" target="_blank" rel="noopener"
            style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,0.08);color:#fff;padding:16px 36px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid rgba(255,255,255,0.4);transition:all .15s;min-width:240px;white-space:nowrap;backdrop-filter:blur(6px);">
-          👀 Voir une démo
+          👀 Voir un exemple
         </a>
       </div>
       <p style="margin-top:18px;font-size:13px;color:rgba(255,255,255,.7);">
@@ -1451,327 +1703,38 @@ function afficherPlusDeSites() {
   }
 </style>
 
-<!-- FEATURES -->
-<section class="section section-center features-bg" id="fonctionnalites" aria-labelledby="features-title">
-  <div class="container">
-    <p class="section-label reveal">Fonctionnalités</p>
-    <h2 id="features-title" class="reveal reveal-delay-1">Tout ce dont vous avez besoin</h2>
-    <p class="section-sub reveal reveal-delay-2">Un outil complet, pensé pour les artisans du quotidien.</p>
 
-    <div class="features-grid">
-      <div class="feature-card reveal">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        </div>
-        <h3>Vitrine personnalisée</h3>
-        <p>Un site dédié à votre adresse, avec votre thème, vos couleurs et vos produits. Sans code.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-1">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 9l4-4h10l4 4M3 9v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="14" r="1.5"/></svg>
-        </div>
-        <h3>Retrait &amp; Livraison</h3>
-        <p>Vos clients choisissent : <b>retrait en boutique</b> ou <b>livraison à domicile</b> dans votre zone. Définissez vos créneaux et frais de livraison librement.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-2">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        </div>
-        <h3>Dashboard complet</h3>
-        <p>Gérez vos produits, suivez vos commandes et consultez vos statistiques depuis un seul endroit.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.67 4.93 2 2 0 0 1 3.64 2.77h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </div>
-        <h3>Notifications clients</h3>
-        <p>Vos clients reçoivent une confirmation de commande et un rappel quand leur colis est prêt.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-1">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        </div>
-        <h3>Statistiques</h3>
-        <p>Suivez vos ventes, vos produits les plus commandés et vos créneaux de retrait préférés.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-2">
-        <div class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><line x1="2" y1="11" x2="22" y2="11"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
-        </div>
-        <h3>Empreinte bancaire intégrée</h3>
-        <p>Jusqu'à 75 % du panier pré-autorisé sur la carte du client. Libération automatique 24h après retrait. Zéro débit pour les clients qui viennent.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="section section-center testimonials-bg" aria-labelledby="temoignages-title">
-  <div class="container">
-    <p class="section-label reveal">Ils nous font confiance</p>
-    <h2 id="temoignages-title" class="reveal reveal-delay-1">Ce qu'ils en disent</h2>
-    <p class="section-sub reveal reveal-delay-2">Des artisans comme vous ont déjà sauté le pas.</p>
-
-    <div class="testimonials-grid">
-      <div class="testimonial-card reveal">
-        <div class="testimonial-stars" aria-label="5 étoiles">★★★★★</div>
-        <p class="testimonial-text">"J'ai créé ma boutique boucher en 10 minutes. Mes clients adorent pouvoir commander leurs pièces à l'avance, et moi j'ai moins de gâchis en fin de journée."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" aria-hidden="true">🥩</div>
-          <div>
-            <div class="testimonial-name">Michel D.</div>
-            <div class="testimonial-role">Boucher, Lyon</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal reveal-delay-1">
-        <div class="testimonial-stars" aria-label="5 étoiles">★★★★★</div>
-        <p class="testimonial-text">"On livre 30 à 40 paniers par semaine dans notre quartier. La gestion des tournées par créneau est ultra fluide, et l'empreinte bancaire évite les paniers non récupérés."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" aria-hidden="true">🌿</div>
-          <div>
-            <div class="testimonial-name">Sophie L.</div>
-            <div class="testimonial-role">Primeur, Bordeaux</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal reveal-delay-2">
-        <div class="testimonial-stars" aria-label="5 étoiles">★★★★★</div>
-        <p class="testimonial-text">"L'empreinte bancaire a tout changé. Avant, je perdais 2-3 plateaux par semaine sur les no-shows. Depuis Marchéo : zéro perte, et les clients comprennent très bien."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" aria-hidden="true">🐟</div>
-          <div>
-            <div class="testimonial-name">Jean-Pierre M.</div>
-            <div class="testimonial-role">Poissonnier, Nantes</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- CALCULATEUR ROI — supprimé sur demande -->
-<section class="section section-center" id="calculateur" style="display:none;background:linear-gradient(180deg, var(--brand-dark) 0%, var(--brand) 100%); color: white;">
-  <div class="container" style="max-width: 760px;">
-    <p class="section-label reveal" style="color: var(--gold);">Combien ça vous coûte vraiment ?</p>
-    <h2 class="reveal reveal-delay-1" style="color: white;">Calculez ce que vous perdez<br>chaque mois en absences clients</h2>
-    <p class="section-sub reveal reveal-delay-2" style="color: rgba(255,255,255,0.7);">Bougez les curseurs, le calcul est en temps réel.</p>
-
-    <div class="calc-box reveal reveal-delay-3">
-      <div class="calc-input">
-        <label class="calc-label">Combien de commandes par jour en moyenne ?</label>
-        <div class="calc-row">
-          <input type="range" id="calcCommandes" min="5" max="100" value="20" step="1" class="calc-slider">
-          <span class="calc-value" id="calcCommandesVal">20</span>
-        </div>
-      </div>
-      <div class="calc-input">
-        <label class="calc-label">Panier moyen ?</label>
-        <div class="calc-row">
-          <input type="range" id="calcPanier" min="10" max="100" value="25" step="5" class="calc-slider">
-          <span class="calc-value" id="calcPanierVal">25 €</span>
-        </div>
-      </div>
-      <div class="calc-input">
-        <label class="calc-label">Taux d'absence client (no-show) actuel ?</label>
-        <div class="calc-row">
-          <input type="range" id="calcNoShow" min="2" max="20" value="8" step="1" class="calc-slider">
-          <span class="calc-value" id="calcNoShowVal">8 %</span>
-        </div>
-      </div>
-
-      <div class="calc-result">
-        <div class="calc-result-row">
-          <span>Pertes par mois</span>
-          <strong id="calcPerteMois">—</strong>
-        </div>
-        <div class="calc-result-row">
-          <span>Pertes par an</span>
-          <strong id="calcPerteAn">—</strong>
-        </div>
-        <div class="calc-result-row calc-saved">
-          <span>💰 Vous récupérez avec Marchéo</span>
-          <strong id="calcEconomie">—</strong>
-        </div>
-      </div>
-
-      <a href="inscription.html" data-track="cta_inscription" data-track-meta='{"placement":"calculateur"}' class="btn-primary calc-cta" role="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        Stopper les pertes — créer ma boutique
-      </a>
-      <p class="calc-disclaimer">Calcul basé sur 75 % de couverture anti-absence (paramétrable selon vos besoins).</p>
-    </div>
-  </div>
-</section>
-
-<style>
-  .calc-box {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 24px;
-    padding: 36px 28px;
-    margin-top: 32px;
-    text-align: left;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .calc-input { margin-bottom: 22px; }
-  .calc-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    color: rgba(255,255,255,0.85);
-  }
-  .calc-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .calc-slider {
-    flex: 1;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 6px;
-    background: rgba(255,255,255,0.15);
-    border-radius: 50px;
-    outline: none;
-    padding: 0;
-    border: none;
-  }
-  .calc-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 28px; height: 28px;
-    background: var(--gold);
-    border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(91,190,58,0.4);
-    border: 3px solid white;
-  }
-  .calc-slider::-moz-range-thumb {
-    width: 22px; height: 22px;
-    background: var(--gold);
-    border-radius: 50%;
-    cursor: pointer;
-    border: 3px solid white;
-  }
-  .calc-value {
-    min-width: 70px;
-    text-align: right;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--gold);
-  }
-  .calc-result {
-    background: rgba(0,0,0,0.25);
-    border-radius: 16px;
-    padding: 20px 24px;
-    margin: 28px 0 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .calc-result-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 15px;
-    color: rgba(255,255,255,0.8);
-  }
-  .calc-result-row strong {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 800;
-    font-size: 22px;
-    color: white;
-  }
-  .calc-saved {
-    border-top: 1px dashed rgba(255,255,255,0.2);
-    padding-top: 14px;
-    margin-top: 4px;
-  }
-  .calc-saved strong {
-    color: var(--gold);
-    font-size: 28px;
-  }
-  .calc-cta {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%;
-    background: var(--gold) !important;
-    color: var(--brand-dark) !important;
-    padding: 16px !important;
-    box-shadow: 0 8px 24px rgba(91,190,58,0.3) !important;
-  }
-  .calc-disclaimer {
-    font-size: 12px;
-    color: rgba(255,255,255,0.4);
-    text-align: center;
-    margin-top: 14px;
-  }
-</style>
-
-<script>
-  (function() {
-    const cmd = document.getElementById('calcCommandes');
-    const pan = document.getElementById('calcPanier');
-    const ns  = document.getElementById('calcNoShow');
-    if (!cmd || !pan || !ns) return;
-
-    function formatEuro(n) {
-      return Math.round(n).toLocaleString('fr-FR') + ' €';
-    }
-
-    function update() {
-      const nbCmd = parseInt(cmd.value);
-      const panier = parseInt(pan.value);
-      const tauxNS = parseInt(ns.value);
-      document.getElementById('calcCommandesVal').textContent = nbCmd;
-      document.getElementById('calcPanierVal').textContent = panier + ' €';
-      document.getElementById('calcNoShowVal').textContent = tauxNS + ' %';
-
-      // Calculs : 30 jours, taux × commandes × panier
-      const perteMois = nbCmd * 30 * panier * (tauxNS / 100);
-      const perteAn = perteMois * 12;
-      // Récup avec 75% : on récupère 75% de la perte
-      const economie = perteAn * 0.75;
-
-      document.getElementById('calcPerteMois').textContent = formatEuro(perteMois);
-      document.getElementById('calcPerteAn').textContent = formatEuro(perteAn);
-      document.getElementById('calcEconomie').textContent = '+' + formatEuro(economie) + ' / an';
-    }
-    [cmd, pan, ns].forEach(el => el.addEventListener('input', update));
-    update();
-  })();
-</script>
 
 <!-- FAQ — lève les objections avant le pricing -->
 <section class="section section-center" id="faq" aria-labelledby="faq-title" style="background:var(--cream);">
   <div class="container" style="max-width:760px;">
     <p class="section-label reveal">Questions fréquentes</p>
     <h2 id="faq-title" class="reveal reveal-delay-1">Tout ce qu'il faut savoir<br>avant de se lancer</h2>
-    <p class="section-sub reveal reveal-delay-2">Les réponses aux 8 questions qu'on nous pose le plus.</p>
+    <p class="section-sub reveal reveal-delay-2">Les réponses aux 9 questions qu'on nous pose le plus.</p>
 
     <div class="faq-list reveal reveal-delay-3" style="text-align:left;">
       <details class="faq-item">
+        <summary>La démo est-elle vraiment gratuite ?</summary>
+        <div class="faq-answer"><strong>Oui, 100 % gratuite et sans carte bancaire.</strong> Vous créez votre boutique, vous la personnalisez et vous voyez exactement ce que verront vos clients. Les frais d'installation ne sont payés <strong>qu'au moment où vous décidez de mettre votre boutique en ligne</strong> pour recevoir des commandes. Si elle ne vous convient pas, vous ne payez rien.</div>
+      </details>
+      <details class="faq-item">
         <summary>Comment fonctionne la « garantie de réservation » (anti-absence client) ?</summary>
         <div class="faq-answer">
-          Quand un client commande, sa carte est <strong>enregistrée comme garantie</strong> — comme à l'hôtel. <strong>Aucun débit immédiat</strong>. Si le client vient chercher sa commande, la garantie est libérée automatiquement 24 h après. Si le client ne vient pas sans prévenir, vous pouvez débiter jusqu'à 75 % du panier en 1 clic pour compenser les produits frais préparés.
+          Quand un client commande, sa carte est <strong>enregistrée comme garantie</strong>, comme à l'hôtel. <strong>Aucun débit immédiat</strong>. Si le client vient chercher sa commande, la garantie est libérée automatiquement 24 h après. Si le client ne vient pas sans prévenir, vous pouvez débiter jusqu'à 75 % du panier en 1 clic pour compenser les produits frais préparés.
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Combien de temps pour mettre ma boutique en ligne ?</summary>
         <div class="faq-answer">
-          <strong>Moins de 10 minutes.</strong> Vous choisissez votre métier, le nom de votre boutique, vos horaires et 2 photos. Le catalogue de votre métier est <strong>pré-rempli automatiquement</strong> (pommes pour primeur, entrecôte pour boucher, etc.). Vous ajustez les prix et vous êtes en ligne.
+          <strong>Environ 5 minutes.</strong> Vous choisissez votre métier, le nom de votre boutique, vos horaires et 2 photos. Le catalogue de votre métier est <strong>pré-rempli automatiquement</strong> (pommes pour primeur, entrecôte pour boucher, etc.). Vous ajustez les prix et vous êtes en ligne.
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Combien ça coûte vraiment ?</summary>
         <div class="faq-answer">
-          Frais d'installation unique entre <strong>249 € et 549 €</strong> selon votre offre, puis <strong>19 à 59 € par mois</strong> sans engagement. <strong>0 % de commission</strong> sur vos ventes — vous gardez 100 % du panier. Pas de frais cachés, pas d'augmentation surprise.
+          Frais d'installation unique entre <strong>249 € et 549 €</strong> selon votre offre, payés <strong>uniquement à la mise en ligne</strong> (la démo est gratuite), puis <strong>19 à 59 € par mois</strong> sans engagement. <strong>0 % de commission</strong> sur vos ventes : vous gardez 100 % du panier. Pas de frais cachés, pas d'augmentation surprise.
         </div>
       </details>
 
@@ -1785,7 +1748,7 @@ function afficherPlusDeSites() {
       <details class="faq-item">
         <summary>Et si mon métier n'est pas dans la liste ?</summary>
         <div class="faq-answer">
-          Marchéo gère <strong>10 métiers : primeur, boucher, boulanger, poissonnier, fromager, traiteur, fleuriste, pizzeria, restaurant et fast-food / food-truck</strong>. Vous pouvez aussi cocher des <strong>métiers complémentaires</strong> (ex : un primeur qui propose aussi du fromage). Si votre activité n'est pas listée, contactez-nous.
+          Marchéo crée le site internet de <strong>10 métiers : primeur, boucher, boulanger, poissonnier, fromager, traiteur, fleuriste, pizzeria, restaurant et fast-food / food-truck</strong>. Vous pouvez aussi cocher des <strong>métiers complémentaires</strong> (ex : un primeur qui propose aussi du fromage). Si votre activité n'est pas listée, contactez-nous.
         </div>
       </details>
 
@@ -1857,111 +1820,366 @@ function afficherPlusDeSites() {
 </style>
 
 <!-- PRICING -->
-<section class="section section-center" id="tarifs" aria-labelledby="tarifs-title">
-  <div class="container">
-    <p class="section-label reveal">Tarifs</p>
-    <h2 id="tarifs-title" class="reveal reveal-delay-1">Transparent, sans commission</h2>
-    <p class="section-sub reveal reveal-delay-2">Frais d'installation unique · abonnement mensuel sans engagement · <a href="/sans-commission" style="color:var(--brand);font-weight:700;text-decoration:underline;">0% de commission</a> sur vos ventes.</p>
+<!-- ══ TARIFS v2 (engagement 1 an) ══ -->
+<style>
+.tx .tx-wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.tx .tx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:50px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tx .tx-b-out{border-color:var(--brand);color:var(--brand);background:transparent}
+.tx .tx-b-navy{background:var(--navy);color:#fff}
+.tx .tx-b-green{background:var(--green);color:#0A1428}
+.tx .tx-btn:focus-visible,.tx .tx-tg button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.tx .tx-btn svg{width:20px;height:20px}
+.tx{padding:clamp(52px,7vw,96px) 0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);line-height:1.55;text-align:initial;--bg:#fff;--cream:#F5F1E8;--ink:#0A1428;--muted:#5A6478;--line:#E5E2D8;--navy:#0F2C52;--brand:#0F2C52;--green:#5BBE3A;--greenInk:#3f9a22;--blue:#1f5fbf;--card:#fff}
+.tx *{box-sizing:border-box;min-width:0}
+.tx a{color:inherit}
+.tx .tx-center{text-align:center}
+.tx .tx-label{font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0 0 14px}
+.tx .tx-h1{font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:800;color:var(--brand);margin:0 0 18px;text-wrap:balance;letter-spacing:-.02em}
+.tx .tx-sub{color:var(--muted);font-size:clamp(17px,2vw,20px);line-height:1.6;max-width:720px;margin:0 auto}
+.tx .tx-sub a{color:var(--brand);font-weight:700}
+.tx .tx-tg{display:inline-flex;gap:4px;padding:5px;border-radius:50px;background:var(--cream);margin-top:30px}
+.tx .tx-tg button{border:0;background:transparent;color:var(--muted);font:700 16px Manrope,sans-serif;padding:0 22px;min-height:46px;border-radius:50px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tx .tx-tg button[aria-pressed=true]{background:var(--card);color:var(--brand);box-shadow:0 2px 6px rgba(10,20,40,.12)}
+.tx .tx-tk{width:16px;height:16px;color:var(--green)}
+.tx .tx-tg button#txMensuel{color:var(--brand)}
+.tx .tx-pill{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:50px;background:var(--blue);color:#fff}
+.tx .tx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:52px;align-items:start}
+.tx .tx-card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:32px;padding:38px 26px 30px;text-align:center;display:flex;flex-direction:column}
+.tx .tx-card.tx-pop{background:#0F2C52;border-color:#0F2C52;color:#fff;box-shadow:0 30px 60px -30px rgba(15,44,82,.6)}
+.tx .tx-badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--green);color:#0A1428;font-weight:800;font-size:14px;padding:7px 16px;border-radius:50px;white-space:nowrap}
+.tx .tx-num{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tx .tx-pop .tx-num{color:rgba(255,255,255,.6)}
+.tx .tx-name{font-weight:800;font-size:28px;line-height:1.2;color:var(--brand);margin:10px 0 22px}
+.tx .tx-pop .tx-name{color:#fff}
+.tx .tx-box{background:var(--cream);border-radius:24px;padding:24px 20px}
+.tx .tx-pop .tx-box{background:rgba(255,255,255,.09)}
+.tx .tx-price{display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tx .tx-old{font-size:20px;font-weight:700;color:var(--muted);text-decoration:line-through;display:none}
+.tx .tx-pop .tx-old{color:rgba(255,255,255,.5)}
+.tx .tx-amt{font-weight:800;font-size:clamp(52px,6vw,66px);line-height:1;letter-spacing:-.03em;color:var(--brand);white-space:nowrap}
+.tx .tx-pop .tx-amt{color:#fff}
+.tx .tx-per{font-size:18px;color:var(--muted)}
+.tx .tx-pop .tx-per{color:rgba(255,255,255,.65)}
+.tx .tx-line2{min-height:26px;margin-top:10px;font-weight:700;font-size:16px;color:var(--greenInk);display:flex;justify-content:center;align-items:center;gap:7px}
+.tx .tx-pop .tx-line2{color:#7fd65e}
+.tx .tx-line2 svg{width:20px;height:20px}
+.tx .tx-save{color:var(--greenInk)}
+.tx .tx-pop .tx-save{color:#7fd65e}
+.tx .tx-save.tx-bl{color:var(--blue)}
+.tx .tx-pop .tx-save.tx-bl{color:#9cc4ff}
+.tx .tx-small{font-size:14px;color:var(--muted);margin-top:4px}
+.tx .tx-pop .tx-small{color:rgba(255,255,255,.65)}
+.tx .tx-div{height:1px;background:var(--line);margin:18px 0 14px}
+.tx .tx-pop .tx-div{background:rgba(255,255,255,.15)}
+.tx .tx-setup{font-size:16px;color:var(--muted)}
+.tx .tx-setup b{color:var(--ink);font-weight:800}
+.tx .tx-pop .tx-setup{color:rgba(255,255,255,.7)}
+.tx .tx-pop .tx-setup b{color:#fff}
+.tx .tx-for{font-size:16px;color:var(--muted);margin:22px 4px 18px}
+.tx .tx-pop .tx-for{color:rgba(255,255,255,.75)}
+.tx ul.tx-f{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px;text-align:left;font-size:17px}
+.tx ul.tx-f li{display:flex;gap:12px;align-items:flex-start}
+.tx ul.tx-f svg{flex:none;width:26px;height:26px}
+.tx .tx-ok{color:light-dark(#0F2C52,#cfe0ff)}
+.tx .tx-pop .tx-ok{color:#fff}
+.tx .tx-no{color:var(--muted)}
+.tx li.tx-neg{color:var(--muted)}
+.tx .tx-card .tx-btn{width:100%;margin-top:auto}
+.tx .tx-phone{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+.tx .tx-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;margin-top:46px;font-size:15.5px;font-weight:600;color:var(--brand)}
+.tx .tx-trust span{display:flex;align-items:center;gap:9px}
+.tx .tx-trust i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:light-dark(#e8f0fb,#163660);color:var(--blue)}
+.tx .tx-trust svg{width:16px;height:16px}
+.tx .tx-cmp{background:var(--cream)}
+.tx h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;color:var(--brand);margin:0;text-wrap:balance;letter-spacing:-.02em}
+.tx .tx-scroll{overflow-x:auto;margin-top:34px;border-radius:24px;background:var(--card);border:2px solid var(--line)}
+.tx table{width:100%;border-collapse:collapse;min-width:600px;font-size:15.5px}
+.tx th,.tx td{padding:15px 18px;border-bottom:1px solid var(--line);text-align:center}
+.tx th:first-child,.tx td:first-child{text-align:left}
+.tx thead th{font-weight:800;color:var(--brand)}
+.tx thead th.tx-hl{background:#0F2C52;color:#fff}
+.tx td.tx-hl{background:light-dark(#eef3fa,#123158);font-weight:700}
+.tx tbody tr:last-child td{border-bottom:0}
+.tx .tx-y{color:var(--green);font-weight:800;font-size:18px}
+.tx .tx-d{color:var(--muted)}
+.tx .tx-sh,.tx .tx-note{display:none}
+.tx .tx-inc h2,.tx .tx-cmp h2{max-width:640px;margin-inline:auto}
+.tx .tx-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.tx .tx-tile{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 22px}
+.tx .tx-tile i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#eef3fa;color:var(--navy);margin-bottom:16px}
+.tx .tx-tile svg{width:24px;height:24px}
+.tx .tx-tile h3{margin:0 0 6px;font-size:18px;font-weight:800;color:var(--brand);letter-spacing:-.01em}
+.tx .tx-tile p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
+.tx .tx-all,.tx .tx-off{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 24px}
+.tx .tx-all{max-width:1000px;margin:36px auto 0}
+.tx .tx-all h3,.tx .tx-off h3{margin:0;font-size:20px;font-weight:800;color:var(--brand);letter-spacing:-.01em;line-height:1.2}
+.tx .tx-il{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.tx .tx-il2{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.tx .tx-il li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px;line-height:1.4;color:var(--ink)}
+.tx .tx-ck{width:22px;height:22px;padding:4px;border-radius:50%;background:#EAF6E4;color:#3f9a22}
+.tx .tx-dash{width:22px;height:22px;border-radius:50%;background:#F1EEE7;position:relative}
+.tx .tx-dash::after{content:"";position:absolute;left:6px;right:6px;top:10px;height:2px;border-radius:2px;background:#A9AFBA}
+.tx .tx-ino{color:var(--muted)}
+.tx .tx-offs{max-width:1000px;margin:16px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.tx .tx-off{position:relative}
+.tx .tx-offpop{border:2px solid var(--navy)}
+.tx .tx-obadge{position:absolute;top:-13px;left:24px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:50px}
+.tx .tx-on{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.tx .tx-op{margin:6px 0 0;font-size:15px;color:var(--muted)}.tx .tx-op b{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.tx .tx-plus{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--brand)}
+@media(max-width:880px){.tx .tx-il2{grid-template-columns:minmax(0,1fr)}.tx .tx-offs{grid-template-columns:minmax(0,1fr);gap:22px}.tx .tx-all{margin-top:24px}.tx .tx-all,.tx .tx-off{padding:22px 18px;border-radius:22px}}
+.tx .tx-det{margin:36px auto 0;max-width:900px;background:#fff;border-radius:28px;border:1px solid var(--line);padding:6px 22px 14px}
+.tx .tx-dh{position:sticky;top:76px;z-index:2;background:#fff;display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:6px;padding:16px 0 12px;border-bottom:1px solid var(--line);font-size:14px;text-align:center}
+.tx .tx-dh b{font-weight:800;color:var(--brand)}
+.tx .tx-dh b.tx-hl{background:var(--navy);color:#fff;border-radius:50px;padding:4px 6px}
+.tx .tx-gt{margin:22px 0 4px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.tx .tx-row{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:6px;align-items:center;padding:13px 0;border-bottom:1px solid #f0ede5;font-size:15.5px}
+.tx .tx-row:last-child{border-bottom:0}
+.tx .tx-fn{color:var(--ink);font-weight:600}
+.tx .tx-v{text-align:center;color:var(--ink);font-weight:600;font-size:14px}
+.tx .tx-v.tx-hl{background:#f3f6fb;border-radius:10px;padding:4px 0}
+.tx .tx-y{width:20px;height:20px;color:var(--green);vertical-align:middle}
+.tx .tx-d{color:#c4c8d0}
+.tx .tx-tot{font-size:13px;font-weight:700;color:var(--brand);margin-top:6px}
+.tx .tx-pop .tx-tot{color:#fff}
+.tx .tx-tot:empty{display:none}
+@media(max-width:1020px){.tx .tx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:880px){.tx .tx-tg button{font-size:14px!important;padding:0 14px!important;white-space:nowrap}
+.tx .tx-tg .tx-sh{display:inline}
+.tx .tx-tg .tx-lg{display:none}
+.tx .tx-pill{font-size:11px;padding:2px 7px}
+.tx .tx-tiles{gap:10px;margin-top:24px}
+.tx .tx-tile{padding:18px 16px;border-radius:20px}
+.tx .tx-tile i{width:38px;height:38px;border-radius:12px;margin-bottom:12px}
+.tx .tx-tile svg{width:20px;height:20px}
+.tx .tx-tile h3{font-size:15px}
+.tx .tx-tile p{font-size:13px}
+.tx .tx-det{padding:0 12px 6px;border-radius:22px;margin-top:24px}
+.tx .tx-dh{top:76px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;padding:12px 0 10px}
+.tx .tx-dh span{display:none}
+.tx .tx-row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px;padding:12px 0}
+.tx .tx-fn{grid-column:1/-1;font-size:14px;text-align:center;color:var(--muted);font-weight:600}
+.tx .tx-v{font-size:12.5px}
+.tx .tx-gt{text-align:center;font-size:12px;margin-top:18px}
+.tx.tx-inc,.tx.tx-cmp{padding:44px 0}
+.tx#tarifs{padding:28px 0 40px}
+.tx .tx-h1{font-size:28px;margin-bottom:10px}
+.tx .tx-sub{font-size:15px}
+.tx .tx-label{font-size:13px;margin-bottom:8px}
+.tx .tx-panel{margin:22px -6px 0;background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px 8px 16px;box-shadow:0 18px 40px -22px rgba(15,44,82,.35)}
+.tx .tx-tg{margin-top:0}
+.tx .tx-tg button{min-height:40px;font-size:14px;padding:0 14px}
+.tx .tx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:22px;align-items:stretch}
+.tx .tx-card,.tx .tx-card.tx-pop{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:16px 8px 12px;text-align:left;box-shadow:none}
+.tx .tx-card.tx-pop{border:2px solid var(--navy)}
+.tx .tx-badge{top:-11px;font-size:10.5px;padding:3px 9px;background:var(--navy);color:#fff}
+.tx .tx-num,.tx .tx-for,.tx .tx-xm,.tx .tx-lg,.tx .tx-tot,.tx .tx-phone,.tx .tx-div,.tx .tx-small,.tx .tx-gift{display:none!important}
+.tx .tx-sh{display:inline}
+.tx .tx-name,.tx .tx-pop .tx-name{font-size:clamp(11.5px,3.4vw,14px);font-weight:700;color:var(--muted);margin:0 0 6px;white-space:nowrap;letter-spacing:-.02em}
+.tx .tx-name br{display:none}
+.tx .tx-box,.tx .tx-pop .tx-box{background:none;padding:0;border-radius:0}
+.tx .tx-price{justify-content:flex-start;gap:3px;align-items:baseline}
+.tx .tx-old,.tx .tx-pop .tx-old{font-size:11px;color:var(--muted);order:-1;width:100%}
+.tx .tx-amt,.tx .tx-pop .tx-amt{font-size:clamp(19px,6vw,25px);color:var(--ink);letter-spacing:-.04em}
+.tx .tx-per,.tx .tx-pop .tx-per{font-size:10.5px;color:var(--muted)}
+.tx .tx-line2{justify-content:flex-start;min-height:16px;margin-top:4px;font-size:10.5px;white-space:nowrap;letter-spacing:-.01em}
+.tx .tx-save,.tx .tx-pop .tx-save{color:var(--greenInk)}
+.tx .tx-save.tx-bl,.tx .tx-pop .tx-save.tx-bl{color:var(--blue)}
+.tx .tx-pop .tx-line2{color:var(--greenInk)}
+.tx .tx-setup,.tx .tx-pop .tx-setup{font-size:11px;color:var(--muted);margin-top:2px}
+.tx .tx-pop .tx-setup b{color:var(--ink)}
+.tx .tx-card .tx-btn{order:5;min-height:36px;font-size:12px;padding:0 6px;margin:12px 0 10px;border-width:1.5px;gap:4px}
+.tx .tx-card .tx-btn svg{display:none}
+.tx .tx-card.tx-pop .tx-btn{background:var(--navy);color:#fff}
+.tx .tx-card .tx-b-out{border-color:var(--line);color:var(--ink)}
+.tx ul.tx-f,.tx .tx-pop ul.tx-f{order:6;font-size:11.5px;gap:6px;margin:0;color:var(--ink)}
+.tx ul.tx-f svg{width:14px;height:14px}
+.tx .tx-ok,.tx .tx-pop .tx-ok{color:var(--muted)}
+.tx ul.tx-f li{gap:5px;align-items:flex-start;line-height:1.3}
+.tx ul.tx-f svg{margin-top:1px}
+.tx .tx-trust{margin-top:16px;gap:8px 14px;font-size:12px}
+.tx .tx-trust i{width:22px;height:22px}
+.tx .tx-trust svg{width:12px;height:12px}
+.tx .tx-note{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 0}}
+@media(prefers-reduced-motion:no-preference){.tx .tx-amt{transition:opacity .18s}
+.tx .tx-amt.tx-fade{opacity:0}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tx-ck" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="currentColor" opacity=".12"/><path d="M8 13.4l3.3 3.3L18 9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="tx-mn" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="currentColor" opacity=".12"/><path d="M8.5 13h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="tx-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1"/></g></symbol>
+<symbol id="tx-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+<symbol id="tx-chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="tx-pct" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/></g></symbol>
+<symbol id="tx-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g></symbol>
+<symbol id="tx-g" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+<symbol id="tx-h" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></g></symbol>
+<symbol id="tx-r" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-4 2-9 9-14 1 6-1 11-5 13"/><path d="M9 15l-4 4"/></g></symbol>
+<symbol id="tx-c" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+<symbol id="tx-p" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></g></symbol>
+<symbol id="tx-e" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></g></symbol>
+<symbol id="tx-arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<section class="tx" id="tarifs" aria-labelledby="tarifs-title">
+<div class="tx-wrap tx-center">
+<p class="tx-label">Tarifs</p>
+<h2 class="tx-h1" id="tarifs-title">Transparent, sans commission</h2>
+<p class="tx-sub">Démo gratuite d'abord · frais d'installation payés seulement à la mise en ligne · abonnement sans engagement · <a href="/sans-commission">0% de commission</a> sur vos ventes.</p>
+<div class="tx-panel"><div class="tx-tg" role="group" aria-label="Engagement">
+<button id="txMensuel" type="button" aria-pressed="true"><svg class="tx-tk"><use href="#tx-chk"/></svg>Sans engagement</button>
+<button id="txAnnuel" type="button" aria-pressed="false"><span class="tx-lg">Engagement 1 an</span><span class="tx-sh">1 an</span> <span class="tx-pill">-2 mois</span></button>
+</div>
 
-    <div class="pricing-grid">
+<div class="tx-grid">
+<article class="tx-card">
+<div class="tx-num">Offre 1</div>
+<h3 class="tx-name">Vitrine</h3>
+<div class="tx-box">
+<div class="tx-price"><span class="tx-old">19€</span><span class="tx-amt" data-m="19€" data-a="15,83€">19€</span><span class="tx-per">/mois</span></div>
+<div class="tx-line2"><span class="tx-save" data-a="Économie 38€/an"></span></div>
+<div class="tx-small" data-m="sans engagement · résiliable à tout moment" data-a="190 € l'année, payés en une fois">sans engagement · résiliable à tout moment</div>
+<div class="tx-tot" data-a="À la mise en ligne : 249 € + 190 € = 439 €"></div>
+<div class="tx-div"></div>
+<div class="tx-setup"><span class="tx-lg">+ <b>249€</b> d'installation<br>payés une seule fois, à la mise en ligne</span><span class="tx-sh tx-su" data-m="+ &lt;b&gt;249€&lt;/b&gt; install." data-a="&lt;b&gt;439€&lt;/b&gt; en une fois">+ <b>249€</b> install.</span></div>
+</div>
+<p class="tx-for">Pour être visible sur Google, sans gérer de commandes en ligne.</p>
+<ul class="tx-f">
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Votre site personnalisé</b> à votre nom</span><span class="tx-sh">Site à votre nom</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Visible sur Google</b> (référencement local)</span><span class="tx-sh">Visible Google</span></li>
+<li class="tx-xm"><svg class="tx-ok"><use href="#tx-ck"/></svg><span>QR code à imprimer pour la boutique</span></li>
+<li class="tx-neg"><svg class="tx-no"><use href="#tx-mn"/></svg><span class="tx-lg">Pas de vente en ligne</span><span class="tx-sh">Pas de vente</span></li>
+</ul>
+<a class="tx-btn tx-b-out" href="inscription.html?offre=vitrine" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_vitrine"}'><span class="tx-lg">Voir ma vitrine en démo</span><span class="tx-sh">Voir la démo</span></a>
+</article>
 
-      <!-- VITRINE -->
-      <div class="pricing-card reveal">
-        <div class="pricing-name">Offre 1</div>
-        <div class="pricing-headline">Vitrine</div>
-        <div class="pricing-price-block">
-          <div class="pricing-setup-label">Frais d'installation</div>
-          <div class="pricing-setup-amount">249€</div>
-          <div class="pricing-setup-note">paiement unique à l'inscription</div>
-          <div class="pricing-divider"></div>
-          <div class="pricing-monthly">
-            <span class="pricing-monthly-amount">19€</span>
-            <span class="pricing-monthly-label">/mois</span>
-          </div>
-          <div class="pricing-no-commit">sans engagement · résiliable à tout moment</div>
-        </div>
-        <div style="font-size:12.5px;color:var(--text-muted);margin:0 0 14px;">Pour être visible sur Google, sans gérer de commandes en ligne.</div>
-        <ul class="pricing-features" aria-label="Inclus">
-          <li><strong>Votre site personnalisé</strong> avec votre nom</li>
-          <li>Photos, horaires, adresse, téléphone</li>
-          <li><strong>Jusqu'à 20 produits</strong> présentés (sans vente)</li>
-          <li>Page "Notre histoire" rédigée par vous</li>
-          <li>QR code à imprimer pour la boutique</li>
-          <li><strong>Visible sur Google</strong> (référencement local)</li>
-        </ul>
-        <a href="inscription.html?offre=vitrine" class="btn-pricing" role="button" data-track="cta_inscription" data-track-meta=\'{"placement":"btn-pricing"}\'>Créer ma vitrine</a>
-      </div>
+<article class="tx-card tx-pop">
+<div class="tx-badge">Le plus choisi</div>
+<div class="tx-num">Offre 2</div>
+<h3 class="tx-name"><span class="tx-lg">Click &amp; Collect<br>+ Réservation</span><span class="tx-sh">Click &amp; Collect</span></h3>
+<div class="tx-box">
+<div class="tx-price"><span class="tx-old">39€</span><span class="tx-amt" data-m="39€" data-a="32,50€">39€</span><span class="tx-per">/mois</span></div>
+<div class="tx-line2"><span class="tx-gift"><svg><use href="#tx-gift"/></svg></span><span class="tx-save" data-a="Économie 78€/an" data-m="1er mois OFFERT">1er mois OFFERT</span></div>
+<div class="tx-small" data-m="sans engagement · résiliable à tout moment" data-a="390 € l'année, payés en une fois">sans engagement · résiliable à tout moment</div>
+<div class="tx-tot" data-a="À la mise en ligne : 399 € + 390 € = 789 €"></div>
+<div class="tx-div"></div>
+<div class="tx-setup"><span class="tx-lg">+ <b>399€</b> d'installation<br>payés une seule fois, à la mise en ligne</span><span class="tx-sh tx-su" data-m="+ &lt;b&gt;399€&lt;/b&gt; install." data-a="&lt;b&gt;789€&lt;/b&gt; en une fois">+ <b>399€</b> install.</span></div>
+</div>
+<p class="tx-for">Pour vendre en ligne, accepter les réservations et fidéliser vos clients.</p>
+<ul class="tx-f">
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Commandes et paiement en ligne</b> (retrait boutique)</span><span class="tx-sh">Commandes en ligne</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Garantie anti no-show</b> (réglable)</span><span class="tx-sh">Anti no-show</span></li>
+<li class="tx-xm"><svg class="tx-ok"><use href="#tx-ck"/></svg><span><b>Carnet client</b> + 50 SMS/mois inclus</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>0% commission</b> sur vos ventes</span><span class="tx-sh">0% commission</span></li>
+</ul>
+<a class="tx-btn tx-b-green" href="inscription.html?offre=clickcollect" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_clickcollect"}'><svg><use href="#tx-arr"/></svg><span class="tx-lg">Créer ma démo gratuite</span><span class="tx-sh">Démo gratuite</span></a>
+</article>
 
-      <!-- CLICK & COLLECT -->
-      <div class="pricing-card popular reveal reveal-delay-1">
-        <div class="pricing-badge">★ Le plus populaire</div>
-        <div class="pricing-name">Offre 2</div>
-        <div class="pricing-headline">Click &amp; Collect<br>+ Réservation</div>
-        <div class="pricing-price-block">
-          <div class="pricing-setup-label">Frais d'installation</div>
-          <div class="pricing-setup-amount">399€</div>
-          <div class="pricing-setup-note">paiement unique à l'inscription</div>
-          <div class="pricing-divider"></div>
-          <div class="pricing-monthly">
-            <span class="pricing-monthly-amount" style="color:var(--gold,#F4B942)">🎁 1er mois OFFERT</span>
-          </div>
-          <div class="pricing-no-commit" style="margin-top:6px"><strong>39€</strong>/mois à partir du 2e mois · sans engagement</div>
-        </div>
-        <div style="font-size:12.5px;color:var(--text-muted);margin:0 0 14px;">Pour vendre en ligne, accepter les réservations et fidéliser vos clients.</div>
-        <ul class="pricing-features" aria-label="Inclus">
-          <li>✨ <strong>Toute l'offre Vitrine</strong> +</li>
-          <li><strong>Catalogue illimité</strong> (35 produits prêts à l'emploi)</li>
-          <li><strong>Commandes &amp; paiement en ligne</strong> (retrait boutique)</li>
-          <li>🍽 <strong>Réservation de table</strong> (restos, pizzerias)</li>
-          <li><strong>Garantie anti no-show</strong> (réglable)</li>
-          <li><strong>Carnet client</strong> + 50 SMS/mois inclus</li>
-          <li>Notifications gratuites (vous + vos clients)</li>
-          <li>Calendrier de vos commandes</li>
-          <li>Comptes salariés (3 max)</li>
-          <li>🎁 <strong>1er mois OFFERT</strong> · <strong>0% commission</strong></li>
-        </ul>
-        <a href="inscription.html?offre=clickcollect" class="btn-pricing" role="button" data-track="cta_inscription" data-track-meta=\'{"placement":"btn-pricing"}\'>Commencer à vendre</a>
-      </div>
+<article class="tx-card">
+<div class="tx-num">Offre 3</div>
+<h3 class="tx-name"><span class="tx-lg">Tout-en-un<br>+ Livraison</span><span class="tx-sh">Tout-en-un</span></h3>
+<div class="tx-box">
+<div class="tx-price"><span class="tx-old">59€</span><span class="tx-amt" data-m="59€" data-a="49,17€">59€</span><span class="tx-per">/mois</span></div>
+<div class="tx-line2"><span class="tx-gift"><svg><use href="#tx-gift"/></svg></span><span class="tx-save" data-a="Économie 118€/an" data-m="1er mois OFFERT">1er mois OFFERT</span></div>
+<div class="tx-small" data-m="sans engagement · résiliable à tout moment" data-a="590 € l'année, payés en une fois">sans engagement · résiliable à tout moment</div>
+<div class="tx-tot" data-a="À la mise en ligne : 549 € + 590 € = 1 139 €"></div>
+<div class="tx-div"></div>
+<div class="tx-setup"><span class="tx-lg">+ <b>549€</b> d'installation<br>payés une seule fois, à la mise en ligne</span><span class="tx-sh tx-su" data-m="+ &lt;b&gt;549€&lt;/b&gt; install." data-a="&lt;b&gt;1 139€&lt;/b&gt; en une fois">+ <b>549€</b> install.</span></div>
+</div>
+<p class="tx-for">Toute l'offre 2 + la livraison à domicile dans votre zone.</p>
+<ul class="tx-f">
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Toute l'offre Click &amp; Collect</b></span><span class="tx-sh">Toute l'offre 2</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Livraison à domicile</b> dans votre zone</span><span class="tx-sh">Livraison</span></li>
+<li class="tx-xm"><svg class="tx-ok"><use href="#tx-ck"/></svg><span><b>100 SMS/mois</b>, comptes salariés illimités</span></li>
+<li><svg class="tx-ok"><use href="#tx-ck"/></svg><span class="tx-lg"><b>Assistance VIP</b> (téléphone, moins de 2 h)</span><span class="tx-sh">Assistance VIP</span></li>
+</ul>
+<a class="tx-btn tx-b-out" href="inscription.html?offre=livraison" role="button" data-track="cta_inscription" data-track-meta='{"placement":"tarifs_livraison"}'><span class="tx-lg">Créer ma démo livraison</span><span class="tx-sh">Démo livraison</span></a>
+</article>
+</div>
 
-      <!-- LIVRAISON -->
-      <div class="pricing-card reveal reveal-delay-2">
-        <div class="pricing-name">Offre 3</div>
-        <div class="pricing-headline">Tout-en-un<br>+ Livraison</div>
-        <div class="pricing-price-block">
-          <div class="pricing-setup-label">Frais d'installation</div>
-          <div class="pricing-setup-amount">549€</div>
-          <div class="pricing-setup-note">paiement unique à l'inscription</div>
-          <div class="pricing-divider"></div>
-          <div class="pricing-monthly">
-            <span class="pricing-monthly-amount" style="color:#5BBE3A">🎁 1er mois OFFERT</span>
-          </div>
-          <div class="pricing-no-commit" style="margin-top:6px"><strong>59€</strong>/mois à partir du 2e mois · sans engagement</div>
-        </div>
-        <div style="font-size:12.5px;color:var(--text-muted);margin:0 0 14px;">Toute l'offre 2 + livraison à domicile dans votre zone.</div>
-        <ul class="pricing-features" aria-label="Inclus">
-          <li>✨ <strong>Toute l'offre Click &amp; Collect + Réservation</strong> +</li>
-          <li>🚚 <strong>Livraison à domicile</strong> dans votre zone</li>
-          <li>Garantie par couvert (réglable)</li>
-          <li><strong>100 SMS/mois</strong> + packs illimités</li>
-          <li>Comptes salariés illimités</li>
-          <li>Assistance VIP (téléphone, &lt; 2h)</li>
-          <li>🎁 <strong>1er mois OFFERT</strong> · <strong>0% commission</strong></li>
-        </ul>
-        <a href="inscription.html?offre=livraison" class="btn-pricing" role="button" data-track="cta_inscription" data-track-meta=\'{"placement":"btn-pricing"}\'>Livrer mes clients</a>
-      </div>
-
-    </div>
-
-    <!-- Réassurance sous les cartes -->
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:48px;font-size:13.5px;color:var(--text-muted);">
-      <span>✓ Aucune commission sur vos ventes</span>
-      <span>✓ Sans engagement, résiliable à tout moment</span>
-      <span>✓ Paiements sécurisés via Stripe</span>
-      <span>✓ Support humain inclus</span>
-    </div>
-
-  </div>
+<div class="tx-trust">
+<span><i><svg><use href="#tx-lock"/></svg></i>Paiement sécurisé via Stripe</span>
+<span><i><svg><use href="#tx-chk"/></svg></i>Sans engagement</span>
+<span><i><svg><use href="#tx-pct"/></svg></i>0% de commission</span>
+<span><i><svg><use href="#tx-user"/></svg></i>Support humain inclus</span>
+</div>
+<p class="tx-note">Installation payée une seule fois, à la mise en ligne.</p>
+</div>
+</div>
 </section>
+
+<section class="tx tx-inc" aria-labelledby="tx-inc-title">
+<div class="tx-wrap">
+<div class="tx-center">
+<p class="tx-label">Inclus dans les 3 offres</p>
+<h2 id="tx-inc-title">On s'occupe de tout, avec vous</h2>
+</div>
+<div class="tx-tiles">
+<div class="tx-tile"><i><svg><use href="#tx-g"/></svg></i><h3>Visible sur Google</h3><p>Référencement local inclus : vos clients vous trouvent quand ils cherchent près de chez eux.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-h"/></svg></i><h3>Assistance 24h/24, 7j/7</h3><p>Un humain vous répond, pas un robot. Même le dimanche.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-r"/></svg></i><h3>Mise en ligne accompagnée</h3><p>On crée votre site, on ajoute vos produits et on vous aide jusqu'au premier client.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-c"/></svg></i><h3>Retouche photo</h3><p>Vos photos retouchées pour donner envie, comme dans une belle vitrine.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-p"/></svg></i><h3>Vos produits ajoutés pour vous</h3><p>Nouveau produit, prix qui change, rupture : envoyez un message, on le met à jour.</p></div>
+<div class="tx-tile"><i><svg><use href="#tx-e"/></svg></i><h3>Aide pour tout modifier</h3><p>Vous préférez le faire vous-même ? On vous montre, pas à pas, au téléphone.</p></div>
+</div>
+</div>
+</section>
+
+<section class="tx tx-cmp" id="detail" aria-labelledby="tx-detail-title">
+<div class="tx-wrap">
+<div class="tx-center">
+<p class="tx-label">Le détail</p>
+<h2 id="tx-detail-title">Ce que comprend chaque offre</h2>
+</div>
+<div class="tx-all">
+<h3>Dans les 3 offres</h3>
+<ul class="tx-il tx-il2"><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Votre site personnalisé à votre nom</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Catalogue produits personnalisé par métier, photos qualité premium</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Référencement Google local</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Assistance humaine 24h/24, 7j/7</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Aide à la mise en ligne</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Retouche de vos photos</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Ajout et modification de vos produits</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Photos, horaires, adresse, téléphone</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Page « Notre histoire »</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>QR code à imprimer</span></li></ul>
+</div>
+<div class="tx-offs">
+<article class="tx-off">
+<p class="tx-on">Offre 1</p>
+<h3>Vitrine</h3>
+<p class="tx-op"><b>19€</b>/mois</p>
+<p class="tx-plus">Les bases ci-dessus, plus :</p>
+<ul class="tx-il"><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Jusqu'à 20 produits présentés</span></li><li class="tx-ino"><span class="tx-dash" aria-hidden="true"></span><span>Pas de vente en ligne</span></li></ul>
+</article>
+<article class="tx-off tx-offpop">
+<span class="tx-obadge">Le plus choisi</span>
+<p class="tx-on">Offre 2</p>
+<h3>Click &amp; Collect + Réservation</h3>
+<p class="tx-op"><b>39€</b>/mois</p>
+<p class="tx-plus">Tout ce qu'il y a dans Vitrine, plus :</p>
+<ul class="tx-il"><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Catalogue illimité</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Commandes et paiement en ligne</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Réservation de table</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Garantie anti no-show réglable</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Notifications et calendrier des commandes</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Carnet client et 50 SMS par mois</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>3 comptes salariés</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>0% de commission sur vos ventes</span></li></ul>
+</article>
+<article class="tx-off">
+<p class="tx-on">Offre 3</p>
+<h3>Tout-en-un + Livraison</h3>
+<p class="tx-op"><b>59€</b>/mois</p>
+<p class="tx-plus">Tout ce qu'il y a dans Click &amp; Collect, plus :</p>
+<ul class="tx-il"><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Livraison à domicile dans votre zone</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>100 SMS par mois et packs en plus</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Comptes salariés illimités</span></li><li><svg class="tx-ck" aria-hidden="true"><use href="#tx-chk"/></svg><span>Assistance prioritaire, réponse en moins de 2 h</span></li></ul>
+</article>
+</div>
+</div>
+</section>
+<script>
+(function(){
+const bm=document.getElementById('txMensuel'),ba=document.getElementById('txAnnuel');
+function setP(a){
+bm.setAttribute('aria-pressed',String(!a));ba.setAttribute('aria-pressed',String(a));
+document.querySelectorAll('#tarifs .tx-amt').forEach(e=>{e.classList.add('tx-fade');setTimeout(()=>{e.textContent=a?e.dataset.a:e.dataset.m;e.classList.remove('tx-fade')},140)});
+document.querySelectorAll('#tarifs .tx-old').forEach(e=>{e.style.display=a?'inline':'none'});
+document.querySelectorAll('#tarifs .tx-save').forEach(e=>{e.textContent=a?e.dataset.a:(e.dataset.m||'');e.classList.toggle('tx-bl',a)});
+document.querySelectorAll('#tarifs .tx-gift').forEach(e=>{e.style.display=a?'none':'inline-flex'});
+document.querySelectorAll('#tarifs .tx-tot').forEach(e=>{e.textContent=a?e.dataset.a:''});
+document.querySelectorAll('#tarifs .tx-su').forEach(e=>{e.innerHTML=a?e.dataset.a:e.dataset.m});
+document.querySelectorAll('#tarifs a[href^="inscription.html"]').forEach(e=>{e.href=e.getAttribute('href').replace(/&engagement=annuel$/,'')+(a?'&engagement=annuel':'')});
+try{localStorage.setItem('marcheo_engagement',a?'annuel':'mensuel')}catch(_){}
+document.querySelectorAll('#tarifs .tx-small').forEach(e=>{e.textContent=a?e.dataset.a:e.dataset.m});
+}
+bm.addEventListener('click',()=>setP(false));
+ba.addEventListener('click',()=>setP(true));
+})();
+</script>
+<!-- ══ /TARIFS v2 ══ -->
 
 <!-- ── NOUS CONTACTER — demandes particulières / devis / fonctionnalités sur mesure ── -->
 <section class="section section-center" id="contact" aria-labelledby="contact-title" style="background:var(--cream);">
@@ -1969,8 +2187,8 @@ function afficherPlusDeSites() {
     <p class="section-label reveal">Nous contacter</p>
     <h2 id="contact-title" class="reveal reveal-delay-1">Une demande particulière ?<br>Parlons-en directement.</h2>
     <p class="section-sub reveal reveal-delay-2">
-      Devis sur mesure, fonctionnalité spécifique à votre métier, intégration personnalisée, accompagnement —
-      écrivez-nous, on vous répond sous 24h ouvrées.
+      Devis sur mesure, fonctionnalité spécifique à votre métier, intégration personnalisée, accompagnement.
+      Écrivez-nous, on vous répond sous 24h ouvrées.
     </p>
 
     <div class="contact-grid reveal reveal-delay-3">
@@ -1993,17 +2211,6 @@ function afficherPlusDeSites() {
           <div class="contact-title">Demander un devis</div>
           <div class="contact-detail">Fonctionnalité sur mesure</div>
           <div class="contact-meta">Catalogue spécifique, intégration, etc.</div>
-        </div>
-      </a>
-
-      <a href="https://wa.me/33000000000?text=Bonjour%20March%C3%A9o" target="_blank" rel="noopener" class="contact-card" data-track="contact_whatsapp" style="display:none" aria-hidden="true">
-        <div class="contact-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </div>
-        <div class="contact-info">
-          <div class="contact-title">WhatsApp / Téléphone</div>
-          <div class="contact-detail">Discussion rapide</div>
-          <div class="contact-meta">Pour les clients Offre 3 (VIP)</div>
         </div>
       </a>
     </div>
@@ -2155,9 +2362,9 @@ function afficherPlusDeSites() {
   <div style="position:relative;z-index:1">
     <h2 id="cta-title" class="reveal">Prêt à lancer votre boutique ?</h2>
     <p class="reveal reveal-delay-1">Rejoignez les artisans qui encaissent en ligne sans perdre un centime en commission.</p>
-    <a href="inscription.html" class="btn-primary reveal reveal-delay-2" role="button" data-track="cta_inscription" data-track-meta=\'{"placement":"btn-primary reveal reveal-delay-2"}\'>
+    <a href="inscription.html" class="btn-primary reveal reveal-delay-2" role="button" data-track="cta_inscription" data-track-meta='{"placement":"cta_final"}'>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      Choisir mon offre et créer ma boutique
+      Créer ma démo gratuite
     </a>
   </div>
 </section>
@@ -2168,6 +2375,7 @@ function afficherPlusDeSites() {
     <p class="section-label reveal">Pour aller plus loin</p>
     <h2 class="reveal reveal-delay-1" style="font-size:28px;">Découvrez nos guides</h2>
     <p class="section-sub reveal reveal-delay-2" style="max-width:580px;margin:0 auto 28px;">Conseils pour digitaliser votre commerce, fidéliser vos clients, et toutes les réponses aux questions fréquentes.</p>
+    <ul class="reveal reveal-delay-2" aria-label="Guides les plus lus" style="list-style:none;padding:0;margin:0 auto 26px;max-width:860px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;"><li><a href="/blog/click-and-collect-commercant-guide-complet" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Click and collect : le guide complet</a></li><li><a href="/blog/combien-coute-un-site-de-click-and-collect" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Prix de création d'un site click and collect</a></li><li><a href="/blog/logiciel-click-and-collect-comparatif-2026" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Comparatif des solutions de click and collect</a></li><li><a href="/blog/application-click-and-collect-gratuite" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Click and collect gratuit : ce qui se paie vraiment</a></li><li><a href="/blog/click-and-collect-ou-livraison-a-domicile" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Click and collect ou livraison à domicile ?</a></li><li><a href="/blog/logiciel-vendre-en-ligne-sans-commission" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Vendre en ligne sans commission</a></li><li><a href="/blog/digitaliser-commerce-bouche" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Digitaliser son commerce de bouche</a></li><li><a href="/blog/click-and-collect-boucherie" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Click and collect pour boucherie</a></li><li><a href="/blog/click-and-collect-fromagerie" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Click and collect pour fromagerie</a></li><li><a href="/blog/click-and-collect-poissonnerie" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Click and collect pour poissonnerie</a></li><li><a href="/blog/site-internet-boulangerie-commandes-en-ligne" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Site et commandes en ligne pour boulangerie</a></li><li><a href="/blog/creation-site-internet-traiteur" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Créer le site internet de son traiteur</a></li><li><a href="/blog/logiciel-commande-traiteur" style="display:block;background:#fff;border:1px solid rgba(15,44,82,.1);border-radius:12px;padding:12px 14px;color:#0F2C52;font-weight:600;font-size:14px;text-decoration:none;text-align:left;line-height:1.35;">Logiciel de commande pour traiteur</a></li></ul>
     <div class="reveal reveal-delay-2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
       <a href="/blog" style="display:inline-block;background:#F4B942;color:#0F2C52;padding:14px 32px;border-radius:50px;font-weight:700;text-decoration:none;font-size:14px;">📝 Lire le blog</a>
       <a href="/faq" style="display:inline-block;background:#0F2C52;color:#fff;padding:14px 32px;border-radius:50px;font-weight:700;text-decoration:none;font-size:14px;">❓ Voir la FAQ</a>
@@ -2184,7 +2392,7 @@ function afficherPlusDeSites() {
 <footer class="footer">
   <div class="footer-logo">
     <span style="display:inline-flex;align-items:center;gap:10px;vertical-align:middle;">
-      <img src="/assets/brand/logo-marcheo.png?v=1" alt="Marchéo" width="44" height="44"
+      <img src="/assets/brand/logo-marcheo-132.webp" alt="Marchéo" width="44" height="44"
            style="display:block;height:44px;width:44px;border-radius:50%;object-fit:cover;flex-shrink:0;"
            decoding="async"
            onerror="this.onerror=null;this.src='/assets/brand/monogram.svg?v=brandv3';">
@@ -2198,20 +2406,26 @@ function afficherPlusDeSites() {
     <a href="/a-propos" class="footer-link">À propos</a>
     <a href="/blog" class="footer-link">Blog</a>
     <a href="/faq" class="footer-link">FAQ</a>
+    <a href="/outils/calcul-commission-plateforme" class="footer-link">Calculateur de commission</a>
     <a href="#contact" class="footer-link">Contact</a>
     <a href="cgv.html" class="footer-link">CGV</a>
     <a href="confidentialite.html" class="footer-link">Confidentialité</a>
     <a href="charte.html" class="footer-link">Charte qualité</a>
     <a href="mentions-legales.html" class="footer-link">Mentions légales</a>
   </nav>
+  <nav class="footer-links" aria-label="Marchéo sur les réseaux">
+    <a href="https://www.instagram.com/marcheo.fr/" class="footer-link" target="_blank" rel="noopener me">Instagram</a>
+    <a href="https://www.youtube.com/@March%C3%A9opro" class="footer-link" target="_blank" rel="noopener me">YouTube</a>
+  </nav>
   <p>© 2026 Marchéo · Click &amp; Collect pour artisans de proximité · 0% de commission</p>
 </footer>
 
 <!-- ── STICKY CTA MOBILE — visible après scroll, masqué sur desktop ── -->
 <div id="stickyCta" class="sticky-cta" aria-hidden="true">
+  <a href="#tarifs" class="sticky-cta-offres" data-track="voir_offres" data-track-meta='{"placement":"sticky_mobile"}'>Voir les offres</a>
   <a href="inscription.html" data-track="cta_inscription" data-track-meta='{"placement":"sticky_mobile"}' class="sticky-cta-btn" role="button">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    <span>Voir une démo gratuite</span>
+    <span>Créer ma démo gratuite</span>
   </a>
 </div>
 
@@ -2233,6 +2447,14 @@ function afficherPlusDeSites() {
     bottom: 0;
     pointer-events: auto;
   }
+  .sticky-cta { gap: 10px; }
+  .sticky-cta-offres {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+    padding: 0 18px; min-height: 52px; border-radius: 50px; white-space: nowrap;
+    background: #fff; color: var(--m-bleu-nuit); border: 2px solid var(--m-bleu-nuit);
+    font-weight: 700; font-size: 14.5px; text-decoration: none;
+  }
+  .sticky-cta-btn { flex: 1; width: auto !important; }
   .sticky-cta-btn {
     display: flex;
     align-items: center;
@@ -2253,7 +2475,7 @@ function afficherPlusDeSites() {
 
   /* Visible uniquement sur mobile + tablet */
   @media (max-width: 900px) {
-    .sticky-cta { display: block; }
+    .sticky-cta { display: flex; }
   }
 </style>
 

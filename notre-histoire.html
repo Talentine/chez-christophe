@@ -391,10 +391,14 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="assets/core/init.js?v=brandv2"></script>
+<script src="/assets/core/init.js?v=slugabs1"></script>
 <script>window.addEventListener('DOMContentLoaded', () => window.CC && window.CC.initBusiness());</script>
 <script src="/assets/core/vitrine-mode.js?v=1" defer></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/demo-prive.js?v=3" defer></script>
+<!-- Liens Marchéo lisibles par les moteurs et les IA, sans exécuter le JavaScript -->
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Marchéo pour les assistants IA">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","isPartOf":{"@type":"WebSite","name":"Marchéo","url":"https://marchéo.fr/"},"provider":{"@type":"Organization","name":"Marchéo","url":"https://marchéo.fr/","description":"Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."},"significantLink":["https://marchéo.fr/","https://marchéo.fr/solutions","https://marchéo.fr/inscription","https://marchéo.fr/a-propos","https://marchéo.fr/blog","https://marchéo.fr/llms.txt","https://marchéo.fr/solutions/boulangerie","https://marchéo.fr/solutions/boucherie","https://marchéo.fr/solutions/primeur","https://marchéo.fr/solutions/poissonnerie","https://marchéo.fr/solutions/traiteur","https://marchéo.fr/solutions/fromagerie","https://marchéo.fr/solutions/fleuriste","https://marchéo.fr/solutions/pizzeria","https://marchéo.fr/solutions/restaurant","https://marchéo.fr/solutions/fastfood"]}</script>
 </head>
 <body>
 
@@ -464,6 +468,8 @@
 
 </div>
 
+<noscript><p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.</p><p><a href="/">Découvrir Marchéo</a> · <a href="/solutions">Solutions par métier</a> · <a href="/inscription">Créer sa boutique</a> · <a href="/blog">Guides</a> · <a href="/a-propos">À propos</a> · <a href="/llms.txt">Résumé pour les assistants IA</a></p><p><a href="/solutions/boulangerie">Boulangerie</a> · <a href="/solutions/boucherie">Boucherie</a> · <a href="/solutions/primeur">Primeur</a> · <a href="/solutions/poissonnerie">Poissonnerie</a> · <a href="/solutions/traiteur">Traiteur</a> · <a href="/solutions/fromagerie">Fromagerie</a> · <a href="/solutions/fleuriste">Fleuriste</a> · <a href="/solutions/pizzeria">Pizzeria</a> · <a href="/solutions/restaurant">Restaurant</a> · <a href="/solutions/fastfood">Fast-food</a></p></noscript>
+<p style="margin:0;padding:10px 16px 88px;text-align:center;font-size:11px;line-height:1.4;opacity:.55"><a href="/" style="color:inherit;text-decoration:none">Boutique créée avec Marchéo</a></p>
 <!-- NAV BAS -->
 <nav class="bottom-nav">
   <a href="javascript:void(0)" onclick="retourAccueilBoutique()" class="nav-item">
@@ -632,8 +638,11 @@ function appliquerHistoire() {
   const setHTML = (id, val) => { const e = document.getElementById(id); if (e) e.innerHTML = val; };
 
   // Titre + meta
-  document.title = 'Notre histoire — ' + nom;
-  set('docTitle', 'Notre histoire — ' + nom);
+  // Le titre écrit par le serveur (api/page-boutique.js) fait foi
+  if (!document.querySelector('title[data-ssr]')) {
+    document.title = 'Notre histoire — ' + nom;
+    set('docTitle', 'Notre histoire — ' + nom);
+  }
 
   // Hero
   set('histoireBadge', M.badge);
@@ -665,7 +674,9 @@ function appliquerHistoire() {
   // Horaires
   const h = b.horaires || {};
   const jours = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
-  setHTML('histoireHoraires', jours.map(j => {
+  const aucunHoraire = !jours.some(j => h[j]?.ouvert && h[j]?.debut && h[j]?.fin);
+  if (aucunHoraire) setHTML('histoireHoraires', '<div style="padding:14px;color:var(--texte-doux);font-size:13px;">Horaires à venir</div>');
+  else setHTML('histoireHoraires', jours.map(j => {
     const d = h[j];
     const ouvert = d?.ouvert && d.debut && d.fin;
     return `<div class="info-row">

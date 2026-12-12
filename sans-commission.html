@@ -2,6 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Click &amp; collect sans commission pour commerçants | Marchéo</title>
 <meta name="description" content="0 % de commission sur vos ventes. Comparez le coût réel d'une plateforme de livraison avec un abonnement fixe. Calculez ce que vous gardez vraiment.">
@@ -153,7 +163,7 @@ a{color:var(--vert)}
         <div class="n">de différence sur un an</div>
       </div>
     </div>
-    <p class="small" style="margin-top:14px">Calcul indicatif sur la base d'une commission de 30 %, taux haut couramment pratiqué par les plateformes de livraison, comparée à notre abonnement le plus complet à 39 €/mois. Détail des offres sur la page <a href="/#tarifs">tarifs</a>.</p>
+    <p class="small" style="margin-top:14px">Calcul indicatif sur la base d'une commission de 30 %, taux haut couramment pratiqué par les plateformes de livraison, comparée à notre abonnement le plus complet à 39 €/mois. Détail des offres sur la page <a href="/#tarifs">tarifs</a>. Pour un calcul complet avec votre plateforme, votre taux et vos commandes : <a href="/outils/calcul-commission-plateforme">calculateur de commission Uber Eats, Deliveroo, Just Eat</a>.</p>
   </div>
 </section>
 
@@ -208,7 +218,7 @@ a{color:var(--vert)}
     <h2>Comment on gagne notre vie, alors</h2>
     <p class="lead">Un abonnement mensuel fixe, de 19 à 39 € selon l'offre, sans engagement. C'est tout. Pas de pourcentage caché, pas de frais par transaction, pas de palier qui se déclenche quand vous marchez bien.</p>
     <p class="lead">Notre intérêt et le vôtre vont dans le même sens : si votre boutique en ligne fonctionne, vous restez. Nous n'avons aucune raison de vous prendre une part de votre croissance.</p>
-    <a class="cta vert" href="/#tarifs">Voir les tarifs</a>
+    <a class="cta vert" href="/#tarifs">Voir les offres</a>
   </div>
 </section>
 
@@ -291,6 +301,6 @@ a{color:var(--vert)}
   s.addEventListener('input',maj); maj();
 })();
 </script>
-<script src="/assets/core/meta-pixel.js?v=1" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
 </body>
 </html>

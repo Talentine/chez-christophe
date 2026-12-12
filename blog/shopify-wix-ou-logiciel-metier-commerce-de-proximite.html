@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify, Wix ou logiciel métier ? · Marchéo</title>
+<meta name="description" content="Shopify ou Wix pour un commerce de proximité en click and collect ? Prix vérifiés, vente au poids, créneaux, caisse, commission : le tableau en 8 critères.">
+<link rel="canonical" href="https://marchéo.fr/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="Shopify, Wix ou logiciel métier ? · Marchéo"><meta property="og:description" content="Shopify ou Wix pour un commerce de proximité en click and collect ? Prix vérifiés, vente au poids, créneaux, caisse, commission : le tableau en 8 critères.">
+<meta property="og:url" content="https://marchéo.fr/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Shopify, Wix ou logiciel métier ?",
+     "item": "https://marchéo.fr/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Shopify, Wix ou logiciel métier pour un commerce de proximité ?",
+   "description": "Shopify ou Wix pour un commerce de proximité en click and collect ? Prix vérifiés, vente au poids, créneaux, caisse, commission : le tableau en 8 critères.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-10-27",
+   "dateModified": "2026-12-06",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "shopify ou wix commerce de proximité, meilleur outil boutique en ligne commerce de proximité, shopify commerce de bouche, wix click and collect, alternative shopify commerçant, logiciel boutique en ligne commerce local",
+   "articleSection": "Comparatif"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Shopify ou Wix pour un commerce de proximité qui fait du click and collect ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ni l'un ni l'autre si vous vendez au poids et en retrait sur créneaux. Shopify affiche un délai de préparation et Wix une note de disponibilité, sans choix d'heure par le client. Shopify convient pour expédier des colis, Wix pour un site vitrine. Pour le retrait de produits frais, Marchéo coûte 39 € par mois, sans commission, sans engagement et sans matériel à acheter."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûtent Shopify, Wix et Marchéo par mois ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Shopify Basic coûte 27 € par mois en paiement annuel ou 36 € en paiement mensuel, et l'option de caisse POS Pro 79 € par mois et par emplacement. Wix Essentiel, premier forfait qui accepte les paiements en ligne, coûte 30 € par mois TTC en facturation annuelle. Marchéo coûte 19, 39 ou 59 € par mois sans engagement, plus 249, 399 ou 549 € d'installation. Prix des deux constructeurs vérifiés sur leur site le 06/12/2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quel logiciel de click and collect pour un commerce de proximité qui vend au poids ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Un logiciel pensé pour les commerces de bouche. Marchéo prévoit d'origine la vente à la pièce ou au poids avec ajustement du prix à la pesée, des créneaux de retrait avec une capacité maximale et une commande en 30 secondes sans compte client. Il coûte 39 € par mois pour le click & collect, 0 % de commission, sans engagement."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Existe-t-il un logiciel de click and collect à moins de 50 € par mois ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Marchéo propose le click & collect avec réservation à 39 € par mois, sans engagement et sans commission sur les ventes, avec 399 € de frais d'installation uniques. Shopify Basic (27 ou 36 € par mois) et Wix Essentiel (30 € par mois) sont aussi sous ce seuil, mais sans créneaux de retrait à choisir ni vente au poids d'origine."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour vendre en ligne avec Shopify, Wix ou Marchéo ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pas pour vendre en ligne. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà, et votre caisse habituelle reste en place. Shopify propose en plus sa propre caisse, utile surtout si vous voulez changer de caisse."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Peut-on passer de Shopify ou Wix à un logiciel métier ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Le plus long est de reprendre le catalogue, et un logiciel métier comme Marchéo arrive avec celui de votre métier déjà rempli. Gardez votre nom de domaine et pensez à exporter votre fichier clients avant de résilier."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+article{max-width:720px}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › Shopify, Wix ou logiciel métier ?</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Comparatif</p>
+<h1>Shopify, Wix ou logiciel métier pour un commerce de proximité ?</h1>
+<p class="lead">Shopify ou Wix pour un commerce de proximité en click and collect ? Prix vérifiés, vente au poids, créneaux, caisse, commission : le tableau en 8 critères.</p>
+<p class="meta">Par Paul Merieult · 27/10/2026 · mis à jour le 06/12/2026 · 7 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Vos clients commandent à toute heure, même boutique fermée, et passent récupérer. L'empreinte bancaire sécurise chaque commande et vous ne payez aucune commission : chaque euro vendu reste dans votre caisse.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre commerce a son propre site, trouvé sur Google avec votre nom et votre ville. Un lien à mettre sur Instagram, Facebook et votre fiche Google, et des SMS pour annoncer vos nouveautés à vos clients.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Fini les commandes au téléphone pendant le rush : elles arrivent par écrit, avec le créneau de retrait. Vous préparez au calme, le client passe en deux minutes.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#shopify-ou-wix-pour-un-commerce-de-proximite-qui-fait-du-cli">Shopify ou Wix pour un commerce de proximité qui fait du click and collect ?</a></li><li><a href="#comment-se-comparent-shopify-wix-et-marcheo-sur-8-criteres">Comment se comparent Shopify, Wix et Marchéo sur 8 critères ?</a></li><li><a href="#shopify-ou-wix-gerent-ils-la-vente-au-poids-et-les-creneaux-">Shopify ou Wix gèrent-ils la vente au poids et les créneaux de retrait ?</a></li><li><a href="#faut-il-changer-de-caisse-ou-acheter-du-materiel">Faut-il changer de caisse ou acheter du matériel ?</a></li><li><a href="#quel-outil-choisir-selon-votre-commerce">Quel outil choisir selon votre commerce ?</a></li><li><a href="#quand-choisir-shopify">Quand choisir Shopify ?</a></li><li><a href="#quand-choisir-wix">Quand choisir Wix ?</a></li><li><a href="#quand-choisir-un-logiciel-metier-comme-marcheo">Quand choisir un logiciel métier comme Marchéo ?</a></li><li><a href="#par-ou-commencer">Par où commencer ?</a></li></ol></nav><p>Shopify ou Wix pour un commerce de proximité qui fait du click and collect ? Ni l&rsquo;un ni l&rsquo;autre si vous vendez au poids et en retrait sur créneaux : aucun des deux ne laisse d&rsquo;origine le client choisir son heure de retrait. Shopify convient pour expédier des colis, Wix pour un site vitrine. Pour le retrait de produits frais, Marchéo coûte 39 € par mois, sans commission ni matériel à acheter.</p>
+<p>Le samedi matin, un boucher ou un primeur n&rsquo;a pas le temps de régler des applications. Il lui faut des commandes lisibles, réparties sur la matinée, et un prix juste après la pesée. Ce comparatif complète notre guide pour <a href="/blog/creer-sa-boutique-en-ligne-commerce">créer la boutique en ligne de son commerce</a>, qui détaille la méthode pas à pas.</p>
+<h2 id="shopify-ou-wix-pour-un-commerce-de-proximite-qui-fait-du-cli">Shopify ou Wix pour un commerce de proximité qui fait du click and collect ?</h2>
+<p>Entre Shopify ou Wix, un commerce de proximité qui expédie des colis choisit Shopify, et celui qui veut surtout un beau site vitrine choisit Wix. Pour le click and collect de produits frais vendus au poids, un logiciel métier convient mieux : Marchéo coûte 39 € par mois, 0 % de commission, sans engagement, avec créneaux de retrait et vente au poids d&rsquo;origine.</p>
+<p>Les trois outils ne sont pas nés pour le même besoin. Shopify est une plateforme de vente en ligne pensée d&rsquo;abord pour l&rsquo;expédition. Wix est un créateur de sites très souple, avec une boutique en option. Un logiciel métier est conçu pour un type de commerce précis, avec ses produits et ses habitudes déjà intégrés.</p>
+<h2 id="comment-se-comparent-shopify-wix-et-marcheo-sur-8-criteres">Comment se comparent Shopify, Wix et Marchéo sur 8 critères ?</h2>
+<p>Sur les huit critères qui comptent pour un commerce de proximité, Shopify et Wix sont proches sur le prix, et l&rsquo;écart se fait sur la vente au poids et les créneaux de retrait. Les prix et fonctions de Shopify et de Wix ont été vérifiés sur leur propre site le 06/12/2026.</p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Shopify</th>
+<th>Wix</th>
+<th>Marchéo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prix par mois</td>
+<td>Basic : 27 € en paiement annuel, 36 € en paiement mensuel</td>
+<td>Essentiel : 30 € TTC en facturation annuelle (premier forfait avec paiement en ligne)</td>
+<td>39 € (Click &amp; Collect + Réservation) ou 59 € (avec livraison), plus 399 ou 549 € d&rsquo;installation une fois</td>
+</tr>
+<tr>
+<td>Vente au poids</td>
+<td>Par une application à ajouter</td>
+<td>Non vérifié sur leur site</td>
+<td>D&rsquo;origine, à la pièce ou au poids, avec ajustement à la pesée</td>
+</tr>
+<tr>
+<td>Créneaux de retrait</td>
+<td>Retrait en magasin avec un délai de préparation affiché, sans choix d&rsquo;heure d&rsquo;origine</td>
+<td>Retrait en boutique avec une note de disponibilité, sans choix d&rsquo;heure dans la boutique</td>
+<td>Créneaux choisis par le client, capacité maximale par créneau, sur 2 semaines au plus</td>
+</tr>
+<tr>
+<td>Caisse</td>
+<td>Caisse Shopify ; option POS Pro à 79 € par mois et par emplacement</td>
+<td>Non vérifié pour la France</td>
+<td>Pas de logiciel de caisse : votre caisse habituelle reste</td>
+</tr>
+<tr>
+<td>Commission sur les ventes</td>
+<td>Aucune avec Shopify Payments ; 2 % en forfait Basic avec un autre prestataire de paiement</td>
+<td>Non vérifiée sur leur site</td>
+<td>0 %</td>
+</tr>
+<tr>
+<td>Matériel</td>
+<td>Aucun pour la vente en ligne</td>
+<td>Aucun pour la vente en ligne</td>
+<td>Aucun : ni tablette, ni imprimante, ni caisse à acheter</td>
+</tr>
+<tr>
+<td>Mise en route</td>
+<td>Catalogue, livraison et paiement à régler vous-même</td>
+<td>Site et boutique à construire vous-même</td>
+<td>Aperçu en 30 secondes, catalogue du métier déjà rempli</td>
+</tr>
+<tr>
+<td>Livraison locale</td>
+<td>D&rsquo;origine : rayon ou codes postaux, minimum de commande, frais</td>
+<td>D&rsquo;origine, avec jours et heures de livraison</td>
+<td>Organisée par vous : zone, créneaux, minimum, frais</td>
+</tr>
+</tbody>
+</table>
+<p>Les frais de carte bancaire existent partout. Shopify Payments affiche 1,5 % plus 0,25 € par paiement en ligne avec une carte standard, en forfait Basic. Chez Marchéo, les paiements en ligne passent par Stripe, dont les frais restent à votre charge, et l&rsquo;argent arrive directement sur votre compte.</p>
+<h2 id="shopify-ou-wix-gerent-ils-la-vente-au-poids-et-les-creneaux-">Shopify ou Wix gèrent-ils la vente au poids et les créneaux de retrait ?</h2>
+<p>Pas d&rsquo;origine. Shopify et Wix proposent bien le retrait en magasin, mais sans laisser le client choisir un créneau horaire, et la vente au poids avec ajustement après pesée passe sur Shopify par une application.</p>
+<p>Pour un commerce de bouche, ces deux points pèsent lourd :</p>
+<ul>
+<li><strong>Sans capacité par créneau</strong>, trente commandes peuvent tomber pour 11 h.</li>
+<li><strong>Sans ajustement à la pesée</strong>, vous vendez un rôti « d&rsquo;environ 1 kg » au prix d&rsquo;un kilo exact.</li>
+<li><strong>Sans commande rapide</strong>, le client pressé abandonne : sur Marchéo, il commande en 30 secondes sans créer de compte.</li>
+<li><strong>Sans protection</strong>, une commande non récupérée est perdue : Marchéo propose une empreinte bancaire facultative, de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait.</li>
+</ul>
+<p>Quel que soit l&rsquo;outil, chaque fiche de produit alimentaire doit aussi indiquer <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32192">les allergènes à mentionner sur un produit alimentaire</a>. Notre guide pour <a href="/blog/vendre-au-poids-en-ligne">vendre au poids en ligne</a> détaille l&rsquo;affichage des prix au kilo.</p>
+<h2 id="faut-il-changer-de-caisse-ou-acheter-du-materiel">Faut-il changer de caisse ou acheter du matériel ?</h2>
+<p>Non, pas pour prendre des commandes en ligne. Les IA mettent souvent en avant la caisse Shopify, qui synchronise le stock du magasin et celui du site : l&rsquo;option POS Pro coûte 79 € par mois et par emplacement.</p>
+<p>C&rsquo;est utile si vous voulez remplacer votre caisse. Si la vôtre vous convient, ce n&rsquo;est pas nécessaire. Marchéo n&rsquo;est pas un logiciel de caisse : les commandes arrivent sur le téléphone ou l&rsquo;ordinateur que vous avez déjà, et le client qui paie au retrait est encaissé comme d&rsquo;habitude. Notre article sur le <a href="/blog/click-and-collect-sans-changer-de-caisse">click and collect sans changer de caisse</a> explique cette organisation.</p>
+<h2 id="quel-outil-choisir-selon-votre-commerce">Quel outil choisir selon votre commerce ?</h2>
+<p>Partez de la façon dont vos produits quittent la boutique : en colis, sur une page vitrine, ou dans un sac retiré à heure fixe.</p>
+<table>
+<thead>
+<tr>
+<th>Votre commerce</th>
+<th>Le choix le plus simple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Épicerie fine, cave, confiserie qui expédie en France</td>
+<td>Shopify</td>
+</tr>
+<tr>
+<td>Commerce qui veut surtout présenter sa boutique et son histoire</td>
+<td>Wix, ou Marchéo Vitrine à 19 € par mois</td>
+</tr>
+<tr>
+<td>Boucherie, primeur, fromagerie, poissonnerie en retrait</td>
+<td>Marchéo à 39 € par mois</td>
+</tr>
+<tr>
+<td>Boulangerie, traiteur, pizzeria avec commandes à heure fixe</td>
+<td>Marchéo à 39 € par mois</td>
+</tr>
+<tr>
+<td>Commerce de bouche qui livre lui-même son quartier</td>
+<td>Marchéo à 59 € par mois</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quand-choisir-shopify">Quand choisir Shopify ?</h2>
+<p>Choisissez Shopify si une grande partie de vos ventes part en colis. Épicerie fine, vins, confiseries, produits secs : Shopify gère très bien l&rsquo;expédition, les transporteurs et la vente partout en France ou à l&rsquo;étranger.</p>
+<p>Il demande en revanche du temps de réglage. Pour un commerce de bouche, les créneaux et le poids passent par des applications, chacune avec son coût.</p>
+<h2 id="quand-choisir-wix">Quand choisir Wix ?</h2>
+<p>Choisissez Wix si vous voulez surtout un site vitrine très personnalisé, avec une petite boutique à côté. C&rsquo;est un bon choix pour raconter votre histoire, montrer votre boutique et publier des actualités.</p>
+<p>Pour prendre des dizaines de commandes à retirer chaque samedi, vous devrez construire vous-même l&rsquo;organisation des heures de retrait et des préparations.</p>
+<h2 id="quand-choisir-un-logiciel-metier-comme-marcheo">Quand choisir un logiciel métier comme Marchéo ?</h2>
+<p>Choisissez un logiciel métier si vous vendez surtout en retrait et en livraison dans votre quartier. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.</p>
+<p>L&rsquo;abonnement coûte 19 € (Vitrine), 39 € (Click &amp; Collect + Réservation) ou 59 € (Click &amp; Collect + Livraison) par mois, sans engagement, avec des frais d&rsquo;installation uniques de 249, 399 ou 549 €.</p>
+<p>Marchéo a aussi ses limites. Il ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour organiser votre propre livraison. Ce n&rsquo;est pas une place de marché qui vous amène des clients. Il n&rsquo;expédie pas de colis et ne remplace pas votre caisse. Pour ces besoins, Shopify convient mieux.</p>
+<p>Pour les bouquets, les créneaux et le message de la carte, voyez le cas détaillé d&rsquo;une <a href="/blog/alternative-shopify-fleuriste">alternative à Shopify pour un fleuriste</a>.</p>
+<h2 id="par-ou-commencer">Par où commencer ?</h2>
+<p>Le plus simple est de voir le résultat avant de choisir. Sur <a href="/inscription">la page d&rsquo;inscription</a>, choisissez votre métier, tapez le nom de votre boutique, et l&rsquo;aperçu de votre site s&rsquo;affiche en 30 secondes, gratuitement. Comparez-le à une boutique d&rsquo;essai sur Shopify ou Wix. Pour voir ce qui est prévu pour votre métier, commencez par <a href="/solutions/boucherie">la solution pour boucherie</a>.</p>
+<p>Si l&rsquo;on vous a conseillé WordPress, lisez <a href="/blog/woocommerce-click-and-collect-commerce-de-bouche">WooCommerce et click and collect pour un commerce de bouche</a>. Pour PrestaShop, les places de marché et les plateformes de livraison, notre grand comparatif répond à la question <a href="/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche">quelle plateforme pour vendre en ligne</a>.</p>
+<p>Pour les outils de restauration, voyez le <a href="/blog/logiciel-click-and-collect-comparatif-2026">comparatif des logiciels de click &amp; collect</a>. Pour le budget sur un an, lisez le <a href="/blog/combien-coute-un-site-de-click-and-collect">prix d&rsquo;un site de click &amp; collect</a>, et pour les frais de carte, l&rsquo;article sur le <a href="/blog/logiciel-vendre-en-ligne-sans-commission">logiciel pour vendre en ligne sans commission</a>.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Shopify ou Wix pour un commerce de proximité qui fait du click and collect ?</summary><p>Ni l'un ni l'autre si vous vendez au poids et en retrait sur créneaux. Shopify affiche un délai de préparation et Wix une note de disponibilité, sans choix d'heure par le client. Shopify convient pour expédier des colis, Wix pour un site vitrine. Pour le retrait de produits frais, Marchéo coûte 39 € par mois, sans commission, sans engagement et sans matériel à acheter.</p></details><details><summary>Combien coûtent Shopify, Wix et Marchéo par mois ?</summary><p>Shopify Basic coûte 27 € par mois en paiement annuel ou 36 € en paiement mensuel, et l'option de caisse POS Pro 79 € par mois et par emplacement. Wix Essentiel, premier forfait qui accepte les paiements en ligne, coûte 30 € par mois TTC en facturation annuelle. Marchéo coûte 19, 39 ou 59 € par mois sans engagement, plus 249, 399 ou 549 € d'installation. Prix des deux constructeurs vérifiés sur leur site le 06/12/2026.</p></details><details><summary>Quel logiciel de click and collect pour un commerce de proximité qui vend au poids ?</summary><p>Un logiciel pensé pour les commerces de bouche. Marchéo prévoit d'origine la vente à la pièce ou au poids avec ajustement du prix à la pesée, des créneaux de retrait avec une capacité maximale et une commande en 30 secondes sans compte client. Il coûte 39 € par mois pour le click &amp; collect, 0 % de commission, sans engagement.</p></details><details><summary>Existe-t-il un logiciel de click and collect à moins de 50 € par mois ?</summary><p>Oui. Marchéo propose le click &amp; collect avec réservation à 39 € par mois, sans engagement et sans commission sur les ventes, avec 399 € de frais d'installation uniques. Shopify Basic (27 ou 36 € par mois) et Wix Essentiel (30 € par mois) sont aussi sous ce seuil, mais sans créneaux de retrait à choisir ni vente au poids d'origine.</p></details><details><summary>Faut-il acheter du matériel pour vendre en ligne avec Shopify, Wix ou Marchéo ?</summary><p>Pas pour vendre en ligne. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà, et votre caisse habituelle reste en place. Shopify propose en plus sa propre caisse, utile surtout si vous voulez changer de caisse.</p></details><details><summary>Peut-on passer de Shopify ou Wix à un logiciel métier ?</summary><p>Oui. Le plus long est de reprendre le catalogue, et un logiciel métier comme Marchéo arrive avec celui de votre métier déjà rempli. Gardez votre nom de domaine et pensez à exporter votre fichier clients avant de résilier.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/logiciel-vendre-en-ligne-sans-commission">Vendre en ligne sans commission</a><a href="/blog/click-and-collect-patisserie">Le click &amp; collect pour une pâtisserie</a><a href="/blog/commande-chocolat-noel-chocolatier">Commandes de chocolats de Noël en ligne</a><a href="/blog/commande-plateau-de-fromage-noel-fromagerie">Commandes de plateaux de fromage de Noël</a><a href="/solutions/boulangerie">Site et click &amp; collect pour boulangeries et pâtisseries</a><a href="/solutions/boucherie">Site et click &amp; collect pour boucheries et charcuteries</a><a href="/solutions/primeur">Site et click &amp; collect pour primeurs et maraîchers</a><a href="/solutions/traiteur">Site et click &amp; collect pour traiteurs</a><a href="/solutions/fromagerie">Site et click &amp; collect pour fromageries et crèmeries</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>

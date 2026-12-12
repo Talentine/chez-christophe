@@ -456,7 +456,27 @@
 
 </style>
 
-<script src="assets/core/init.js?v=brandv2"></script>
+<script src="assets/core/init.js?v=slugabs1"></script>
+<script src="/assets/core/poids-indicatif.js?v=1"></script>
+<script src="/assets/core/formules.js?v=3"></script>
+<script src="/assets/core/options-editeur.js?v=3"></script>
+<script src="/assets/core/hero-cadrage.js?v=1"></script>
+<!-- Balise Google (Google Ads · conversion « Inscription ») : chargée uniquement si le commerçant
+     a déjà accepté les traceurs publicitaires dans le bandeau (aucun bandeau ici). -->
+<script data-google-gate>(function(){try{
+  if(window.__marcheoGoogle||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  if(location.hostname==='localhost'||location.protocol==='file:')return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.g!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__marcheoGoogle='head';
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+  window.gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+  window.gtag('js',new Date());
+  var s=document.createElement('script');s.async=true;
+  s.src='https://www.googletagmanager.com/gtm.js?id=GTM-KP8M92D5';
+  document.head.appendChild(s);
+}catch(e){}})();</script>
 </head>
 <body>
 
@@ -923,7 +943,7 @@
         </label>
       </div>
       <div style="font-size:12px;color:var(--texte-doux);background:rgba(184,131,42,0.08);border:1px dashed rgba(184,131,42,0.35);border-radius:10px;padding:10px 12px;margin-bottom:10px;line-height:1.5;">
-        <b>★ Photo d'accueil</b> — Cliquez sur l'étoile d'une image pour l'utiliser en bannière principale de la page d'accueil client. <a href="#" onclick="event.preventDefault();retirerPhotoHero()" style="color:var(--or);text-decoration:underline;">Retirer la photo actuelle</a>
+        <b>★ Photo d'accueil</b> — Cliquez sur l'étoile d'une image pour l'utiliser en bannière principale de la page d'accueil client, puis réglez son cadrage. Les flèches ◀ ▶ changent l'ordre d'affichage dans la galerie de la boutique. <a href="#" onclick="event.preventDefault();ouvrirCadrageHero()" style="color:var(--or);text-decoration:underline;white-space:nowrap;">Régler le cadrage</a> · <a href="#" onclick="event.preventDefault();retirerPhotoHero()" style="color:var(--or);text-decoration:underline;white-space:nowrap;">Retirer la photo actuelle</a>
       </div>
       <div id="galerieListe" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
         <div style="text-align:center;padding:30px;color:var(--texte-doux);grid-column:span 3;">Chargement...</div>
@@ -1175,7 +1195,7 @@
     <div style="font-family:'Fraunces','Playfair Display',Georgia,serif;font-size:34px;font-weight:500;letter-spacing:-1px;margin-bottom:18px;line-height:1;">Réglages</div>
 
     <!-- HERO BOUTIQUE EN LIGNE — coffee card style proto -->
-    <div style="position:relative;overflow:hidden;background:#1C1814;border-radius:22px;padding:22px 22px;margin-bottom:24px;color:#F4ECDD;">
+    <div id="reg-hero" style="position:relative;overflow:hidden;background:#1C1814;border-radius:22px;padding:22px 22px;margin-bottom:24px;color:#F4ECDD;">
       <div style="position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(244,236,221,0.05);pointer-events:none;"></div>
       <div style="position:relative;z-index:1;">
         <div style="font-size:11px;font-weight:700;color:rgba(244,236,221,0.55);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;">Boutique en ligne</div>
@@ -1267,7 +1287,7 @@
 
     <div id="reglagesMenu">
 
-      <div class="reg-group">
+      <div class="reg-group" id="reg-grp-boutique">
         <div class="reg-group-titre">🏪 Boutique</div>
         <div class="reg-list">
           <div class="reg-row" onclick="scrollToReg('reg-identite')">
@@ -1308,7 +1328,7 @@
         </div>
       </div>
 
-      <div class="reg-group">
+      <div class="reg-group" id="reg-grp-ventes">
         <div class="reg-group-titre">💰 Ventes</div>
         <div class="reg-list">
           <div class="reg-row" onclick="ouvrirZoneLivraison()">
@@ -1319,6 +1339,16 @@
           <div class="reg-row" onclick="scrollToReg('reg-empreinte')">
             <div class="reg-icon" style="background:#9F1B1F;">🔒</div>
             <div class="reg-label">Garantie de réservation<div class="reg-sub">Empreinte bancaire anti no-show</div></div>
+            <div class="reg-chevron">›</div>
+          </div>
+          <div class="reg-row" id="reg-modes-row" onclick="scrollToReg('reg-modes')" style="display:none;">
+            <div class="reg-icon" style="background:#8a5a14;">🛍️</div>
+            <div class="reg-label">Vente à emporter & livraison<div class="reg-sub">Pour toute la carte ou plat par plat</div></div>
+            <div class="reg-chevron">›</div>
+          </div>
+          <div class="reg-row" id="reg-four-row" onclick="scrollToReg('reg-four')" style="display:none;">
+            <div class="reg-icon" style="background:#C8102E;">🔥</div>
+            <div class="reg-label">Capacité du four<div class="reg-sub">Nombre max de pizzas par créneau</div></div>
             <div class="reg-chevron">›</div>
           </div>
           <div class="reg-row" onclick="scrollToReg('reg-delais')">
@@ -1334,7 +1364,7 @@
         </div>
       </div>
 
-      <div class="reg-group">
+      <div class="reg-group" id="reg-grp-compte">
         <div class="reg-group-titre">👤 Compte</div>
         <div class="reg-list">
           <div class="reg-row" onclick="scrollToReg('reg-mdp')">
@@ -1354,7 +1384,7 @@
           </div>
           <div class="reg-row" onclick="demarrerTour()">
             <div class="reg-icon" style="background:#F4B942;">🎓</div>
-            <div class="reg-label">Refaire le tour de l'app<div class="reg-sub">Visite guidée des fonctionnalités</div></div>
+            <div class="reg-label">Refaire le tour de l'app<div class="reg-sub">Visite guidée pas à pas, à ton rythme</div></div>
             <div class="reg-chevron">›</div>
           </div>
           <div class="reg-row" onclick="scrollToReg('reg-alarme')">
@@ -1365,7 +1395,7 @@
         </div>
       </div>
 
-      <div class="reg-group">
+      <div class="reg-group" id="reg-grp-abo">
         <div class="reg-group-titre">💼 Abonnement &amp; paiements</div>
         <div class="reg-list">
           <div class="reg-row" onclick="scrollToReg('reg-abonnement')">
@@ -1431,6 +1461,7 @@
           <label style="font-size:13px;color:var(--texte-doux);display:block;margin-bottom:6px;">Métier principal</label>
           <select id="businessType" onchange="onBusinessTypeChange()" style="width:100%;padding:12px;border:1.5px solid var(--creme-fonce);border-radius:12px;font-size:14px;font-family:'Manrope', system-ui, sans-serif;background:var(--creme);outline:none;">
             <option value="primeur">🌿 Primeur</option>
+            <option value="epicerie">🫒 Épicerie</option>
             <option value="boucherie">🥩 Boucherie</option>
             <option value="boulangerie">🥖 Boulangerie</option>
             <option value="poissonnerie">🐟 Poissonnerie</option>
@@ -1455,6 +1486,9 @@
           <div style="display:flex;flex-wrap:wrap;gap:8px;" id="businessTypesSecondairesList">
             <label class="bt-chip" data-type="primeur" style="display:flex;align-items:center;gap:6px;background:var(--creme);padding:8px 14px;border-radius:20px;border:1.5px solid var(--creme-fonce);cursor:pointer;font-size:13px;">
               <input type="checkbox" value="primeur" style="margin:0;"> 🌿 Primeur
+            </label>
+            <label class="bt-chip" data-type="epicerie" style="display:flex;align-items:center;gap:6px;background:var(--creme);padding:8px 14px;border-radius:20px;border:1.5px solid var(--creme-fonce);cursor:pointer;font-size:13px;">
+              <input type="checkbox" value="epicerie" style="margin:0;"> 🫒 Épicerie
             </label>
             <label class="bt-chip" data-type="boucherie" style="display:flex;align-items:center;gap:6px;background:var(--creme);padding:8px 14px;border-radius:20px;border:1.5px solid var(--creme-fonce);cursor:pointer;font-size:13px;">
               <input type="checkbox" value="boucherie" style="margin:0;"> 🥩 Boucherie
@@ -1758,6 +1792,39 @@
         <button type="button" onclick="ajouterConge()" style="padding:11px 18px;background:var(--vert);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;">Ajouter</button>
       </div>
       <div id="congesListe" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <!-- MODES DE VENTE (restaurants / pizzerias) -->
+    <div id="reg-modes" class="reg-section-anchor" style="display:none;background:var(--blanc);border-radius:14px;padding:18px;border:1px solid var(--creme-fonce);margin-bottom:16px;">
+      <div style="font-size:15px;font-weight:600;margin-bottom:6px;">🛍️ Vente à emporter & livraison</div>
+      <div style="font-size:12px;color:var(--texte-doux);margin-bottom:14px;">Choisissez ce que vos clients peuvent commander en ligne. Un plat décoché partout reste visible sur votre carte, avec la mention « Sur place uniquement ».</div>
+      <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:10px;cursor:pointer;">
+        <input type="checkbox" id="modesRetrait" onchange="majModesVenteUI()" style="width:18px;height:18px;"> 🛍️ Vente à emporter
+      </label>
+      <label id="modesLivraisonWrap" style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:14px;cursor:pointer;">
+        <input type="checkbox" id="modesLivraison" onchange="majModesVenteUI()" style="width:18px;height:18px;"> 🚚 Livraison
+      </label>
+      <div style="font-size:13px;font-weight:600;margin:4px 0 8px;">Plat par plat</div>
+      <div style="font-size:12px;color:var(--texte-doux);margin-bottom:10px;">Ex. seuls les burgers à emporter : décochez « Emporter » sur les autres plats.</div>
+      <div id="modesPlats" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:13px;max-height:420px;overflow:auto;"><span style="color:var(--texte-doux)">Chargement…</span></div>
+      <button type="button" onclick="sauverModesVente()" style="width:100%;padding:12px;background:var(--vert);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;">✓ Enregistrer</button>
+    </div>
+
+    <!-- CAPACITÉ DU FOUR / DE PRODUCTION PAR CRÉNEAU -->
+    <div id="reg-four" class="reg-section-anchor" style="display:none;background:var(--blanc);border-radius:14px;padding:18px;border:1px solid var(--creme-fonce);margin-bottom:16px;">
+      <div style="font-size:15px;font-weight:600;margin-bottom:6px;">🔥 Capacité du four par créneau</div>
+      <div style="font-size:12px;color:var(--texte-doux);margin-bottom:14px;">Ex. 15 pizzas maximum par créneau. Quand le créneau est plein, le client choisit le suivant. Retrait et livraison partagent le même four.</div>
+      <label style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;margin-bottom:12px;cursor:pointer;">
+        <input type="checkbox" id="fourActif" onchange="document.getElementById('fourWrap').style.display=this.checked?'block':'none'" style="width:18px;height:18px;">
+        Limiter les commandes par créneau
+      </label>
+      <div id="fourWrap" style="display:none;">
+        <label style="font-size:13px;font-weight:500;display:block;margin-bottom:6px;">Nombre maximum par créneau</label>
+        <input type="number" id="fourMax" min="1" max="500" step="1" value="15" inputmode="numeric" style="width:100%;padding:11px 12px;border:1.5px solid var(--creme-fonce);border-radius:10px;font-family:inherit;font-size:15px;margin-bottom:14px;box-sizing:border-box;">
+        <label style="font-size:13px;font-weight:500;display:block;margin-bottom:6px;">Rayons qui passent au four</label>
+        <div id="fourCategories" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;font-size:13px;"><span style="color:var(--texte-doux)">Chargement…</span></div>
+      </div>
+      <button type="button" onclick="sauverFour()" style="width:100%;padding:12px;background:var(--vert);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;">✓ Enregistrer</button>
     </div>
 
     <!-- DÉLAIS D'ATTENTE MIN AVANT COMMANDE / RÉSERVATION -->
@@ -2396,7 +2463,9 @@ function renderCarteCommande(c) {
   // - Retrait   : bord gauche vert (var(--vert)), badge fond crème
   const estLivraison = c.type === 'livraison';
   const typeCouleur  = estLivraison ? '#185fa5' : 'var(--vert)';
-  const typeIcon     = estLivraison ? '🚚 Livraison' : '📍 Retrait';
+  // Boutiques à plusieurs points de retrait : on affiche le lieu choisi
+  const lieuTxt      = !estLivraison && c.lieu ? String(c.lieu).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch])) : '';
+  const typeIcon     = estLivraison ? '🚚 Livraison' : (lieuTxt ? '📍 ' + lieuTxt : '📍 Retrait');
   const typeBadgeStyle = estLivraison
     ? 'background:#e8f4fd;color:#185fa5;'
     : 'background:#eaf7ee;color:var(--vert-fonce);';
@@ -2411,9 +2480,10 @@ function renderCarteCommande(c) {
   const produits = c.produits.map(p =>
     `<div class="detail-produit">
       <span class="detail-produit-nom">${p.nom} — ${p.qte}</span>
-      <span class="detail-produit-prix">${p.prix}</span>
-    </div>`
+      <span class="detail-produit-prix">${p.poids_indicatif && !p.poids_reel_g ? '≈ ' : ''}${p.prix}</span>
+    </div>${p.poids_indicatif ? renderPeseeLigne(c, p) : ''}`
   ).join('');
+  const aPeser = c.produits.filter(p => p.poids_indicatif && !p.poids_reel_g).length;
 
   return `
     <div class="commande-card ${c.statut}" id="card-${c.id}" style="${cardTypeStyle}">
@@ -2425,6 +2495,7 @@ function renderCarteCommande(c) {
             <span class="meta-pill">· ${c.montant}</span>
             <span class="meta-pill">· ${c.articles} art.</span>
             <span class="meta-pill" style="${typeBadgeStyle}font-weight:600;">${typeIcon}</span>
+            ${aPeser ? `<span class="meta-pill" style="background:#f3f0fa;color:#4b3a7a;font-weight:600;">⚖️ ${aPeser} à peser</span>` : ''}
           </div>
         </div>
         <span class="badge-statut ${badgeClass}">${badgeTxt}</span>
@@ -2458,6 +2529,100 @@ function renderCarteCommande(c) {
       ${renderEmpreinteActions(c)}
     </div>
   `;
+}
+
+// ── POIDS INDICATIF : pesée d'une ligne ─────────────────────────────
+function renderPeseeLigne(c, p) {
+  const PI = window.PoidsIndicatif;
+  const kg = v => PI ? PI.fmtPoids(v) : (v + ' g');
+  const eur = v => Number(v || 0).toFixed(2).replace('.', ',') + '€';
+  const prixKg = p.prix_kg ? eur(p.prix_kg) + '/kg' : '';
+  const verrou = ['annulee'].includes(c.statut);
+  if (p.poids_reel_g) {
+    const ecart = p.poids_estime_g ? Math.round((p.poids_reel_g - p.poids_estime_g) / p.poids_estime_g * 100) : null;
+    const diff = p.total_estime != null ? p.total_ligne - p.total_estime : null;
+    return `<div class="pesee-ligne" style="margin:-2px 0 8px;padding:8px 10px;background:#eef7f0;border-radius:10px;font-size:12.5px;color:#2d6a3e;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span>⚖️ Pesé <b>${kg(p.poids_reel_g)}</b>${ecart !== null ? ` (${ecart > 0 ? '+' : ''}${ecart} %)` : ''} · ${prixKg}${diff !== null && Math.abs(diff) >= 0.01 ? ` · ${diff > 0 ? '+' : ''}${eur(diff)} vs estimé` : ''}</span>
+      ${verrou ? '' : `<button onclick="event.stopPropagation();peserLigne('${c.id}','${p.id}',null)" style="margin-left:auto;background:none;border:1px solid #9cc3aa;color:#2d6a3e;border-radius:8px;padding:4px 8px;font-size:11.5px;font-family:inherit;cursor:pointer;">Modifier</button>`}
+    </div>`;
+  }
+  if (verrou) return '';
+  return `<div class="pesee-ligne" onclick="event.stopPropagation()" style="margin:-2px 0 8px;padding:8px 10px;background:#f3f0fa;border:1px dashed #b9a7e0;border-radius:10px;font-size:12.5px;color:#4b3a7a;">
+    <div style="margin-bottom:6px;">⚖️ À peser · estimé <b>${kg(p.poids_estime_g || 0)}</b> au total · ${prixKg}</div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <input id="pesee-${p.id}" type="text" inputmode="decimal" placeholder="Poids pesé (ex : 2,45 kg ou 2450 g)" value="${p._poids_precedent ? String(p._poids_precedent / 1000).replace('.', ',') : ''}"
+        onkeydown="if(event.key==='Enter'){peserLigne('${c.id}','${p.id}')}"
+        style="flex:1;min-width:0;padding:9px 10px;border:1.5px solid #cfc3ea;border-radius:9px;font-size:14px;font-family:inherit;background:white;">
+      <button onclick="peserLigne('${c.id}','${p.id}')" style="background:#6b4fbb;color:white;border:none;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;">Valider</button>
+    </div>
+  </div>`;
+}
+
+// « 2,45 » / « 2.45 kg » → 2450 g ; « 2450 » / « 2450 g » → 2450 g ; « 800 » → 800 g
+function lirePoidsSaisi(txt) {
+  const t = String(txt || '').trim().toLowerCase().replace(/\s/g, '').replace(',', '.');
+  const n = parseFloat(t);
+  if (!(n > 0)) return null;
+  if (/kg$|kilo/.test(t)) return Math.round(n * 1000);
+  if (/g$/.test(t)) return Math.round(n);
+  // Sans unité : décimal ou < 30 → kilos, sinon grammes
+  return (t.includes('.') || n < 30) ? Math.round(n * 1000) : Math.round(n);
+}
+
+// poids === null depuis « Modifier » : on rouvre la saisie (sans effacer la pesée tant qu'on n'a pas revalidé)
+async function peserLigne(cmdId, ligneId, poids) {
+  const cmd = toutesLesCommandes.find(c => c.id === cmdId);
+  const ligne = cmd?.produits.find(p => p.id === ligneId);
+  if (!cmd || !ligne) return;
+
+  if (poids === null) {            // repasser en saisie
+    ligne._poids_precedent = ligne.poids_reel_g;
+    ligne.poids_reel_g = null;
+    ligne._ressaisie = true;
+    cartesOuvertes.add(cmdId);
+    renderCommandes();
+    setTimeout(() => document.getElementById('pesee-' + ligneId)?.focus(), 50);
+    return;
+  }
+  const g = lirePoidsSaisi(document.getElementById('pesee-' + ligneId)?.value);
+  if (!g) { afficherToast('⚠️ Entrez le poids pesé'); return; }
+  if (ligne.poids_estime_g) {
+    const ecart = Math.round((g - ligne.poids_estime_g) / ligne.poids_estime_g * 100);
+    if (Math.abs(ecart) >= 40 && !confirm('⚖️ ' + (window.PoidsIndicatif ? PoidsIndicatif.fmtPoids(g) : g + ' g') + ' pour ' + ligne.nom + ', soit ' + (ecart > 0 ? '+' : '') + ecart + ' % par rapport à l\'estimation.\n\nC\'est bien le bon poids ?')) return;
+  }
+
+  const appliquer = (totalLigne, totalTtc) => {
+    ligne.poids_reel_g = g;
+    ligne._ressaisie = false;
+    ligne.total_ligne = Number(totalLigne);
+    ligne.prix = ligne.total_ligne.toFixed(2).replace('.', ',') + '€';
+    cmd.total_ttc = Number(totalTtc);
+    cmd.montant = cmd.total_ttc.toFixed(2).replace('.', ',') + '€';
+    cartesOuvertes.add(cmdId);
+    renderCommandes();
+    const reste = cmd.produits.filter(p => p.poids_indicatif && !p.poids_reel_g).length;
+    afficherToast(reste ? '⚖️ Pesé · encore ' + reste + ' à peser' : '✅ Tout est pesé · total ' + cmd.montant);
+  };
+
+  // Commande démo (id non-UUID) : calcul local uniquement
+  const isDemo = !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(cmdId));
+  if (isDemo) {
+    const nouveau = Math.round((ligne.prix_kg || 0) * g / 10) / 100;
+    return appliquer(nouveau, (cmd.total_ttc || 0) + nouveau - (ligne.total_ligne || 0));
+  }
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/peser_ligne_commande', {
+      method: 'POST',
+      headers: await mWriteAuth({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_ligne_id: ligneId, p_poids_g: g }),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data?.message || ('HTTP ' + r.status));
+    appliquer(data.total_ligne, data.total_ttc);
+  } catch (e) {
+    console.error('[peserLigne]', e);
+    afficherToast('❌ Pesée non enregistrée : ' + e.message);
+  }
 }
 
 function renderEmpreinteBadge(c) {
@@ -2540,6 +2705,15 @@ window.voirCommande = function(id) {
 async function changerStatut(id, nouveauStatut) {
   const cmd = toutesLesCommandes.find(c => c.id === id);
   if (!cmd) return;
+  // Poids indicatif : rappel si des pièces n'ont pas été pesées
+  if (['prete','remise','livree','terminee'].includes(nouveauStatut)) {
+    const nonPesees = (cmd.produits || []).filter(p => p.poids_indicatif && !p.poids_reel_g);
+    if (nonPesees.length && !confirm('⚖️ ' + nonPesees.map(p => p.nom).join(', ') + (nonPesees.length > 1 ? ' ne sont pas pesés' : ' n\'est pas pesé') + '.\n\nSans pesée, le client paiera le prix estimé.\nContinuer quand même ?')) {
+      cartesOuvertes.add(id);
+      renderCommandes();
+      return;
+    }
+  }
   const ancienStatut = cmd.statut;
 
   // Optimistic update local + persistance Supabase
@@ -2625,9 +2799,14 @@ async function libererEmpreinteAuto(id) {
     if (r.ok) {
       cmd.empreinte_status = 'released';
       renderCommandes();
+    } else {
+      // Ne jamais laisser l'argent du client bloqué sans prévenir
+      console.warn('[libererEmpreinteAuto] refus', r.status, await r.text().catch(() => ''));
+      afficherToast('⚠️ Empreinte bancaire non libérée — réessayez depuis la commande');
     }
   } catch (e) {
-    console.warn('[libererEmpreinteAuto] échec silencieux', e);
+    console.warn('[libererEmpreinteAuto] échec', e);
+    afficherToast('⚠️ Empreinte bancaire non libérée (réseau) — réessayez depuis la commande');
   }
 }
 
@@ -3455,6 +3634,8 @@ document.addEventListener('keydown', function(e) {
 });
 
 function allerOnglet(id) {
+  // Compte salarié : onglets limités à ses permissions
+  if (typeof ongletsAutorisesRole !== 'undefined' && ongletsAutorisesRole && !ongletsAutorisesRole.includes(id)) id = 'commandes';
   ongletActif = id;
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -3834,6 +4015,175 @@ window.sauverIdentiteBoutique = async function() {
   }
 };
 
+// ── Modes de vente : à emporter / livraison (restaurants, pizzerias) ──
+const METIERS_MODES_VENTE = ['restaurant', 'pizzeria'];
+let __modesPlats = [];   // [{ id, nom, rayon, ordre, ret, liv }]
+let __modesLivOffre = false;
+function echHtml(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+async function chargerModesVenteReglages() {
+  try {
+    const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+    const cid = session.commercant_id;
+    const token = await getValidToken();
+    if (!cid || !token || !document.getElementById('modesPlats')) return;
+    const bt = window.__CONFIG__?.business?.business_type;
+    const ok = METIERS_MODES_VENTE.includes(bt);
+    document.getElementById('reg-modes').style.display = ok ? '' : 'none';
+    const row = document.getElementById('reg-modes-row');
+    if (row) row.style.display = ok ? '' : 'none';
+    if (!ok) return;
+    const h = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + token };
+    const [cRes, kRes] = await Promise.all([
+      fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + cid + '&select=offre,vente_retrait,vente_livraison', { headers: h }).then(r => r.json()),
+      fetch(SUPABASE_URL + '/rest/v1/catalogue?commercant_id=eq.' + cid + '&actif=eq.true&select=id,ordre_affichage,vente_retrait,vente_livraison,produits_base(nom,categories(nom,ordre))', { headers: h }).then(r => r.json()),
+    ]);
+    const c = (Array.isArray(cRes) && cRes[0]) || {};
+    __modesLivOffre = c.offre === 'livraison';
+    document.getElementById('modesRetrait').checked = c.vente_retrait !== false;
+    document.getElementById('modesLivraison').checked = c.vente_livraison !== false;
+    document.getElementById('modesLivraisonWrap').style.display = __modesLivOffre ? 'flex' : 'none';
+    __modesPlats = (Array.isArray(kRes) ? kRes : []).map(k => ({
+      id: k.id,
+      nom: (k.produits_base && k.produits_base.nom) || 'Plat',
+      rayon: (k.produits_base && k.produits_base.categories && k.produits_base.categories.nom) || 'Autres',
+      rayonOrdre: (k.produits_base && k.produits_base.categories && k.produits_base.categories.ordre) || 99,
+      ordre: k.ordre_affichage || 0,
+      ret: k.vente_retrait !== false,
+      liv: k.vente_livraison !== false,
+    })).sort((a, b) => (a.rayonOrdre - b.rayonOrdre) || a.rayon.localeCompare(b.rayon, 'fr') || (a.ordre - b.ordre) || a.nom.localeCompare(b.nom, 'fr'));
+    renderModesPlats();
+  } catch (e) { console.log('chargerModesVenteReglages:', e); }
+}
+function renderModesPlats() {
+  const box = document.getElementById('modesPlats');
+  if (!box) return;
+  if (!__modesPlats.length) { box.innerHTML = '<span style="color:var(--texte-doux)">Aucun plat dans votre carte.</span>'; return; }
+  const shopRet = document.getElementById('modesRetrait').checked;
+  const shopLiv = __modesLivOffre && document.getElementById('modesLivraison').checked;
+  const chip = (i, champ, on, label, actif) => '<button type="button" onclick="basculerModePlat(' + i + ',\'' + champ + '\')"' + (actif ? '' : ' disabled')
+    + ' style="padding:5px 10px;border-radius:50px;font-family:inherit;font-size:12px;font-weight:600;cursor:' + (actif ? 'pointer' : 'not-allowed') + ';'
+    + (on && actif ? 'background:var(--vert);color:#fff;border:1.5px solid var(--vert);' : 'background:#fff;color:var(--texte-doux);border:1.5px solid var(--creme-fonce);')
+    + (actif ? '' : 'opacity:.45;') + '">' + label + '</button>';
+  let html = '', rayon = null;
+  __modesPlats.forEach((p, i) => {
+    if (p.rayon !== rayon) {
+      rayon = p.rayon;
+      html += '<div style="font-size:12px;font-weight:700;color:var(--texte-doux);text-transform:uppercase;letter-spacing:.04em;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;">'
+        + '<span>' + echHtml(rayon) + '</span>'
+        + '<span style="display:flex;gap:6px;text-transform:none;letter-spacing:0;">'
+        + (shopRet ? '<button type="button" onclick="basculerModeRayon(\'' + echHtml(rayon).replace(/'/g, "\\'") + '\',\'ret\')" style="background:none;border:none;color:var(--vert);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">Tout emporter</button>' : '')
+        + (shopLiv ? '<button type="button" onclick="basculerModeRayon(\'' + echHtml(rayon).replace(/'/g, "\\'") + '\',\'liv\')" style="background:none;border:none;color:var(--vert);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">Tout livrer</button>' : '')
+        + '</span></div>';
+    }
+    const surPlace = !(shopRet && p.ret) && !(shopLiv && p.liv);
+    html += '<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--creme-fonce);border-radius:10px;">'
+      + '<div style="flex:1;min-width:0;"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + echHtml(p.nom) + '</div>'
+      + (surPlace ? '<div style="font-size:11px;color:#8a5a14;font-weight:600;">🍽️ Sur place uniquement</div>' : '') + '</div>'
+      + chip(i, 'ret', p.ret, '🛍️ Emporter', shopRet)
+      + (__modesLivOffre ? chip(i, 'liv', p.liv, '🚚 Livraison', shopLiv) : '')
+      + '</div>';
+  });
+  box.innerHTML = html;
+}
+function majModesVenteUI() { renderModesPlats(); }
+function basculerModePlat(i, champ) { const p = __modesPlats[i]; if (!p) return; p[champ] = !p[champ]; renderModesPlats(); }
+function basculerModeRayon(rayon, champ) {
+  const plats = __modesPlats.filter(p => p.rayon === rayon);
+  const tous = plats.every(p => p[champ]);
+  plats.forEach(p => { p[champ] = !tous; });
+  renderModesPlats();
+}
+async function sauverModesVente() {
+  try {
+    const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+    const cid = session.commercant_id;
+    const token = await getValidToken();
+    if (!cid || !token) return;
+    const h = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' };
+    const ret = document.getElementById('modesRetrait').checked;
+    const liv = document.getElementById('modesLivraison').checked;
+    const reqs = [fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + cid, { method: 'PATCH', headers: h, body: JSON.stringify({ vente_retrait: ret, vente_livraison: liv }) })];
+    // Un PATCH par combinaison (au plus 4) plutôt qu'un par plat
+    const groupes = {};
+    __modesPlats.forEach(p => { const k = (p.ret ? 1 : 0) + '' + (p.liv ? 1 : 0); (groupes[k] = groupes[k] || []).push(p.id); });
+    Object.entries(groupes).forEach(([k, ids]) => {
+      reqs.push(fetch(SUPABASE_URL + '/rest/v1/catalogue?commercant_id=eq.' + cid + '&id=in.(' + ids.join(',') + ')', {
+        method: 'PATCH', headers: h, body: JSON.stringify({ vente_retrait: k[0] === '1', vente_livraison: k[1] === '1' })
+      }));
+    });
+    const res = await Promise.all(reqs);
+    if (res.some(r => !r.ok)) throw new Error('HTTP');
+    if (window.__CONFIG__?.business) { window.__CONFIG__.business.vente_retrait = ret; window.__CONFIG__.business.vente_livraison = liv; }
+    const n = __modesPlats.filter(p => !(ret && p.ret) && !(__modesLivOffre && liv && p.liv)).length;
+    afficherToast('✅ Enregistré' + (n ? ' · ' + n + ' plat' + (n > 1 ? 's' : '') + ' sur place uniquement' : ''));
+    renderModesPlats();
+  } catch (e) { afficherToast('❌ Échec de l\'enregistrement'); }
+}
+
+// ── Capacité du four ─────────────────────────────────────
+const METIERS_FOUR = ['restaurant', 'pizzeria', 'fastfood'];
+async function chargerFourReglages() {
+  try {
+    const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+    const cid = session.commercant_id;
+    const token = await getValidToken();
+    if (!cid || !token || !document.getElementById('fourCategories')) return;
+    // Réservé aux métiers avec un four : restaurant, pizzeria, fast-food
+    const bt = window.__CONFIG__?.business?.business_type;
+    const fourOk = METIERS_FOUR.includes(bt);
+    document.getElementById('reg-four').style.display = fourOk ? '' : 'none';
+    const row = document.getElementById('reg-four-row');
+    if (row) row.style.display = fourOk ? '' : 'none';
+    if (!fourOk) return;
+    const h = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + token };
+    const [cRes, kRes] = await Promise.all([
+      fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + cid + '&select=four_max_par_creneau,four_categories', { headers: h }).then(r => r.json()),
+      fetch(SUPABASE_URL + '/rest/v1/catalogue?commercant_id=eq.' + cid + '&select=produits_base(categorie_id,categories(id,nom,emoji))', { headers: h }).then(r => r.json()),
+    ]);
+    const c = (Array.isArray(cRes) && cRes[0]) || {};
+    const choisies = new Set(c.four_categories || []);
+    const cats = new Map();
+    (Array.isArray(kRes) ? kRes : []).forEach(k => {
+      const cat = k.produits_base && k.produits_base.categories;
+      if (cat && cat.id && !cats.has(cat.id)) cats.set(cat.id, cat);
+    });
+    const liste = [...cats.values()].sort((a, b) => String(a.nom).localeCompare(String(b.nom), 'fr'));
+    const actif = c.four_max_par_creneau != null;
+    document.getElementById('fourActif').checked = actif;
+    document.getElementById('fourWrap').style.display = actif ? 'block' : 'none';
+    document.getElementById('fourMax').value = c.four_max_par_creneau || 15;
+    const box = document.getElementById('fourCategories');
+    box.innerHTML = liste.length ? liste.map(cat => {
+      // Par défaut (aucun choix enregistré) : on coche les rayons « pizza »
+      const coche = choisies.size ? choisies.has(cat.id) : /pizza/i.test(cat.nom || '');
+      return '<label style="display:flex;align-items:center;gap:10px;cursor:pointer;"><input type="checkbox" class="four-cat" value="' + cat.id + '"' + (coche ? ' checked' : '') + ' style="width:18px;height:18px;"> ' + (cat.emoji ? cat.emoji + ' ' : '') + String(cat.nom).replace(/</g, '&lt;') + '</label>';
+    }).join('') : '<span style="color:var(--texte-doux)">Aucun rayon dans votre catalogue.</span>';
+  } catch (e) { console.log('chargerFourReglages:', e); }
+}
+
+async function sauverFour() {
+  try {
+    const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+    const cid = session.commercant_id;
+    const token = await getValidToken();
+    if (!cid || !token) return;
+    const actif = document.getElementById('fourActif').checked;
+    const max = parseInt(document.getElementById('fourMax').value, 10);
+    const cats = [...document.querySelectorAll('.four-cat:checked')].map(i => i.value);
+    if (actif && (!(max > 0) || !cats.length)) {
+      afficherToast(!cats.length ? '⚠️ Cochez au moins un rayon' : '⚠️ Indiquez un nombre');
+      return;
+    }
+    const r = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + cid, {
+      method: 'PATCH',
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ four_max_par_creneau: actif ? max : null, four_categories: actif ? cats : [] })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    afficherToast(actif ? '✅ Four limité à ' + max + ' par créneau' : '✅ Limite du four désactivée');
+  } catch (e) { afficherToast('❌ Échec de l\'enregistrement'); }
+}
+
 async function sauverDelaisMin() {
   try {
     const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
@@ -3880,7 +4230,7 @@ async function chargerAbonnementMarcheo(commercantId) {
   if (!badge || !content) return;
   try {
     const token = await getValidToken();
-    const r = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId + '&select=abonnement_actif,offre,abonnement_debut,abonnement_fin,stripe_subscription_id,stripe_customer_id', {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId + '&select=abonnement_actif,offre,abonnement_debut,abonnement_fin,stripe_subscription_id,stripe_customer_id,engagement,engagement_fin', {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_KEY) }
     });
     const arr = await r.json();
@@ -3894,10 +4244,12 @@ async function chargerAbonnementMarcheo(commercantId) {
       badge.style.background = '#eaf7ee';
       badge.style.color = '#207d4a';
       badge.textContent = '✓ Actif';
-      if (subLabel) subLabel.textContent = `Offre ${label} · ${prix} · Démarré le ${c.abonnement_debut || '—'}`;
+      const annuel = c.engagement === 'annuel' && c.engagement_fin;
+      const finFr = annuel ? String(c.engagement_fin).slice(0, 10).split('-').reverse().join('/') : '';
+      if (subLabel) subLabel.textContent = annuel ? `Offre ${label} · Engagement 1 an, payé jusqu'au ${finFr}` : `Offre ${label} · ${prix} · Démarré le ${c.abonnement_debut || '—'}`;
       content.innerHTML =
         '<button onclick="ouvrirPortalAbonnement()" style="background:var(--bleu-nuit,#0F2C52);color:#fff;border:none;border-radius:50px;padding:11px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">⚙️ Gérer mon abonnement (factures, RIB, résiliation)</button>'
-        + '<div style="font-size:11.5px;color:var(--texte-doux);text-align:center;line-height:1.5;">Le portail Stripe te permet de mettre à jour ta carte, télécharger tes factures et résilier à tout moment.</div>';
+        + '<div style="font-size:11.5px;color:var(--texte-doux);text-align:center;line-height:1.5;">' + (annuel ? 'Ton année est payée : aucun prélèvement automatique. Le portail Stripe te permet de télécharger tes factures.' : 'Le portail Stripe te permet de mettre à jour ta carte, télécharger tes factures et résilier à tout moment.') + '</div>';
     } else if (c.abonnement_fin) {
       // Résilié
       badge.style.background = '#fdf0ef';
@@ -4292,6 +4644,8 @@ async function chargerReglages() {
       document.getElementById('delaiReservationVal').textContent = dRes;
       if (typeof window.syncDelaiPresets === 'function') window.syncDelaiPresets('delaiReservationRange', dRes);
     }
+    chargerFourReglages();
+    chargerModesVenteReglages();
   } catch (e) {
     console.log('chargerReglages:', e);
   }
@@ -4729,11 +5083,38 @@ window.addEventListener('beforeinstallprompt', e => {
 });
 
 async function demanderPermissionNotifications(reg) {
+  // iPhone hors app installée : l'API Notification n'existe pas
+  if (!('Notification' in window)) return;
   if (Notification.permission === 'granted') {
     const bn = document.getElementById('banniereNotifs'); if(bn) bn.style.display = 'none';
     abonnerAuxNotifications(reg);
   }
 }
+
+// Affiche une notification locale. Sur Android Chrome et dans l'app installée
+// (PWA), le constructeur « new Notification() » est interdit (TypeError
+// « Illegal constructor ») : il faut passer par le Service Worker.
+async function afficherNotifLocale(titre, options) {
+  options = Object.assign({ icon: '/icon-192.png', badge: '/icon-192.png' }, options || {});
+  if ('serviceWorker' in navigator) {
+    try {
+      const reg = (await navigator.serviceWorker.getRegistration()) ||
+        (await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 3000))]));
+      if (reg && reg.showNotification) {
+        await reg.showNotification(titre, options);
+        return true;
+      }
+    } catch (e) { console.warn('showNotification SW:', e); }
+  }
+  try {
+    new Notification(titre, options);
+    return true;
+  } catch (e) {
+    console.warn('new Notification:', e);
+    return false;
+  }
+}
+window.afficherNotifLocale = afficherNotifLocale;
 
 async function activerNotifications() {
   if (!('Notification' in window)) {
@@ -4744,9 +5125,8 @@ async function activerNotifications() {
   if (permission === 'granted') {
     const bn = document.getElementById('banniereNotifs'); if(bn) bn.style.display = 'none';
     afficherToast('🔔 Notifications activées !');
-    new Notification('✅ Notifications actives !', {
+    afficherNotifLocale('✅ Notifications actives !', {
       body: 'Vous recevrez une alerte à chaque nouvelle commande.',
-      icon: '/icon-192.png',
     });
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.ready;
@@ -4775,7 +5155,7 @@ async function abonnerAuxNotifications(reg) {
 
     if (commercantId) {
       const subJson = sub.toJSON();
-      await fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
+      await fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?on_conflict=commercant_id,endpoint', {
         method: 'POST',
         headers: await mWriteAuth({
           'Content-Type': 'application/json',
@@ -4813,29 +5193,38 @@ async function installerApp() {
   }
 }
 
-function testerNotification() {
+async function testerNotification() {
+  // iPhone : les notifications web n'existent que dans l'app ajoutée à l'écran d'accueil
   if (!('Notification' in window)) {
-    afficherToast('⚠️ Notifications non supportées');
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    afficherToast(ios
+      ? "📲 Sur iPhone : Partager → « Sur l'écran d'accueil », puis ouvrez Marchéo depuis l'icône"
+      : '⚠️ Notifications non supportées sur ce navigateur');
     return;
   }
-  if (Notification.permission === 'granted') {
-    try {
-      new Notification('🛒 Nouvelle commande !', {
-        body: 'Marie L. — 36,10€ · Retrait 10h–11h',
-        icon: '/icon-192.png',
-      });
-      afficherToast('🔔 Notification envoyée !');
-    } catch(e) {
-      afficherToast('Erreur: ' + e.message);
-    }
-  } else if (Notification.permission === 'default') {
-    Notification.requestPermission().then(p => {
-      afficherToast('Permission: ' + p);
-    });
-  } else {
-    afficherToast('❌ Notifications bloquées dans les paramètres');
+  let perm = Notification.permission;
+  if (perm === 'default') {
+    try { perm = await Notification.requestPermission(); } catch (e) { perm = Notification.permission; }
   }
+  if (perm === 'denied') {
+    afficherToast('🔕 Notifications bloquées : autorisez-les dans les réglages du navigateur pour ce site');
+    return;
+  }
+  if (perm !== 'granted') {
+    afficherToast('🔔 Autorisation non accordée');
+    return;
+  }
+  const ok = await afficherNotifLocale('🛒 Nouvelle commande !', {
+    body: 'Marie L. — 36,10€ · Retrait 10h–11h (test)',
+    tag: 'test-notif',
+    renotify: true,
+    vibrate: [300, 100, 300],
+  });
+  if (typeof jouerAlarmeNouvelleCommande === 'function') jouerAlarmeNouvelleCommande();
+  afficherToast(ok ? '🔔 Notification de test envoyée' : "❌ Impossible d'afficher la notification sur cet appareil");
+  const bn = document.getElementById('banniereNotifs'); if (bn) bn.style.display = 'none';
 }
+window.testerNotification = testerNotification;
 
 if ('Notification' in window && Notification.permission === 'granted') {
   const b = document.getElementById('banniereNotifs');
@@ -4844,28 +5233,13 @@ if ('Notification' in window && Notification.permission === 'granted') {
 
 document.addEventListener('DOMContentLoaded', function() {
   const btn = document.getElementById('btnTestNotif');
-  if (btn) {
-    btn.addEventListener('click', function() {
-      if (Notification.permission === 'granted') {
-        new Notification('🛒 Nouvelle commande !', {
-          body: 'Marie L. — 36,10€ · Retrait 10h–11h',
-          icon: '/icon-192.png',
-          vibrate: [300, 100, 300],
-          requireInteraction: true,
-        });
-        afficherToast('🔔 Notification envoyée !');
-      } else {
-        Notification.requestPermission().then(p => {
-          if (p === 'granted') {
-            new Notification('✅ Notifications actives !', { body: 'Ça fonctionne !' });
-          } else {
-            afficherToast('❌ Permission refusée');
-          }
-        });
-      }
-    });
-  }
+  if (btn) btn.addEventListener('click', testerNotification);
 });
+
+let __pollTimer = null, __minuitTimer = null, __visHandler = null, __pollCommercantId = null;
+// IDs des commandes « nouvelle » déjà signalées pour la boutique courante
+// (null = premier chargement : on mémorise sans sonner).
+let __commandesConnues = null;
 
 async function demarrerRealtime() {
   try {
@@ -4884,16 +5258,26 @@ async function demarrerRealtime() {
     }
     if (!commercantId) return;
 
+    // Changement de boutique : on coupe le polling de la boutique précédente,
+    // sinon deux boucles écrivent dans toutesLesCommandes en alternance et
+    // l'alerte « Nouvelle commande » se redéclenche toutes les 5 s.
+    if (__pollTimer) { clearInterval(__pollTimer); __pollTimer = null; }
+    if (__minuitTimer) { clearTimeout(__minuitTimer); __minuitTimer = null; }
+    if (__visHandler) { document.removeEventListener('visibilitychange', __visHandler); __visHandler = null; }
+    if (__pollCommercantId !== commercantId) { __commandesConnues = null; }
+    __pollCommercantId = commercantId;
+
     await chargerCommandesSupabase(commercantId);
 
     // Poll toutes les 5s pour réactivité
-    setInterval(async () => {
+    __pollTimer = setInterval(async () => {
       await chargerCommandesSupabase(commercantId);
     }, 5000);
     // Rafraîchit immédiatement quand l'onglet redevient visible
-    document.addEventListener('visibilitychange', () => {
+    __visHandler = () => {
       if (!document.hidden) chargerCommandesSupabase(commercantId);
-    });
+    };
+    document.addEventListener('visibilitychange', __visHandler);
     // Passage de jour : à minuit, recharge + re-render pour que les commandes
     // d'hier basculent en historique et que « Aujourd'hui » soit à jour, même
     // si le commerçant a laissé le dashboard ouvert toute la nuit.
@@ -4912,7 +5296,8 @@ function programmerRefreshMinuit(commercantId) {
   const prochainMinuit = new Date(now);
   prochainMinuit.setHours(24, 0, 5, 0); // 00:00:05 pour marge d'horloge
   const ms = Math.max(1000, prochainMinuit.getTime() - now.getTime());
-  setTimeout(async () => {
+  __minuitTimer = setTimeout(async () => {
+    if (commercantId !== __pollCommercantId) return; // boutique changée entre-temps
     try {
       if (typeof chargerCommandesSupabase === 'function') await chargerCommandesSupabase(commercantId);
       if (typeof renderCommandes === 'function') renderCommandes();
@@ -4927,7 +5312,9 @@ async function chargerCommandesSupabase(commercantId) {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + await getValidToken() }
     });
     const commandes = await r.json();
-    if (!commandes || commandes.error) return;
+    if (!Array.isArray(commandes)) return;
+    // Réponse d'une boutique qui n'est plus affichée (requête partie avant un switch) : on l'ignore.
+    if (__pollCommercantId && commercantId !== __pollCommercantId) return;
 
     // En mode démo (abonnement_actif=false ET pas une fixture) ET aucune vraie commande en BDD :
     // on garde les commandes démo pour que le dashboard reste vivant.
@@ -4940,10 +5327,16 @@ async function chargerCommandesSupabase(commercantId) {
     }
 
     const nouvelles = commandes.filter(c => c.statut === 'nouvelle');
-    const ancienNbNouvelles = toutesLesCommandes.filter(c => c.statut === 'nouvelle').length;
+    // Alerte uniquement pour une commande jamais vue (par ID), pas sur une
+    // simple variation du nombre de commandes « nouvelle ».
+    const inedites = __commandesConnues
+      ? nouvelles.filter(c => !__commandesConnues.has(c.id))
+      : [];
+    if (!__commandesConnues) __commandesConnues = new Set();
+    nouvelles.forEach(c => __commandesConnues.add(c.id));
 
-    if (nouvelles.length > ancienNbNouvelles && ancienNbNouvelles >= 0 && toutesLesCommandes.length > 0) {
-      const nouvelle = nouvelles[0];
+    if (inedites.length > 0) {
+      const nouvelle = inedites[0];
       afficherToast('🛒 Nouvelle commande ' + (nouvelle.numero || '') + ' !');
 
       // 🚨 Joue le son d'alarme (paramétrable dans Réglages)
@@ -4952,7 +5345,7 @@ async function chargerCommandesSupabase(commercantId) {
       }
 
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('🛒 Nouvelle commande !', {
+        afficherNotifLocale('🛒 Nouvelle commande !', {
           body: (nouvelle.numero || '') + ' — ' + (nouvelle.total_ttc || '') + '€',
           icon: '/icon-192.png',
           vibrate: [300, 100, 300],
@@ -4972,6 +5365,7 @@ async function chargerCommandesSupabase(commercantId) {
       type: c.type || 'retrait',
       note: c.note_client || null,
       adresse: c.adresse_livraison || null,
+      lieu: c.point_retrait_nom || null,
       date_retrait: c.date_retrait || null,
       created_at: c.created_at || null,
       confirmee_le: c.confirmee_le || null,
@@ -4982,10 +5376,20 @@ async function chargerCommandesSupabase(commercantId) {
       commercant_id: c.commercant_id || null,
       empreinte_status: c.empreinte_status || 'none',
       empreinte_montant_cents: c.empreinte_montant_cents || 0,
+      total_ttc: Number(c.total_ttc || 0),
       produits: (c.commande_lignes || []).map(l => ({
+        id: l.id,
         nom: l.nom_produit,
         qte: l.quantite + ' ' + l.unite,
-        prix: (l.total_ligne || 0).toFixed(2).replace('.', ',') + '€'
+        prix: (l.total_ligne || 0).toFixed(2).replace('.', ',') + '€',
+        // Poids indicatif : estimation figée à la commande + pesée du commerçant
+        poids_indicatif: !!l.poids_indicatif,
+        quantite: Number(l.quantite || 0),
+        prix_kg: l.prix_kg != null ? Number(l.prix_kg) : null,
+        poids_estime_g: l.poids_estime_g ?? null,
+        poids_reel_g: l.poids_reel_g ?? null,
+        total_ligne: Number(l.total_ligne || 0),
+        total_estime: l.total_estime != null ? Number(l.total_estime) : null,
       }))
     }));
 
@@ -5112,7 +5516,7 @@ function seDeconnecterCommercant() {
 // SÉLECTEUR DE BOUTIQUE (multi-comptes pour un même email)
 // ====================================================================
 function afficherSelecteurBoutique(roles, sessionBase) {
-  const emojis = { primeur:'🌿', boucherie:'🥩', boulangerie:'🥖', poissonnerie:'🐟', traiteur:'🍽️', fromagerie:'🧀', fleuriste:'💐', restaurant:'🍽️', pizzeria:'🍕', fastfood:'🍔' };
+  const emojis = { primeur:'🌿', epicerie:'🫒', boucherie:'🥩', boulangerie:'🥖', poissonnerie:'🐟', traiteur:'🍽️', fromagerie:'🧀', fleuriste:'💐', restaurant:'🍽️', pizzeria:'🍕', fastfood:'🍔' };
   const html = `
     <div id="selecteurBoutiqueOverlay" style="position:fixed;inset:0;background:#1a2e26;z-index:99999;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;display:flex;align-items:flex-start;justify-content:center;">
       <div style="background:#243d32;border-radius:24px;padding:28px 22px;width:100%;max-width:420px;border:1px solid rgba(255,255,255,0.1);margin:auto 0;">
@@ -5233,74 +5637,328 @@ async function verifierSessionCommercant() {
 }
 
 // ============================================================
-// ── TOUR INTERACTIF (onboarding 1er login) ───────────────────
+// ── VISITE GUIDÉE (1er login + « Refaire le tour de l'app ») ──
 // ============================================================
-// Chaque étape qui a un `onglet` navigue automatiquement sur cette page
-// AVANT d'afficher la bulle (le commerçant voit la vraie page concernée
-// pendant qu'il lit la description, pas juste un highlight).
+// Principes :
+//  - Étape 1 = installation sur l'écran d'accueil, étape 2 = notifications.
+//  - Chaque étape ouvre la vraie page et l'ÉCLAIRE (pas de flou) : le
+//    commerçant voit ce dont on parle pendant qu'il lit.
+//  - Rien n'avance tout seul : on passe à la suite uniquement au clic.
+//  - La checklist « Bienvenue » n'apparaît qu'une fois la visite terminée.
+//  - Une étape dont l'onglet est masqué (métier / offre / rôle) est sautée.
 const TOUR_STEPS = [
   {
-    titre: '👋 Bienvenue sur Marchéo !',
-    desc: 'Je vais te montrer ton dashboard en 7 étapes. Ça prend 1 minute, et après tu pourras gérer ta boutique les yeux fermés.',
-    cible: null, // intro
-    onglet: 'commandes', // démarre sur la page principale
-    position: 'center',
-    cta: 'Commencer le tour →'
+    id: 'install',
+    titre: '📲 Installe Marchéo sur ton écran d\'accueil',
+    corps: tourCorpsInstall
   },
   {
-    titre: '📦 Tes commandes en direct',
-    desc: 'Toutes les commandes en cours arrivent ici. Tu vois le client, le créneau, le total. Clique sur une commande pour voir les détails.',
-    cible: '#tab-commandes',
+    id: 'notifs',
+    titre: '🔔 Sois alerté à chaque commande',
+    corps: tourCorpsNotifs
+  },
+  {
     onglet: 'commandes',
-    position: 'top'
+    titre: '🛒 Tes commandes',
+    desc: 'Chaque commande arrive ici. Touche-la pour voir le détail et la faire avancer :'
+      + tourListe([
+        '<b>Nouvelles</b> : à accepter',
+        '<b>Aujourd\'hui</b> / <b>Plus tard</b> : à préparer',
+        '<b>Prêtes</b>, puis <b>Remises</b> au client'
+      ])
   },
   {
-    titre: '📅 Agenda & créneaux',
-    desc: 'Visualise tes journées chargées en un coup d\'œil. Clique sur un jour pour voir les commandes et résa du jour avec les téléphones clients.',
-    cible: '#tab-creneaux',
+    onglet: 'commandes',
+    cibles: ['.stats-card'],
+    titre: '📊 Ta journée en un coup d\'œil',
+    desc: 'Toujours en haut de l\'écran : les retraits et le chiffre d\'affaires du jour, ce qu\'il reste à préparer et les retraits de demain.'
+  },
+  {
     onglet: 'creneaux',
-    position: 'top'
+    titre: '🗓 Ton agenda',
+    desc: 'Touche un jour du calendrier pour voir ses commandes et réservations, avec le téléphone des clients.'
+      + tourAstuce('Tes créneaux se règlent dans <b>Réglages → Mes créneaux récurrents</b>.')
   },
   {
-    titre: '🥕 Tes produits',
-    desc: 'Ajoute un produit en 10 secondes : photo, nom, prix, c\'est en ligne. Tu peux aussi gérer les stocks.',
-    cible: '#tab-produits',
     onglet: 'produits',
-    position: 'top'
+    titre: '🥕 Tes produits',
+    desc: 'Touche <b>+ Ajouter</b> pour créer un produit : photo, nom, prix, et il est en vente. Touche un produit de la liste pour le modifier ou le retirer de la vente.'
   },
   {
-    titre: '💬 Carnet client (CRM)',
-    desc: 'Tous tes clients regroupés par segment : VIP, fidèles, inactifs. Envoie un SMS ou une notification pour les faire revenir.',
-    cible: '#tab-crm',
+    onglet: 'reservations',
+    titre: '📋 Tes réservations',
+    desc: 'Les réservations de table reçues en ligne, avec le nombre de couverts et le téléphone du client.'
+  },
+  {
     onglet: 'crm',
-    position: 'top'
+    titre: '👥 Tes clients',
+    desc: 'Ton carnet client se remplit tout seul à chaque commande :'
+      + tourListe([
+        'Tes chiffres de vente',
+        'Tes clients fidèles, nouveaux, inactifs',
+        'Un message pour faire revenir les inactifs'
+      ])
   },
   {
-    titre: '⚙️ Réglages',
-    desc: 'Identité boutique, palette, horaires, abonnement Marchéo, paiements Stripe : tout est centralisé ici, organisé par catégories.',
-    cible: '#tab-reglages',
+    onglet: 'avis',
+    titre: '⭐ Les avis clients',
+    desc: 'Rien n\'est publié sans toi : tu <b>valides</b> chaque avis, tu peux y <b>répondre</b> ou le <b>masquer</b>.'
+  },
+  {
     onglet: 'reglages',
-    position: 'top'
+    cibles: ['#reg-hero'],
+    titre: '🌐 Ta boutique en ligne',
+    desc: 'L\'adresse à donner à tes clients. <b>Ouvrir</b> montre ta boutique comme ils la voient. <b>QR code</b> te donne une affiche à poser sur ton comptoir.'
   },
   {
-    titre: '🔔 Notifications',
-    desc: 'Tu recevras une notification push à chaque nouvelle commande. Va dans Réglages pour activer les notifs sur ce téléphone.',
-    cible: null,
-    onglet: 'reglages', // reste sur Réglages pour que l\'utilisateur voie le bouton notifs
-    position: 'center'
+    onglet: 'reglages',
+    cibles: ['#reg-grp-boutique'],
+    titre: '🏪 Personnalise ta boutique',
+    desc: 'Tout ce que voient tes clients se règle ici :'
+      + tourListe([
+        'Nom, adresse, téléphone',
+        'Logo, photo d\'accueil et couleurs',
+        'Horaires d\'ouverture',
+        'Créneaux de retrait et de livraison'
+      ])
   },
   {
-    titre: '🎉 C\'est parti !',
-    desc: 'Tu sais tout. Commence par configurer ton identité de boutique et ajouter tes premiers produits. Bonne aventure !',
-    cible: null,
-    onglet: 'commandes', // retour à la page d\'accueil pour démarrer
-    position: 'center',
-    cta: 'Lancer ma boutique 🚀',
-    final: true
+    onglet: 'reglages',
+    cibles: ['#reg-grp-ventes'],
+    titre: '💰 Tes règles de vente',
+    desc: 'Tu décides comment tu vends :'
+      + tourListe([
+        'Zone et frais de livraison',
+        'Délai minimum avant une commande',
+        'Annulations et réservations non honorées',
+        'Plus bas : fidélité et congés'
+      ])
+  },
+  {
+    onglet: 'reglages',
+    cibles: ['#reg-grp-abo'],
+    titre: '💳 Paiements et abonnement',
+    desc: tourListe([
+        '<b>Paiements clients (Stripe)</b> : à connecter pour encaisser en ligne',
+        '<b>Mon abonnement</b> : ton offre et tes factures'
+      ])
+  },
+  {
+    onglet: 'reglages',
+    cibles: ['#reg-grp-compte'],
+    titre: '👤 Ton compte et ton équipe',
+    desc: tourListe([
+        '<b>Comptes salariés</b> : un accès limité pour ton équipe',
+        '<b>Son nouvelle commande</b> : ton alerte sonore',
+        '<b>Mot de passe</b> : pour le changer'
+      ])
+  },
+  {
+    onglet: 'commandes',
+    cibles: ['#m-menu-btn'],
+    sansOnglet: true,
+    titre: '☰ Le menu',
+    desc: 'Toujours en haut à gauche : toutes les pages, <b>Voir ma boutique</b> et la déconnexion.'
+  },
+  {
+    id: 'fin',
+    titre: '🎉 Tu as fait le tour !',
+    desc: 'Il reste à mettre ta boutique en route : ajouter tes produits, tes créneaux et ta photo d\'accueil. On te guide juste après.'
+      + tourAstuce('Pour revoir cette visite : <b>Réglages → Refaire le tour de l\'app</b>.'),
+    cta: 'Lancer ma boutique 🚀'
   }
 ];
 
+function tourListe(items) {
+  return '<ul class="tour-liste">' + items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>';
+}
+function tourAstuce(txt) {
+  return '<div class="tour-astuce">💡 ' + txt + '</div>';
+}
+
+// ── Étape 1 : installation (contenu selon l'appareil) ────────
+let tourInstallOk = false;
+
+function tourAppareil() {
+  const ua = navigator.userAgent || '';
+  const ipad = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const ios = ipad || /iPhone|iPod/i.test(ua);
+  const android = !ios && /Android/i.test(ua);
+  // Navigateur intégré à une autre appli (Instagram, Facebook, Gmail…) :
+  // il ne sait pas installer une appli sur l'écran d'accueil.
+  const integre = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Snapchat|LinkedInApp/i.test(ua)
+    || (ios && !/Safari\//i.test(ua))
+    || (android && /; wv\)/i.test(ua));
+  let nav = 'autre';
+  if (ios) nav = /CriOS/i.test(ua) ? 'chrome' : /FxiOS/i.test(ua) ? 'firefox' : /EdgiOS/i.test(ua) ? 'edge' : 'safari';
+  else if (android) nav = /SamsungBrowser/i.test(ua) ? 'samsung' : /Firefox/i.test(ua) ? 'firefox' : /EdgA/i.test(ua) ? 'edge' : /OPR\//i.test(ua) ? 'opera' : 'chrome';
+  return {
+    ios: ios,
+    ipad: ipad,
+    android: android,
+    nav: nav,
+    integre: integre,
+    nomAppareil: ipad ? 'iPad' : (ios ? 'iPhone' : (android ? 'téléphone' : 'ordinateur')),
+    installee: window.matchMedia('(display-mode: standalone)').matches
+      || window.matchMedia('(display-mode: fullscreen)').matches
+      || window.navigator.standalone === true
+  };
+}
+
+const TOUR_ICO_PARTAGE = '<span class="tour-ico-partage" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>';
+
+function tourEtapesNum(items) {
+  return '<ol class="tour-etapes">' + items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ol>';
+}
+
+function tourCorpsInstall() {
+  const a = tourAppareil();
+  const intro = 'Bienvenue ! Avant la visite, mets Marchéo sur ton écran d\'accueil : tu l\'ouvres en un geste, comme une appli, et tu reçois tes commandes en notification.';
+  if (a.installee || tourInstallOk) {
+    return '<div class="tour-ok">✅ Marchéo est installée sur cet appareil.</div>'
+      + 'Tu l\'ouvres depuis son icône, comme n\'importe quelle appli. On peut commencer la visite.';
+  }
+
+  // ── iPhone / iPad : pas de bouton d'installation, tout passe par « Partager »
+  if (a.ios) {
+    if (a.integre) {
+      return intro + '<div class="tour-attention">Tu es dans le navigateur d\'une autre appli : l\'installation n\'y est pas possible. Ouvre cette page dans <b>Safari</b> (menu <b>⋯</b> → « Ouvrir dans Safari » ou « Ouvrir dans le navigateur »), puis reviens à cette étape.</div>';
+    }
+    let partager;
+    if (a.nav === 'safari') {
+      partager = 'Touche le bouton <b>Partager</b> ' + TOUR_ICO_PARTAGE + ' '
+        + (a.ipad ? 'en haut à droite de Safari' : 'en bas de Safari')
+        + '<div class="tour-sous">Tu ne le vois pas ? Touche d\'abord <b>⋯</b>, puis <b>Partager</b>.</div>';
+    } else if (a.nav === 'chrome') {
+      partager = 'Touche le bouton <b>Partager</b> ' + TOUR_ICO_PARTAGE + ' en haut à droite, dans la barre d\'adresse de Chrome';
+    } else {
+      partager = 'Ouvre le menu de ton navigateur (<b>☰</b> ou <b>⋯</b>), puis touche <b>Partager</b> ' + TOUR_ICO_PARTAGE;
+    }
+    return intro + tourEtapesNum([
+        partager,
+        'Fais défiler la liste et choisis <b>« Sur l\'écran d\'accueil »</b>',
+        'Touche <b>Ajouter</b> en haut à droite'
+      ])
+      + tourAstuce('Ouvre ensuite Marchéo depuis sa nouvelle icône et reconnecte-toi : la visite reprendra. Tu peux aussi continuer maintenant et l\'installer plus tard.');
+  }
+
+  // ── Android / ordinateur : le navigateur propose l'installation → un seul bouton
+  if (deferredPrompt) {
+    return intro
+      + '<button class="tour-btn-action" onclick="tourInstaller()">📥 Installer Marchéo</button>'
+      + '<div class="tour-note">Une fenêtre s\'ouvre : touche <b>Installer</b> pour confirmer.</div>';
+  }
+
+  if (a.android) {
+    if (a.integre) {
+      return intro + '<div class="tour-attention">Tu es dans le navigateur d\'une autre appli : l\'installation n\'y est pas possible. Touche le menu <b>⋮</b> → <b>« Ouvrir dans Chrome »</b>, puis reviens à cette étape.</div>';
+    }
+    let etapes;
+    if (a.nav === 'samsung') {
+      etapes = [
+        'Touche le menu <b>☰</b> en bas à droite de Samsung Internet',
+        'Choisis <b>« Ajouter à »</b> puis <b>« Écran d\'accueil »</b>',
+        'Touche <b>Ajouter</b>'
+      ];
+    } else if (a.nav === 'firefox') {
+      etapes = [
+        'Touche le menu <b>⋮</b> de Firefox',
+        'Choisis <b>« Ajouter à l\'écran d\'accueil »</b>',
+        'Touche <b>Ajouter</b>'
+      ];
+    } else {
+      etapes = [
+        'Touche le menu <b>⋮</b> en haut à droite ' + (a.nav === 'chrome' ? 'de Chrome' : 'du navigateur'),
+        'Choisis <b>« Ajouter à l\'écran d\'accueil »</b>, puis <b>« Installer »</b>',
+        'Touche <b>Installer</b> pour confirmer'
+      ];
+    }
+    return intro + tourEtapesNum(etapes)
+      + (a.nav === 'chrome' ? '' : tourAstuce('Le plus simple sur Android : ouvrir cette page dans <b>Chrome</b>.'));
+  }
+
+  return intro
+    + tourAstuce('Tu es sur ordinateur : le plus pratique est d\'ouvrir cette page sur ton téléphone et de l\'installer là. Sur cet ordinateur, clique sur l\'icône d\'installation à droite de la barre d\'adresse (Chrome, Edge).');
+}
+
+window.tourInstaller = async function() {
+  if (!deferredPrompt) return;
+  const ev = deferredPrompt;
+  deferredPrompt = null;
+  try {
+    ev.prompt();
+    const res = await ev.userChoice;
+    if (res && res.outcome === 'accepted') tourInstallationFaite();
+  } catch (e) { console.warn('tour install:', e); }
+  tourMajCorps();
+};
+
+function tourInstallationFaite() {
+  tourInstallOk = true;
+  try { if (typeof window.onboardingMarkDone === 'function') window.onboardingMarkDone('install'); } catch (e) {}
+}
+
+window.addEventListener('appinstalled', function() { tourInstallationFaite(); tourMajCorps(); });
+// Le navigateur peut proposer l'installation après l'affichage de l'étape 1
+window.addEventListener('beforeinstallprompt', function() { setTimeout(tourMajCorps, 0); });
+
+// ── Étape 2 : notifications ──────────────────────────────────
+function tourCorpsNotifs() {
+  const a = tourAppareil();
+  const intro = 'Ton téléphone sonne dès qu\'une commande arrive, même quand Marchéo est fermée.';
+  const suite = tourAstuce('Le bouton <b>Tester une notification</b> en haut de l\'écran te montre le résultat. Le son se choisit dans Réglages.');
+  if (!('Notification' in window)) {
+    if (a.ios && !a.installee) {
+      return intro + '<div class="tour-attention">Sur ' + a.nomAppareil + ', les notifications ne fonctionnent qu\'une fois Marchéo installée sur l\'écran d\'accueil (étape précédente) et ouverte depuis son icône. Tu les activeras alors avec le bandeau <b>Activez les notifications</b> en haut de l\'écran.</div>';
+    }
+    if (a.ios) {
+      return intro + '<div class="tour-attention">Ton ' + a.nomAppareil + ' est trop ancien pour les notifications : il faut iOS 16.4 ou plus récent (Réglages → Général → Mise à jour logicielle).</div>';
+    }
+    if (a.android) {
+      return intro + '<div class="tour-attention">Ce navigateur ne permet pas les notifications. Ouvre Marchéo dans <b>Chrome</b> pour en profiter.</div>';
+    }
+    return intro + '<div class="tour-attention">Ce navigateur ne permet pas les notifications. Utilise Chrome ou Edge, ou installe Marchéo sur ton téléphone.</div>';
+  }
+  if (Notification.permission === 'granted') {
+    return '<div class="tour-ok">✅ Les notifications sont activées sur cet appareil.</div>' + suite;
+  }
+  if (Notification.permission === 'denied') {
+    const ou = a.ios
+      ? 'Sur ton ' + a.nomAppareil + ' : <b>Réglages → Notifications → Marchéo → Autoriser les notifications</b>.'
+      : a.android
+        ? (a.installee
+            ? 'Appuie longuement sur l\'icône Marchéo → <b>Infos sur l\'appli → Notifications</b> → active-les.'
+            : 'Touche le cadenas (ou l\'icône de réglages) à gauche de l\'adresse du site → <b>Autorisations → Notifications → Autoriser</b>.')
+        : 'Clique sur le cadenas (ou l\'icône de réglages) à gauche de l\'adresse du site → <b>Notifications → Autoriser</b>.';
+    return intro + '<div class="tour-attention">🔕 Les notifications sont bloquées. ' + ou + ' Puis reviens ici.</div>';
+  }
+  return intro
+    + '<button class="tour-btn-action" onclick="tourActiverNotifs()">🔔 Activer les notifications</button>'
+    + '<div class="tour-note">Ton ' + a.nomAppareil + ' te demande l\'autorisation : touche <b>Autoriser</b>.</div>';
+}
+
+let tourNotifsTimer = null;
+window.tourActiverNotifs = function() {
+  try { if (typeof window.activerNotifications === 'function') window.activerNotifications(); } catch (e) { console.warn('tour notifs:', e); }
+  // La demande d'autorisation est gérée par le navigateur : on surveille la réponse
+  clearInterval(tourNotifsTimer);
+  let essais = 0;
+  tourNotifsTimer = setInterval(function() {
+    essais++;
+    const repondu = !('Notification' in window) || Notification.permission !== 'default';
+    if (repondu || essais > 240 || !tourEnCours) {
+      clearInterval(tourNotifsTimer);
+      if (repondu) tourMajCorps();
+    }
+  }, 500);
+};
+
+// ── Moteur ───────────────────────────────────────────────────
+let tourEtapes = [];
 let tourCurrentStep = 0;
+let tourEnCours = false;
+let tourSuiviTimer = null;
+let tourTrousSig = '';
 
 function tourDoitDemarrer() {
   return localStorage.getItem('marcheo_tour_done') !== '1';
@@ -5310,127 +5968,278 @@ function marquerTourFait() {
   localStorage.setItem('marcheo_tour_done', '1');
 }
 
+function tourOngletVisible(id) {
+  const btn = document.getElementById('tab-' + id);
+  return !!btn && getComputedStyle(btn).display !== 'none';
+}
+
 window.demarrerTour = function() {
-  tourCurrentStep = 0;
   localStorage.removeItem('marcheo_tour_done');
+  tourEtapes = TOUR_STEPS.filter(function(s) { return !s.onglet || tourOngletVisible(s.onglet); });
+  tourCurrentStep = 0;
+  tourEnCours = true;
+  window.tourEnCours = true;
   afficherEtapeTour();
 };
 
 function afficherEtapeTour() {
-  // Nettoie l'overlay précédent
-  const old = document.getElementById('tour-overlay');
-  if (old) old.remove();
+  const step = tourEtapes[tourCurrentStep];
+  if (!step) { tourFermer(true); return; }
 
-  if (tourCurrentStep >= TOUR_STEPS.length) {
-    marquerTourFait();
-    return;
+  let ov = document.getElementById('tour-overlay');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'tour-overlay';
+    ov.innerHTML = '<div class="tour-bloqueur"></div>'
+      + '<svg class="tour-voile" aria-hidden="true"><path fill-rule="evenodd"></path></svg>'
+      + '<div class="tour-anneaux"></div>'
+      + '<div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-titre"></div>';
+    document.body.appendChild(ov);
+    // Marge de défilement : une page presque vide doit quand même pouvoir
+    // monter jusque sous l'en-tête pour être éclairée au-dessus de la carte.
+    document.body.classList.add('tour-actif');
+    window.addEventListener('resize', tourPositionner);
+    window.addEventListener('scroll', tourPositionner, true);
+    document.addEventListener('keydown', tourClavier);
+    tourSuiviTimer = setInterval(tourPositionner, 350);
   }
 
-  const step = TOUR_STEPS[tourCurrentStep];
+  const total = tourEtapes.length;
+  const dernier = tourCurrentStep === total - 1;
+  const card = ov.querySelector('.tour-card');
+  card.className = 'tour-card';
+  card.innerHTML = '<div class="tour-tete">'
+    + '<span class="tour-compteur">Étape ' + (tourCurrentStep + 1) + ' sur ' + total + '</span>'
+    + (dernier ? '' : '<button class="tour-btn-passer" onclick="tourSkip()">Passer la visite ✕</button>')
+    + '</div>'
+    + '<div class="tour-barre"><div class="tour-barre-fill" style="width:' + Math.round((tourCurrentStep + 1) / total * 100) + '%"></div></div>'
+    + '<div class="tour-titre" id="tour-titre">' + step.titre + '</div>'
+    + '<div class="tour-desc" id="tour-corps"></div>'
+    + '<div class="tour-actions">'
+    + (tourCurrentStep > 0 ? '<button class="tour-btn-back" onclick="tourPrev()">← Retour</button>' : '<span></span>')
+    + '<button class="tour-btn-next" onclick="' + (dernier ? 'tourFinish()' : 'tourNext()') + '">' + (step.cta || (dernier ? 'Terminer' : 'Suivant →')) + '</button>'
+    + '</div>';
+  tourMajCorps();
+  card.scrollTop = 0;
 
-  // Si l'étape demande un onglet précis, on y navigue d'abord — l'utilisateur
-  // voit ainsi le contenu réel de la page pendant qu'il lit la description.
-  // 500ms = laisse le smooth-scroll vers top + le rendu du tab content se
-  // terminer avant qu'on calcule la position du spotlight (sinon décalé).
-  if (step.onglet && typeof allerOnglet === 'function') {
-    if (typeof ongletActif !== 'undefined' && ongletActif !== step.onglet) {
-      allerOnglet(step.onglet);
-      setTimeout(function(){ rendreOverlayTour(step); }, 500);
-      return;
+  // Ouvre la vraie page concernée, puis cadre la zone à éclairer une fois
+  // l'onglet rendu (allerOnglet lance un défilement doux vers le haut).
+  const numero = tourCurrentStep;
+  const changeOnglet = step.onglet && typeof allerOnglet === 'function' && ongletActif !== step.onglet;
+  if (changeOnglet) allerOnglet(step.onglet);
+  tourTrousSig = '';
+  tourPositionner();
+  setTimeout(function() {
+    if (!tourEnCours || numero !== tourCurrentStep) return;
+    tourCadrer(step);
+    tourPositionner();
+  }, changeOnglet ? 450 : 60);
+}
+
+// Contenu de l'étape (recalculé quand l'état change : app installée, notifs accordées…)
+function tourMajCorps() {
+  const el = document.getElementById('tour-corps');
+  const step = tourEtapes[tourCurrentStep];
+  if (!el || !step || !tourEnCours) return;
+  el.innerHTML = step.corps ? step.corps() : (step.desc || '');
+}
+
+function tourCiblesPage(step) {
+  if (step.cibles) return step.cibles;
+  return step.onglet ? ['#content-' + step.onglet] : [];
+}
+
+// Bas de l'en-tête collant : les zones éclairées commencent en dessous
+function tourBasEntete() {
+  const h = document.querySelector('.app-header');
+  if (!tourVisible(h)) return 6;
+  return Math.max(6, h.getBoundingClientRect().bottom + 6);
+}
+
+function tourVisible(el) {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+}
+
+// Fait défiler la page (et la barre d'onglets) pour amener la zone sous les yeux
+function tourCadrer(step) {
+  if (step.onglet && !step.sansOnglet) {
+    const btn = document.getElementById('tab-' + step.onglet);
+    const barre = btn && btn.closest('.tabs');
+    if (barre && tourVisible(btn)) {
+      barre.scrollLeft = btn.offsetLeft - (barre.clientWidth - btn.offsetWidth) / 2;
     }
   }
-  rendreOverlayTour(step);
+  const premiere = tourCiblesPage(step).map(function(s) { return document.querySelector(s); }).filter(tourVisible)[0];
+  if (premiere && getComputedStyle(premiere).position !== 'fixed') {
+    const entete = document.querySelector('.app-header');
+    const marge = (tourVisible(entete) ? entete.offsetHeight : 60) + 14;
+    const y = premiere.getBoundingClientRect().top + window.scrollY - marge;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  } else if (!premiere && step.onglet) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
-function rendreOverlayTour(step) {
-  const cible = step.cible ? document.querySelector(step.cible) : null;
-  const isCenter = !cible || step.position === 'center';
+// Place la carte et découpe les zones éclairées. Appelé en continu pendant
+// la visite : le contenu des pages se charge après coup et peut bouger.
+function tourPositionner() {
+  const ov = document.getElementById('tour-overlay');
+  const step = tourEtapes[tourCurrentStep];
+  if (!ov || !step) return;
+  const W = window.innerWidth, H = window.innerHeight;
+  const card = ov.querySelector('.tour-card');
+  const barre = document.querySelector('.tabs');
+  const barreTop = barre && tourVisible(barre) ? barre.getBoundingClientRect().top : H;
 
-  // Position du highlight (seulement si l'élément ciblé est visible)
-  let rect = null;
-  if (cible) {
-    const r = cible.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) rect = r;
+  const zones = [];
+  const cibles = tourCiblesPage(step);
+  const centre = !cibles.length;
+  card.classList.toggle('tour-centre', centre);
+  card.style.bottom = centre ? '' : (H - barreTop + 12) + 'px';
+  card.style.maxHeight = centre ? '' : Math.max(200, barreTop - 100) + 'px';
+
+  if (!centre) {
+    const limiteBas = card.getBoundingClientRect().top - 12;
+    const limiteHaut = tourBasEntete();
+    cibles.forEach(function(sel) {
+      const el = document.querySelector(sel);
+      if (!tourVisible(el)) return;
+      const r = el.getBoundingClientRect();
+      const fixe = getComputedStyle(el).position === 'fixed';
+      const haut = Math.max(r.top - 6, fixe ? 4 : limiteHaut), bas = Math.min(r.bottom + 6, limiteBas);
+      const gauche = Math.max(r.left - 6, 4), droite = Math.min(r.right + 6, W - 4);
+      if (bas - haut >= 28 && droite - gauche >= 28) zones.push({ x: gauche, y: haut, w: droite - gauche, h: bas - haut });
+    });
+    if (step.onglet && !step.sansOnglet) {
+      const btn = document.getElementById('tab-' + step.onglet);
+      if (tourVisible(btn)) {
+        const r = btn.getBoundingClientRect();
+        const gauche = Math.max(r.left, 2), droite = Math.min(r.right, W - 2);
+        if (droite - gauche >= 28) zones.push({ x: gauche, y: r.top - 2, w: droite - gauche, h: Math.min(r.height + 4, H - r.top) });
+      }
+    }
   }
 
-  const overlay = document.createElement('div');
-  overlay.id = 'tour-overlay';
-  overlay.innerHTML = `
-    <div class="tour-backdrop"></div>
-    ${rect ? `<div class="tour-spotlight" style="top:${rect.top - 6}px;left:${rect.left - 6}px;width:${rect.width + 12}px;height:${rect.height + 12}px;"></div>` : ''}
-    <div class="tour-card ${isCenter ? 'tour-center' : 'tour-bottom'}">
-      <div class="tour-progress">
-        ${TOUR_STEPS.map((_, i) => `<div class="tour-dot ${i === tourCurrentStep ? 'actif' : (i < tourCurrentStep ? 'done' : '')}"></div>`).join('')}
-      </div>
-      <div class="tour-titre">${step.titre}</div>
-      <div class="tour-desc">${step.desc}</div>
-      <div class="tour-actions">
-        ${tourCurrentStep > 0 ? '<button class="tour-btn-back" onclick="tourPrev()">← Retour</button>' : '<button class="tour-btn-skip" onclick="tourSkip()">Passer</button>'}
-        <button class="tour-btn-next" onclick="${step.final ? 'tourFinish()' : 'tourNext()'}">${step.cta || 'Suivant →'}</button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(overlay);
+  const sig = W + 'x' + H + '|' + zones.map(function(z) { return [z.x, z.y, z.w, z.h].map(Math.round).join(','); }).join('|');
+  if (sig === tourTrousSig) return;
+  tourTrousSig = sig;
+
+  let d = 'M0 0H' + W + 'V' + H + 'H0Z';
+  zones.forEach(function(z) {
+    const r = Math.min(14, z.w / 2, z.h / 2);
+    d += 'M' + (z.x + r) + ' ' + z.y + 'h' + (z.w - 2 * r) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + r
+      + 'v' + (z.h - 2 * r) + 'a' + r + ' ' + r + ' 0 0 1 ' + (-r) + ' ' + r
+      + 'h' + (-(z.w - 2 * r)) + 'a' + r + ' ' + r + ' 0 0 1 ' + (-r) + ' ' + (-r)
+      + 'v' + (-(z.h - 2 * r)) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + (-r) + 'Z';
+  });
+  const svg = ov.querySelector('.tour-voile');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.querySelector('path').setAttribute('d', d);
+  ov.querySelector('.tour-anneaux').innerHTML = zones.map(function(z) {
+    return '<div class="tour-anneau" style="left:' + z.x + 'px;top:' + z.y + 'px;width:' + z.w + 'px;height:' + z.h + 'px;"></div>';
+  }).join('');
 }
 
-window.tourNext = function() { tourCurrentStep++; afficherEtapeTour(); };
+function tourClavier(e) {
+  if (!tourEnCours || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') { if (tourCurrentStep < tourEtapes.length - 1) tourNext(); }
+  else if (e.key === 'ArrowLeft') { if (tourCurrentStep > 0) tourPrev(); }
+}
+
+function tourFermer(revenirAccueil) {
+  clearInterval(tourSuiviTimer);
+  clearInterval(tourNotifsTimer);
+  window.removeEventListener('resize', tourPositionner);
+  window.removeEventListener('scroll', tourPositionner, true);
+  document.removeEventListener('keydown', tourClavier);
+  document.getElementById('tour-overlay')?.remove();
+  document.body.classList.remove('tour-actif');
+  tourEnCours = false;
+  window.tourEnCours = false;
+  marquerTourFait();
+  if (revenirAccueil && typeof allerOnglet === 'function' && ongletActif !== 'commandes' && tourOngletVisible('commandes')) allerOnglet('commandes');
+  // La checklist de mise en route attendait la fin de la visite
+  setTimeout(function() {
+    try { if (typeof window.onboardingMaybeShow === 'function') window.onboardingMaybeShow(); } catch (e) {}
+  }, 300);
+}
+
+window.tourNext = function() { tourCurrentStep = Math.min(tourEtapes.length - 1, tourCurrentStep + 1); afficherEtapeTour(); };
 window.tourPrev = function() { tourCurrentStep = Math.max(0, tourCurrentStep - 1); afficherEtapeTour(); };
 window.tourSkip = function() {
-  document.getElementById('tour-overlay')?.remove();
-  marquerTourFait();
+  tourFermer(false);
+  if (typeof afficherToast === 'function') afficherToast('Visite à revoir dans Réglages → Refaire le tour');
 };
-window.tourFinish = function() {
-  document.getElementById('tour-overlay')?.remove();
-  marquerTourFait();
-  if (typeof afficherToast === 'function') afficherToast('🎉 Bonne aventure !');
-};
+window.tourFinish = function() { tourFermer(true); };
 
-// Lancement auto à la connexion
+// Lancement auto à la 1re connexion. appliquerThemeMonCommerce() peut être
+// rappelée plusieurs fois : on ne relance jamais une visite déjà à l'écran.
+let tourLancementPrevu = false;
 function lancerTourSiPremiereVisite() {
-  if (tourDoitDemarrer()) {
-    setTimeout(() => afficherEtapeTour(), 1200);
-  }
+  if (!tourDoitDemarrer() || tourEnCours || tourLancementPrevu) return;
+  tourLancementPrevu = true;
+  setTimeout(function() {
+    tourLancementPrevu = false;
+    if (!tourDoitDemarrer() || tourEnCours) return;
+    if (document.getElementById('selecteurBoutiqueOverlay')) return;
+    if (document.getElementById('appPrincipal')?.style.display === 'none') return;
+    demarrerTour();
+  }, 1200);
 }
 
-// Style du tour (injecté une fois)
+// Style de la visite (injecté une fois)
 (function injectTourStyles(){
   if (document.getElementById('tour-styles')) return;
   const css = `
-    #tour-overlay { position: fixed; inset: 0; z-index: 100000; pointer-events: none; font-family: 'Manrope', system-ui, sans-serif; }
-    .tour-backdrop { position: absolute; inset: 0; background: rgba(15,44,82,.78); backdrop-filter: blur(3px); pointer-events: auto; animation: tourFade .25s ease; }
-    .tour-spotlight {
-      position: absolute; border-radius: 14px;
-      box-shadow: 0 0 0 9999px rgba(15,44,82,.78), 0 0 0 4px #5BBE3A;
-      animation: tourPulse 1.6s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes tourPulse { 0%,100% { box-shadow: 0 0 0 9999px rgba(15,44,82,.78), 0 0 0 4px #5BBE3A; } 50% { box-shadow: 0 0 0 9999px rgba(15,44,82,.78), 0 0 0 8px rgba(91,190,58,.5); } }
+    body.tour-actif { padding-bottom: 100vh !important; }
+    #tour-overlay { position: fixed; inset: 0; z-index: 100000; font-family: 'Manrope', system-ui, sans-serif; }
+    .tour-bloqueur { position: absolute; inset: 0; }
+    .tour-voile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: tourFade .25s ease; }
+    .tour-voile path { fill: rgba(15,44,82,.62); }
+    .tour-anneaux { position: absolute; inset: 0; pointer-events: none; }
+    .tour-anneau { position: absolute; border-radius: 14px; box-shadow: 0 0 0 3px #5BBE3A; animation: tourPulse 1.8s ease-in-out infinite; }
+    @keyframes tourPulse { 0%,100% { box-shadow: 0 0 0 3px #5BBE3A; } 50% { box-shadow: 0 0 0 3px #5BBE3A, 0 0 0 9px rgba(91,190,58,.35); } }
     @keyframes tourFade { from { opacity: 0; } to { opacity: 1; } }
     .tour-card {
       position: absolute; left: 50%; transform: translateX(-50%);
-      background: #fff; border-radius: 20px; padding: 22px 22px 20px;
-      max-width: 360px; width: calc(100% - 32px);
-      box-shadow: 0 24px 60px rgba(0,0,0,.3);
-      pointer-events: auto;
-      animation: tourSlideUp .35s cubic-bezier(.22,.61,.36,1);
+      background: #fff; border-radius: 20px; padding: 12px 18px 14px;
+      max-width: 440px; width: calc(100% - 24px); box-sizing: border-box;
+      max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      color: #0F2C52;
     }
-    .tour-card.tour-center { top: 50%; transform: translate(-50%,-50%); }
-    .tour-card.tour-bottom { bottom: 110px; }
-    @keyframes tourSlideUp { from { transform: translate(-50%,30px); opacity: 0; } to { opacity: 1; } }
-    .tour-progress { display: flex; gap: 5px; justify-content: center; margin-bottom: 14px; }
-    .tour-dot { width: 7px; height: 7px; border-radius: 50%; background: #e0e0e0; transition: .2s; }
-    .tour-dot.actif { background: #5BBE3A; width: 22px; border-radius: 5px; }
-    .tour-dot.done { background: #5BBE3A; opacity: .5; }
-    .tour-titre { font-size: 19px; font-weight: 800; color: #0F2C52; margin-bottom: 8px; line-height: 1.3; }
-    .tour-desc { font-size: 13.5px; color: #475569; line-height: 1.55; margin-bottom: 18px; }
+    .tour-card.tour-centre { top: 50%; transform: translate(-50%,-50%); }
+    .tour-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; }
+    .tour-compteur { font-size: 12.5px; font-weight: 800; color: #2A6F3F; letter-spacing: .3px; text-transform: uppercase; }
+    .tour-btn-passer { background: transparent; border: none; color: #64748b; font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 0 8px 12px; font-family: inherit; white-space: nowrap; }
+    .tour-barre { height: 5px; border-radius: 5px; background: #e6ebf1; overflow: hidden; margin: 2px 0 12px; }
+    .tour-barre-fill { height: 100%; border-radius: 5px; background: #5BBE3A; transition: width .3s ease; }
+    .tour-titre { font-size: 20px; font-weight: 800; color: #0F2C52; margin-bottom: 6px; line-height: 1.25; }
+    .tour-desc { font-size: 15px; color: #334155; line-height: 1.5; margin-bottom: 12px; }
+    .tour-desc b { color: #0F2C52; font-weight: 700; }
+    .tour-liste, .tour-etapes { margin: 8px 0 0; padding-left: 22px; }
+    .tour-liste li, .tour-etapes li { margin-bottom: 3px; }
+    .tour-etapes { margin-top: 12px; }
+    .tour-etapes li { margin-bottom: 9px; padding-left: 2px; }
+    .tour-etapes li::marker { font-weight: 800; color: #2A6F3F; }
+    .tour-sous { font-size: 13px; color: #64748b; margin-top: 3px; }
+    .tour-ico-partage { display: inline-flex; vertical-align: -5px; width: 22px; height: 22px; color: #0A84FF; }
+    .tour-ico-partage svg { width: 100%; height: 100%; }
+    .tour-astuce { margin-top: 10px; background: #F7F2E8; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; color: #475569; }
+    .tour-attention { margin-top: 12px; background: #FFF4E0; border-left: 3px solid #F4B942; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; color: #6B4E0F; }
+    .tour-ok { background: #EAF7E4; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 700; color: #1F5A30; margin-bottom: 10px; }
+    .tour-note { font-size: 13px; color: #64748b; margin-top: 8px; text-align: center; }
+    .tour-btn-action { display: block; width: 100%; margin-top: 14px; background: #0F2C52; color: #fff; border: none; border-radius: 14px; padding: 15px 16px; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; }
     .tour-actions { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-    .tour-btn-skip, .tour-btn-back { background: transparent; border: none; color: #64748b; font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 4px; font-family: inherit; }
-    .tour-btn-next { background: linear-gradient(135deg,#5BBE3A,#2A6F3F); color: #fff; border: none; border-radius: 50px; padding: 10px 22px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px rgba(91,190,58,.3); }
-    .tour-btn-next:hover { transform: translateY(-1px); }
-    @media (max-width: 540px) {
-      .tour-card.tour-bottom { bottom: 90px; }
-      .tour-titre { font-size: 17px; }
+    .tour-btn-back { background: transparent; border: none; color: #475569; font-size: 15px; font-weight: 700; cursor: pointer; padding: 12px 8px 12px 0; font-family: inherit; min-height: 48px; }
+    .tour-btn-next { background: linear-gradient(135deg,#5BBE3A,#2A6F3F); color: #fff; border: none; border-radius: 50px; padding: 13px 26px; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px rgba(91,190,58,.3); min-height: 48px; }
+    @media (max-width: 380px) {
+      .tour-titre { font-size: 18px; }
+      .tour-desc { font-size: 14.5px; }
     }
+    @media (prefers-reduced-motion: reduce) { .tour-anneau, .tour-voile { animation: none; } }
   `;
   const style = document.createElement('style');
   style.id = 'tour-styles';
@@ -5902,23 +6711,34 @@ function afficherBandeauDemoDashboard() {
   const banner = document.createElement('div');
   banner.id = 'demo-dash-banner';
   banner.innerHTML = `
-    <span style="font-size:18px;flex-shrink:0;">🎯</span>
+    <span style="flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#5BBE3A;display:flex;align-items:center;justify-content:center;" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
     <div style="flex:1;min-width:0;line-height:1.35;">
-      <div style="font-weight:700;font-size:13px;">Mode démo · toutes les fonctionnalités débloquées</div>
-      <div style="font-size:11.5px;opacity:.85;">Testez tout avant de choisir votre plan d'abonnement.</div>
+      <div style="font-weight:700;font-size:13px;">Démo privée · visible uniquement par vous</div>
+      <div style="font-size:11.5px;opacity:.85;">Ni vos clients ni Google ne la voient. Tout est débloqué : testez, puis mettez-la en ligne.</div>
     </div>
-    <button onclick="ouvrirAbonnementDepuisBandeau()" style="flex-shrink:0;background:#F4B942;color:#0F2C52;border:none;border-radius:50px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;pointer-events:auto;">Activer →</button>
+    <button onclick="copierLienApercuPrive(this)" title="Copier un lien privé pour montrer votre démo à un proche" style="flex-shrink:0;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;pointer-events:auto;">Lien privé</button>
+    <button onclick="ouvrirAbonnementDepuisBandeau()" style="flex-shrink:0;background:#F4B942;color:#0F2C52;border:none;border-radius:50px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;pointer-events:auto;">Mettre en ligne →</button>
   `;
-  banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:101;background:linear-gradient(135deg,#0F2C52,#1a3a6d);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;font-family:Manrope,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:12.5px;';
-  document.body.appendChild(banner);
-  // Décale le contenu sous le bandeau
-  document.body.style.paddingTop = '52px';
+  banner.style.cssText = 'position:relative;background:linear-gradient(135deg,#0F2C52,#1a3a6d);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:Manrope,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:12.5px;';
+  // Bandeau dans le flux, au-dessus de l'en-tête : il ne recouvre plus le bouton « Déco »
+  const app = document.getElementById('appPrincipal');
+  if (app) app.insertBefore(banner, app.firstChild);
+  else document.body.insertBefore(banner, document.body.firstChild);
 }
 function retirerBandeauDemoDashboard() {
   const b = document.getElementById('demo-dash-banner');
   if (b) b.remove();
   document.body.style.paddingTop = '';
 }
+// Lien d'aperçu privé : permet au commerçant de montrer sa démo (non publique) à un proche ou de l'ouvrir sur un autre appareil.
+window.copierLienApercuPrive = function(btn) {
+  const biz = window.__CONFIG__?.business || {};
+  if (!biz.id || !biz.slug) return;
+  const lien = location.origin + '/' + biz.slug + '?apercu=' + String(biz.id).replace(/-/g, '').slice(0, 10);
+  const ok = () => { if (btn) { const t = btn.textContent; btn.textContent = 'Lien copié ✓'; setTimeout(() => { btn.textContent = t; }, 1800); } };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(lien).then(ok).catch(() => prompt('Votre lien privé :', lien));
+  else prompt('Votre lien privé :', lien);
+};
 window.ouvrirAbonnementDepuisBandeau = function() {
   try { if (typeof allerOnglet === 'function') allerOnglet('reglages'); } catch(e){}
   setTimeout(function(){
@@ -6180,6 +7000,12 @@ let categoriesCache = [];
 
 // Rayons du commerçant = catégories globales de son/ses métier(s)
 // + ses propres rayons custom (jamais ceux des autres commerçants).
+// Catégorie globale « Paniers » du métier (corbeilles, paniers garnis, plateaux)
+function estCategoriePanier(c) {
+  const slug = c?.slug || '';
+  return ['paniers', 'plateaux', 'plateaux-fromage'].includes(slug) || slug.startsWith('paniers-');
+}
+
 async function chargerCategories() {
   const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
   const commercantId = session.commercant_id;
@@ -6211,11 +7037,19 @@ async function chargerCategories() {
       ...(Array.isArray(globales) ? globales : []),
       ...(Array.isArray(customs) ? customs : []),
     ];
+    // Restaurants et pizzerias : pas de rayon Paniers
+    if (['restaurant', 'pizzeria'].includes(window.__CONFIG__?.business?.business_type)) {
+      categoriesCache = categoriesCache.filter(c => !estCategoriePanier(c));
+    }
   } catch(e) { console.log('Erreur catégories:', e); categoriesCache = []; }
 
   // Remplir les dropdowns en conservant la sélection en cours
+  // La catégorie « Paniers » du métier est libellée explicitement pour que les
+  // corbeilles / paniers garnis y soient rangés (rayon Paniers de la boutique).
   const options = '<option value="">Aucune catégorie (optionnel)</option>'
-    + categoriesCache.map(c => '<option value="' + c.id + '">' + (c.emoji || '') + ' ' + c.nom + '</option>').join('');
+    + categoriesCache.map(c => '<option value="' + c.id + '">'
+      + (estCategoriePanier(c) ? '🧺 Paniers & corbeilles' : (c.emoji || '') + ' ' + c.nom)
+      + '</option>').join('');
 
   ['produitCategorie', 'editCategorie'].forEach(id => {
     const sel = document.getElementById(id);
@@ -6297,7 +7131,9 @@ function renderCatalogueHTML(liste) {
       + '<img src="' + (item.photo_url || '') + '" onerror="this.style.display=\'none\'" style="width:54px;height:54px;border-radius:12px;object-fit:cover;background:var(--creme);flex-shrink:0;">'
       + '<div style="flex:1;min-width:0;">'
       + '<div style="font-size:15px;font-weight:500;">' + item.nom + '</div>'
-      + '<div style="font-size:13px;color:var(--texte-doux);margin-top:2px;">' + item.prix + '€ / ' + item.unite + stockLabel(item) + ' · ✏️ Modifier</div>'
+      + '<div style="font-size:13px;color:var(--texte-doux);margin-top:2px;">' + (item.poids_indicatif && window.PoidsIndicatif
+          ? '≈ ' + Number(item.prix).toFixed(2).replace('.', ',') + '€ / pièce · ⚖️ ~' + PoidsIndicatif.fmtPoids(item.poids_piece_g) + ' à ' + Number(item.prix_kg).toFixed(2).replace('.', ',') + '€/kg'
+          : item.prix + '€ / ' + item.unite) + stockLabel(item) + ' · ✏️ Modifier</div>'
       + '</div>'
       + '</div>'
       + ruptureControl(item)
@@ -6331,7 +7167,7 @@ async function chargerProduitsAdmin() {
 
   try {
     const token = await getValidToken();
-    const r = await fetch(SUPABASE_URL + '/rest/v1/catalogue?commercant_id=eq.' + commercantId + '&select=id,prix_vente,prix_lot,prix_lot_qte,actif,en_stock,rupture_jusquau,stock_qte,stock_alerte_seuil,produit_base_id&limit=200&order=id.desc', {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/catalogue?commercant_id=eq.' + commercantId + '&select=id,prix_vente,prix_lot,prix_lot_qte,actif,en_stock,rupture_jusquau,stock_qte,stock_alerte_seuil,produit_base_id,poids_indicatif,poids_piece_g,prix_kg,poids_ecart_pct,custom_fields&limit=200&order=id.desc', {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_KEY) }
     });
     const catalogue = await r.json();
@@ -6373,6 +7209,13 @@ async function chargerProduitsAdmin() {
         prix_lot: c.prix_lot || null,
         stock_qte: (c.stock_qte === null || c.stock_qte === undefined) ? null : Number(c.stock_qte),
         stock_alerte_seuil: (c.stock_alerte_seuil === null || c.stock_alerte_seuil === undefined) ? 5 : Number(c.stock_alerte_seuil),
+        // Poids indicatif (pièce pesée, prix ajusté à la pesée)
+        poids_indicatif: !!c.poids_indicatif,
+        poids_piece_g: c.poids_piece_g ?? null,
+        prix_kg: c.prix_kg != null ? Number(c.prix_kg) : null,
+        poids_ecart_pct: c.poids_ecart_pct ?? 15,
+        // Choix proposés au client (préparation, suppléments, composition…)
+        custom_fields: c.custom_fields || {},
       };
     }).filter(p => p.nom !== '—');
 
@@ -6569,12 +7412,14 @@ async function toggleProduitActif(catalogueId, actif) {
 
 // ── ÉDITION PRODUIT ──────────────────────────────────
 let produitEnEdition = null;
+let uniteOrigineEdit = ''; // unité au moment de l'ouverture (le conditionnement modifié doit être enregistré)
 let photoPreteEdit = null; // promesse de preparerImage() pour la nouvelle photo
 
 function ouvrirEditionProduit(catalogueId) {
   const p = catalogueCache.find(x => x.catalogue_id === catalogueId);
   if (!p) return;
   produitEnEdition = p;
+  uniteOrigineEdit = p.unite || '';
   photoPreteEdit = null;
   ['editPhotoCamera','editPhotoGalerie'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
 
@@ -6605,11 +7450,25 @@ function ouvrirEditionProduit(catalogueId) {
   const unId = 'edit-unite-' + (p.unite || '').replace(/ /g, '-');
   document.getElementById(unId)?.classList.add('actif');
 
+  // Poids indicatif : pré-remplit et affiche l'option si active sur ce produit
+  if (window.PoidsIndicatif) PoidsIndicatif.charger('edit', p);
+
+  // Choix proposés au client (préparation, suppléments, composition…)
+  // Réservé aux poissonneries et fromageries pour l'instant (les autres métiers ne changent pas)
+  const metierEdit = window.__CONFIG__?.business?.business_type || '';
+  const boxOptEdit = document.getElementById('editOptionsConteneur');
+  if (boxOptEdit) boxOptEdit.innerHTML = '';
+  if (window.OptionsEditeur && ['poissonnerie','fromagerie'].includes(metierEdit)) OptionsEditeur.monter('editOptionsConteneur', (p.custom_fields || {}).formule || null, {
+    metier: metierEdit, produit: p, champPrix: 'editPrix', champNom: 'editNom',
+  });
+
   document.getElementById('modalEditProduit').style.display = 'flex';
 }
 
 function fermerEditionProduit() {
   document.getElementById('modalEditProduit').style.display = 'none';
+  // Annulation : ne pas laisser un conditionnement non enregistré dans la liste
+  if (produitEnEdition && uniteOrigineEdit) produitEnEdition.unite = uniteOrigineEdit;
   produitEnEdition = null;
   photoPreteEdit = null;
 }
@@ -6650,7 +7509,11 @@ async function sauvegarderEdition() {
   const btn = document.getElementById('btnSauvegarderEdit');
 
   if (!nom) { erreur.textContent = '⚠️ Nom requis'; erreur.style.display = 'block'; return; }
+  const piEdit = window.PoidsIndicatif ? PoidsIndicatif.lire('edit') : { ok: true, data: {} };
+  if (!piEdit.ok) { erreur.textContent = piEdit.erreur; erreur.style.display = 'block'; return; }
   if (!prix || prix <= 0) { erreur.textContent = '⚠️ Prix invalide'; erreur.style.display = 'block'; return; }
+  const errOptionsEdit = window.OptionsEditeur ? OptionsEditeur.verifier('editOptionsConteneur') : null;
+  if (errOptionsEdit) { erreur.textContent = '⚠️ ' + errOptionsEdit; erreur.style.display = 'block'; return; }
 
   erreur.style.display = 'none';
   btn.textContent = 'Enregistrement...';
@@ -6681,6 +7544,7 @@ async function sauvegarderEdition() {
     // boutiques gardent la fiche d'origine).
     const fiche = {
       nom,
+      unite: produitEnEdition.unite || '',
       photo_url: photoUrl || '',
       categorie_id: document.getElementById('editCategorie')?.value || null,
       description: document.getElementById('editDescription')?.value.trim() || '',
@@ -6692,6 +7556,7 @@ async function sauvegarderEdition() {
     };
     const avant = {
       nom: produitEnEdition.nom,
+      unite: uniteOrigineEdit,
       photo_url: produitEnEdition.photo_url || '',
       categorie_id: produitEnEdition.categorie_id || null,
       description: produitEnEdition.description || '',
@@ -6735,6 +7600,15 @@ async function sauvegarderEdition() {
         // Stock quantifié : champ vide → NULL (illimité). Sinon nombre.
         stock_qte: (function(){ const v = document.getElementById('editStockQte')?.value; return (v === '' || v === undefined || v === null) ? null : Number(v); })(),
         stock_alerte_seuil: parseInt(document.getElementById('editStockSeuil')?.value) || 5,
+        // Choix proposés au client : on garde les autres réglages du produit
+        ...(window.OptionsEditeur && OptionsEditeur.actif('editOptionsConteneur') ? { custom_fields: (function () {
+          const cf = Object.assign({}, produitEnEdition.custom_fields || {});
+          const f = OptionsEditeur.lire('editOptionsConteneur');
+          if (f) cf.formule = f; else delete cf.formule;
+          return cf;
+        })() } : {}),
+        // Poids indicatif — prix_vente est recalculé côté base (prix_kg × poids moyen)
+        ...piEdit.data,
       })
     });
 
@@ -6833,6 +7707,11 @@ function ajouterProduit() {
   uniteSelectionnee = null;
   photoPrete = null;
   document.querySelectorAll('.btn-unite').forEach(b => b.classList.remove('actif'));
+  if (window.PoidsIndicatif) PoidsIndicatif.charger('produit', {});
+  const metierAjout = window.__CONFIG__?.business?.business_type || '';
+  if (window.OptionsEditeur && ['poissonnerie','fromagerie'].includes(metierAjout)) OptionsEditeur.monter('produitOptionsConteneur', null, {
+    metier: metierAjout, produit: {}, champPrix: 'produitPrix', champNom: 'produitNom',
+  });
 }
 
 function fermerAjoutProduit() {
@@ -6844,6 +7723,12 @@ function selectionnerUnite(unite) {
   document.querySelectorAll('.btn-unite').forEach(b => b.classList.remove('actif'));
   const id = 'unite-' + unite.replace(/ /g, '-');
   document.getElementById(id)?.classList.add('actif');
+  // Une corbeille va dans le rayon Paniers si aucune catégorie n'est choisie
+  if (unite === 'corbeille') {
+    const sel = document.getElementById('produitCategorie');
+    const panier = categoriesCache.find(estCategoriePanier);
+    if (sel && !sel.value && panier) sel.value = panier.id;
+  }
 }
 
 
@@ -6887,8 +7772,14 @@ async function sauvegarderProduit() {
   const btn = document.getElementById('btnSauvegarder');
 
   if (!nom) { erreur.textContent = '⚠️ Entrez le nom du produit'; erreur.style.display = 'block'; return; }
+  const piAjout = window.PoidsIndicatif ? PoidsIndicatif.lire('produit') : { ok: true, data: {} };
+  if (!piAjout.ok) { erreur.textContent = piAjout.erreur; erreur.style.display = 'block'; return; }
+  if (piAjout.data.poids_indicatif && !uniteSelectionnee) selectionnerUnite('pièce');
   if (!prix || prix <= 0) { erreur.textContent = '⚠️ Entrez un prix valide'; erreur.style.display = 'block'; return; }
   if (!uniteSelectionnee) { erreur.textContent = '⚠️ Choisissez un conditionnement'; erreur.style.display = 'block'; return; }
+  const errOptionsAjout = window.OptionsEditeur ? OptionsEditeur.verifier('produitOptionsConteneur') : null;
+  if (errOptionsAjout) { erreur.textContent = '⚠️ ' + errOptionsAjout; erreur.style.display = 'block'; return; }
+  const formuleAjout = window.OptionsEditeur ? OptionsEditeur.lire('produitOptionsConteneur') : null;
 
   erreur.style.display = 'none';
   btn.textContent = 'Enregistrement...';
@@ -6986,6 +7877,10 @@ async function sauvegarderProduit() {
         stock_qte: (function(){ const v = document.getElementById('produitStockQte')?.value; return (v === '' || v === undefined || v === null) ? null : Number(v); })(),
         stock_alerte_seuil: parseInt(document.getElementById('produitStockSeuil')?.value) || 5,
         actif: true,
+        // Choix proposés au client (sinon la base pose les choix par défaut du métier)
+        ...(formuleAjout ? { custom_fields: { formule: formuleAjout } } : {}),
+        // Poids indicatif — prix_vente est recalculé côté base (prix_kg × poids moyen)
+        ...piAjout.data,
       })
     });
 
@@ -7010,6 +7905,7 @@ async function sauvegarderProduit() {
       prix,
       photo_url: photoUrl || '',
       actif: true,
+      ...piAjout.data,
     };
     catalogueCache.unshift(nouveauProduit);
 
@@ -7044,6 +7940,7 @@ const DUREE_CRENEAU = 2; // heures
 
 let typeCreneauActif = 'retrait';
 let creneauxData = []; // données Supabase
+let pointsRetraitNoms = {}; // id → nom du point de retrait (échappé)
 
 function switchTypeCreneaux(type) {
   typeCreneauActif = type;
@@ -7510,6 +8407,19 @@ async function chargerCreneaux() {
     });
     const data = await r.json();
     creneauxData = Array.isArray(data) ? data : [];
+    // Noms des points de retrait (configurés par Marchéo) pour les afficher sur les créneaux
+    pointsRetraitNoms = {};
+    if (creneauxData.some(c => c.point_retrait_id)) {
+      try {
+        const rp = await fetch(SUPABASE_URL + '/rest/v1/points_retrait?commercant_id=eq.' + commercantId + '&select=id,nom', {
+          headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_KEY) }
+        });
+        const pts = await rp.json();
+        if (Array.isArray(pts)) pts.forEach(p => {
+          pointsRetraitNoms[p.id] = String(p.nom || '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+        });
+      } catch (e) { /* noms facultatifs */ }
+    }
   } catch(e) {
     console.log('Erreur créneaux:', e);
     creneauxData = [];
@@ -7574,7 +8484,8 @@ function renderCreneaux() {
         html += '<div style="background:var(--blanc);border-radius:12px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--creme-fonce);display:flex;align-items:center;justify-content:space-between;">'
           + '<div>'
           + '<div style="font-size:14px;font-weight:500;">🕐 ' + heureDebut + ' – ' + heureFin + '</div>'
-          + '<div style="font-size:12px;color:var(--texte-doux);margin-top:2px;">Max ' + (c.capacite_max || '—') + ' commandes</div>'
+          + '<div style="font-size:12px;color:var(--texte-doux);margin-top:2px;">Max ' + (c.capacite_max || '—') + ' commandes'
+          + (c.point_retrait_id && pointsRetraitNoms[c.point_retrait_id] ? ' · 📍 ' + pointsRetraitNoms[c.point_retrait_id] : '') + '</div>'
           + '</div>'
           + '<div style="display:flex;align-items:center;gap:10px;">'
           + '<button onclick="ouvrirEditionCreneau(\'' + c.id + '\')" style="background:var(--creme);border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-family:Manrope,system-ui,sans-serif;cursor:pointer;">✏️ Modifier</button>'
@@ -8081,21 +8992,23 @@ async function chargerGalerie() {
     const r = await fetch(SUPABASE_URL + '/storage/v1/object/list/boutiques-media', {
       method: 'POST',
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prefix: slug + '/', limit: 50, sortBy: { column: 'created_at', order: 'desc' } })
+      body: JSON.stringify({ prefix: slug + '/', limit: 50, sortBy: { column: 'name', order: 'asc' } })
     });
     const files = await r.json();
 
     // Charger hero + logo actuels pour les indicateurs
-    let heroActuelle = '', logoActuel = '';
+    let heroActuelle = '', logoActuel = '', ordreGalerie = [];
     try {
       const token = await getValidToken();
-      const rH = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId + '&select=hero_photo_url,logo_url', {
+      const rH = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId + '&select=hero_photo_url,logo_url,business_config', {
         headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_KEY) }
       });
       const dH = await rH.json();
       heroActuelle = dH?.[0]?.hero_photo_url || '';
       logoActuel = dH?.[0]?.logo_url || '';
+      ordreGalerie = dH?.[0]?.business_config?.galerie_ordre || [];
     } catch(e) {}
+    window.__heroActuelle = heroActuelle;
 
     // Mettre à jour le bouton logo
     rendreSectionLogo(logoActuel);
@@ -8106,7 +9019,12 @@ async function chargerGalerie() {
     }
 
     // Filtrer logo (affiché à part) + dossiers
+    // Même ordre que sur la boutique : ordre choisi par le commerçant, puis les nouveaux fichiers à la suite
     const mediaFiles = files.filter(f => f.name && !f.name.endsWith('/') && !/^logo\./.test(f.name));
+    const rang = n => { const i = ordreGalerie.indexOf(n); return i < 0 ? Infinity : i; };
+    mediaFiles.sort((a, b) => (rang(a.name) - rang(b.name)) || a.name.localeCompare(b.name));
+    window.__galerieNoms = mediaFiles.map(f => f.name);
+    const fleche = 'position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.55);color:white;border:none;border-radius:50%;width:26px;height:26px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;';
     container.innerHTML = mediaFiles.length === 0
       ? '<div style="text-align:center;padding:30px;color:var(--texte-doux);grid-column:span 3;"><p style="font-size:28px;">📸</p><p style="margin-top:8px;">Aucune photo</p></div>'
       : mediaFiles.map((f, idx) => {
@@ -8118,7 +9036,9 @@ async function chargerGalerie() {
           ? '<video src="' + url + '" muted loop autoplay playsinline style="width:100%;height:100%;object-fit:cover;"></video><div style="position:absolute;top:4px;left:4px;background:rgba(0,0,0,0.5);color:white;font-size:10px;padding:2px 6px;border-radius:10px;">▶ Vidéo</div>'
           : '<img src="' + url + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy">')
         + '<div style="position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,0.5);color:white;font-size:11px;padding:2px 8px;border-radius:10px;">' + (idx + 1) + '</div>'
-        + (isHero ? '<div style="position:absolute;bottom:4px;right:4px;background:var(--or);color:white;font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px;">★ Accueil</div>' : '')
+        + (isHero ? '<button onclick="ouvrirCadrageHero()" title="Régler le cadrage de la photo d\'accueil" style="position:absolute;bottom:4px;right:4px;background:var(--or);color:white;border:none;font-family:inherit;font-size:10px;font-weight:600;padding:4px 9px;border-radius:10px;cursor:pointer;">★ Accueil · Cadrer</button>' : '')
+        + (idx > 0 ? '<button onclick="deplacerMedia(\'' + f.name + '\',-1)" title="Afficher plus tôt" aria-label="Déplacer vers le début" style="' + fleche + 'left:4px;">◀</button>' : '')
+        + (idx < mediaFiles.length - 1 ? '<button onclick="deplacerMedia(\'' + f.name + '\',1)" title="Afficher plus tard" aria-label="Déplacer vers la fin" style="' + fleche + 'right:4px;">▶</button>' : '')
         + '<button onclick="supprimerMedia(\'' + f.name + '\')" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.5);color:white;border:none;border-radius:50%;width:24px;height:24px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>'
         + (isVideo ? '' : '<button onclick="definirPhotoHero(\'' + url.replace(/'/g, "\\'") + '\')" title="Utiliser comme photo d\'accueil" style="position:absolute;top:4px;left:4px;background:rgba(0,0,0,0.55);color:white;border:none;border-radius:50%;width:24px;height:24px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;">★</button>')
         + '</div>';
@@ -8546,13 +9466,59 @@ async function supprimerMedia(nom) {
     if (!token) return;
 
   try {
-    await fetch(SUPABASE_URL + '/storage/v1/object/boutiques-media/' + slug + '/' + nom, {
+    // Suppression groupée (prefixes) : renvoie la liste des fichiers réellement supprimés,
+    // ce qui permet de détecter un refus silencieux (droits insuffisants).
+    const r = await fetch(SUPABASE_URL + '/storage/v1/object/boutiques-media', {
       method: 'DELETE',
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + token }
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prefixes: [slug + '/' + nom] })
     });
+    const supprimes = r.ok ? await r.json() : null;
+    if (!Array.isArray(supprimes) || !supprimes.length) {
+      afficherToast('❌ Suppression impossible' + (r.ok ? '' : ' (' + r.status + ')'));
+      return;
+    }
+    // Si c'était la photo d'accueil, on la retire aussi de la boutique
+    const url = SUPABASE_URL + '/storage/v1/object/public/boutiques-media/' + slug + '/' + nom;
+    if (url === window.__heroActuelle && session.commercant_id) {
+      await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + session.commercant_id, {
+        method: 'PATCH',
+        headers: await mWriteAuth({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ hero_photo_url: null })
+      });
+    }
     afficherToast('🗑 Média supprimé');
     chargerGalerie();
   } catch(e) { afficherToast('❌ Erreur : ' + e.message); }
+}
+
+// Ordre d'affichage de la galerie : stocké dans business_config.galerie_ordre
+// (liste de noms de fichiers), lu par boutique.html. On ne renomme aucun fichier,
+// donc les adresses des photos (photo d'accueil, cadrage) restent valables.
+let deplacementEnCours = false;
+async function deplacerMedia(nom, sens) {
+  const noms = (window.__galerieNoms || []).slice();
+  const i = noms.indexOf(nom), j = i + sens;
+  if (deplacementEnCours || i < 0 || j < 0 || j >= noms.length) return;
+  const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+  const commercantId = session.commercant_id;
+  if (!commercantId) return;
+  [noms[i], noms[j]] = [noms[j], noms[i]];
+  deplacementEnCours = true;
+  try {
+    // Relire la config avant d'écrire pour ne pas écraser les autres réglages (cadrage…)
+    const lecture = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId + '&select=business_config', { headers: await mWriteAuth() });
+    const config = (await lecture.json())?.[0]?.business_config || {};
+    const r = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId, {
+      method: 'PATCH',
+      headers: await mWriteAuth({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+      body: JSON.stringify({ business_config: Object.assign({}, config, { galerie_ordre: noms }) })
+    });
+    const lignes = r.ok ? await r.json() : null;
+    if (!Array.isArray(lignes) || !lignes.length) throw new Error('ordre non enregistré');
+    await chargerGalerie();
+  } catch(e) { afficherToast('❌ ' + e.message); }
+  deplacementEnCours = false;
 }
 
 async function definirPhotoHero(url) {
@@ -8568,6 +9534,7 @@ async function definirPhotoHero(url) {
     if (r.ok) {
       afficherToast('⭐ Photo d\'accueil mise à jour');
       chargerGalerie();
+      ouvrirCadrageHero(url);
     } else {
       const err = await r.text();
       afficherToast('❌ ' + err);
@@ -8588,6 +9555,169 @@ async function retirerPhotoHero() {
     afficherToast('✓ Photo d\'accueil retirée');
     chargerGalerie();
   } catch(e) { afficherToast('❌ ' + e.message); }
+}
+
+// ── CADRAGE DE LA PHOTO D'ACCUEIL ───────────────────────────────
+// Le commerçant glisse la photo et règle le zoom ; le résultat est stocké dans
+// business_config.hero_cadrage et appliqué par boutique.html (assets/core/hero-cadrage.js).
+let cadrageHero = null; // { url, natL, natH, c:{x,y,zoom}, config }
+
+async function ouvrirCadrageHero(url) {
+  url = url || window.__heroActuelle;
+  if (!url) { afficherToast('Choisissez d\'abord une photo d\'accueil (étoile ★)'); return; }
+  const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+  const commercantId = session.commercant_id;
+  if (!commercantId) return;
+
+  // Cadrage déjà enregistré pour cette photo ?
+  let config = {};
+  try {
+    const token = await getValidToken();
+    const r = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId + '&select=business_config', {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_KEY) }
+    });
+    const d = await r.json();
+    config = d?.[0]?.business_config || {};
+  } catch(e) {}
+  const existant = config.hero_cadrage && config.hero_cadrage.url === url ? config.hero_cadrage : null;
+
+  const img = new Image();
+  img.onerror = () => afficherToast('❌ Impossible de charger la photo');
+  img.onload = () => {
+    cadrageHero = { url, natL: img.naturalWidth, natH: img.naturalHeight, c: HeroCadrage.normaliser(existant), config };
+    cadrageHero.c.url = url;
+    afficherModaleCadrage();
+  };
+  img.src = url;
+}
+
+function afficherModaleCadrage() {
+  fermerCadrageHero(true);
+  const fondUrl = 'url(&quot;' + cadrageHero.url.replace(/"/g, '%22') + '&quot;)';
+  const btn = 'border:1px solid var(--creme-fonce);background:white;color:var(--texte);border-radius:50px;padding:7px 14px;font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;';
+  const m = document.createElement('div');
+  m.id = 'modaleCadrageHero';
+  m.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(20,30,26,0.6);display:flex;align-items:center;justify-content:center;padding:16px;';
+  m.innerHTML = `
+    <div style="background:var(--creme, #faf6ee);border-radius:20px;padding:18px;width:100%;max-width:560px;max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px;">Cadrer la photo d'accueil</div>
+      <div style="font-size:12px;color:var(--texte-doux);line-height:1.5;margin-bottom:12px;">Glissez la photo pour la déplacer, utilisez le curseur pour zoomer ou dézoomer. L'aperçu montre ce que verront vos clients.</div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button type="button" data-format="mobile" onclick="cadrageFormat('mobile')" style="${btn}">📱 Téléphone</button>
+        <button type="button" data-format="ordi" onclick="cadrageFormat('ordi')" style="${btn}">💻 Ordinateur</button>
+      </div>
+      <div id="cadrageCadre" style="position:relative;width:100%;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:var(--creme-fonce);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;">
+        <div id="cadrageFlou" style="position:absolute;inset:-24px;background-image:${fondUrl};background-size:cover;background-position:center;filter:blur(22px) brightness(.92);opacity:0;"></div>
+        <div id="cadragePhoto" style="position:absolute;inset:0;background-image:${fondUrl};background-repeat:no-repeat;"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:14px;">
+        <span style="font-size:16px;" aria-hidden="true">−</span>
+        <input id="cadrageZoom" type="range" min="0" max="${HeroCadrage.ZOOM_MAX}" step="0.01" aria-label="Zoom" style="flex:1;accent-color:var(--vert);" oninput="cadrageZoom(this.value)">
+        <span style="font-size:16px;" aria-hidden="true">+</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+        <button type="button" onclick="cadragePreset(0)" style="${btn}">Photo entière</button>
+        <button type="button" onclick="cadragePreset(1)" style="${btn}">Remplir le cadre</button>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+        <button type="button" onclick="fermerCadrageHero()" style="${btn}padding:10px 18px;font-size:13px;">Annuler</button>
+        <button type="button" id="cadrageEnregistrer" onclick="enregistrerCadrageHero()" style="border:none;background:var(--vert);color:white;border-radius:50px;padding:10px 20px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;">Enregistrer</button>
+      </div>
+    </div>`;
+  document.body.appendChild(m);
+
+  const cadre = document.getElementById('cadrageCadre');
+  let prise = null;
+  cadre.addEventListener('pointerdown', e => {
+    prise = { px: e.clientX, py: e.clientY };
+    cadre.setPointerCapture(e.pointerId);
+    cadre.style.cursor = 'grabbing';
+  });
+  cadre.addEventListener('pointermove', e => {
+    if (!prise) return;
+    const t = HeroCadrage.taille(cadre.clientWidth, cadre.clientHeight, cadrageHero.natL, cadrageHero.natH, cadrageHero.c.zoom);
+    // background-position en % : décalage = (cadre - photo) × %. On inverse la formule pour suivre le doigt.
+    const libreX = cadre.clientWidth - t.l, libreY = cadre.clientHeight - t.h;
+    const c = cadrageHero.c;
+    if (Math.abs(libreX) > 0.5) c.x = Math.min(100, Math.max(0, c.x + (e.clientX - prise.px) / libreX * 100));
+    if (Math.abs(libreY) > 0.5) c.y = Math.min(100, Math.max(0, c.y + (e.clientY - prise.py) / libreY * 100));
+    prise = { px: e.clientX, py: e.clientY };
+    rendreCadrage();
+  });
+  const lacher = () => { prise = null; cadre.style.cursor = 'grab'; };
+  cadre.addEventListener('pointerup', lacher);
+  cadre.addEventListener('pointercancel', lacher);
+  cadre.addEventListener('wheel', e => {
+    e.preventDefault();
+    cadrageZoom(cadrageHero.c.zoom - e.deltaY * 0.0015);
+  }, { passive: false });
+
+  cadrageFormat('mobile');
+}
+
+function rendreCadrage() {
+  const cadre = document.getElementById('cadrageCadre');
+  if (!cadre || !cadrageHero) return;
+  HeroCadrage.appliquer(cadre, document.getElementById('cadragePhoto'), document.getElementById('cadrageFlou'), cadrageHero.natL, cadrageHero.natH, cadrageHero.c);
+  const z = document.getElementById('cadrageZoom');
+  if (z) z.value = cadrageHero.c.zoom;
+}
+
+function cadrageFormat(format) {
+  const cadre = document.getElementById('cadrageCadre');
+  if (!cadre) return;
+  // Proportions du bandeau photo dans boutique.html (téléphone ≈ 3:2, ordinateur ≈ 2:1)
+  cadre.style.aspectRatio = format === 'ordi' ? '2 / 1' : '3 / 2';
+  document.querySelectorAll('#modaleCadrageHero [data-format]').forEach(b => {
+    const actif = b.dataset.format === format;
+    b.style.background = actif ? 'var(--vert)' : 'white';
+    b.style.color = actif ? 'white' : 'var(--texte)';
+    b.style.borderColor = actif ? 'var(--vert)' : 'var(--creme-fonce)';
+  });
+  rendreCadrage();
+}
+
+function cadrageZoom(v) {
+  if (!cadrageHero) return;
+  cadrageHero.c.zoom = Math.min(HeroCadrage.ZOOM_MAX, Math.max(0, Number(v) || 0));
+  rendreCadrage();
+}
+
+function cadragePreset(zoom) {
+  if (!cadrageHero) return;
+  Object.assign(cadrageHero.c, { x: 50, y: 50, zoom });
+  rendreCadrage();
+}
+
+function fermerCadrageHero(garderEtat) {
+  const m = document.getElementById('modaleCadrageHero');
+  if (m) m.remove();
+  if (!garderEtat) cadrageHero = null;
+}
+
+async function enregistrerCadrageHero() {
+  if (!cadrageHero) return;
+  const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+  const commercantId = session.commercant_id;
+  if (!commercantId) return;
+  const c = cadrageHero.c;
+  const hero_cadrage = { url: cadrageHero.url, x: Math.round(c.x * 10) / 10, y: Math.round(c.y * 10) / 10, zoom: Math.round(c.zoom * 100) / 100 };
+  const bouton = document.getElementById('cadrageEnregistrer');
+  if (bouton) { bouton.disabled = true; bouton.textContent = 'Enregistrement…'; }
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId, {
+      method: 'PATCH',
+      headers: await mWriteAuth({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+      body: JSON.stringify({ business_config: Object.assign({}, cadrageHero.config, { hero_cadrage }) })
+    });
+    const lignes = r.ok ? await r.json() : null;
+    if (!r.ok || !Array.isArray(lignes) || !lignes.length) throw new Error(r.ok ? 'modification refusée' : await r.text());
+    afficherToast('✓ Cadrage enregistré');
+    fermerCadrageHero();
+  } catch(e) {
+    afficherToast('❌ ' + e.message);
+    if (bouton) { bouton.disabled = false; bouton.textContent = 'Enregistrer'; }
+  }
 }
 
 async function sauvegarderHistoire() {
@@ -8722,12 +9852,18 @@ verifierSessionCommercant().then(function(ok) {
       </div>
     </div>
 
+    <!-- POIDS INDICATIF (optionnel) — rempli par assets/core/poids-indicatif.js -->
+    <div id="produitPiConteneur"></div>
+
     <!-- DESCRIPTION (optionnel) -->
     <div style="margin-bottom:14px;">
       <label style="font-size:13px;color:var(--texte-doux);display:block;margin-bottom:6px;">Description <span style="color:#aaa;font-size:12px;">(optionnel)</span></label>
       <textarea id="produitDescription" rows="3" placeholder="Ex: Gros fruit charnu, orangé pointé de rouge"
         style="width:100%;padding:12px 14px;border:1.5px solid var(--creme-fonce);border-radius:12px;font-size:14px;font-family:'Manrope', system-ui, sans-serif;background:var(--creme);outline:none;resize:vertical;"></textarea>
     </div>
+
+    <!-- CHOIX PROPOSÉS AU CLIENT (optionnel) — rempli par assets/core/options-editeur.js -->
+    <div id="produitOptionsConteneur"></div>
 
     <!-- OFFRE LOT / PRIX PROMO (optionnel) -->
     <div style="margin-bottom:14px;background:#fff8e7;border:1px dashed #f0c060;border-radius:12px;padding:14px;">
@@ -8873,12 +10009,18 @@ verifierSessionCommercant().then(function(ok) {
       </div>
     </div>
 
+    <!-- POIDS INDICATIF (optionnel) -->
+    <div id="editPiConteneur"></div>
+
     <!-- DESCRIPTION (optionnel) -->
     <div style="margin-bottom:14px;">
       <label style="font-size:13px;color:var(--texte-doux);display:block;margin-bottom:6px;">Description <span style="color:#aaa;font-size:12px;">(optionnel)</span></label>
       <textarea id="editDescription" rows="3"
         style="width:100%;padding:12px 14px;border:1.5px solid var(--creme-fonce);border-radius:12px;font-size:14px;font-family:'Manrope', system-ui, sans-serif;background:var(--creme);outline:none;resize:vertical;"></textarea>
     </div>
+
+    <!-- CHOIX PROPOSÉS AU CLIENT (optionnel) — rempli par assets/core/options-editeur.js -->
+    <div id="editOptionsConteneur"></div>
 
     <!-- OFFRE LOT / PRIX PROMO (optionnel) -->
     <div style="margin-bottom:14px;background:#fff8e7;border:1px dashed #f0c060;border-radius:12px;padding:14px;">
@@ -9065,30 +10207,8 @@ verifierSessionCommercant().then(function(ok) {
     color: white !important;
     border-color: var(--vert) !important;
   }
-  @media print {
-    body * { visibility: hidden; }
-    #qrPrintArea, #qrPrintArea * { visibility: visible; }
-    #qrPrintArea {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: white; padding: 40px;
-    }
-    #qrPrintArea h1 { font-size: 32px; margin-bottom: 8px; font-family: 'Manrope', system-ui, sans-serif; }
-    #qrPrintArea h2 { font-size: 22px; color: var(--vert-fonce); margin-bottom: 24px; font-weight: 400; }
-    #qrPrintArea .qr-img { width: 320px; height: 320px; }
-    #qrPrintArea .qr-url { font-family: monospace; font-size: 14px; margin-top: 18px; color: #555; }
-    #qrPrintArea .qr-tagline { font-size: 16px; margin-top: 24px; color: #888; max-width: 500px; text-align: center; }
-  }
 </style>
 
-<!-- Zone d'impression QR (cachée hors impression) -->
-<div id="qrPrintArea" style="display:none;">
-  <h1 id="qrPrintNom">Boutique</h1>
-  <h2>Commandez en ligne — retrait & livraison</h2>
-  <canvas id="qrPrintCanvas" class="qr-img"></canvas>
-  <div class="qr-url" id="qrPrintUrl"></div>
-  <div class="qr-tagline">Scannez avec votre téléphone pour accéder à notre boutique en ligne</div>
-</div>
 
 <script>
 // ====================================================================
@@ -9114,20 +10234,107 @@ function genererQRCode() {
   canvas.innerHTML = '<img src="' + qrSrcFor(url, 200) + '" alt="QR code" style="width:200px;height:200px;display:block;" id="qrcodeImg">';
 }
 
-function imprimerQRCode() {
+function echapperHTML(t) {
+  return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function imprimerQRCode() {
   const url = urlBoutiqueLive();
   if (!url) return afficherToast('❌ Slug introuvable');
   const session = JSON.parse(localStorage.getItem('session_commercant') || '{}');
   const nom = session.nom_boutique || 'Notre boutique';
-  const printArea = document.getElementById('qrPrintArea');
-  document.getElementById('qrPrintNom').textContent = nom;
-  document.getElementById('qrPrintUrl').textContent = url;
-  document.getElementById('qrPrintCanvas').outerHTML = '<img id="qrPrintCanvas" class="qr-img" src="' + qrSrcFor(url, 600) + '" alt="QR">';
-  printArea.style.display = 'flex';
-  setTimeout(() => {
-    window.print();
-    setTimeout(() => { printArea.style.display = 'none'; }, 500);
-  }, 600); // laisser le temps à l'image de charger
+  const base = location.protocol + '//' + location.host;
+  const urlAffichee = url.replace(/^https?:\/\//, '').replace(/^www\./, '');
+
+  // Logo du commerce (facultatif)
+  let logoCommerce = '';
+  try {
+    const token = await getValidToken();
+    const r = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + session.commercant_id + '&select=logo_url', {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_KEY) }
+    });
+    const d = await r.json();
+    logoCommerce = d?.[0]?.logo_url || '';
+  } catch (e) {}
+
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<title>QR code · ${echapperHTML(nom)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 296mm; background: #fff; overflow: hidden; }
+  body { font-family: 'Manrope', system-ui, sans-serif; color: #0F2C52;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 296mm; padding: 14mm; display: flex; }
+  .cadre { flex: 1; border-radius: 10mm; overflow: hidden; display: flex; flex-direction: column;
+           border: 1.2mm solid #0F2C52; background: #fff; }
+  .haut { background: #0F2C52; color: #fff; text-align: center; padding: 13mm 12mm 11mm; position: relative; }
+  .haut::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.2mm;
+                 background: linear-gradient(90deg, #5BBE3A, #F4B942); }
+  .logo-commerce { width: 24mm; height: 24mm; border-radius: 50%; object-fit: cover; background: #fff;
+                   border: 1mm solid #fff; margin: 0 auto 5mm; display: block; }
+  .surtitre { font-size: 12pt; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: #F4B942; }
+  .nom { font-size: 30pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: 3mm; }
+  .milieu { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 8mm 12mm; text-align: center; }
+  .accroche { font-size: 25pt; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+  .accroche span { color: #5BBE3A; }
+  .qr-box { margin: 8mm 0 5mm; padding: 5mm; border-radius: 6mm; background: #fff;
+            border: .6mm solid #E5E2D8; box-shadow: 0 2mm 6mm rgba(15,44,82,.08); }
+  .qr-box img { width: 78mm; height: 78mm; display: block; }
+  .scan { font-size: 13pt; font-weight: 600; color: #3a4a5e; }
+  .url { font-size: 12pt; font-weight: 700; margin-top: 2mm; color: #0F2C52; word-break: break-all; }
+  .etapes { display: flex; justify-content: center; gap: 5mm; margin-top: 8mm; }
+  .etape { width: 44mm; padding: 4mm 3mm; border-radius: 4mm; background: #F7F2E8; }
+  .etape b { display: flex; align-items: center; justify-content: center; width: 8mm; height: 8mm; margin: 0 auto 2mm;
+             border-radius: 50%; background: #5BBE3A; color: #fff; font-size: 11pt; }
+  .etape div { font-size: 11pt; font-weight: 700; line-height: 1.25; }
+  .marque { height: 11mm; display: block; margin-top: 9mm; }
+  @media screen { body { background: #e9e6df; height: auto; width: auto; }
+                  .page { margin: 0 auto; background: #fff; } }
+</style></head><body>
+<div class="page"><div class="cadre">
+  <div class="haut">
+    ${logoCommerce ? `<img class="logo-commerce" src="${echapperHTML(logoCommerce)}" alt="">` : ''}
+    <div class="surtitre">Retrouvez-nous en ligne</div>
+    <div class="nom">${echapperHTML(nom)}</div>
+  </div>
+  <div class="milieu">
+    <div class="accroche">Commandez en ligne,<br><span>c'est prêt</span> quand vous arrivez&nbsp;!</div>
+    <div class="qr-box"><img id="qr" src="${qrSrcFor(url, 800)}" alt="QR code"></div>
+    <div class="scan">Scannez avec l'appareil photo de votre téléphone</div>
+    <div class="url">${echapperHTML(urlAffichee)}</div>
+    <div class="etapes">
+      <div class="etape"><b>1</b><div>Je scanne</div></div>
+      <div class="etape"><b>2</b><div>Je commande</div></div>
+      <div class="etape"><b>3</b><div>C'est prêt&nbsp;!</div></div>
+    </div>
+    <img class="marque" src="${base}/assets/brand/logo.svg" alt="Marchéo.fr">
+  </div>
+</div></div>
+</body></html>`;
+
+  // Impression via iframe cachée (pas de popup bloquée, la page du dashboard reste intacte)
+  const ancien = document.getElementById('qrPrintFrame');
+  if (ancien) ancien.remove();
+  const iframe = document.createElement('iframe');
+  iframe.id = 'qrPrintFrame';
+  iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+  document.body.appendChild(iframe);
+  const doc = iframe.contentDocument;
+  doc.open(); doc.write(html); doc.close();
+
+  afficherToast('🖨️ Préparation de l\'affiche…');
+  const attendreImages = () => Promise.all(Array.from(doc.images).map(img =>
+    img.complete ? Promise.resolve() : new Promise(res => { img.onload = img.onerror = res; })));
+  const attendrePolices = () => (doc.fonts && doc.fonts.ready) ? doc.fonts.ready : Promise.resolve();
+  await Promise.race([
+    Promise.all([attendreImages(), attendrePolices()]),
+    new Promise(res => setTimeout(res, 4000))
+  ]);
+  iframe.contentWindow.focus();
+  iframe.contentWindow.print();
 }
 
 async function telechargerQRCode() {
@@ -9445,19 +10652,53 @@ window.chargerReglages = async function() {
 // ====================================================================
 // RESTRICTIONS PAR RÔLE (salarié = commandes + produits seulement)
 // ====================================================================
-function appliquerRestrictionsRole(role) {
+// Onglets accessibles par permission salarié (table salaries.permissions)
+const ONGLETS_PAR_PERMISSION = {
+  commandes: ['commandes', 'planning', 'reservations'],
+  produits:  ['produits'],
+  creneaux:  ['creneaux'],
+};
+var ongletsAutorisesRole = null; // null = accès complet (patron, gérant, admin)
+
+async function appliquerRestrictionsRole(role) {
+  document.getElementById('styleRestrictionRole')?.remove();
+  ongletsAutorisesRole = null;
   if (role !== 'salarie') return; // commerçant + admin = accès complet
-  // Masquer les onglets nav non autorisés (créneaux, planning, réglages, galerie)
-  const ongletsAutorises = ['commandes', 'produits'];
-  document.querySelectorAll('.bottom-nav button[onclick*="allerOnglet"]').forEach(btn => {
-    const m = btn.getAttribute('onclick')?.match(/allerOnglet\('(\w+)'/);
-    const onglet = m?.[1];
-    if (onglet && !ongletsAutorises.includes(onglet)) {
-      btn.style.display = 'none';
+
+  // Permissions du salarié (cochées par le patron). Par défaut : commandes + produits.
+  let permissions = ['commandes', 'produits'];
+  try {
+    const s = JSON.parse(localStorage.getItem('session_commercant') || '{}');
+    const token = await getValidToken();
+    if (s.user_id && s.commercant_id && token && token !== SUPABASE_KEY) {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/salaries?user_id=eq.' + s.user_id + '&commercant_id=eq.' + s.commercant_id + '&select=permissions,actif&limit=1', {
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + token }
+      });
+      const rows = r.ok ? await r.json() : [];
+      if (Array.isArray(rows) && rows[0] && Array.isArray(rows[0].permissions) && rows[0].permissions.length) {
+        permissions = rows[0].permissions;
+      }
     }
-  });
-  // Cacher aussi les sections/cartes premium (Stripe Connect, Réglages avancés…)
-  document.querySelectorAll('#stripeConnectCard, #businessTypeSection').forEach(el => el && (el.style.display = 'none'));
+  } catch (e) { console.warn('[restrictions] permissions salarié non lues', e); }
+
+  const autorises = new Set();
+  permissions.forEach(p => (ONGLETS_PAR_PERMISSION[p] || []).forEach(o => autorises.add(o)));
+  autorises.add('commandes');
+  ongletsAutorisesRole = Array.from(autorises);
+
+  // Masque tout onglet non autorisé (barre du bas + menu), même si un autre
+  // script le ré-affiche plus tard (planning, réservations selon le métier).
+  const tous = ['commandes','planning','creneaux','produits','reservations','crm','avis','reglages','galerie'];
+  const caches = tous.filter(o => !autorises.has(o));
+  const css = caches.map(o => '#tab-' + o + ',#nav-' + o + ',.m-menu-item[data-onglet="' + o + '"]').join(',')
+    + (caches.length ? '{display:none!important}' : '')
+    + '#stripeConnectCard,#businessTypeSection{display:none!important}';
+  const st = document.createElement('style');
+  st.id = 'styleRestrictionRole';
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  if (typeof ongletActif !== 'undefined' && ongletActif && !autorises.has(ongletActif)) allerOnglet('commandes');
 }
 </script>
 
@@ -9690,7 +10931,10 @@ function appliquerRestrictionsRole(role) {
 
   window.activerNotifications=function(){
     if(!('Notification' in window)){
-      alert('Ton navigateur ne supporte pas les notifications.');
+      var surIos=/iPad|iPhone|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      alert(surIos&&window.navigator.standalone!==true
+        ? "Sur iPhone, installe d'abord Marchéo sur l'écran d'accueil (Partager → « Sur l'écran d'accueil »), puis ouvre-la depuis son icône pour activer les notifications."
+        : 'Ton navigateur ne supporte pas les notifications.');
       return;
     }
     if(Notification.permission==='granted'){
@@ -9717,7 +10961,7 @@ function appliquerRestrictionsRole(role) {
                 var commercantId=s.commercant_id||s.id;
                 if(!commercantId){console.warn('Push: pas de commercant_id en session');return;}
                 var subJson=sub.toJSON();
-                fetch('https://epvdzhzwfmtnioedyfgm.supabase.co/rest/v1/push_subscriptions?on_conflict=endpoint',{
+                fetch('https://epvdzhzwfmtnioedyfgm.supabase.co/rest/v1/push_subscriptions?on_conflict=commercant_id,endpoint',{
                   method:'POST',
                   headers:{
                     'Content-Type':'application/json',
@@ -9736,10 +10980,10 @@ function appliquerRestrictionsRole(role) {
               }catch(e){console.warn('Push sub save failed:',e);}
             }
             // Test notif
-            new Notification('🎉 Notifications activées !',{body:'Tu seras alerté à chaque nouvelle commande Marchéo.',icon:'/icon-192.png'});
+            window.afficherNotifLocale&&window.afficherNotifLocale('🎉 Notifications activées !',{body:'Tu seras alerté à chaque nouvelle commande Marchéo.'});
           });
         } else {
-          new Notification('🎉 Notifications activées !',{body:'Tu seras alerté à chaque nouvelle commande Marchéo.'});
+          window.afficherNotifLocale&&window.afficherNotifLocale('🎉 Notifications activées !',{body:'Tu seras alerté à chaque nouvelle commande Marchéo.'});
         }
         var modal=document.querySelector('.m-pwa-modal');
         if(modal) modal.remove();
@@ -9780,6 +11024,8 @@ function appliquerRestrictionsRole(role) {
   window.onboardingMaybeShow=function(){
     var st=getState();
     if(st._completed||st._skipped) return;
+    // La visite guidée passe d'abord : elle rappelle cette fonction en se fermant
+    try{ if(window.tourEnCours || localStorage.getItem('marcheo_tour_done')!=='1') return; }catch(e){}
     // Affiche après un court délai pour laisser l'app se rendre
     setTimeout(function(){onboardingOpen()},700);
   };
@@ -9793,6 +11039,60 @@ function appliquerRestrictionsRole(role) {
       }catch(e){}
     },1200);
   });
+})();
+</script>
+
+<script>
+// ── POIDS INDICATIF — montage dans les formulaires ajout / modification produit ──
+(function () {
+  function monterPoidsIndicatif() {
+    if (!window.PoidsIndicatif) return;
+    const val = id => document.getElementById(id)?.value || '';
+    const verrou = id => on => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.readOnly = on;
+      el.style.opacity = on ? '0.7' : '';
+      el.title = on ? 'Calculé automatiquement : prix au kilo × poids moyen' : '';
+    };
+    const lot = (a, b) => on => [a, b].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.disabled = !on;
+      el.closest('div[style*="dashed #f0c060"]')?.style.setProperty('opacity', on ? '' : '0.45');
+      if (!on) el.value = '';
+    });
+
+    PoidsIndicatif.monter('produit', 'produitPiConteneur', {
+      getNom: () => val('produitNom'),
+      getPrix: () => val('produitPrix'),
+      setPrix: v => { const el = document.getElementById('produitPrix'); if (el) el.value = v; },
+      getUnite: () => (typeof uniteSelectionnee !== 'undefined' ? uniteSelectionnee : '') || '',
+      setUnitePiece: () => { if (typeof selectionnerUnite === 'function') selectionnerUnite('pièce'); },
+      setPrixVerrouille: verrou('produitPrix'),
+      setLotActif: lot('produitPrixLotQte', 'produitPrixLot'),
+    });
+    PoidsIndicatif.monter('edit', 'editPiConteneur', {
+      getNom: () => val('editNom'),
+      getPrix: () => val('editPrix'),
+      setPrix: v => { const el = document.getElementById('editPrix'); if (el) el.value = v; },
+      getUnite: () => (typeof produitEnEdition !== 'undefined' && produitEnEdition ? produitEnEdition.unite : '') || '',
+      setUnitePiece: () => { if (typeof selectionnerUniteEdit === 'function') selectionnerUniteEdit('pièce'); },
+      setPrixVerrouille: verrou('editPrix'),
+      setLotActif: lot('editPrixLotQte', 'editPrixLot'),
+    });
+
+    // Suggestion intelligente dès la saisie du nom (« Côte de bœuf » → ~1,2 kg)
+    document.getElementById('produitNom')?.addEventListener('input', () => PoidsIndicatif.surNom('produit'));
+    document.getElementById('editNom')?.addEventListener('input', () => PoidsIndicatif.surNom('edit'));
+    // Passer sur « kg » désactive l'option (un produit au kg n'a pas de poids indicatif)
+    ['produit', 'edit'].forEach(p => {
+      document.getElementById(p === 'produit' ? 'unite-kg' : 'edit-unite-kg')
+        ?.addEventListener('click', () => { if (PoidsIndicatif.actif(p)) PoidsIndicatif.basculer(p, false); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monterPoidsIndicatif);
+  else monterPoidsIndicatif();
 })();
 </script>
 

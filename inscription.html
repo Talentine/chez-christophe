@@ -2,93 +2,106 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Créer ma boutique en ligne gratuitement en 30 secondes · Marchéo</title>
+<title>Créer ma boutique en ligne gratuitement en 5 minutes · Marchéo</title>
 <meta name="description" content="Choisissez votre métier, tapez le nom de votre commerce et voyez l'aperçu de votre boutique de click & collect avec le catalogue déjà rempli. Gratuit, sans carte bancaire, sans engagement.">
 <link rel="canonical" href="https://marchéo.fr/inscription">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/marcheo-tokens.css?v=brandv2">
 <link rel="stylesheet" href="/assets/css/marcheo-base.css?v=brandv2">
 <link rel="stylesheet" href="/assets/css/marcheo-components.css?v=brandv2">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  html,body{font-family:'Manrope',system-ui,sans-serif;background:#F6F1E8;color:#2A211A;min-height:100vh;}
+  html,body{font-family:'Manrope',system-ui,sans-serif;background:#F6F1E8;color:#0A1428;min-height:100vh;}
   body{background:radial-gradient(1200px 500px at 50% -120px,#EFE3D3 0%,rgba(246,241,232,0) 70%),#F6F1E8;}
   .wrap{max-width:560px;margin:0 auto;padding:40px 24px 80px;}
-  .logo{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:600;color:#B4532A;margin-bottom:18px;letter-spacing:-.01em;}
-  h1{font-family:'Fraunces',Georgia,serif;font-size:34px;font-weight:600;line-height:1.12;margin-bottom:10px;letter-spacing:-0.015em;}
-  .sub{color:rgba(42,33,26,0.6);font-size:15px;line-height:1.5;margin-bottom:32px;}
+  .logo{font-family:'Manrope',system-ui,sans-serif;font-size:22px;font-weight:600;color:#0F2C52;margin-bottom:18px;letter-spacing:-.01em;}
+  h1{font-family:'Manrope',system-ui,sans-serif;font-size:34px;font-weight:600;line-height:1.12;margin-bottom:10px;letter-spacing:-0.015em;}
+  .sub{color:rgba(10,20,40,0.6);font-size:15px;line-height:1.5;margin-bottom:32px;}
   .step-bar{display:flex;gap:6px;margin-bottom:28px;}
-  .step-bar > div{flex:1;height:4px;border-radius:2px;background:rgba(42,33,26,0.08);transition:.25s;}
-  .step-bar > div.actif{background:#B4532A;}
-  .card{background:#FFFFFF;border:1px solid #E9E0D2;border-radius:22px;padding:30px 28px;box-shadow:0 1px 2px rgba(42,33,26,.04),0 18px 40px -18px rgba(42,33,26,.18);}
+  .step-bar > div{flex:1;height:4px;border-radius:2px;background:rgba(10,20,40,0.08);transition:.25s;}
+  .step-bar > div.actif{background:#0F2C52;}
+  .card{background:#FFFFFF;border:1px solid #E9E0D2;border-radius:22px;padding:30px 28px;box-shadow:0 1px 2px rgba(10,20,40,.04),0 18px 40px -18px rgba(10,20,40,.18);}
   .step{display:none;}
   .step.actif{display:block;animation:fadeIn .25s ease;}
   @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
-  .step-title{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em;}
-  .step-sub{font-size:13px;color:rgba(42,33,26,0.5);margin-bottom:22px;}
-  label{display:block;font-size:12.5px;color:rgba(42,33,26,0.72);margin-bottom:7px;font-weight:600;}
-  input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #E3D9CB;background:#FBF8F3;color:#2A211A;font-size:14px;font-family:inherit;outline:none;transition:.15s;}
-  input:focus,select:focus{border-color:#B4532A;background:#fff;box-shadow:0 0 0 4px rgba(180,83,42,.12);}
+  .step-title{font-family:'Manrope',system-ui,sans-serif;font-size:22px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em;}
+  .step-sub{font-size:13px;color:rgba(10,20,40,0.5);margin-bottom:22px;}
+  label{display:block;font-size:12.5px;color:rgba(10,20,40,0.72);margin-bottom:7px;font-weight:600;}
+  input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #E3D9CB;background:#FBF8F3;color:#0A1428;font-size:14px;font-family:inherit;outline:none;transition:.15s;}
+  input:focus,select:focus{border-color:#0F2C52;background:#fff;box-shadow:0 0 0 4px rgba(15,44,82,.12);}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .field{margin-bottom:16px;}
-  .hint{font-size:11px;color:rgba(42,33,26,0.4);margin-top:6px;line-height:1.4;}
+  .hint{font-size:11px;color:rgba(10,20,40,0.4);margin-top:6px;line-height:1.4;}
   .metiers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
   .metier{padding:18px 14px;border-radius:16px;border:1.5px solid #EAE1D4;background:#FBF8F3;text-align:center;cursor:pointer;transition:.15s;}
   .metier:hover{background:#fff;border-color:#D9C7B2;transform:translateY(-1px);}
-  .metier.actif{border-color:#B4532A;background:#FBEEE5;box-shadow:0 0 0 3px rgba(180,83,42,.12);}
+  .metier.actif{border-color:#0F2C52;background:#F3F6FB;box-shadow:0 0 0 3px rgba(15,44,82,.12);}
   .metier-emoji{font-size:30px;margin-bottom:6px;}
   .metier-nom{font-size:13.5px;font-weight:600;}
   .actions{display:flex;gap:10px;margin-top:24px;}
   .btn{flex:1;padding:15px;border-radius:50px;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;}
-  .btn-primary{background:#B4532A;color:#fff;box-shadow:0 6px 16px rgba(180,83,42,.25);}
-  .btn-primary:hover:not(:disabled){background:#9C4522;}
+  .btn-primary{background:#0F2C52;color:#fff;box-shadow:0 6px 16px rgba(15,44,82,.25);}
+  .btn-primary:hover:not(:disabled){background:#0A1F3C;}
   .btn-primary:hover{transform:translateY(-1px);}
   .btn-primary:disabled{opacity:0.5;cursor:wait;transform:none;}
-  .btn-secondary{background:#F3ECE2;color:#2A211A;}
+  .btn-secondary{background:#F3ECE2;color:#0A1428;}
   .btn-secondary:hover{background:#ECE2D5;}
   .err{display:none;background:#FCEDE9;border:1px solid #F0C4B8;border-radius:10px;padding:11px 14px;font-size:13px;color:#A3321F;margin-top:14px;}
-  .recap{background:rgba(180,83,42,0.08);border:1px dashed rgba(180,83,42,0.3);border-radius:12px;padding:14px;margin-bottom:16px;font-size:13px;line-height:1.7;}
-  .recap-label{color:rgba(42,33,26,0.5);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;}
-  .footer-link{margin-top:24px;text-align:center;font-size:13px;color:rgba(42,33,26,0.5);}
-  .footer-link a{color:#B4532A;text-decoration:none;}
+  .recap{background:rgba(15,44,82,0.08);border:1px dashed rgba(15,44,82,0.3);border-radius:12px;padding:14px;margin-bottom:16px;font-size:13px;line-height:1.7;}
+  .recap-label{color:rgba(10,20,40,0.5);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;}
+  .footer-link{margin-top:24px;text-align:center;font-size:13px;color:rgba(10,20,40,0.5);}
+  .footer-link a{color:#0F2C52;text-decoration:none;}
   .success{text-align:center;padding:20px 0;}
   .success-emoji{font-size:56px;margin-bottom:14px;}
 
   /* Offre banner */
   .offre-banner{border-radius:14px;padding:16px 18px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-  .offre-banner.vitrine{background:rgba(180,83,42,0.1);border:1.5px solid rgba(180,83,42,0.25);}
+  .offre-banner.vitrine{background:rgba(15,44,82,0.1);border:1.5px solid rgba(15,44,82,0.25);}
   .offre-banner.clickcollect{background:rgba(201,165,75,0.1);border:1.5px solid rgba(201,165,75,0.35);}
   .offre-banner.livraison{background:rgba(122,92,62,0.1);border:1.5px solid rgba(122,92,62,0.3);}
   .offre-badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;border-radius:20px;}
-  .vitrine .offre-badge{background:rgba(180,83,42,0.25);color:#8A3D1E;}
+  .vitrine .offre-badge{background:rgba(15,44,82,0.25);color:#2D6E17;}
   .clickcollect .offre-badge{background:rgba(201,165,75,0.25);color:#8A6417;}
   .livraison .offre-badge{background:rgba(122,92,62,0.25);color:#7A5C3E;}
-  .offre-nom{font-size:14px;font-weight:600;color:#2A211A;margin:4px 0 2px;}
+  .offre-nom{font-size:14px;font-weight:600;color:#0A1428;margin:4px 0 2px;}
   .offre-prix-bloc{text-align:right;flex-shrink:0;}
-  .offre-setup{font-size:11px;color:rgba(42,33,26,.45);margin-bottom:2px;}
-  .offre-setup strong{color:rgba(42,33,26,.75);font-size:13px;}
-  .offre-mensuel{font-size:12px;color:rgba(42,33,26,.4);}
-  .offre-mensuel strong{color:rgba(42,33,26,.65);}
-  .offre-change{font-size:11px;color:rgba(42,33,26,.3);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;margin-top:6px;display:block;text-align:left;}
-  .offre-change:hover{color:rgba(42,33,26,.6);}
+  .prive-note{display:flex;gap:12px;align-items:flex-start;background:#EEF7EA;border:1.5px solid #5BBE3A;border-radius:14px;padding:13px 15px;margin:0 0 18px;font-size:13.5px;line-height:1.5;color:#0F2C52;text-align:left;}
+  .prive-note strong{display:block;font-size:14.5px;margin-bottom:2px;}
+  .prive-ico{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:#5BBE3A;color:#fff;display:flex;align-items:center;justify-content:center;}
+  .offre-setup{font-size:11px;color:rgba(10,20,40,.45);margin-bottom:2px;}
+  .offre-setup strong{color:rgba(10,20,40,.75);font-size:13px;}
+  .offre-mensuel{font-size:12px;color:rgba(10,20,40,.4);}
+  .offre-mensuel strong{color:rgba(10,20,40,.65);}
+  .offre-change{font-size:11px;color:rgba(10,20,40,.3);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;margin-top:6px;display:block;text-align:left;}
+  .offre-change:hover{color:rgba(10,20,40,.6);}
 
   /* ── MEDIA UPLOAD STEP ── */
   .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
   .media-slot{
-    border:1.5px dashed rgba(42,33,26,0.15);border-radius:14px;
-    background:rgba(42,33,26,0.03);padding:20px 14px;
+    border:1.5px dashed rgba(10,20,40,0.15);border-radius:14px;
+    background:rgba(10,20,40,0.03);padding:20px 14px;
     text-align:center;cursor:pointer;transition:.15s;position:relative;
     min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   }
-  .media-slot:hover{border-color:rgba(180,83,42,0.5);background:rgba(180,83,42,0.05);}
-  .media-slot.filled{border-style:solid;border-color:rgba(180,83,42,0.4);padding:0;overflow:hidden;}
+  .media-slot:hover{border-color:rgba(15,44,82,0.5);background:rgba(15,44,82,0.05);}
+  .media-slot.filled{border-style:solid;border-color:rgba(15,44,82,0.4);padding:0;overflow:hidden;}
   .media-slot-icon{font-size:26px;line-height:1;}
-  .media-slot-title{font-size:12px;font-weight:600;color:rgba(42,33,26,0.75);}
-  .media-slot-sub{font-size:11px;color:rgba(42,33,26,0.38);line-height:1.4;}
+  .media-slot-title{font-size:12px;font-weight:600;color:rgba(10,20,40,0.75);}
+  .media-slot-sub{font-size:11px;color:rgba(10,20,40,0.38);line-height:1.4;}
   .req-badge{
-    background:rgba(180,83,42,0.25);color:#8A3D1E;
+    background:rgba(15,44,82,0.25);color:#2D6E17;
     font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
     padding:2px 6px;border-radius:10px;vertical-align:middle;margin-left:4px;
   }
@@ -101,16 +114,16 @@
   }
   .media-add-row{margin-bottom:14px;}
   .media-add-btn{
-    width:100%;padding:12px;border-radius:12px;border:1.5px dashed rgba(42,33,26,0.12);
-    background:transparent;color:rgba(42,33,26,0.45);font-size:13px;font-weight:500;
+    width:100%;padding:12px;border-radius:12px;border:1.5px dashed rgba(10,20,40,0.12);
+    background:transparent;color:rgba(10,20,40,0.45);font-size:13px;font-weight:500;
     font-family:inherit;cursor:pointer;transition:.15s;text-align:center;
   }
-  .media-add-btn:hover{border-color:rgba(180,83,42,0.4);color:rgba(42,33,26,0.7);}
+  .media-add-btn:hover{border-color:rgba(15,44,82,0.4);color:rgba(10,20,40,0.7);}
   .tips-panel{border-radius:12px;overflow:hidden;margin-bottom:8px;}
   .tips-toggle{
     display:flex;align-items:center;justify-content:space-between;
     background:rgba(201,165,75,0.08);border:1px solid rgba(201,165,75,0.2);
-    border-radius:12px;padding:11px 14px;font-size:13px;color:rgba(42,33,26,0.65);
+    border-radius:12px;padding:11px 14px;font-size:13px;color:rgba(10,20,40,0.65);
     cursor:pointer;transition:.15s;
   }
   .tips-toggle:hover{background:rgba(201,165,75,0.12);}
@@ -121,34 +134,146 @@
   }
   .tips-content.open{display:block;}
   .tips-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;}
-  .tips-list li{font-size:12.5px;color:rgba(42,33,26,0.6);line-height:1.5;padding-left:2px;}
-  .media-count{font-size:12px;color:rgba(42,33,26,0.4);text-align:center;margin-bottom:10px;}
-  .media-count strong{color:#8A3D1E;}
+  .tips-list li{font-size:12.5px;color:rgba(10,20,40,0.6);line-height:1.5;padding-left:2px;}
+  .media-count{font-size:12px;color:rgba(10,20,40,0.4);text-align:center;margin-bottom:10px;}
+  .media-count strong{color:#2D6E17;}
+
+  /* ── v2 : clair, sobre, bleu nuit + crème ── */
+  html,body{background:#fff;color:#0A1428;-webkit-font-smoothing:antialiased;}
+  body{background:linear-gradient(180deg,#FAF7F1 0,#fff 340px);}
+  .wrap{max-width:520px;padding:28px 20px 72px;}
+  .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:800;color:#0F2C52;letter-spacing:-.01em;margin-bottom:34px;}
+  .logo img{width:40px;height:40px;border-radius:50%;}.logo em{font-style:normal;color:#5BBE3A;}
+  .eyebrow{font-size:13px;font-weight:700;color:#B4532A;margin-bottom:10px;}
+  h1{font-size:clamp(30px,8vw,38px);font-weight:800;line-height:1.06;letter-spacing:-.03em;color:#0F2C52;margin-bottom:12px;}
+  .sub{font-size:16px;line-height:1.55;color:#5A6478;margin-bottom:24px;}
+  .prive-note{background:#F4FAF1;border:0;border-radius:16px;padding:14px 16px;color:#0A1428;font-size:14px;margin-bottom:28px;}
+  .prive-note strong{font-size:14.5px;color:#0F2C52;}
+  .prive-ico{width:34px;height:34px;background:#fff;color:#3f9a22;box-shadow:inset 0 0 0 1px #D8ECCD;}
+  .step-label{font-size:13px;font-weight:700;color:#5A6478;margin-bottom:8px;}
+  .step-bar{gap:5px;margin-bottom:18px;}.step-bar > div{height:3px;background:#ECE7DD;}.step-bar > div.actif{background:#0F2C52;}
+  .card{border:1px solid #ECE7DD;border-radius:24px;padding:26px 22px;box-shadow:0 24px 48px -28px rgba(15,44,82,.22);}
+  .step-title{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#0F2C52;margin-bottom:4px;}
+  .step-sub{font-size:14.5px;color:#5A6478;margin-bottom:20px;line-height:1.5;}
+  label{font-size:13.5px;color:#0A1428;font-weight:700;margin-bottom:7px;}
+  input,select{padding:14px;border-radius:14px;border:1px solid #E3DDD1;background:#fff;font-size:16px;}
+  input::placeholder{color:#A9AFBA;}
+  input:focus,select:focus{border-color:#0F2C52;box-shadow:0 0 0 4px rgba(15,44,82,.1);}
+  .hint{font-size:12.5px;color:#7B8494;}
+  .metiers{gap:8px;}
+  .metier{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border-radius:16px;border:1px solid #ECE7DD;background:#fff;min-height:62px;flex-wrap:wrap;}
+  .metier:hover{border-color:#CFC8BA;transform:none;background:#FDFCFA;}
+  .metier.actif{border-color:#0F2C52;background:#F5F8FC;box-shadow:inset 0 0 0 1px #0F2C52;}
+  .metier-emoji{margin:0;width:38px;height:38px;flex:none;border-radius:12px;background:#F7F3EC;color:#0F2C52;display:flex;align-items:center;justify-content:center;font-size:0;}
+  .metier.actif .metier-emoji{background:#0F2C52;color:#fff;}
+  .metier-nom{font-size:14.5px;font-weight:700;color:#0A1428;flex:1;min-width:0;}
+  .metier-tag{flex-basis:100%;margin:-4px 0 0 48px;font-size:11.5px;font-weight:600;color:#B4532A;}
+  .metier{gap:8px;padding:10px;}.metier-emoji{width:34px;height:34px;border-radius:10px;}.metier-emoji svg{width:20px;height:20px;}.metier-nom{font-size:14px;letter-spacing:-.01em;}.metier-tag{margin-left:42px;}
+  .offre-banner .offre-badge{display:none;}.offre-nom{font-size:15px;font-weight:800;color:#0F2C52;margin:0 0 2px;}.offre-prix-bloc{text-align:left;flex-basis:100%;}
+  .actions{margin-top:22px;}
+  .btn{padding:16px;font-size:16px;font-weight:700;}
+  .btn-primary{background:#0F2C52;box-shadow:none;}.btn-primary:hover:not(:disabled){background:#0A1F3C;}.btn-primary:hover{transform:none;}
+  .btn-primary:disabled{opacity:1;background:#E9E6DF;color:#9AA0AA;cursor:default;}
+  .btn-secondary{background:#F5F1E8;color:#0F2C52;flex:.6;}
+  .footer-link{font-size:14px;color:#5A6478;}.footer-link a{color:#0F2C52;font-weight:700;}
+  .success-emoji{font-size:0;width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:#F4FAF1;color:#3f9a22;display:flex;align-items:center;justify-content:center;}
+  .offre-banner,.offre-banner.vitrine,.offre-banner.clickcollect,.offre-banner.livraison{background:#fff;border:1px solid #ECE7DD;border-radius:16px;}
+  .offre-badge,.vitrine .offre-badge,.clickcollect .offre-badge,.livraison .offre-badge{background:#F5F1E8;color:#0F2C52;text-transform:none;letter-spacing:0;font-size:12px;}
+  .offre-setup,.offre-mensuel{font-size:12.5px;color:#5A6478;}.offre-setup strong,.offre-mensuel strong{color:#0A1428;}
+  .offre-change{font-size:12.5px;color:#5A6478;}
+  .media-slot{border:1px dashed #D9D3C6;background:#FBF9F5;border-radius:16px;}.media-slot-icon{font-size:0;color:#0F2C52;}
+  .media-slot-title{font-size:13.5px;color:#0A1428;}.media-slot-sub{font-size:12px;color:#7B8494;}
+  .req-badge{background:#F5F1E8;color:#0F2C52;text-transform:none;letter-spacing:0;font-size:11px;padding:2px 7px;}
+  .tips-toggle{background:#FBF9F5;border:1px solid #ECE7DD;color:#0A1428;font-weight:600;}.tips-content{background:#FBF9F5;border-color:#ECE7DD;}
+  .tips-list li{font-size:13.5px;color:#5A6478;}
+  .recap{background:#FBF9F5;border:1px solid #ECE7DD;}
+
+  /* tuiles métier en photo */
+  .metiers{gap:10px;}
+  .metier{position:relative;display:block;padding:0;min-height:0;aspect-ratio:4/3;border:0;border-radius:18px;overflow:hidden;background:#EDE8DE;box-shadow:none;}
+  .metier:hover{transform:none;background:#EDE8DE;}
+  .metier-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease;}
+  .metier:hover .metier-ph{transform:scale(1.04);}
+  .metier::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,0) 38%,rgba(10,20,40,.72) 100%);}
+  .metier-txt{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;text-align:left;}
+  .metier-nom{color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.01em;}
+  .metier-tag{display:block;margin:1px 0 0;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85);flex-basis:auto;}
+  .metier-ok{position:absolute;top:9px;right:9px;z-index:1;width:26px;height:26px;border-radius:50%;background:#fff;color:#0F2C52;display:none;align-items:center;justify-content:center;}
+  .metier.actif{background:#EDE8DE;box-shadow:0 0 0 3px #fff,0 0 0 5.5px #0F2C52;border:0;}
+  .metier.actif .metier-ok{display:flex;}
+  .metier:focus-visible{outline:3px solid #5BBE3A;outline-offset:3px;}
+  .hr-choix{display:flex;gap:4px;padding:4px;background:#F5F1E8;border-radius:12px;}
+  .hr-choix-btn{flex:1;border:none;background:transparent;border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;color:#5A6478;cursor:pointer;}
+  .hr-choix-btn.actif{background:#fff;color:#0F2C52;box-shadow:0 1px 3px rgba(10,20,40,.12);}
+  /* horaires : liste façon réglages */
+  #horairesBlock{gap:0!important;border:1px solid #ECE7DD;border-radius:16px;overflow:hidden;background:#fff;}
+  .hr-row{padding:13px 14px;border-bottom:1px solid #F1EDE5;}.hr-row:last-child{border-bottom:0;}
+  .hr-top{display:flex;align-items:center;gap:10px;}
+  .hr-top label{flex:1;margin:0;font-size:15.5px;font-weight:700;color:#0A1428;cursor:pointer;}
+  .hr-etat{font-size:13.5px;color:#7B8494;font-weight:600;}
+  .hr-sw{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:46px!important;min-width:46px;height:28px!important;min-height:28px;padding:0!important;border:0!important;border-radius:28px!important;background:#DDD8CD!important;position:relative;cursor:pointer;transition:background .2s;box-shadow:none!important;}
+  .hr-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(10,20,40,.25);transition:transform .2s;}
+  .hr-sw:checked{background:#5BBE3A!important;}.hr-sw:checked::after{transform:translateX(18px);}
+  .hr-sw:focus-visible{outline:3px solid #0F2C52;outline-offset:2px;}
+  .hr-times{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+  .hr-plage{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .hr-plage input[type=time]{flex:1;min-width:0;padding:10px 8px;border-radius:12px;border:1px solid #E3DDD1;background:#FBF9F5;font-size:16px;font-weight:600;text-align:center;color:#0A1428;}
+  .hr-sep{color:#A9AFBA;font-size:14px;}
+  .hr-puis{flex:none;width:34px;font-size:13.5px;color:#7B8494;font-weight:600;}
+  .hr-plage::before{content:"de";flex:none;width:34px;font-size:13.5px;color:#7B8494;font-weight:600;}
+  .hr-plage[id$="-pause"]::before{content:none;}
+  .hr-pause{margin-left:42px;}
+  body.suite .sub,body.suite .prive-note,body.suite .eyebrow{display:none;}
+  /* Étape 1 : un toucher sur le métier passe à la suite ; le bouton ne sert que si le métier est déjà choisi (lien, retour) */
+  #step1 .actions:has(#btnNext1:disabled){display:none;}
+  #step1 .actions{position:sticky;bottom:12px;z-index:3;}
+  .prive-note{padding:11px 14px;margin-bottom:20px;align-items:center;}
+  .prive-note .prive-ico{width:30px;height:30px;}
+  .sub{margin-bottom:16px;}
+  body.suite h1{font-size:24px;margin-bottom:18px;}body.suite .logo{margin-bottom:22px;}
+  .offre-banner{padding:14px 16px;gap:4px;margin-bottom:22px;}.offre-change{margin-top:2px;}
+  #btnCodePromo{background:#F5F1E8!important;border:0!important;color:#0F2C52!important;font-weight:700!important;border-radius:14px!important;}
+  .hr-pause{align-self:flex-start;background:none;border:0;padding:2px 0;font-family:inherit;font-size:13.5px;font-weight:700;color:#0F2C52;cursor:pointer;}
+  .hr-row.ferme .hr-top label{color:#7B8494;}
+  #btnTogglePwd{font-size:13px!important;font-weight:700;color:#0F2C52!important;font-family:inherit;}
+  /* bouton « Demander à Paul » → DM Instagram */
+  .paul-cree{margin-top:22px;text-align:center;}
+  .paul-cree-txt{font-size:14px;color:#5A6478;margin-bottom:10px;line-height:1.45;}
+  .paul-cree-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;padding:16px;border-radius:50px;border:1px solid #E3DDD1;background:#fff;color:#0F2C52;font-size:16px;font-weight:700;text-decoration:none;transition:border-color .2s,background .2s;}
+  .paul-cree-btn:hover{border-color:#0F2C52;background:#FBF9F5;}
+  .paul-cree-btn:focus-visible{outline:3px solid #5BBE3A;outline-offset:3px;}
 </style>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
-<script src="/assets/core/meta-pixel.js?v=1" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
 <script src="/assets/core/business-defaults.js?v=1" defer></script>
 </head>
 <body>
 
 <div class="wrap">
-  <div class="logo">Marchéo</div>
-  <h1>Créez votre boutique en ligne</h1>
-  <p class="sub">Configurez votre site en 3 minutes — sans technique, sans engagement.</p>
+  <a class="logo" href="/"><img src="/assets/brand/logo-marcheo.png?v=1" alt="" width="40" height="40"><span>Marchéo<em>.fr</em></span></a>
+  <p class="eyebrow">Démo gratuite · sans carte bancaire</p>
+  <h1>Créez votre démo gratuite</h1>
+  <p class="sub">5 minutes, sans carte bancaire. Vous ne payez qu'au moment de la mettre en ligne.</p>
+
+  <div class="prive-note" role="note">
+    <span class="prive-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
+    <div><strong>Visible uniquement par vous</strong> jusqu'à ce que vous la mettiez en ligne.</div>
+  </div>
 
   <!-- Bannière offre sélectionnée -->
   <div id="offreBanner" class="offre-banner" style="display:none;">
     <div>
       <div id="offreBadge" class="offre-badge"></div>
       <div id="offreNom" class="offre-nom"></div>
-      <button class="offre-change" onclick="window.location.href='/#tarifs'">← Changer d'offre</button>
+      <button class="offre-change" onclick="window.location.href='/#tarifs'">Changer d'offre</button>
     </div>
     <div class="offre-prix-bloc">
-      <div class="offre-setup">Installation : <strong id="offreSetup"></strong></div>
+      <div class="offre-setup">Installation : <strong id="offreSetup"></strong> à la mise en ligne</div>
       <div class="offre-mensuel">puis <strong id="offreMensuel"></strong>/mois · sans engagement</div>
     </div>
   </div>
 
+  <div class="step-label" id="stepLabel">Étape 1 sur 4</div>
   <div class="step-bar">
     <div class="bar1 actif"></div>
     <div class="bar2"></div>
@@ -161,21 +286,22 @@
     <!-- ÉTAPE 1 — MÉTIER -->
     <div class="step actif" id="step1">
       <div class="step-title">Quel est votre métier ?</div>
-      <div class="step-sub">On adapte automatiquement design, couleurs et fonctionnalités.</div>
+      <div class="step-sub">Touchez votre métier pour continuer.</div>
       <div class="metiers" id="metiersList">
-        <div class="metier" data-type="primeur"><div class="metier-emoji">🌿</div><div class="metier-nom">Primeur</div></div>
-        <div class="metier" data-type="boucherie"><div class="metier-emoji">🥩</div><div class="metier-nom">Boucherie</div></div>
-        <div class="metier" data-type="boulangerie"><div class="metier-emoji">🥖</div><div class="metier-nom">Boulangerie</div></div>
-        <div class="metier" data-type="poissonnerie"><div class="metier-emoji">🐟</div><div class="metier-nom">Poissonnerie</div></div>
-        <div class="metier" data-type="traiteur"><div class="metier-emoji">🍽️</div><div class="metier-nom">Traiteur</div></div>
-        <div class="metier" data-type="fromagerie"><div class="metier-emoji">🧀</div><div class="metier-nom">Fromagerie</div></div>
-        <div class="metier" data-type="fleuriste"><div class="metier-emoji">💐</div><div class="metier-nom">Fleuriste</div></div>
-        <div class="metier" data-type="pizzeria"><div class="metier-emoji">🍕</div><div class="metier-nom">Pizzeria</div><div class="metier-tag" style="font-size:10px;color:#B4532A;font-weight:700;margin-top:4px;">+ Réservation table</div></div>
-        <div class="metier" data-type="restaurant"><div class="metier-emoji">🍴</div><div class="metier-nom">Restaurant</div><div class="metier-tag" style="font-size:10px;color:#B4532A;font-weight:700;margin-top:4px;">+ Réservation table</div></div>
-        <div class="metier" data-type="fastfood"><div class="metier-emoji">🍔</div><div class="metier-nom">Fast-food</div></div>
+        <div class="metier" data-type="primeur" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/primeur.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Primeur</div></div></div>
+        <div class="metier" data-type="epicerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/epicerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Épicerie</div></div></div>
+        <div class="metier" data-type="boucherie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/boucherie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Boucherie</div></div></div>
+        <div class="metier" data-type="boulangerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/boulangerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Boulangerie</div></div></div>
+        <div class="metier" data-type="poissonnerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/poissonnerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Poissonnerie</div></div></div>
+        <div class="metier" data-type="traiteur" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/traiteur.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Traiteur</div></div></div>
+        <div class="metier" data-type="fromagerie" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/fromagerie.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Fromagerie</div></div></div>
+        <div class="metier" data-type="fleuriste" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/fleuriste.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Fleuriste</div></div></div>
+        <div class="metier" data-type="pizzeria" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/pizzeria.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Pizzeria</div><span class="metier-tag">Réservation de table</span></div></div>
+        <div class="metier" data-type="restaurant" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/restaurant.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Restaurant</div><span class="metier-tag">Réservation de table</span></div></div>
+        <div class="metier" data-type="fastfood" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/fastfood.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Fast-food</div></div></div>
       </div>
       <div class="actions">
-        <button class="btn btn-primary" onclick="etape(2)" id="btnNext1" disabled>Continuer →</button>
+        <button class="btn btn-primary" onclick="etape(2)" id="btnNext1" disabled>Continuer</button>
       </div>
     </div>
 
@@ -193,7 +319,7 @@
         <label>Adresse de votre site *</label>
         <div style="display:flex;align-items:center;gap:6px;">
           <input id="iSlug" placeholder="paul-primeur" style="font-family:monospace;flex:1;">
-          <span style="color:rgba(42,33,26,0.4);font-size:13px;">.marchéo.fr</span>
+          <span style="color:rgba(10,20,40,0.4);font-size:13px;">.marchéo.fr</span>
         </div>
         <div class="hint">Lettres minuscules, chiffres et tirets uniquement.</div>
       </div>
@@ -216,13 +342,13 @@
 
       <!-- LOGO BOUTIQUE (optionnel) -->
       <div class="field">
-        <label>Photo de la boutique ou logo <span style="color:rgba(42,33,26,0.4);font-weight:normal;font-size:12px;">(optionnel)</span></label>
+        <label>Photo de la boutique ou logo <span style="color:rgba(10,20,40,0.4);font-weight:normal;font-size:12px;">(optionnel)</span></label>
         <div style="display:flex;align-items:center;gap:12px;">
-          <div id="logoPreviewBox" style="width:64px;height:64px;border-radius:14px;background:rgba(42,33,26,0.05);border:1.5px dashed rgba(42,33,26,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">
-            <span id="logoPreviewIcon" style="font-size:24px;opacity:0.4;">🏪</span>
+          <div id="logoPreviewBox" style="width:64px;height:64px;border-radius:14px;background:rgba(10,20,40,0.05);border:1.5px dashed rgba(10,20,40,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">
+            <span id="logoPreviewIcon" style="opacity:0.45;display:flex;"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l18 0" /> <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /> <path d="M5 21l0 -10.15" /> <path d="M19 21l0 -10.15" /> <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg></span>
           </div>
           <div style="flex:1;">
-            <button type="button" onclick="document.getElementById('iLogo').click()" style="background:rgba(42,33,26,0.06);border:1px solid rgba(42,33,26,0.12);border-radius:10px;color:#2A211A;padding:10px 14px;font-size:13px;font-family:inherit;cursor:pointer;">📷 Choisir une photo</button>
+            <button type="button" onclick="document.getElementById('iLogo').click()" style="background:rgba(10,20,40,0.06);border:1px solid rgba(10,20,40,0.12);border-radius:10px;color:#0A1428;padding:10px 14px;font-size:13px;font-family:inherit;cursor:pointer;">Choisir une photo</button>
             <input type="file" id="iLogo" accept="image/*" style="display:none" onchange="prevLogo(this)">
             <div class="hint" style="margin-top:6px;">Votre devanture, votre enseigne ou votre logo. Vous pourrez la changer plus tard.</div>
           </div>
@@ -232,16 +358,23 @@
       <!-- HORAIRES D'OUVERTURE -->
       <div class="field">
         <label>Horaires d'ouverture</label>
-        <div class="hint" style="margin-bottom:8px;">Cochez vos jours d'ouverture et précisez les horaires.</div>
-        <div id="horairesBlock" style="display:flex;flex-direction:column;gap:6px;"></div>
-        <div style="margin-top:10px;font-size:12px;color:rgba(42,33,26,0.4);line-height:1.5;">
-          💡 Astuce : indiquez vos vrais horaires — ils s'afficheront sur votre site et vos clients sauront quand venir chercher leur commande.
+        <div class="hr-choix" role="radiogroup">
+          <button type="button" class="hr-choix-btn actif" id="hrPlusTard" onclick="choixHoraires(false)">Plus tard</button>
+          <button type="button" class="hr-choix-btn" id="hrMaintenant" onclick="choixHoraires(true)">Maintenant</button>
+        </div>
+        <div id="hrPlusTardTxt" class="hint" style="margin-top:8px;">Vous pourrez les ajouter à tout moment depuis votre espace.</div>
+        <div id="hrConfig" style="display:none;margin-top:12px;">
+          <div class="hint" style="margin-bottom:8px;">Activez vos jours d'ouverture, puis réglez les heures.</div>
+          <div id="horairesBlock" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div style="margin-top:10px;font-size:12px;color:rgba(10,20,40,0.4);line-height:1.5;">
+            Astuce : indiquez vos vrais horaires — ils s'afficheront sur votre site et vos clients sauront quand venir chercher leur commande.
+          </div>
         </div>
       </div>
 
       <div class="actions">
-        <button class="btn btn-secondary" onclick="etape(1)">← Retour</button>
-        <button class="btn btn-primary" onclick="etape(3)" id="btnNext2">Continuer →</button>
+        <button class="btn btn-secondary" onclick="etape(1)">Retour</button>
+        <button class="btn btn-primary" onclick="etape(3)" id="btnNext2">Continuer</button>
       </div>
     </div>
 
@@ -253,14 +386,14 @@
       <div class="media-grid" id="mediaRequired">
         <!-- Slot 0 : hero -->
         <div class="media-slot" id="slot0" onclick="triggerMedia(0)">
-          <div class="media-slot-icon">🏪</div>
+          <div class="media-slot-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l18 0" /> <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /> <path d="M5 21l0 -10.15" /> <path d="M19 21l0 -10.15" /> <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg></div>
           <div class="media-slot-title">Photo hero<span class="req-badge">requis</span></div>
           <div class="media-slot-sub">Façade ou intérieur de la boutique</div>
           <input type="file" id="mediaInput0" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(0,this)">
         </div>
         <!-- Slot 1 : produits -->
         <div class="media-slot" id="slot1" onclick="triggerMedia(1)">
-          <div class="media-slot-icon">🛍️</div>
+          <div class="media-slot-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M5.001 8h13.999a2 2 0 0 1 1.977 2.304l-1.255 7.152a3 3 0 0 1 -2.966 2.544h-9.512a3 3 0 0 1 -2.965 -2.544l-1.255 -7.152a2 2 0 0 1 1.977 -2.304" /> <path d="M17 10l-2 -6" /> <path d="M7 10l2 -6" /></svg></div>
           <div class="media-slot-title">Photo produits<span class="req-badge">requis</span></div>
           <div class="media-slot-sub">Vos produits mis en valeur</div>
           <input type="file" id="mediaInput1" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(1,this)">
@@ -281,18 +414,18 @@
       <!-- Conseils photo -->
       <div class="tips-panel" style="margin-bottom:18px;">
         <div class="tips-toggle" id="tipsTog" onclick="toggleTips()">
-          <span>💡 Conseils pour de belles photos</span>
+          <span>Conseils pour de belles photos</span>
           <span id="tipsArrow">▼</span>
         </div>
         <div class="tips-content" id="tipsContent">
           <ul class="tips-list">
-            <li>☀️ <b>Lumière naturelle</b> — photographiez le matin près d'une fenêtre, évitez le flash direct</li>
-            <li>🎯 <b>Cadrage serré</b> sur les produits — ils doivent « donner envie » à 10 cm d'écran</li>
-            <li>🪵 <b>Fond épuré</b> — planche en bois, ardoise, marbre ou torchon artisan</li>
-            <li>📱 <b>Format portrait</b> recommandé pour le hero (ratio 4:5 idéal)</li>
-            <li>🎬 <b>Vidéo possible</b> — 15 à 30 secondes montrant le savoir-faire (pétrissage, découpe…)</li>
-            <li>✨ <b>Vos vraies photos vendent mieux</b> que les photos stock — l'authenticité rassure vos clients</li>
-            <li>🔆 <b>Évitez le contre-jour</b> — ne vous placez pas dos à la fenêtre lors de la prise de vue</li>
+            <li><b>Lumière naturelle</b> — photographiez le matin près d'une fenêtre, évitez le flash direct</li>
+            <li><b>Cadrage serré</b> sur les produits — ils doivent « donner envie » à 10 cm d'écran</li>
+            <li><b>Fond épuré</b> — planche en bois, ardoise, marbre ou torchon artisan</li>
+            <li><b>Format portrait</b> recommandé pour le hero (ratio 4:5 idéal)</li>
+            <li><b>Vidéo possible</b> — 15 à 30 secondes montrant le savoir-faire (pétrissage, découpe…)</li>
+            <li><b>Vos vraies photos vendent mieux</b> que les photos stock — l'authenticité rassure vos clients</li>
+            <li><b>Évitez le contre-jour</b> — ne vous placez pas dos à la fenêtre lors de la prise de vue</li>
           </ul>
         </div>
       </div>
@@ -300,8 +433,8 @@
       <div class="err" id="errMedia"></div>
 
       <div class="actions">
-        <button class="btn btn-secondary" onclick="etape(2)">← Retour</button>
-        <button class="btn btn-primary" id="btnNext3" onclick="validerPhotos()">Continuer →</button>
+        <button class="btn btn-secondary" onclick="etape(2)">Retour</button>
+        <button class="btn btn-primary" id="btnNext3" onclick="validerPhotos()">Continuer</button>
       </div>
     </div>
 
@@ -314,32 +447,36 @@
 
       <div class="field">
         <label>Email *</label>
-        <input id="iEmail" type="email" placeholder="paul@boutique.fr" autocomplete="email" onblur="verifierEmailUI()" oninput="resetEmailFeedback()">
+        <input id="iEmail" type="email" placeholder="paul@boutique.fr" autocomplete="email" onblur="verifierEmailUI()" oninput="resetEmailFeedback();majBlocMotDePasse()">
         <div id="emailFeedback" style="font-size:12px;margin-top:6px;display:none;line-height:1.4;"></div>
+        <!-- Affiché quand on est déjà connecté avec cet email : la boutique s'ajoute au compte sans ressaisir le mot de passe -->
+        <div id="sessionNote" style="display:none;font-size:13px;margin-top:8px;line-height:1.45;color:#2D6E17;background:rgba(15,44,82,0.08);border:1px solid rgba(15,44,82,0.3);border-radius:10px;padding:10px 12px;">
+          ✓ Vous êtes déjà connecté avec ce compte : la boutique y sera ajoutée, <b>pas besoin de mot de passe</b>.
+        </div>
       </div>
 
-      <div class="field">
+      <div class="field" id="blocMdp">
         <label>Mot de passe *</label>
         <div style="position:relative;">
           <input id="iMdp" type="password" placeholder="10 caractères minimum" oninput="evaluerForceMdp()" autocomplete="new-password" style="padding-right:42px;">
-          <button type="button" id="btnTogglePwd" onclick="togglePwdVisibility()" aria-label="Afficher / masquer le mot de passe" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:rgba(42,33,26,0.5);cursor:pointer;font-size:16px;padding:6px;">👁</button>
+          <button type="button" id="btnTogglePwd" onclick="togglePwdVisibility()" aria-label="Afficher / masquer le mot de passe" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:rgba(10,20,40,0.5);cursor:pointer;font-size:16px;padding:6px;">Afficher</button>
         </div>
         <!-- Barre de force du mot de passe (cachée tant que vide) -->
         <div id="mdpForceWrap" style="display:none;margin-top:6px;">
-          <div style="display:flex;gap:3px;height:4px;border-radius:50px;overflow:hidden;background:rgba(42,33,26,0.06);">
+          <div style="display:flex;gap:3px;height:4px;border-radius:50px;overflow:hidden;background:rgba(10,20,40,0.06);">
             <div id="mdpForceBar1" style="flex:1;background:transparent;transition:background .2s;"></div>
             <div id="mdpForceBar2" style="flex:1;background:transparent;transition:background .2s;"></div>
             <div id="mdpForceBar3" style="flex:1;background:transparent;transition:background .2s;"></div>
             <div id="mdpForceBar4" style="flex:1;background:transparent;transition:background .2s;"></div>
           </div>
-          <div id="mdpForceLabel" style="font-size:11.5px;margin-top:5px;color:rgba(42,33,26,0.55);"></div>
+          <div id="mdpForceLabel" style="font-size:11.5px;margin-top:5px;color:rgba(10,20,40,0.55);"></div>
         </div>
         <div class="hint" style="margin-top:6px;">Choisissez un mot de passe inédit (≥ 10 car.). Pas de mot du dictionnaire seul. Mélangez lettres, chiffres et symboles. Vous pourrez le changer ensuite depuis votre dashboard.</div>
       </div>
 
       <!-- CODE PROMO -->
       <div class="field">
-        <label>Code promo <span style="color:rgba(42,33,26,0.4);font-weight:normal;font-size:12px;">(optionnel)</span></label>
+        <label>Code promo <span style="color:rgba(10,20,40,0.4);font-weight:normal;font-size:12px;">(optionnel)</span></label>
         <div style="display:flex;gap:8px;">
           <input id="iCodePromo" type="text" placeholder="" style="flex:1;text-transform:uppercase;letter-spacing:0.5px;">
           <button type="button" onclick="verifierCodePromo()" id="btnCodePromo" style="background:rgba(201,165,75,0.2);color:#8A6417;border:1px solid rgba(201,165,75,0.4);border-radius:10px;padding:0 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Vérifier</button>
@@ -349,16 +486,16 @@
 
       <!-- CGV plateforme + charte qualité -->
       <div class="field" style="background:#FBF6EE;border-radius:12px;padding:14px;margin-top:8px;">
-        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;line-height:1.5;color:#2A211A;font-weight:normal;">
-          <input type="checkbox" id="iCgv" style="margin-top:3px;flex-shrink:0;cursor:pointer;width:18px;height:18px;accent-color:#B4532A;">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;line-height:1.5;color:#0A1428;font-weight:normal;">
+          <input type="checkbox" id="iCgv" style="margin-top:3px;flex-shrink:0;cursor:pointer;width:18px;height:18px;accent-color:#0F2C52;">
           <span>
-            J'accepte les <a href="cgv.html" target="_blank" style="color:#B4532A;text-decoration:underline;">conditions générales de vente</a> de la plateforme Marchéo et la <a href="charte.html" target="_blank" style="color:#B4532A;text-decoration:underline;">charte qualité commerçant</a>.
+            J'accepte les <a href="cgv.html" target="_blank" style="color:#0F2C52;text-decoration:underline;">conditions générales de vente</a> de la plateforme Marchéo et la <a href="charte.html" target="_blank" style="color:#0F2C52;text-decoration:underline;">charte qualité commerçant</a>.
           </span>
         </label>
-        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;line-height:1.5;color:#2A211A;font-weight:normal;margin-top:10px;">
-          <input type="checkbox" id="iRgpd" style="margin-top:3px;flex-shrink:0;cursor:pointer;width:18px;height:18px;accent-color:#B4532A;">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;line-height:1.5;color:#0A1428;font-weight:normal;margin-top:10px;">
+          <input type="checkbox" id="iRgpd" style="margin-top:3px;flex-shrink:0;cursor:pointer;width:18px;height:18px;accent-color:#0F2C52;">
           <span>
-            J'ai pris connaissance de la <a href="confidentialite.html" target="_blank" style="color:#B4532A;text-decoration:underline;">politique de confidentialité</a> (RGPD).
+            J'ai pris connaissance de la <a href="confidentialite.html" target="_blank" style="color:#0F2C52;text-decoration:underline;">politique de confidentialité</a> (RGPD).
           </span>
         </label>
       </div>
@@ -366,53 +503,67 @@
       <div class="err" id="err"></div>
 
       <div class="actions">
-        <button class="btn btn-secondary" onclick="etape(3)">← Retour</button>
-        <button class="btn btn-primary" onclick="creerBoutique()" id="btnSubmit">Créer ma boutique</button>
+        <button class="btn btn-secondary" onclick="etape(3)">Retour</button>
+        <button class="btn btn-primary" onclick="creerBoutique()" id="btnSubmit">Créer ma démo gratuite</button>
       </div>
     </div>
 
     <!-- ÉTAPE 5 — SUCCÈS -->
     <div class="step" id="step5">
       <div class="success">
-        <div class="success-emoji">🎉</div>
-        <div class="step-title" style="font-size:22px;">Boutique créée !</div>
+        <div class="success-emoji"><svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 12l2 2l4 -4" /></svg></div>
+        <div class="step-title" style="font-size:22px;">Votre démo est prête !</div>
         <div class="step-sub" style="margin-top:10px;font-size:14px;">Vous allez être redirigé vers votre dashboard pour ajouter vos premiers produits.</div>
-        <div class="recap" style="text-align:left;margin-top:18px;">
-          <div class="recap-label">Adresse de votre site</div>
+        <div class="prive-note" role="note" style="text-align:left;margin-top:18px;">
+          <span class="prive-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
+          <div><strong>Vous seul pouvez la voir pour l'instant.</strong>
+          Personne d'autre n'y a accès : ni vos clients, ni Google. Elle devient publique le jour où vous choisissez de la mettre en ligne.</div>
+        </div>
+        <div class="recap" style="text-align:left;margin-top:12px;">
+          <div class="recap-label">Adresse de votre site (privée pour l'instant)</div>
           <div id="successUrl" style="font-family:monospace;font-size:14px;"></div>
         </div>
         <button class="btn btn-primary" style="margin-top:20px;" onclick="redirigerDashboard()">Aller au dashboard →</button>
       </div>
     </div>
 
-    <!-- ÉTAPE 6 : ✉️ Vérifiez votre email (apparaît uniquement si Supabase
+    <!-- ÉTAPE 6 : ✉ Vérifiez votre email (apparaît uniquement si Supabase
          « Confirm email » est activé : la session n'est pas créée tant que
          l'utilisateur n'a pas cliqué le lien dans son email). -->
     <div class="step" id="step6">
       <div class="success">
-        <div class="success-emoji" style="font-size:62px;">✉️</div>
+        <div class="success-emoji"><svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></svg></div>
         <div class="step-title" style="font-size:22px;">Vérifiez votre email</div>
         <div class="step-sub" style="margin-top:14px;font-size:14.5px;line-height:1.6;">
           Nous venons d'envoyer un email à<br>
-          <strong id="pendingEmailDisplay" style="color:#8A3D1E;"></strong>
+          <strong id="pendingEmailDisplay" style="color:#2D6E17;"></strong>
         </div>
-        <div style="margin:20px 0;padding:14px 16px;background:rgba(180,83,42,0.08);border:1px solid rgba(180,83,42,0.3);border-radius:12px;text-align:left;font-size:13.5px;line-height:1.55;color:rgba(42,33,26,0.85);">
-          <strong>📬 Étapes suivantes :</strong>
+        <div style="margin:20px 0;padding:14px 16px;background:rgba(15,44,82,0.08);border:1px solid rgba(15,44,82,0.3);border-radius:12px;text-align:left;font-size:13.5px;line-height:1.55;color:rgba(10,20,40,0.85);">
+          <strong>Étapes suivantes :</strong>
           <ol style="margin:10px 0 0 18px;padding:0;">
             <li style="margin-bottom:6px;">Ouvrez votre boîte mail (vérifiez aussi les <strong>spams</strong>).</li>
             <li style="margin-bottom:6px;">Cliquez sur le bouton <strong>« Confirm your email »</strong> dans l'email.</li>
             <li>Vous reviendrez automatiquement sur Marchéo pour finaliser votre boutique.</li>
           </ol>
         </div>
-        <div style="font-size:12px;color:rgba(42,33,26,0.55);margin-top:8px;">
+        <div style="font-size:12px;color:rgba(10,20,40,0.55);margin-top:8px;">
           Pas reçu après 2 min ?
-          <button onclick="renvoyerEmailConfirmation()" id="btnRenvoiEmail" style="background:none;border:none;color:#8A3D1E;font-weight:600;cursor:pointer;text-decoration:underline;font-family:inherit;font-size:12px;padding:0;">Renvoyer l'email</button>
+          <button onclick="renvoyerEmailConfirmation()" id="btnRenvoiEmail" style="background:none;border:none;color:#2D6E17;font-weight:600;cursor:pointer;text-decoration:underline;font-family:inherit;font-size:12px;padding:0;">Renvoyer l'email</button>
         </div>
         <div id="renvoiFeedback" style="margin-top:10px;font-size:12px;display:none;"></div>
         <button class="btn btn-secondary" style="margin-top:22px;" onclick="annulerInscriptionPending()">← Recommencer avec un autre email</button>
       </div>
     </div>
 
+  </div>
+
+  <div class="paul-cree">
+    <div class="paul-cree-txt">Pas le temps ? Paul prépare votre démo pour vous, gratuitement.</div>
+    <a class="paul-cree-btn" href="https://ig.me/m/marcheo.fr" target="_blank" rel="noopener"
+       onclick="try{window.MarcheoAnalytics&&window.MarcheoAnalytics.track('inscription_demande_paul',{etape:(document.querySelector('.step.actif')||{}).id||''})}catch(e){}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Demander à Paul de vous la créer
+    </a>
   </div>
 
   <div class="footer-link">
@@ -445,8 +596,8 @@ const JOURS = [
 ];
 
 // Style commun pour les inputs time
-const _HR_INPUT_STYLE = "flex:1;min-width:0;width:auto;background:#fff;border:1px solid #E3D9CB;color:#2A211A;border-radius:10px;padding:9px 10px;font-size:14px;font-family:inherit;";
-const _HR_ARROW_STYLE = "color:rgba(42,33,26,0.3);font-size:12px;";
+const _HR_INPUT_STYLE = "flex:1;min-width:0;width:auto;background:#fff;border:1px solid #E3D9CB;color:#0A1428;border-radius:10px;padding:9px 10px;font-size:14px;font-family:inherit;";
+const _HR_ARROW_STYLE = "color:rgba(10,20,40,0.3);font-size:12px;";
 
 function genererHorairesUI(horairesPreset) {
   // horairesPreset facultatif (ex: défauts métier). Sinon valeurs neutres.
@@ -456,22 +607,25 @@ function genererHorairesUI(horairesPreset) {
     const h = (horairesPreset && horairesPreset[j.key]) || { ouvert: ['mardi','mercredi','jeudi','vendredi','samedi'].indexOf(j.key) >= 0, debut:'09:00', fin:'19:00' };
     const hasPause = !!(h.debut2 && h.fin2);
     return `
-    <div style="background:#FBF8F3;border:1px solid #EFE7DB;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <input type="checkbox" id="hr-${j.key}" ${h.ouvert ? 'checked' : ''} onchange="majActifJour('${j.key}')" style="width:18px;height:18px;padding:0;flex:none;accent-color:#B4532A;cursor:pointer;">
-        <label for="hr-${j.key}" style="flex:1;margin:0;font-size:14px;font-weight:600;color:#2A211A;cursor:pointer;">${j.label}</label>
-        <button type="button" id="hr-${j.key}-togglepause" onclick="togglePauseDejeuner('${j.key}')" title="Ajouter une pause déjeuner" style="flex:none;background:transparent;border:1px dashed #D9C7B2;color:#7A5C3E;border-radius:50px;padding:5px 11px;font-size:11.5px;cursor:pointer;font-family:inherit;">${hasPause ? '− pause' : '+ pause'}</button>
+    <div class="hr-row" id="hr-${j.key}-row">
+      <div class="hr-top">
+        <label for="hr-${j.key}">${j.label}</label>
+        <span class="hr-etat" id="hr-${j.key}-etat"></span>
+        <input type="checkbox" class="hr-sw" role="switch" id="hr-${j.key}" ${h.ouvert ? 'checked' : ''} onchange="majActifJour('${j.key}')" aria-label="${j.label} ouvert">
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <input type="time" id="hr-${j.key}-debut" value="${h.debut || '09:00'}" style="${_HR_INPUT_STYLE}">
-        <span style="${_HR_ARROW_STYLE}">→</span>
-        <input type="time" id="hr-${j.key}-fin" value="${h.fin || '19:00'}" style="${_HR_INPUT_STYLE}">
-      </div>
-      <div id="hr-${j.key}-pause" style="display:${hasPause ? 'flex' : 'none'};align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="width:100%;font-size:11.5px;color:rgba(42,33,26,0.55);">Après-midi</span>
-        <input type="time" id="hr-${j.key}-debut2" value="${h.debut2 || '15:00'}" style="${_HR_INPUT_STYLE}">
-        <span style="${_HR_ARROW_STYLE}">→</span>
-        <input type="time" id="hr-${j.key}-fin2" value="${h.fin2 || '19:00'}" style="${_HR_INPUT_STYLE}">
+      <div class="hr-times" id="hr-${j.key}-times">
+        <div class="hr-plage">
+          <input type="time" id="hr-${j.key}-debut" value="${h.debut || '09:00'}" aria-label="${j.label}, ouverture">
+          <span class="hr-sep">à</span>
+          <input type="time" id="hr-${j.key}-fin" value="${h.fin || '19:00'}" aria-label="${j.label}, fermeture">
+        </div>
+        <div class="hr-plage" id="hr-${j.key}-pause" style="display:${hasPause ? 'flex' : 'none'};">
+          <span class="hr-puis">puis</span>
+          <input type="time" id="hr-${j.key}-debut2" value="${h.debut2 || '15:00'}" aria-label="${j.label}, réouverture">
+          <span class="hr-sep">à</span>
+          <input type="time" id="hr-${j.key}-fin2" value="${h.fin2 || '19:00'}" aria-label="${j.label}, fermeture du soir">
+        </div>
+        <button type="button" class="hr-pause" id="hr-${j.key}-togglepause" onclick="togglePauseDejeuner('${j.key}')">${hasPause ? 'Retirer la coupure du midi' : 'Ajouter une coupure le midi'}</button>
       </div>
     </div>
   `;
@@ -485,10 +639,14 @@ function majActifJour(key) {
   const ouvert = cb?.checked;
   ['debut','fin','debut2','fin2'].forEach(suf => {
     const el = document.getElementById('hr-' + key + '-' + suf);
-    if (el) { el.disabled = !ouvert; el.style.opacity = ouvert ? '1' : '0.3'; }
+    if (el) el.disabled = !ouvert;
   });
-  const tog = document.getElementById('hr-' + key + '-togglepause');
-  if (tog) { tog.disabled = !ouvert; tog.style.opacity = ouvert ? '1' : '0.3'; }
+  const times = document.getElementById('hr-' + key + '-times');
+  if (times) times.style.display = ouvert ? '' : 'none';
+  const etat = document.getElementById('hr-' + key + '-etat');
+  if (etat) etat.textContent = ouvert ? '' : 'Fermé';
+  const row = document.getElementById('hr-' + key + '-row');
+  if (row) row.classList.toggle('ferme', !ouvert);
 }
 
 function togglePauseDejeuner(key) {
@@ -497,8 +655,18 @@ function togglePauseDejeuner(key) {
   if (!pauseEl || !tog) return;
   const isVisible = pauseEl.style.display !== 'none';
   pauseEl.style.display = isVisible ? 'none' : 'flex';
-  tog.textContent = isVisible ? '+ pause' : '− pause';
+  tog.textContent = isVisible ? 'Ajouter une coupure le midi' : 'Retirer la coupure du midi';
 }
+
+let horairesMaintenant = false;
+function choixHoraires(maintenant) {
+  horairesMaintenant = !!maintenant;
+  document.getElementById('hrConfig').style.display = maintenant ? 'block' : 'none';
+  document.getElementById('hrPlusTardTxt').style.display = maintenant ? 'none' : 'block';
+  document.getElementById('hrMaintenant').classList.toggle('actif', horairesMaintenant);
+  document.getElementById('hrPlusTard').classList.toggle('actif', !horairesMaintenant);
+}
+window.choixHoraires = choixHoraires;
 
 function lireHoraires() {
   const out = {};
@@ -556,7 +724,7 @@ document.addEventListener('DOMContentLoaded', function() {
     reprendreInscriptionDepuisCallback().catch(function(e) {
       console.error('[callback] échec reprise', e);
       const err = document.getElementById('err');
-      if (err) { err.textContent = '❌ ' + (e.message || 'Erreur de reprise'); err.style.display = 'block'; }
+      if (err) { err.textContent = '' + (e.message || 'Erreur de reprise'); err.style.display = 'block'; }
     });
   }
 });
@@ -575,7 +743,7 @@ async function verifierCodePromo() {
   btn.textContent = '…';
   btn.disabled = true;
   try {
-    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/valider_code_promo', {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/valider_code_promo_v2', {
       method: 'POST',
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_code: code })
@@ -585,8 +753,8 @@ async function verifierCodePromo() {
     fb.style.display = 'block';
     if (result?.valide) {
       state.codePromo = { code, ...result };
-      fb.innerHTML = `<span style="color:#8A3D1E;">✓ Code valide — <b>${result.description || 'Réduction appliquée'}</b></span>`;
-      inp.style.borderColor = 'rgba(180,83,42,0.6)';
+      fb.innerHTML = `<span style="color:#2D6E17;">✓ Code valide — <b>${result.description || 'Réduction appliquée'}</b></span>`;
+      inp.style.borderColor = 'rgba(15,44,82,0.6)';
     } else {
       state.codePromo = null;
       fb.innerHTML = `<span style="color:#B3261E;">✗ ${result?.description || 'Code invalide'}</span>`;
@@ -594,7 +762,7 @@ async function verifierCodePromo() {
     }
   } catch (e) {
     fb.style.display = 'block';
-    fb.innerHTML = `<span style="color:#B3261E;">⚠ Erreur de vérification</span>`;
+    fb.innerHTML = `<span style="color:#B3261E;">Erreur de vérification</span>`;
   } finally {
     btn.textContent = 'Vérifier';
     btn.disabled = false;
@@ -614,18 +782,29 @@ async function verifierCodePromo() {
       try {
         localStorage.setItem('marcheo_referral_code', refClean);
         localStorage.setItem('marcheo_referral_capture_at', new Date().toISOString());
-        // Affichage discret : "✨ Parrainé par <code>"
+        // Affichage discret : "Parrainé par <code>"
         setTimeout(() => {
           const banner = document.getElementById('offreBanner');
           if (banner && banner.style.display !== 'none') {
             const span = document.createElement('div');
             span.style.cssText = 'font-size:11px;opacity:.85;margin-top:6px;';
-            span.innerHTML = '✨ Parrainé par <strong>' + refClean + '</strong>';
+            span.innerHTML = 'Parrainé par <strong>' + refClean + '</strong>';
             banner.appendChild(span);
           }
         }, 200);
       } catch(e) { /* localStorage indisponible : ignore */ }
     }
+  }
+
+  // ── Code promo : ?code=SOUTIEN30 (pop-up du site) ou code mémorisé → pré-rempli et vérifié
+  let codeUrl = (params.get('code') || '').toUpperCase().trim();
+  if (!codeUrl) { try { codeUrl = (localStorage.getItem('marcheo_code_promo') || '').toUpperCase().trim(); } catch (e) {} }
+  if (codeUrl && /^[A-Z0-9_-]{3,30}$/.test(codeUrl)) {
+    try { localStorage.setItem('marcheo_code_promo', codeUrl); } catch (e) {}
+    setTimeout(() => {
+      const inp = document.getElementById('iCodePromo');
+      if (inp && !inp.value) { inp.value = codeUrl; verifierCodePromo(); }
+    }, 300);
   }
 
   const offre = params.get('offre');
@@ -634,7 +813,7 @@ async function verifierCodePromo() {
     const o = OFFRES[offre];
     const banner = document.getElementById('offreBanner');
     banner.classList.add(o.cls);
-    banner.style.display = 'flex';
+    // Bannière offre/prix volontairement masquée pendant l'inscription (le prix fait peur)
     document.getElementById('offreBadge').textContent = o.label;
     document.getElementById('offreNom').textContent = o.nom;
     document.getElementById('offreSetup').textContent = o.setup;
@@ -649,7 +828,7 @@ async function verifierCodePromo() {
         // Email éditable : le commerçant peut soit garder cet email pour
         // ajouter une boutique au compte existant, soit en saisir un autre.
         const hint = inp.parentElement?.querySelector('.hint');
-        if (hint) hint.innerHTML = '💡 Cet email a déjà un compte Marchéo. Garde-le pour <strong>ajouter cette boutique au compte existant</strong>, ou change-le pour créer un nouveau compte.';
+        if (hint) hint.innerHTML = 'Cet email a déjà un compte Marchéo. Garde-le pour <strong>ajouter cette boutique au compte existant</strong>, ou change-le pour créer un nouveau compte.';
         const step1 = document.querySelector('#step1 .step-sub');
         if (step1) step1.innerHTML = '🆕 <strong>Création de boutique</strong> — utilise un email existant pour ajouter à un compte, ou un nouveau pour créer un compte séparé.';
       }
@@ -666,7 +845,22 @@ document.getElementById('metiersList').addEventListener('click', e => {
   document.getElementById('btnNext1').disabled = false;
   // Pré-remplit l'UI horaires avec les défauts du métier (l'utilisateur peut ensuite ajuster)
   try { appliquerHorairesDefautsMetier(state.type); } catch (_) {}
+  // Choix fait par la personne (pas le pré-remplissage depuis un lien) : on passe directement à l'étape suivante
+  if (e.isTrusted) setTimeout(() => etape(2), 260);
 });
+document.getElementById('metiersList').addEventListener('keydown', e => {
+  const m = e.target.closest('.metier');
+  if (!m || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault();
+  m.click();
+  setTimeout(() => etape(2), 260);
+});
+// Métier pré-choisi depuis le lien (ex. /inscription?metier=primeur venant d'une publicité ou d'une page métier)
+(function () {
+  const metier = new URLSearchParams(location.search).get('metier');
+  const carte = metier && document.querySelector('.metier[data-type="' + metier.replace(/[^a-z]/g, '') + '"]');
+  if (carte && !state.type) carte.click();
+})();
 
 // ── Slugify auto
 function slugify(s) {
@@ -702,12 +896,15 @@ function etape(n) {
     document.getElementById('recap').innerHTML =
       `<div class="recap-label">Métier</div><div>${state.type}</div>` +
       `<div class="recap-label" style="margin-top:8px;">Boutique</div><div>${state.nom}</div>` +
-      `<div class="recap-label" style="margin-top:8px;">Site</div><div style="font-family:monospace;">marchéo.fr/${state.slug}</div>` +
-      `<div class="recap-label" style="margin-top:8px;">Offre</div><div>${OFFRES[state.offre]?.nom || 'Non sélectionnée'} — ${OFFRES[state.offre]?.setup || ''} + ${OFFRES[state.offre]?.mensuel || ''}/mois</div>`;
+      `<div class="recap-label" style="margin-top:8px;">Site</div><div style="font-family:monospace;">marchéo.fr/${state.slug}</div>`;
+    // Le champ email reste vide : on ne propose jamais l'email d'une session ouverte sur l'appareil
+    majBlocMotDePasse();
   }
   document.querySelectorAll('.step').forEach(s => s.classList.remove('actif'));
   document.getElementById('step' + n).classList.add('actif');
   for (let i=1;i<=4;i++) document.querySelector('.bar'+i)?.classList.toggle('actif', i <= n);
+  document.body.classList.toggle('suite', n > 1);
+  { const sl = document.getElementById('stepLabel'); if (sl) { sl.textContent = n <= 4 ? 'Étape ' + n + ' sur 4' : ''; sl.style.display = n <= 4 ? '' : 'none'; } }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track('inscription_etape', { etape: n }); } catch (e) {}
 }
@@ -752,13 +949,13 @@ function removeMedia(index, e) {
   slot.classList.remove('filled');
   // Restore original content
   if (index === 0) {
-    slot.innerHTML = `<div class="media-slot-icon">🏪</div><div class="media-slot-title">Photo hero<span class="req-badge">requis</span></div><div class="media-slot-sub">Façade ou intérieur de la boutique</div><input type="file" id="mediaInput0" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(0,this)">`;
+    slot.innerHTML = `<div class="media-slot-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l18 0" /> <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /> <path d="M5 21l0 -10.15" /> <path d="M19 21l0 -10.15" /> <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg></div><div class="media-slot-title">Photo hero<span class="req-badge">requis</span></div><div class="media-slot-sub">Façade ou intérieur de la boutique</div><input type="file" id="mediaInput0" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(0,this)">`;
     slot.onclick = () => triggerMedia(0);
   } else if (index === 1) {
-    slot.innerHTML = `<div class="media-slot-icon">🛍️</div><div class="media-slot-title">Photo produits<span class="req-badge">requis</span></div><div class="media-slot-sub">Vos produits mis en valeur</div><input type="file" id="mediaInput1" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(1,this)">`;
+    slot.innerHTML = `<div class="media-slot-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M5.001 8h13.999a2 2 0 0 1 1.977 2.304l-1.255 7.152a3 3 0 0 1 -2.966 2.544h-9.512a3 3 0 0 1 -2.965 -2.544l-1.255 -7.152a2 2 0 0 1 1.977 -2.304" /> <path d="M17 10l-2 -6" /> <path d="M7 10l2 -6" /></svg></div><div class="media-slot-title">Photo produits<span class="req-badge">requis</span></div><div class="media-slot-sub">Vos produits mis en valeur</div><input type="file" id="mediaInput1" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(1,this)">`;
     slot.onclick = () => triggerMedia(1);
   } else {
-    slot.innerHTML = `<div class="media-slot-icon">📸</div><div class="media-slot-title">Photo supplémentaire</div><div class="media-slot-sub">Ambiance, équipe, savoir-faire…</div><input type="file" id="mediaInput${index}" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(${index},this)">`;
+    slot.innerHTML = `<div class="media-slot-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" /> <path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg></div><div class="media-slot-title">Photo supplémentaire</div><div class="media-slot-sub">Ambiance, équipe, savoir-faire…</div><input type="file" id="mediaInput${index}" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(${index},this)">`;
     slot.onclick = () => triggerMedia(index);
   }
   refreshMediaCount();
@@ -779,7 +976,7 @@ function addExtraSlot() {
   const slotDiv = document.createElement('div');
   slotDiv.className = 'media-slot';
   slotDiv.id = 'slot' + idx;
-  slotDiv.innerHTML = `<div class="media-slot-icon">📸</div><div class="media-slot-title">Photo supplémentaire</div><div class="media-slot-sub">Ambiance, équipe, savoir-faire…</div><input type="file" id="mediaInput${idx}" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(${idx},this)">`;
+  slotDiv.innerHTML = `<div class="media-slot-icon"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" /> <path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg></div><div class="media-slot-title">Photo supplémentaire</div><div class="media-slot-sub">Ambiance, équipe, savoir-faire…</div><input type="file" id="mediaInput${idx}" accept="image/*,video/*" style="display:none" onchange="onMediaSelected(${idx},this)">`;
   slotDiv.onclick = () => triggerMedia(idx);
   container.appendChild(slotDiv);
 }
@@ -803,7 +1000,7 @@ function validerPhotos() {
   const filled = mediaFiles.filter(Boolean).length;
   const err = document.getElementById('errMedia');
   if (filled < 2) {
-    err.textContent = '⚠️ Ajoutez au moins 2 photos pour continuer.';
+    err.textContent = 'Ajoutez au moins 2 photos pour continuer.';
     err.style.display = 'block';
     return;
   }
@@ -821,8 +1018,8 @@ window.verifierEmailUI = function() {
   var check = validerEmail(v);
   fb.style.display = 'block';
   if (check.ok) {
-    fb.innerHTML = '<span style="color:#8A3D1E;">✓ Email valide</span>';
-    inp.style.borderColor = 'rgba(180,83,42,0.6)';
+    fb.innerHTML = '<span style="color:#2D6E17;">✓ Email valide</span>';
+    inp.style.borderColor = 'rgba(15,44,82,0.6)';
     enregistrerLead(v);
   } else {
     fb.innerHTML = '<span style="color:#B3261E;">✗ ' + check.raison + '</span>';
@@ -863,6 +1060,14 @@ function suivreConversion(evenement, evenementMeta) {
   var meta = { business_type: state.type || null, offre: state.offre || null };
   try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track(evenement, meta); } catch (e) {}
   try { if (window.MarcheoPixel) window.MarcheoPixel.track(evenementMeta, { content_category: state.type || undefined }); } catch (e) {}
+  // Google Ads : événement pour Tag Manager + conversion « Démo créée » (balise chargée seulement après consentement)
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'marcheo_' + evenement, business_type: state.type || null, offre: state.offre || null });
+    if (evenement === 'demo_creee' && window.__marcheoGoogle && typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', { send_to: 'AW-18545953981/DF5DCMeSjcgdEL2Zs4tF', value: 1.0, currency: 'EUR' });
+    }
+  } catch (e) {}
 }
 
 // ── Source d'acquisition : campagne (UTM) de la visite + choix Pixel Meta, posés sur la boutique créée.
@@ -873,7 +1078,11 @@ function enregistrerAcquisition(commercantId, headers) {
   var utm = null, consent = null;
   try { utm = JSON.parse(sessionStorage.getItem('marcheo_utm') || 'null'); } catch (e) {}
   try { consent = (JSON.parse(localStorage.getItem('marcheo_consent_pub') || 'null') || {}).choix || null; } catch (e) {}
-  var acquisition = { utm: utm, consent_pub: consent, page: location.pathname, at: new Date().toISOString() };
+  // sid : identifiant anonyme de la visite (le même que dans les statistiques) — permet de savoir, dans l'admin,
+  // si cette boutique a été créée pendant une visite passée par le blog, une publicité, etc.
+  var sid = null;
+  try { sid = state.sidOrigine || sessionStorage.getItem('marcheo_sid'); } catch (e) {}
+  var acquisition = { utm: utm, consent_pub: consent, page: location.pathname, at: new Date().toISOString(), sid: sid };
   try {
     fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + encodeURIComponent(commercantId), {
       method: 'PATCH',
@@ -967,15 +1176,15 @@ window.evaluerForceMdp = function() {
   if (!v) { wrap.style.display = 'none'; return; }
   wrap.style.display = 'block';
   var score = calculerForceMdp(v);
-  var couleurs = ['#E65533','#E65533','#D69A1E','#D69A1E','#8A3D1E'];
-  var labels = ['🔓 Très faible','🔓 Faible','🔒 Moyen','🔒 Bon','🔐 Excellent'];
+  var couleurs = ['#E65533','#E65533','#D69A1E','#D69A1E','#2D6E17'];
+  var labels = ['Très faible','Faible','Moyen','Bon','Excellent'];
   for (var i = 1; i <= 4; i++) {
     var bar = document.getElementById('mdpForceBar' + i);
-    if (bar) bar.style.background = (i <= score) ? couleurs[score] : 'rgba(42,33,26,0.06)';
+    if (bar) bar.style.background = (i <= score) ? couleurs[score] : 'rgba(10,20,40,0.06)';
   }
   if (label) {
     label.textContent = labels[score] + (v.length < 10 ? ' · trop court (≥ 10 caractères)' : '');
-    label.style.color = score >= 3 ? '#B4532A' : (score >= 2 ? '#F4B942' : '#E65533');
+    label.style.color = score >= 3 ? '#0F2C52' : (score >= 2 ? '#F4B942' : '#E65533');
   }
 };
 
@@ -983,8 +1192,8 @@ window.togglePwdVisibility = function() {
   var input = document.getElementById('iMdp');
   var btn = document.getElementById('btnTogglePwd');
   if (!input) return;
-  if (input.type === 'password') { input.type = 'text';     if (btn) btn.textContent = '🙈'; }
-  else                            { input.type = 'password'; if (btn) btn.textContent = '👁'; }
+  if (input.type === 'password') { input.type = 'text';     if (btn) btn.textContent = 'Masquer'; }
+  else                            { input.type = 'password'; if (btn) btn.textContent = 'Afficher'; }
 };
 
 // ──────────────────────────────────────────────────────────────
@@ -1008,6 +1217,8 @@ function sauverEtatPending() {
     tel: state.tel,
     offre: state.offre,
     horaires: state.horaires,
+    // visite d'origine : la confirmation d'e-mail s'ouvre souvent dans un autre onglet (nouvelle visite)
+    sid: (function () { try { return sessionStorage.getItem('marcheo_sid'); } catch (e) { return null; } })(),
     codePromo: state.codePromo,
     userId: state.userId || null,
     avaitPhotos: !!(mediaFiles && mediaFiles.some(Boolean)),
@@ -1047,7 +1258,7 @@ window.renvoyerEmailConfirmation = async function() {
       body: JSON.stringify({ type: 'signup', email: state.email })
     });
     if (r.ok) {
-      if (fb) { fb.style.display = 'block'; fb.innerHTML = '<span style="color:#8A3D1E;">✓ Email renvoyé. Vérifiez votre boîte (et les spams).</span>'; }
+      if (fb) { fb.style.display = 'block'; fb.innerHTML = '<span style="color:#2D6E17;">✓ Email renvoyé. Vérifiez votre boîte (et les spams).</span>'; }
     } else {
       const data = await r.json().catch(() => ({}));
       if (fb) { fb.style.display = 'block'; fb.innerHTML = '<span style="color:#B3261E;">✗ ' + (data.msg || data.message || 'Erreur de renvoi') + '</span>'; }
@@ -1065,6 +1276,57 @@ window.annulerInscriptionPending = function() {
   location.href = '/inscription'; // reset complet
 };
 
+// ── Réseau : nouvelles tentatives automatiques quand la connexion flanche (4G sur un marché)
+function estErreurReseau(e) {
+  return (e instanceof TypeError) || /Failed to fetch|Load failed|NetworkError|network/i.test(String((e && e.message) || e));
+}
+async function fetchSolide(url, opts, essais) {
+  essais = essais || 3;
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(url, opts);
+      if (r.status < 500 || i >= essais - 1) return r;
+    } catch (e) {
+      if (i >= essais - 1) throw e;
+    }
+    await new Promise(ok => setTimeout(ok, 700 * (i + 1)));
+  }
+}
+
+// ── Session déjà ouverte sur cet appareil (dashboard) : permet d'ajouter une boutique
+//    au compte sans ressaisir le mot de passe.
+function lireSessionExistante() {
+  try {
+    const s = JSON.parse(localStorage.getItem('session_commercant') || 'null');
+    return (s && s.refresh_token && s.email) ? s : null;
+  } catch (_) { return null; }
+}
+function sessionPourEmail(email) {
+  const s = lireSessionExistante();
+  return (s && !state.sessionRefusee && s.email.toLowerCase() === String(email || '').trim().toLowerCase()) ? s : null;
+}
+function majBlocMotDePasse() {
+  const connecte = !!sessionPourEmail(document.getElementById('iEmail')?.value);
+  const bloc = document.getElementById('blocMdp');
+  const note = document.getElementById('sessionNote');
+  if (bloc) bloc.style.display = connecte ? 'none' : '';
+  if (note) note.style.display = connecte ? 'block' : 'none';
+}
+async function reprendreSession(s) {
+  const r = await fetchSolide(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: s.refresh_token })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.access_token) return null;
+  const refresh = d.refresh_token || s.refresh_token;
+  // Le jeton de rafraîchissement change à chaque usage : on le range tout de suite,
+  // sinon le dashboard serait déconnecté si la création s'interrompt ensuite.
+  try { localStorage.setItem('session_commercant', JSON.stringify(Object.assign({}, s, { access_token: d.access_token, refresh_token: refresh }))); } catch (_) {}
+  return { userId: (d.user && d.user.id) || s.user_id, accessToken: d.access_token, refreshToken: refresh };
+}
+
 // ── Création
 async function creerBoutique() {
   const err = document.getElementById('err');
@@ -1072,9 +1334,10 @@ async function creerBoutique() {
   err.style.display = 'none';
 
   state.email = document.getElementById('iEmail').value.trim();
-  state.mdp = document.getElementById('iMdp').value;
+  const sessionOuverte = sessionPourEmail(state.email);
+  state.mdp = sessionOuverte ? '' : document.getElementById('iMdp').value;
 
-  if (!state.email || !state.mdp) {
+  if (!state.email || (!state.mdp && !sessionOuverte)) {
     err.textContent = 'Email et mot de passe obligatoires.';
     err.style.display = 'block';
     return;
@@ -1082,7 +1345,7 @@ async function creerBoutique() {
   // Validation stricte de l'email — bloque les emails bidons, jetables, et formats invalides
   var emailCheck = validerEmail(state.email);
   if (!emailCheck.ok) {
-    err.textContent = '📧 ' + emailCheck.raison;
+    err.textContent = '' + emailCheck.raison;
     err.style.display = 'block';
     return;
   }
@@ -1092,13 +1355,13 @@ async function creerBoutique() {
   // avant la règle 10 chars) doivent pouvoir s'authentifier pour ajouter une boutique.
   // Pour les nouveaux comptes faibles, Supabase rejettera côté serveur (HaveIBeenPwned)
   // et notre handler d'erreur affichera un message clair.
-  if (state.mdp.length < 6) {
-    err.textContent = '🔒 Mot de passe trop court : 6 caractères minimum.';
+  if (!sessionOuverte && state.mdp.length < 6) {
+    err.textContent = 'Mot de passe trop court : 6 caractères minimum.';
     err.style.display = 'block';
     return;
   }
   if (!document.getElementById('iCgv')?.checked || !document.getElementById('iRgpd')?.checked) {
-    err.textContent = '⚠️ Vous devez accepter les CGV, la charte qualité et la politique de confidentialité.';
+    err.textContent = 'Vous devez accepter les CGV, la charte qualité et la politique de confidentialité.';
     err.style.display = 'block';
     return;
   }
@@ -1106,122 +1369,147 @@ async function creerBoutique() {
   btn.disabled = true; btn.textContent = 'Création…';
 
   try {
-    // 1. Vérif slug libre (ignore les boutiques soft-deleted pour libérer leurs slugs)
-    const exist = await fetch(SUPABASE_URL + '/rest/v1/commercants?slug=eq.' + encodeURIComponent(state.slug) + '&supprime_at=is.null&select=id', {
+    // 1. Vérif slug libre (ignore les boutiques soft-deleted pour libérer leurs slugs).
+    //    Une boutique du même nom créée il y a quelques minutes peut être la nôtre
+    //    (essai précédent coupé par le réseau) : on tranche après la connexion.
+    const exist = await fetchSolide(SUPABASE_URL + '/rest/v1/commercants?slug=eq.' + encodeURIComponent(state.slug) + '&supprime_at=is.null&select=id,auth_user_id,created_at', {
       headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
     }).then(r => r.json());
-    if (exist?.length) throw new Error('L\'URL de site « ' + state.slug + ' » est déjà prise. Modifiez le champ « Adresse de votre site » plus haut.');
+    const dejaLa = Array.isArray(exist) ? (exist[0] || null) : null;
+    const MSG_SLUG_PRIS = 'L\'URL de site « ' + state.slug + ' » est déjà prise. Revenez à l\'étape « boutique » et modifiez le champ « Adresse de votre site ».';
+    const estRecente = !!dejaLa && (Date.now() - new Date(dejaLa.created_at).getTime() < 30 * 60 * 1000);
+    if (state.commercantId && state.commercantSlug !== state.slug) state.commercantId = null; // l'adresse a été changée entre deux essais
+    if (dejaLa && dejaLa.id !== state.commercantId && !estRecente) throw new Error(MSG_SLUG_PRIS);
 
-    // 2. Signup auth — si l'email existe déjà, on tente un signin pour récupérer le user_id
-    //    Passe redirect_to pour que le lien email pointe vers la page d'inscription en
-    //    finalize=1 (permet de reprendre la création commerçant après confirmation).
-    let userId, accessToken;
-    const sup = await fetch(SUPABASE_URL + '/auth/v1/signup?redirect_to=' + encodeURIComponent(REDIRECT_URL), {
-      method: 'POST',
-      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: state.email, password: state.mdp })
-    });
-    const supData = await sup.json();
-    console.log('[signup response]', sup.status, supData);
-
-    let refreshToken = null;
-    if (sup.ok) {
-      userId = supData.user?.id || supData.id;
-      accessToken = supData.access_token || supData.session?.access_token || null;
-      refreshToken = supData.refresh_token || supData.session?.refresh_token || null;
-
-      // ── Flow « Confirm email » Supabase activé ──
-      // Quand Supabase exige une confirmation email, la réponse signup contient
-      // bien user.id mais PAS de session (access_token). Dans ce cas on
-      // sauvegarde tout l'état d'inscription en localStorage et on bascule sur
-      // l'étape 6 (« vérifiez votre email »). La création du commerçant se fera
-      // au retour du clic sur le lien email — voir reprendreInscriptionDepuisCallback().
-      if (userId && !accessToken) {
-        state.userId = userId;
-        sauverEtatPending();
-        const emailEl = document.getElementById('pendingEmailDisplay');
-        if (emailEl) emailEl.textContent = state.email;
-
-        // Détection « user_repeated_signup » : Supabase retourne 200 OK avec
-        // user.id mais identities: [] quand l'email existe déjà non confirmé.
-        // Dans ce cas Supabase n'envoie PAS de nouvel email (protection enum).
-        // → on déclenche explicitement /auth/v1/resend pour garantir l'envoi.
-        const estRepeatedSignup = Array.isArray(supData.user?.identities) && supData.user.identities.length === 0;
-        if (estRepeatedSignup) {
-          // Resend silencieux en arrière-plan (rate-limited par Supabase à 1/min)
-          fetch(SUPABASE_URL + '/auth/v1/resend?redirect_to=' + encodeURIComponent(REDIRECT_URL), {
-            method: 'POST',
-            headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ type: 'signup', email: state.email })
-          }).catch(()=>{});
-          // Affiche un message spécifique sur l'étape 6
-          const subEl = document.getElementById('pendingEmailSousTitre');
-          if (subEl) subEl.innerHTML = '⚠️ Vous avez <b>déjà commencé</b> une inscription avec cet email. Si vous n\'avez pas reçu le 1<sup>er</sup> mail, vérifiez vos <b>spams</b> ou cliquez sur « Renvoyer l\'email » ci-dessous.';
-        }
-
-        // Le bouton final pour aller au dashboard ne fonctionne qu'après confirmation
-        // → on reste sur l'étape 6 jusqu'au callback.
-        etape(6);
-        btn.disabled = false; btn.textContent = 'Créer ma boutique';
-        return;
+    // 2. Connexion au compte. Ordre : (a) déjà connecté lors d'un essai précédent,
+    //    (b) session du dashboard encore ouverte, (c) email + mot de passe d'un compte
+    //    existant, (d) création d'un nouveau compte.
+    let userId, accessToken, refreshToken = null;
+    if (state.accessToken && state.userId && state.emailConnecte === state.email) {
+      userId = state.userId; accessToken = state.accessToken; refreshToken = state.refreshToken || null;
+    } else if (sessionOuverte) {
+      const reprise = await reprendreSession(sessionOuverte);
+      if (!reprise) {
+        state.sessionRefusee = true;
+        majBlocMotDePasse();
+        throw new Error('Votre session a expiré. Saisissez votre mot de passe ci-dessus, puis appuyez à nouveau sur le bouton.');
       }
+      userId = reprise.userId; accessToken = reprise.accessToken; refreshToken = reprise.refreshToken;
+      btn.textContent = 'Boutique additionnelle…';
     } else {
-      // Email déjà utilisé → tenter un signin pour ajouter une boutique au compte existant
-      const isExisting = /already|registered|exists|user_already_exists/i.test(JSON.stringify(supData));
-      if (!isExisting) {
-        // Traduit les codes d'erreur courants Supabase auth en messages clairs
-        const code = supData.error_code || supData.code || '';
-        const rawMsg = supData.msg || supData.message || supData.error_description || supData.error || '';
-        let msgUtilisateur;
-        if (/weak_password|password.*weak|breach/i.test(code + ' ' + rawMsg)) {
-          msgUtilisateur = '🔒 Ce mot de passe a été trouvé dans une fuite publique de mots de passe (Supabase vérifie via HaveIBeenPwned). Choisissez un mot de passe inédit, jamais utilisé sur un autre site.';
-        } else if (/validation_failed|invalid.*email|email.*invalid/i.test(code + ' ' + rawMsg)) {
-          msgUtilisateur = '📧 Email invalide ou mot de passe non conforme. Vérifiez le format de l\'email et la force du mot de passe.';
-        } else if (/signup_disabled|disabled/i.test(code + ' ' + rawMsg)) {
-          msgUtilisateur = '🚫 Les inscriptions sont temporairement désactivées. Réessayez dans quelques minutes ou contactez marcheo.contact@gmail.com.';
-        } else if (/over_email_send_rate|rate_limit/i.test(code + ' ' + rawMsg)) {
-          msgUtilisateur = '⏱ Trop de tentatives récentes avec cet email. Patientez 60 secondes puis réessayez.';
-        } else if (/captcha/i.test(code + ' ' + rawMsg)) {
-          msgUtilisateur = '🤖 Vérification anti-bot échouée. Rafraîchissez la page et réessayez.';
-        } else {
-          msgUtilisateur = 'Échec de la création du compte : ' + (rawMsg || ('HTTP ' + sup.status));
-        }
-        throw new Error(msgUtilisateur);
-      }
-      // Tenter signin
-      const signin = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+      // (c) Compte existant : la connexion suffit, la boutique s'ajoute au compte
+      const signin = await fetchSolide(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
         method: 'POST',
         headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: state.email, password: state.mdp })
       });
-      const siData = await signin.json();
-      if (!signin.ok || !siData.access_token) {
-        // Ce mail a déjà un compte mais le mot de passe ne correspond pas.
-        // Propose : se connecter au dashboard OU réinitialiser le mdp
-        const useExisting = confirm(
-          "📧 Cet email (" + state.email + ") a DÉJÀ un compte Marchéo, mais le mot de passe ne correspond pas.\n\n" +
-          "Veux-tu te connecter avec ton mot de passe HABITUEL pour ajouter cette nouvelle boutique à ton compte existant ?\n\n" +
-          "OK → Aller à la connexion du dashboard\n" +
-          "Annuler → Rester ici (utiliser un autre email)"
-        );
-        if (useExisting) {
-          window.location.href = '/app-commercant.html?email=' + encodeURIComponent(state.email) + '&from=inscription';
-          return;
+      const siData = await signin.json().catch(() => ({}));
+      if (signin.ok && siData.access_token) {
+        userId = siData.user.id;
+        accessToken = siData.access_token;
+        refreshToken = siData.refresh_token;
+        btn.textContent = 'Boutique additionnelle…';
+      } else {
+        // (d) Pas de connexion possible → création du compte.
+        //     Passe redirect_to pour que le lien email pointe vers la page d'inscription en
+        //     finalize=1 (permet de reprendre la création commerçant après confirmation).
+        const sup = await fetchSolide(SUPABASE_URL + '/auth/v1/signup?redirect_to=' + encodeURIComponent(REDIRECT_URL), {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: state.email, password: state.mdp })
+        });
+        const supData = await sup.json();
+        console.log('[signup response]', sup.status, supData);
+
+        if (sup.ok) {
+          userId = supData.user?.id || supData.id;
+          accessToken = supData.access_token || supData.session?.access_token || null;
+          refreshToken = supData.refresh_token || supData.session?.refresh_token || null;
+
+          // ── Flow « Confirm email » Supabase activé ──
+          // Quand Supabase exige une confirmation email, la réponse signup contient
+          // bien user.id mais PAS de session (access_token). Dans ce cas on
+          // sauvegarde tout l'état d'inscription en localStorage et on bascule sur
+          // l'étape 6 (« vérifiez votre email »). La création du commerçant se fera
+          // au retour du clic sur le lien email — voir reprendreInscriptionDepuisCallback().
+          if (userId && !accessToken) {
+            state.userId = userId;
+            sauverEtatPending();
+            const emailEl = document.getElementById('pendingEmailDisplay');
+            if (emailEl) emailEl.textContent = state.email;
+
+            // Détection « user_repeated_signup » : Supabase retourne 200 OK avec
+            // user.id mais identities: [] quand l'email existe déjà non confirmé.
+            // Dans ce cas Supabase n'envoie PAS de nouvel email (protection enum).
+            // → on déclenche explicitement /auth/v1/resend pour garantir l'envoi.
+            const estRepeatedSignup = Array.isArray(supData.user?.identities) && supData.user.identities.length === 0;
+            if (estRepeatedSignup) {
+              // Resend silencieux en arrière-plan (rate-limited par Supabase à 1/min)
+              fetch(SUPABASE_URL + '/auth/v1/resend?redirect_to=' + encodeURIComponent(REDIRECT_URL), {
+                method: 'POST',
+                headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: 'signup', email: state.email })
+              }).catch(()=>{});
+              // Affiche un message spécifique sur l'étape 6
+              const subEl = document.getElementById('pendingEmailSousTitre');
+              if (subEl) subEl.innerHTML = 'Vous avez <b>déjà commencé</b> une inscription avec cet email. Si vous n\'avez pas reçu le 1<sup>er</sup> mail, vérifiez vos <b>spams</b> ou cliquez sur « Renvoyer l\'email » ci-dessous.';
+            }
+
+            // Le bouton final pour aller au dashboard ne fonctionne qu'après confirmation
+            // → on reste sur l'étape 6 jusqu'au callback.
+            etape(6);
+            btn.disabled = false; btn.textContent = 'Créer ma démo gratuite';
+            return;
+          }
+        } else {
+          // Email déjà utilisé → tenter un signin pour ajouter une boutique au compte existant
+          const isExisting = /already|registered|exists|user_already_exists/i.test(JSON.stringify(supData));
+          if (!isExisting) {
+            // Traduit les codes d'erreur courants Supabase auth en messages clairs
+            const code = supData.error_code || supData.code || '';
+            const rawMsg = supData.msg || supData.message || supData.error_description || supData.error || '';
+            let msgUtilisateur;
+            if (/weak_password|password.*weak|breach/i.test(code + ' ' + rawMsg)) {
+              msgUtilisateur = 'Ce mot de passe a été trouvé dans une fuite publique de mots de passe (Supabase vérifie via HaveIBeenPwned). Choisissez un mot de passe inédit, jamais utilisé sur un autre site.';
+            } else if (/validation_failed|invalid.*email|email.*invalid/i.test(code + ' ' + rawMsg)) {
+              msgUtilisateur = 'Email invalide ou mot de passe non conforme. Vérifiez le format de l\'email et la force du mot de passe.';
+            } else if (/signup_disabled|disabled/i.test(code + ' ' + rawMsg)) {
+              msgUtilisateur = 'Les inscriptions sont temporairement désactivées. Réessayez dans quelques minutes ou contactez marcheo.contact@gmail.com.';
+            } else if (/over_email_send_rate|rate_limit/i.test(code + ' ' + rawMsg)) {
+              msgUtilisateur = '⏱ Trop de tentatives récentes avec cet email. Patientez 60 secondes puis réessayez.';
+            } else if (/captcha/i.test(code + ' ' + rawMsg)) {
+              msgUtilisateur = 'Vérification anti-bot échouée. Rafraîchissez la page et réessayez.';
+            } else {
+              msgUtilisateur = 'Échec de la création du compte : ' + (rawMsg || ('HTTP ' + sup.status));
+            }
+            throw new Error(msgUtilisateur);
+          }
+          // Ce mail a déjà un compte mais le mot de passe ne correspond pas.
+          // On reste sur la page (rien n'est perdu) : il suffit de retaper le mot de passe habituel,
+          // la boutique s'ajoute alors au compte existant.
+          const mdpEl = document.getElementById('iMdp');
+          if (mdpEl) { mdpEl.value = ''; setTimeout(() => mdpEl.focus(), 50); }
+          const e2 = new Error('Cet email a déjà un compte Marchéo, mais le mot de passe ne correspond pas. Retapez le mot de passe de ce compte : la boutique « ' + state.nom + ' » y sera ajoutée. Mot de passe oublié ? /reset-password.html');
+          e2.mdpExistant = true;
+          throw e2;
         }
-        throw new Error('Mot de passe incorrect pour ' + state.email + '. Soit utilise un AUTRE email, soit retourne au dashboard pour te connecter avec ton mdp habituel.');
       }
-      userId = siData.user.id;
-      accessToken = siData.access_token;
-      refreshToken = siData.refresh_token;
-      btn.textContent = 'Boutique additionnelle…';
     }
 
-    if (!userId) throw new Error('Signup: réponse sans user id — ' + JSON.stringify(supData).slice(0, 200));
+    if (!userId) throw new Error('Connexion au compte impossible (réponse sans identifiant). Appuyez à nouveau sur le bouton.');
     state.accessToken = accessToken;
     state.refreshToken = refreshToken;
+    state.userId = userId;
+    state.emailConnecte = state.email;
 
-    // Pré-remplir l'email si fourni en URL (création de boutique additionnelle)
-    // (déjà géré au chargement initial)
+    // Reprise d'une création interrompue : la boutique existe déjà et nous appartient
+    let reprise = !!state.commercantId;
+    if (!state.commercantId && dejaLa) {
+      if (dejaLa.auth_user_id !== userId) throw new Error(MSG_SLUG_PRIS);
+      state.commercantId = dejaLa.id;
+      state.commercantSlug = state.slug;
+      reprise = true;
+    }
 
     const authHeader = state.accessToken
       ? { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + state.accessToken, 'Content-Type': 'application/json', Prefer: 'return=representation' }
@@ -1239,7 +1527,10 @@ async function creerBoutique() {
         const offresMontant = { vitrine: 249, clickcollect: 399, livraison: 549 };
         const baseMontant = offresMontant[state.offre || 'clickcollect'] || 399;
         const reduction = (baseMontant * (state.codePromo.valeur || 0)) / 100;
-        promoPayload.frais_acquisition_paye = Math.round((baseMontant - reduction) * 100) / 100;
+        promoPayload.frais_acquisition_paye = Math.floor(baseMontant - reduction);
+      }
+      if (state.codePromo.mois_offerts && state.codePromo.type !== 'test_gratuit') {
+        promoPayload.mois_offerts = parseInt(state.codePromo.mois_offerts || 0);
       }
       if (state.codePromo.type === 'test_gratuit') {
         promoPayload.frais_acquisition_paye = 0;
@@ -1255,50 +1546,80 @@ async function creerBoutique() {
       }
     }
 
-    // Lire les horaires depuis l'UI
-    state.horaires = lireHoraires();
+    // Lire les horaires depuis l'UI (« Plus tard » = boutique créée sans horaires)
+    state.horaires = horairesMaintenant ? lireHoraires() : null;
 
-    const cRes = await fetch(SUPABASE_URL + '/rest/v1/commercants', {
-      method: 'POST',
-      headers: authHeader,
-      body: JSON.stringify({
-        ...promoPayload,
-        auth_user_id: userId, // requis par la RLS commercants_insert_self
-        slug: state.slug,
-        nom_boutique: state.nom,
-        business_type: state.type,
-        ville: state.ville || null,
-        adresse: state.adresse || null,
-        telephone: state.tel || null,
-        horaires: state.horaires,
-        email: state.email,
-        actif: true,
-        offre: state.offre || 'clickcollect',
-        business_config: { offre: state.offre || 'clickcollect' },
-        cgv_plateforme_acceptees: true,
-        cgv_plateforme_version: '2026-04',
-        cgv_plateforme_acceptees_at: new Date().toISOString(),
-        charte_acceptee: true,
-        charte_acceptee_at: new Date().toISOString(),
-      })
-    });
-    const cData = await cRes.json();
-    if (!cRes.ok) throw new Error((cData?.message || JSON.stringify(cData)) + ' — vérifiez la config RLS de commercants');
-    state.commercantId = Array.isArray(cData) ? cData[0]?.id : cData.id;
-    suivreConversion('demo_creee', 'CompleteRegistration');
-    enregistrerAcquisition(state.commercantId, authHeader);
+    if (!state.commercantId) {
+      const corpsBoutique = JSON.stringify({
+          ...promoPayload,
+          auth_user_id: userId, // requis par la RLS commercants_insert_self
+          slug: state.slug,
+          nom_boutique: state.nom,
+          business_type: state.type,
+          ville: state.ville || null,
+          adresse: state.adresse || null,
+          telephone: state.tel || null,
+          horaires: state.horaires,
+          email: state.email,
+          actif: true,
+          offre: state.offre || 'clickcollect',
+          business_config: { offre: state.offre || 'clickcollect' },
+          cgv_plateforme_acceptees: true,
+          cgv_plateforme_version: '2026-04',
+          cgv_plateforme_acceptees_at: new Date().toISOString(),
+          charte_acceptee: true,
+          charte_acceptee_at: new Date().toISOString(),
+        });
+      // Retrouve une boutique à nous portant déjà cette adresse (envoi parti mais réponse perdue)
+      const retrouverBoutique = async () => {
+        try {
+          const l = await fetchSolide(SUPABASE_URL + '/rest/v1/commercants?slug=eq.' + encodeURIComponent(state.slug) + '&auth_user_id=eq.' + userId + '&supprime_at=is.null&select=id', { headers: authHeader }).then(r => r.json());
+          return (Array.isArray(l) && l[0]) ? l[0].id : null;
+        } catch (_) { return null; }
+      };
+      let cRes = null, cData = null;
+      try {
+        cRes = await fetch(SUPABASE_URL + '/rest/v1/commercants', { method: 'POST', headers: authHeader, body: corpsBoutique });
+        cData = await cRes.json().catch(() => null);
+      } catch (e) {
+        const id = await retrouverBoutique();
+        if (!id) throw e;
+        state.commercantId = id; reprise = true;
+      }
+      if (cRes && cRes.ok) {
+        state.commercantId = Array.isArray(cData) ? cData[0]?.id : cData?.id;
+      } else if (cRes) {
+        const doublon = cRes.status === 409 || cData?.code === '23505';
+        const id = doublon ? await retrouverBoutique() : null;
+        if (id) { state.commercantId = id; reprise = true; }
+        else if (doublon) throw new Error(MSG_SLUG_PRIS);
+        else throw new Error('Création de la boutique refusée : ' + (cData?.message || ('erreur ' + cRes.status)));
+      }
+      if (!state.commercantId) throw new Error('Création de la boutique : réponse inattendue. Appuyez à nouveau sur le bouton.');
+      state.commercantSlug = state.slug;
+      if (!reprise) suivreConversion('demo_creee', 'CompleteRegistration');
+    }
 
-    // 4. Lien rôle commerçant
-    await fetch(SUPABASE_URL + '/rest/v1/roles_utilisateurs', {
+    // 4. Lien rôle commerçant (409 = déjà rattachée lors d'un essai précédent)
+    const rRole = await fetchSolide(SUPABASE_URL + '/rest/v1/roles_utilisateurs', {
       method: 'POST',
       headers: authHeader,
       body: JSON.stringify({ user_id: userId, commercant_id: state.commercantId, role: 'commercant' })
     });
+    if (!rRole.ok && rRole.status !== 409) {
+      throw new Error('La boutique est créée, mais son rattachement à votre compte a échoué (erreur ' + rRole.status + '). Appuyez à nouveau sur le bouton pour terminer.');
+    }
+    enregistrerAcquisition(state.commercantId, authHeader); // après le rôle : sinon la mise à jour est refusée
 
     // 4b. Créneaux par défaut selon métier × offre (sauf offre Vitrine = aucun)
     //     L'utilisateur pourra tout modifier ensuite depuis le dashboard.
     try {
-      if (window.MarcheoBusinessDefaults) {
+      let creneauxDejaCrees = false;
+      if (reprise) {
+        const deja = await fetchSolide(SUPABASE_URL + '/rest/v1/creneaux?commercant_id=eq.' + state.commercantId + '&select=id&limit=1', { headers: authHeader }).then(r => r.json());
+        creneauxDejaCrees = Array.isArray(deja) && deja.length > 0;
+      }
+      if (window.MarcheoBusinessDefaults && !creneauxDejaCrees) {
         const creneauxParDefaut = window.MarcheoBusinessDefaults.getDefaultCreneaux(
           state.type,
           state.offre || 'clickcollect',
@@ -1309,7 +1630,7 @@ async function creerBoutique() {
           const payload = creneauxParDefaut.map(c => Object.assign({ commercant_id: state.commercantId }, c));
           // Insertion par batch de 100 pour éviter une payload trop grosse
           for (let i = 0; i < payload.length; i += 100) {
-            await fetch(SUPABASE_URL + '/rest/v1/creneaux', {
+            await fetchSolide(SUPABASE_URL + '/rest/v1/creneaux', {
               method: 'POST',
               headers: Object.assign({}, authHeader, { 'Prefer': 'return=minimal' }),
               body: JSON.stringify(payload.slice(i, i + 100))
@@ -1431,10 +1752,10 @@ async function creerBoutique() {
         .join('<br>');
       warnUpload = `
         <div style="background:rgba(244,185,66,0.12);border:1px solid rgba(244,185,66,0.5);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:#8A5A00;">
-          ⚠️ <b>${uploadStatus.ok}/${uploadStatus.total} photo${uploadStatus.total>1?'s':''} uploadée${uploadStatus.ok>1?'s':''}</b> ·
+          <b>${uploadStatus.ok}/${uploadStatus.total} photo${uploadStatus.total>1?'s':''} uploadée${uploadStatus.ok>1?'s':''}</b> ·
           ${uploadStatus.total - uploadStatus.ok} échec${(uploadStatus.total - uploadStatus.ok)>1?'s':''}.<br>
           Votre boutique fonctionne, mais sans toutes les photos. Vous pourrez les ré-uploader depuis le dashboard (Réglages → Photos).
-          <details style="margin-top:8px;font-size:11.5px;color:rgba(42,33,26,0.55);">
+          <details style="margin-top:8px;font-size:11.5px;color:rgba(10,20,40,0.55);">
             <summary style="cursor:pointer;">Voir le détail technique</summary>
             <div style="margin-top:6px;font-family:monospace;font-size:11px;">${detail}</div>
           </details>
@@ -1445,24 +1766,29 @@ async function creerBoutique() {
       <div style="display:flex;flex-direction:column;gap:14px;">
         ${warnUpload}
         <div>
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(42,33,26,0.5);margin-bottom:6px;">🌐 Lien de votre boutique (à partager)</div>
-          <a href="${urlBoutique}" target="_blank" style="color:#8A3D1E;text-decoration:none;word-break:break-all;font-family:monospace;font-size:13px;">${urlBoutique}</a>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(10,20,40,0.5);margin-bottom:6px;">Lien de votre boutique (à partager)</div>
+          <a href="${urlBoutique}" target="_blank" style="color:#2D6E17;text-decoration:none;word-break:break-all;font-family:monospace;font-size:13px;">${urlBoutique}</a>
         </div>
         <div>
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(42,33,26,0.5);margin-bottom:6px;">🛠 Votre dashboard (pour gérer la boutique)</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(10,20,40,0.5);margin-bottom:6px;">Votre dashboard (pour gérer la boutique)</div>
           <a href="${urlDashboard}" target="_blank" style="color:#8A6417;text-decoration:none;word-break:break-all;font-family:monospace;font-size:13px;">${urlDashboard}</a>
         </div>
-        <div style="font-size:12px;color:rgba(42,33,26,0.55);background:rgba(42,33,26,0.04);border-radius:10px;padding:10px 12px;margin-top:4px;">
-          💡 <b>Conseil :</b> ajoutez ces 2 liens en favoris dans votre navigateur. Le QR code de votre boutique sera disponible dans le dashboard pour l'imprimer et le coller en vitrine.
+        <div style="font-size:12px;color:rgba(10,20,40,0.55);background:rgba(10,20,40,0.04);border-radius:10px;padding:10px 12px;margin-top:4px;">
+          <b>Conseil :</b> ajoutez ces 2 liens en favoris dans votre navigateur. Le QR code de votre boutique sera disponible dans le dashboard pour l'imprimer et le coller en vitrine.
         </div>
       </div>`;
     etape(5);
 
   } catch (e) {
-    err.textContent = '❌ ' + e.message;
+    err.textContent = estErreurReseau(e)
+      ? 'Connexion internet instable. Rien n\'est perdu : appuyez à nouveau sur « Créer ma démo gratuite ».'
+      : '' + e.message;
+    if (e && e.mdpExistant) {
+      err.innerHTML = 'Cet email a déjà un compte Marchéo, mais le mot de passe ne correspond pas.<br>Retapez le <b>mot de passe de ce compte</b> : la boutique sera ajoutée à votre compte existant. <a href="/reset-password.html" target="_blank" style="color:inherit;text-decoration:underline;">Mot de passe oublié ?</a>';
+    }
     err.style.display = 'block';
   } finally {
-    btn.disabled = false; btn.textContent = 'Créer ma boutique';
+    btn.disabled = false; btn.textContent = 'Créer ma démo gratuite';
   }
 }
 
@@ -1489,7 +1815,7 @@ async function reprendreInscriptionDepuisCallback() {
     userId = payload.sub;
   } catch (_) {}
   if (!userId) {
-    if (err) { err.textContent = '❌ Token reçu mais illisible. Réessayez l\'inscription.'; err.style.display = 'block'; }
+    if (err) { err.textContent = 'Token reçu mais illisible. Réessayez l\'inscription.'; err.style.display = 'block'; }
     return;
   }
 
@@ -1511,9 +1837,9 @@ async function reprendreInscriptionDepuisCallback() {
     document.querySelectorAll('.step').forEach(s => { if (s.id !== 'step5') s.classList.remove('actif'); });
     document.getElementById('successUrl').innerHTML = `
       <div style="background:rgba(244,185,66,0.12);border:1px solid rgba(244,185,66,0.5);border-radius:12px;padding:14px;font-size:13px;line-height:1.55;color:#8A5A00;">
-        ⚠️ <b>Email confirmé !</b> Mais nous avons perdu les infos de votre boutique en cours d'inscription (cache effacé ou autre navigateur).
+        <b>Email confirmé !</b> Mais nous avons perdu les infos de votre boutique en cours d'inscription (cache effacé ou autre navigateur).
         <br><br>
-        Pas de panique : <a href="/inscription" style="color:#8A3D1E;font-weight:600;">recommencez l'inscription</a> depuis le début, votre compte email est désormais validé donc l'étape sera plus rapide (cliquez « Se connecter » si on vous le propose).
+        Pas de panique : <a href="/inscription" style="color:#2D6E17;font-weight:600;">recommencez l'inscription</a> depuis le début, votre compte email est désormais validé donc l'étape sera plus rapide (cliquez « Se connecter » si on vous le propose).
       </div>`;
     return;
   }
@@ -1528,6 +1854,7 @@ async function reprendreInscriptionDepuisCallback() {
   state.tel = pending.tel;
   state.offre = pending.offre;
   state.horaires = pending.horaires;
+  state.sidOrigine = pending.sid || null;
   state.codePromo = pending.codePromo;
   state.accessToken = accessToken;
   state.refreshToken = refreshToken;
@@ -1540,7 +1867,7 @@ async function reprendreInscriptionDepuisCallback() {
     const tmp = document.createElement('div');
     tmp.id = 'stepLoading';
     tmp.className = 'step actif';
-    tmp.innerHTML = '<div style="text-align:center;padding:40px 20px;"><div style="font-size:48px;margin-bottom:14px;">⏳</div><div style="font-size:16px;font-weight:600;margin-bottom:6px;">Email confirmé !</div><div style="font-size:13.5px;color:rgba(42,33,26,0.6);">Création de votre boutique en cours…</div></div>';
+    tmp.innerHTML = '<div style="text-align:center;padding:40px 20px;"><div style="font-size:48px;margin-bottom:14px;">⏳</div><div style="font-size:16px;font-weight:600;margin-bottom:6px;">Email confirmé !</div><div style="font-size:13.5px;color:rgba(10,20,40,0.6);">Création de votre boutique en cours…</div></div>';
     wrap.appendChild(tmp);
   }
 
@@ -1558,8 +1885,9 @@ async function reprendreInscriptionDepuisCallback() {
         const offresMontant = { vitrine: 249, clickcollect: 399, livraison: 549 };
         const baseMontant = offresMontant[state.offre || 'clickcollect'] || 399;
         const reduction = (baseMontant * (state.codePromo.valeur || 0)) / 100;
-        promoPayload.frais_acquisition_paye = Math.round((baseMontant - reduction) * 100) / 100;
+        promoPayload.frais_acquisition_paye = Math.floor(baseMontant - reduction);
       }
+      if (state.codePromo.mois_offerts && state.codePromo.type !== 'test_gratuit') promoPayload.mois_offerts = parseInt(state.codePromo.mois_offerts || 0);
       if (state.codePromo.type === 'test_gratuit') {
         promoPayload.frais_acquisition_paye = 0;
         promoPayload.mois_offerts = 999;
@@ -1601,7 +1929,6 @@ async function reprendreInscriptionDepuisCallback() {
     const commercantId = Array.isArray(cData) ? cData[0]?.id : cData.id;
     state.commercantId = commercantId;
     suivreConversion('demo_creee', 'CompleteRegistration');
-    enregistrerAcquisition(commercantId, authHeader);
 
     // c. Rôle commerçant
     await fetch(SUPABASE_URL + '/rest/v1/roles_utilisateurs', {
@@ -1609,6 +1936,7 @@ async function reprendreInscriptionDepuisCallback() {
       headers: authHeader,
       body: JSON.stringify({ user_id: userId, commercant_id: commercantId, role: 'commercant' })
     });
+    enregistrerAcquisition(commercantId, authHeader); // après le rôle : sinon la mise à jour est refusée
 
     // d. Créneaux par défaut selon métier × offre
     try {
@@ -1662,22 +1990,22 @@ async function reprendreInscriptionDepuisCallback() {
     document.getElementById('successUrl').innerHTML = `
       <div style="display:flex;flex-direction:column;gap:14px;">
         ${pending.avaitPhotos ? `
-        <div style="background:rgba(180,83,42,0.10);border:1px solid rgba(180,83,42,0.4);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:#8A3D1E;">
-          ℹ️ <b>Photos à re-uploader</b> — La confirmation email a réinitialisé votre navigateur, donc les photos que vous aviez choisies ne sont plus en mémoire. Connectez-vous au dashboard et uploadez-les depuis <b>Réglages → Photos</b> (ça prend 30s).
+        <div style="background:rgba(15,44,82,0.10);border:1px solid rgba(15,44,82,0.4);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:#2D6E17;">
+          <b>Photos à re-uploader</b> — La confirmation email a réinitialisé votre navigateur, donc les photos que vous aviez choisies ne sont plus en mémoire. Connectez-vous au dashboard et uploadez-les depuis <b>Réglages → Photos</b> (ça prend 30s).
         </div>` : ''}
         <div>
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(42,33,26,0.5);margin-bottom:6px;">🌐 Lien de votre boutique (à partager)</div>
-          <a href="${urlBoutique}" target="_blank" style="color:#8A3D1E;text-decoration:none;word-break:break-all;font-family:monospace;font-size:13px;">${urlBoutique}</a>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(10,20,40,0.5);margin-bottom:6px;">Lien de votre boutique (à partager)</div>
+          <a href="${urlBoutique}" target="_blank" style="color:#2D6E17;text-decoration:none;word-break:break-all;font-family:monospace;font-size:13px;">${urlBoutique}</a>
         </div>
         <div>
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(42,33,26,0.5);margin-bottom:6px;">🛠 Votre dashboard (pour gérer la boutique)</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(10,20,40,0.5);margin-bottom:6px;">Votre dashboard (pour gérer la boutique)</div>
           <a href="${urlDashboard}" target="_blank" style="color:#8A6417;text-decoration:none;word-break:break-all;font-family:monospace;font-size:13px;">${urlDashboard}</a>
         </div>
       </div>`;
   } catch (e) {
     const stepLoading = document.getElementById('stepLoading');
     if (stepLoading) stepLoading.remove();
-    if (err) { err.textContent = '❌ ' + e.message; err.style.display = 'block'; }
+    if (err) { err.textContent = '' + e.message; err.style.display = 'block'; }
     document.getElementById('step4').classList.add('actif');
     console.error('[callback] finalisation échouée', e);
   }
@@ -1794,11 +2122,8 @@ async function uploadMedia(accessToken, slug) {
 }
 
 function redirigerDashboard() {
-  if (state.accessToken) {
-    location.href = 'app-commercant.html';
-  } else {
-    location.href = 'app-commercant.html?email=' + encodeURIComponent(state.email);
-  }
+  // Jamais d'e-mail dans l'URL : elle est lue par les outils de mesure (balise Google).
+  location.href = 'app-commercant.html';
 }
 </script>
 </body>

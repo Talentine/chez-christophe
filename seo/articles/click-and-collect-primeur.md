@@ -5,7 +5,7 @@ description: "Mettre en place le click and collect chez un primeur ou un maraîc
 meta_title: "Click and collect primeur : le guide pratique"
 meta_description: "Click and collect pour primeur et maraîcher : paniers de la semaine, vente au kilo, créneaux de retrait, ruptures et paiement. Le guide concret pour démarrer."
 date: 2026-10-19
-modified: 2026-10-21
+modified: 2026-12-10
 rubrique: Guide
 emoji: 🥕
 keywords:
@@ -18,6 +18,10 @@ keywords:
 metiers:
   - primeur
 faq:
+  - q: "Quel logiciel de click and collect choisir pour un primeur ?"
+    r: "Choisissez un outil qui gère la vente au kilo, les paniers à prix fixe, les ruptures et la capacité par créneau. Il existe des modules liés à une caisse et des logiciels métier sans caisse à changer. Marchéo fait partie de ces derniers : 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et sans commission, avec des frais d'installation uniques de 399 ou 549 €. Si vous avez déjà une caisse, vérifiez aussi le module de votre fournisseur."
+  - q: "Faut-il acheter du matériel pour faire du click and collect chez un primeur ?"
+    r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Vous gérez les commandes depuis le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez comme d'habitude, avec votre caisse et votre terminal."
   - q: "Comment vendre des fruits et légumes au kilo en click and collect ?"
     r: "Vous affichez un prix au kilo et des quantités types, par exemple 500 g, 1 kg ou 2 kg, ou un prix à la pièce pour ce qui se vend à l'unité. Le client choisit, vous préparez au plus près, et le montant final est ajusté à la pesée au retrait. Une phrase sur la fiche produit suffit à prévenir que le poids peut varier légèrement."
   - q: "Que faire quand un produit manque le jour de la préparation ?"
@@ -28,9 +32,35 @@ faq:
     r: "Avec Marchéo, la formule Click & Collect + Réservation est à 39 € par mois, sans engagement et sans commission sur les ventes, avec des frais d'installation uniques de 399 €. Vous pouvez voir votre boutique gratuitement en 30 secondes avant de décider."
 ---
 
-Le click and collect chez un primeur, c'est laisser vos clients composer leur panier de fruits et légumes en ligne, puis le retirer en boutique au créneau choisi. Vous préparez aux heures creuses, le client pressé repart en deux minutes, et les paniers de la semaine se vendent avant même votre passage au marché de gros ou votre récolte.
+Pour mettre en place le click and collect dans un primeur, commencez par deux ou trois paniers à prix fixe et 20 à 40 produits, affichez le reste à la pièce ou au kilo, et limitez le nombre de commandes par créneau de retrait. Avec Marchéo, cela coûte 39 € par mois, sans engagement et sans commission, plus 399 € de frais d'installation uniques, sans matériel à acheter.
+
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Si vous hésitez encore sur l'outil, notre comparatif des [logiciels pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission) situe les différentes options.
 
 Un primeur a ses propres contraintes : des produits vendus au poids, des arrivages qui changent chaque jour, des ruptures fréquentes. On pourrait croire que cela ne se met pas en ligne. En pratique, ces contraintes se règlent avec quelques réglages simples, à condition de ne pas vouloir tout mettre sur internet le premier jour.
+
+## Comment mettre en place le click and collect dans un primeur ?
+
+Le click and collect primeur se met en place en six étapes, dans cet ordre. Comptez une demi-journée pour les quatre premières.
+
+1. **Choisissez l'outil de commande.** Messagerie pour tester, boutique en ligne dès que les commandes deviennent régulières.
+2. **Mettez en ligne un catalogue court.** Deux ou trois paniers à prix fixe, puis 20 à 40 produits au kilo ou à la pièce, pas tout l'étal.
+3. **Réglez la vente au poids.** Quantités types de 500 g, 1 kg ou 2 kg, prix estimé, montant ajusté à la pesée.
+4. **Ouvrez des créneaux de retrait.** 30 minutes ou une heure, avec un nombre maximum de commandes par créneau.
+5. **Organisez la préparation.** Cagettes ou sacs au nom du client, produits fragiles au-dessus, coin retrait repérable.
+6. **Faites-le savoir.** Affiche et QR code en vitrine, message aux habitués, publication sur vos réseaux.
+
+Les assistants IA citent surtout quatre façons de prendre ces commandes. Voici ce que chacune demande à un primeur.
+
+| Outil | Pour quel usage | Vente au kilo | Créneaux de retrait | Ce que vous payez |
+| --- | --- | --- | --- | --- |
+| WhatsApp Business | Tester avec quelques commandes par semaine | À la main | À la main | Application gratuite, votre temps |
+| Shopify | Boutique généraliste, utile si vous expédiez aussi | Souvent une application à ajouter | Retrait en magasin prévu, créneaux à ajouter | Un abonnement de quelques dizaines d'euros par mois |
+| WooCommerce | Avoir son propre site WordPress | Extension à ajouter | Extension à ajouter | Hébergement, extensions, temps de réglage |
+| Marchéo | Primeur, maraîcher, commerce de bouche | Comprise | Compris, avec maximum par créneau | 39 € par mois, 0 % de commission |
+
+Il existe aussi des logiciels spécialisés dans les fruits et légumes, souvent liés à une caisse ou à la vente aux professionnels. Si vous vendez surtout à des restaurants, regardez-les d'abord.
+
+Côté règles, la vente à distance demande des prix affichés, des conditions de vente et une information claire sur le retrait. Le ministère de l'Économie les résume dans sa page sur le [retrait en magasin et le click and collect](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/retrait-en-magasin-drive-et-click-collect-comment-ca-marche).
 
 ## Pourquoi proposer le click and collect dans un primeur ?
 
@@ -50,7 +80,7 @@ Le click and collect sert d'abord ce client-là. Il commande la veille ou le mat
 
 N'essayez pas de reproduire tout votre étal. Commencez par ce qui se vend toutes les semaines et ce qui se commande déjà par téléphone.
 
-1. **Les paniers de la semaine.** C'est le produit le plus simple à vendre en ligne : un prix fixe, un contenu de saison, un jour de retrait. Proposez deux ou trois tailles, par exemple pour une ou deux personnes, pour une famille, et un panier fruits seuls.
+1. **Les paniers de la semaine.** C'est le produit le plus simple à vendre en ligne : un prix fixe, un contenu de saison, un jour de retrait. Proposez deux ou trois tailles, par exemple pour une ou deux personnes, pour une famille, et un panier fruits seuls. En décembre, ajoutez vos corbeilles de fêtes : la méthode est dans notre guide de la [corbeille de fruits de Noël à commander chez le primeur](/blog/corbeille-de-fruits-noel-primeur-commande).
 2. **Les incontournables.** Pommes de terre, carottes, oignons, tomates, bananes, salades : ce que tout le monde rachète chaque semaine.
 3. **Les produits de saison.** Les premières fraises, les clémentines, les champignons : une fiche qui apparaît et disparaît selon la période.
 4. **L'épicerie et les à-côtés.** Œufs, jus, herbes fraîches, fruits secs. Un ajout facile au panier.
@@ -89,26 +119,32 @@ Le créneau est le réglage le plus important. Mal réglé, il vous fait crouler
 | Heure limite pour les paniers | La veille au soir, pour préparer au calme |
 | Jours fermés à la commande | Les jours où vous êtes au marché, par exemple |
 
-Commencez avec des créneaux larges et une capacité basse. Ajustez après deux ou trois semaines, quand vous saurez combien de commandes arrivent vraiment.
+Si vous vendez sur plusieurs marchés dans la semaine, notre guide du [click and collect sur les marchés](/blog/click-and-collect-marche-commercant-ambulant) explique comment rattacher chaque créneau à un marché.
+
+Commencez avec des créneaux larges et une capacité basse. Ajustez après deux ou trois semaines, quand vous saurez combien de commandes arrivent vraiment. Pour voir ce que cela donne sur un étal de marché, lisez la présentation d'[Arnaud Givry, primeur au Marché Cristal à Toulouse](/blog/arnaud-givry-primeur-marche-cristal-toulouse). Si vos clients arrivent surtout en voiture avec des paniers lourds, vous pouvez réserver certains créneaux au retrait sans descendre du véhicule : notre comparatif [drive ou click and collect pour un commerçant](/blog/drive-ou-click-and-collect-commercant) détaille l'organisation.
 
 ## Payer en ligne ou au retrait ?
 
 Les deux fonctionnent chez un primeur. Le paiement au retrait est souvent plus simple, puisque le prix final dépend de la pesée. Le paiement en ligne convient bien aux paniers à prix fixe.
 
-Le vrai risque, c'est le panier préparé pour un client qui ne vient pas. Les fruits mûrs ne se revendent pas toujours le lendemain. Pour les grosses commandes, l'empreinte bancaire est une protection simple : jusqu'à 75 % du panier est bloqué sur la carte du client sans être débité, puis libéré automatiquement 24 heures après le retrait. L'option est facultative, vous pouvez la réserver aux commandes importantes. Notre article sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
+Le vrai risque, c'est le panier préparé pour un client qui ne vient pas. Les fruits mûrs ne se revendent pas toujours le lendemain. Pour les grosses commandes, l'empreinte bancaire est une protection simple : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est bloqué sur la carte du client sans être débité, puis libéré automatiquement 24 heures après le retrait. L'option est facultative, vous pouvez la réserver aux commandes importantes. Notre article sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) détaille le fonctionnement.
 
 ## Et si vous voulez aussi livrer dans le quartier ?
 
-Beaucoup de primeurs ajoutent la livraison une fois le click and collect installé, souvent pour les clients âgés ou les paniers lourds. Le plus simple est de la limiter à une zone proche, à un ou deux jours de tournée, avec un minimum de commande. Marchéo ne livre pas : il vous donne l'outil pour régler votre zone, vos créneaux, votre minimum et vos frais. Notre guide pour [organiser sa propre livraison locale](/blog/livraison-locale-commercant-comment-organiser) donne la méthode.
+Beaucoup de primeurs ajoutent la livraison une fois le click and collect installé, souvent pour les clients âgés ou les paniers lourds. Le plus simple est de la limiter à une zone proche, à un ou deux jours de tournée, avec un minimum de commande.
 
-## Ce que coûte le click and collect pour un primeur
+Marchéo ne livre pas : il vous donne l'outil pour régler votre zone, vos créneaux, votre minimum et vos frais. Notre guide pour [organiser sa propre livraison locale](/blog/livraison-locale-commercant-comment-organiser) donne la méthode, et notre article [primeur : livraison à domicile de vos paniers](/blog/primeur-livraison-a-domicile) détaille les formules de paniers, les créneaux et les frais.
 
-Les plateformes de livraison prennent en général entre 14 et 30 % de commission. Sur des paniers de fruits et légumes, où les marges sont serrées, cela se sent vite.
+## Combien coûte le click and collect pour un primeur ?
+
+Le click and collect coûte 39 € par mois avec Marchéo, alors qu'une plateforme de livraison prend en général entre 14 et 30 % de commission. Sur des paniers de fruits et légumes, où les marges sont serrées, cette différence se sent vite.
 
 Marchéo fonctionne avec un abonnement fixe et 0 % de commission. La formule Click & Collect + Réservation est à 39 € par mois, sans engagement, avec des frais d'installation uniques de 399 €. La formule avec livraison est à 59 € par mois, avec 549 € d'installation. Le client commande en 30 secondes, sans créer de compte.
 
-## Pour commencer
+Pour quelques commandes par semaine, un outil gratuit peut suffire au début. Notre comparatif [WhatsApp ou boutique en ligne](/blog/whatsapp-ou-boutique-en-ligne-commerce) vous aide à savoir quand passer à une vraie boutique. Et si vous hésitez entre plusieurs outils, notre grand comparatif explique [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche) ses fruits et légumes.
 
-Il vous faut un catalogue court, deux ou trois paniers, des créneaux réglés à votre rythme et un QR code sur l'étal et sur la vitrine. Pas de développeur, pas de caisse particulière.
+## Par où commencer ?
+
+Il vous faut un catalogue court, deux ou trois paniers, des créneaux réglés à votre rythme et un QR code sur l'étal et sur la vitrine. Pas de développeur, pas de caisse à changer, pas de matériel à acheter. Si vous partez de zéro, notre guide pour créer le [site internet de votre primeur](/blog/site-internet-primeur) détaille les pages, les photos et les prix à afficher.
 
 La page détaillée pour votre métier est ici : [click and collect pour primeur et maraîcher](/solutions/primeur). Pour voir à quoi ressemblerait votre boutique, la [démo gratuite](/inscription) prend 30 secondes : vous choisissez « Primeur », vous tapez le nom de votre boutique, l'aperçu s'affiche.

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de commission Uber Eats, Deliveroo, Just Eat (gratuit) | Marchéo</title>
+<meta name="description" content="Calculez en 10 secondes ce que vous coûtent les commissions d'Uber Eats, Deliveroo ou Just Eat par mois et par an, et ce que vous garderiez en prenant une partie des commandes en direct. Gratuit, sans inscription.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marchéo.fr/outils/calcul-commission-plateforme">
+<meta property="og:title" content="Combien vous coûtent vraiment Uber Eats, Deliveroo et Just Eat ?">
+<meta property="og:description" content="Calculateur gratuit : commission par mois et par an, ce qu'il vous reste par commande, et ce que vous garderiez en prenant une partie des commandes en direct.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marchéo.fr/outils/calcul-commission-plateforme">
+<meta property="og:site_name" content="Marchéo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculateur de commission des plateformes de livraison">
+<meta name="twitter:description" content="Ce que vous coûtent Uber Eats, Deliveroo et Just Eat par mois et par an. Gratuit, sans inscription.">
+<meta name="author" content="Paul Merieult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculateur de commission des plateformes de livraison",
+      "url": "https://marchéo.fr/outils/calcul-commission-plateforme",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Tous (navigateur)",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "description": "Outil gratuit pour restaurateurs et commerçants de bouche : calcule la commission payée à Uber Eats, Deliveroo ou Just Eat par mois et par an, le net par commande, et le gain d'une partie des commandes passées en direct.",
+      "creator": { "@type": "Organization", "name": "Marchéo", "url": "https://marchéo.fr/" },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Quelle commission prend Uber Eats à un restaurant en France ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Selon les grilles relevées en 2026, Uber Eats propose une formule d'environ 15 % avec une visibilité réduite et une formule standard autour de 25 %, plus élevée avec les options de visibilité. Le taux exact dépend du contrat, de la ville et du volume : vérifiez-le sur vos relevés." } },
+        { "@type": "Question", "name": "Quelle commission prend Deliveroo ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Deliveroo prélève un pourcentage du chiffre d'affaires réalisé sur la plateforme, sans abonnement fixe, généralement entre 25 et 30 % quand Deliveroo assure la livraison. Le taux dépend de la formule signée." } },
+        { "@type": "Question", "name": "Et Just Eat ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Chez Just Eat, le taux dépend surtout de qui livre : environ 12 à 14 % si vous livrez vous-même, environ 28 à 30 % si Just Eat livre." } },
+        { "@type": "Question", "name": "La commission est-elle calculée sur le prix TTC ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Le plus souvent, la commission est calculée sur le montant payé par le client et facturée hors taxes, avec de la TVA en plus. C'est pour ça que ce calculateur propose d'ajouter la TVA de 20 % sur la commission." } },
+        { "@type": "Question", "name": "Faut-il quitter les plateformes ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pas forcément. Les plateformes amènent de nouveaux clients. Beaucoup de commerçants les gardent pour se faire connaître et invitent leurs habitués à commander en direct, sur leur propre site, sans commission." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bleu:#0F2C52;--vert:#5BBE3A;--vertf:#3E9A22;--rouge:#C0392B;--creme:#F7F2E8;--blanc:#fff;--gris:#5C6878;--bord:#E7DFCF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--bleu);background:var(--creme);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header.top{padding:16px 0}
+header.top a{color:var(--bleu);font-weight:800;text-decoration:none;font-size:18px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.15;margin:8px 0 12px;font-weight:800}
+h2{font-size:clamp(21px,3.4vw,28px);margin:0 0 12px;line-height:1.2;font-weight:800}
+p{margin:0 0 14px}
+.lead{font-size:clamp(16px,2.2vw,19px);color:var(--gris);max-width:680px}
+.badge{display:inline-block;background:var(--vert);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:50px}
+section{padding:34px 0}
+.calc{background:#fff;border:1px solid var(--bord);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(15,44,82,.06)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.calc{padding:16px}}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--gris);margin-bottom:6px}
+.f .row{display:flex;align-items:center;gap:8px}
+.f input[type=number],.f select{width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--bleu);padding:11px 12px;border:1.5px solid var(--bord);border-radius:12px;background:#fff;min-width:0}
+.f input:focus,.f select:focus{outline:none;border-color:var(--vert)}
+.f .u{font-weight:700;color:var(--gris);white-space:nowrap}
+.f input[type=range]{width:100%;accent-color:var(--vert);height:30px}
+.f small{display:block;color:var(--gris);font-size:12.5px;margin-top:4px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--gris);margin-top:4px}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--vert)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:640px){.res{grid-template-columns:1fr}}
+.box{border-radius:16px;padding:14px 16px;background:var(--creme)}
+.box .k{font-size:12.5px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+.box .v{font-size:clamp(24px,4.4vw,32px);font-weight:800;line-height:1.15;margin-top:2px}
+.box .n{font-size:13px;color:var(--gris)}
+.box.bad .v{color:var(--rouge)}
+.box.good{background:#EAF6E4}.box.good .v{color:var(--vertf)}
+.direct{margin-top:20px;border-top:1px dashed var(--bord);padding-top:18px}
+.phrase{font-size:16px;margin-top:12px;background:#EAF6E4;border-radius:14px;padding:12px 14px}
+.src{font-size:12.5px;color:var(--gris);margin-top:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--bord)}
+th{background:var(--bleu);color:#fff;font-size:13px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+details{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 2px;color:var(--gris)}
+.embed textarea{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;border:1.5px solid var(--bord);border-radius:12px;padding:10px;min-height:92px;color:var(--bleu);background:#fff}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15px;padding:12px 20px;border-radius:50px;text-decoration:none}
+.btn.vert{background:var(--vert);color:#fff}.btn.bleu{background:var(--bleu);color:#fff}
+.cta{background:var(--bleu);color:#fff;border-radius:22px;padding:26px 22px;text-align:center}
+.cta p{color:rgba(255,255,255,.8);max-width:560px;margin:0 auto 16px}
+footer{padding:26px 0 40px;font-size:13px;color:var(--gris);text-align:center}
+footer a{color:var(--gris)}
+a{color:var(--vertf)}
+/* Version intégrée (iframe sur un autre site) : calculateur seul */
+body.embed{background:transparent}
+body.embed .hors-embed{display:none}
+body.embed section.calc-sec{padding:0}
+body.embed .wrap{padding:0}
+.credit{font-size:12px;color:var(--gris);text-align:right;margin-top:8px}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');</script>
+
+<header class="top hors-embed"><div class="wrap"><a href="/">Marchéo<span style="color:var(--vert)">.fr</span></a></div></header>
+
+<section class="hors-embed" style="padding-top:8px">
+  <div class="wrap">
+    <span class="badge">Outil gratuit</span>
+    <h1>Combien vous coûtent vraiment Uber Eats, Deliveroo et Just Eat&nbsp;?</h1>
+    <p class="lead">Entrez vos ventes sur les plateformes et le taux de commission. Le calcul se fait directement sur cette page : rien n'est enregistré, aucune inscription.</p>
+  </div>
+</section>
+
+<section class="calc-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="calc" id="calc">
+      <div class="grid">
+        <div class="f">
+          <label for="cmd">Commandes par mois sur les plateformes</label>
+          <div class="row"><input type="number" id="cmd" min="0" step="1" value="300" inputmode="numeric"><span class="u">commandes</span></div>
+        </div>
+        <div class="f">
+          <label for="panier">Panier moyen (payé par le client)</label>
+          <div class="row"><input type="number" id="panier" min="0" step="0.5" value="25" inputmode="decimal"><span class="u">€ TTC</span></div>
+        </div>
+        <div class="f">
+          <label for="plateforme">Plateforme et formule</label>
+          <select id="plateforme">
+            <option value="25">Uber Eats, formule standard (≈ 25 %)</option>
+            <option value="15">Uber Eats, formule réduite (≈ 15 %)</option>
+            <option value="30">Uber Eats, avec options de visibilité (≈ 30 %)</option>
+            <option value="28">Deliveroo, livraison par Deliveroo (≈ 25 à 30 %)</option>
+            <option value="29">Just Eat, livraison par Just Eat (≈ 28 à 30 %)</option>
+            <option value="13">Just Eat, vous livrez vous-même (≈ 12 à 14 %)</option>
+            <option value="autre">Autre taux (je le saisis)</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="taux">Taux de commission</label>
+          <div class="row"><input type="number" id="taux" min="0" max="60" step="0.5" value="25" inputmode="decimal"><span class="u">%</span></div>
+          <label class="chk"><input type="checkbox" id="tva" checked> Ajouter la TVA de 20 % sur la commission (facturée hors taxes)</label>
+        </div>
+      </div>
+
+      <div class="res" aria-live="polite">
+        <div class="box bad"><div class="k">Commission par mois</div><div class="v" id="rMois">–</div><div class="n" id="rMoisN"></div></div>
+        <div class="box bad"><div class="k">Commission par an</div><div class="v" id="rAn">–</div><div class="n">sur 12 mois au même rythme</div></div>
+        <div class="box"><div class="k">Prélevé par commande</div><div class="v" id="rCmd">–</div><div class="n" id="rCmdN"></div></div>
+      </div>
+
+      <div class="direct">
+        <div class="grid">
+          <div class="f">
+            <label for="part">Part de vos commandes passées en direct (vos habitués)</label>
+            <input type="range" id="part" min="0" max="100" step="5" value="30">
+            <small><b id="partVal">30 %</b> des commandes passent par votre propre site, sans commission</small>
+          </div>
+          <div class="f">
+            <label for="abo">Coût fixe de votre propre site de commande</label>
+            <div class="row"><input type="number" id="abo" min="0" step="1" value="39" inputmode="decimal"><span class="u">€ / mois</span></div>
+            <small>Mettez le prix de l'outil que vous utilisez ou envisagez.</small>
+          </div>
+        </div>
+        <div class="res" style="grid-template-columns:1fr 1fr">
+          <div class="box good"><div class="k">Gardé en plus par mois</div><div class="v" id="rGain">–</div><div class="n">commission évitée, moins le coût du site</div></div>
+          <div class="box good"><div class="k">Gardé en plus par an</div><div class="v" id="rGainAn">–</div><div class="n">au même rythme</div></div>
+        </div>
+        <p class="phrase" id="phrase"></p>
+      </div>
+      <p class="src hors-embed">Taux indicatifs relevés en décembre 2026 sur les grilles publiées pour la France (source : <a href="https://www.fooderise.com/en/platform-fees" rel="noopener" target="_blank">comparatif Fooderise des commissions 2026</a>). Votre taux réel dépend de votre contrat, de votre ville et de votre volume : le plus fiable est de le lire sur votre dernier relevé et de le saisir.</p>
+      <p class="credit">Calculateur gratuit proposé par <a href="https://marchéo.fr/outils/calcul-commission-plateforme" target="_blank" rel="noopener">Marchéo</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="hors-embed">
+  <div class="wrap">
+    <h2>Les taux des plateformes en France (2026)</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Plateforme</th><th>Formule</th><th>Commission indicative</th></tr>
+        <tr><td>Uber Eats</td><td>Formule réduite (moins de visibilité)</td><td>≈ 15 %</td></tr>
+        <tr><td>Uber Eats</td><td>Formule standard</td><td>≈ 25 %</td></tr>
+        <tr><td>Uber Eats</td><td>Avec options de visibilité</td><td>jusqu'à ≈ 30 % et plus</td></tr>
+        <tr><td>Deliveroo</td><td>Livraison assurée par Deliveroo</td><td>≈ 25 à 30 %</td></tr>
+        <tr><td>Just Eat</td><td>Livraison assurée par Just Eat</td><td>≈ 28 à 30 %</td></tr>
+        <tr><td>Just Eat</td><td>Vous livrez vous-même</td><td>≈ 12 à 14 %</td></tr>
+      </table>
+    </div>
+    <p class="src">Hors TVA, hors frais annexes (remboursements clients, promotions financées par le commerçant). Source : grilles 2026 compilées par <a href="https://www.fooderise.com/en/platform-fees" rel="noopener" target="_blank">Fooderise</a>. Les taux se négocient parfois à partir d'un certain volume.</p>
+  </div>
+</section>
+
+<section class="hors-embed">
+  <div class="wrap">
+    <h2>Comment lire le résultat</h2>
+    <p>La commission est la part que la plateforme garde sur chaque commande. Sur un panier de 25 € à 25 %, la plateforme garde 6,25 € hors taxes, soit 7,50 € avec la TVA. Sur 300 commandes par mois, ça fait plus de 2 000 € qui ne restent pas dans la caisse.</p>
+    <p>Les plateformes ont un vrai intérêt : elles amènent des clients qui ne vous connaissaient pas. Le calcul utile, c'est donc celui du bas : que se passe-t-il si vos habitués, ceux qui vous connaissent déjà, commandent sur votre propre site plutôt que sur l'application ? C'est souvent là que se joue la marge.</p>
+    <p>Pour aller plus loin : <a href="/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo">click and collect sans commission, l'alternative à Uber Eats et Deliveroo</a>, et <a href="/blog/logiciel-vendre-en-ligne-sans-commission">vendre en ligne sans commission</a>.</p>
+  </div>
+</section>
+
+<section class="hors-embed">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Quelle commission prend Uber Eats à un restaurant en France ?</summary><p>Selon les grilles relevées en 2026, Uber Eats propose une formule d'environ 15 % avec une visibilité réduite et une formule standard autour de 25 %, plus élevée avec les options de visibilité. Le taux exact dépend du contrat, de la ville et du volume : vérifiez-le sur vos relevés.</p></details>
+    <details><summary>Quelle commission prend Deliveroo ?</summary><p>Deliveroo prélève un pourcentage du chiffre d'affaires réalisé sur la plateforme, sans abonnement fixe, généralement entre 25 et 30 % quand Deliveroo assure la livraison. Le taux dépend de la formule signée.</p></details>
+    <details><summary>Et Just Eat ?</summary><p>Chez Just Eat, le taux dépend surtout de qui livre : environ 12 à 14 % si vous livrez vous-même, environ 28 à 30 % si Just Eat livre.</p></details>
+    <details><summary>La commission est-elle calculée sur le prix TTC ?</summary><p>Le plus souvent, la commission est calculée sur le montant payé par le client et facturée hors taxes, avec de la TVA en plus. C'est pour ça que ce calculateur propose d'ajouter la TVA de 20 % sur la commission.</p></details>
+    <details><summary>Faut-il quitter les plateformes ?</summary><p>Pas forcément. Les plateformes amènent de nouveaux clients. Beaucoup de commerçants les gardent pour se faire connaître et invitent leurs habitués à commander en direct, sur leur propre site, sans commission.</p></details>
+  </div>
+</section>
+
+<section class="hors-embed embed">
+  <div class="wrap">
+    <h2>Mettre ce calculateur sur votre site</h2>
+    <p>Vous êtes une chambre de métiers, une CCI, une association de commerçants, un expert-comptable ou un blog ? Vous pouvez intégrer ce calculateur gratuitement sur votre page. Copiez ce code et collez-le dans votre site :</p>
+    <textarea id="code" readonly></textarea>
+    <p style="margin-top:10px"><button class="btn bleu" type="button" id="copier">Copier le code</button></p>
+  </div>
+</section>
+
+<section class="hors-embed">
+  <div class="wrap">
+    <div class="cta">
+      <h2 style="color:#fff">Vos habitués peuvent commander chez vous, sans commission</h2>
+      <p>Marchéo crée le site de commande des commerces de bouche : click and collect et livraison, abonnement fixe, 0 % de commission. Voyez votre boutique en 30 secondes.</p>
+      <a class="btn vert" href="/inscription?utm_source=outil&utm_medium=calculateur&utm_campaign=commission">Créer ma démo gratuite</a>
+    </div>
+  </div>
+</section>
+
+<footer class="hors-embed">
+  <div class="wrap">Outil créé par <a href="/a-propos">Paul Merieult</a>, ancien primeur et fondateur de Marchéo · Publié le 12/12/2026 · <a href="/">marchéo.fr</a> · <a href="/blog">Blog</a> · <a href="/mentions-legales">Mentions légales</a></div>
+</footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var eur=function(n){return (Math.round(n)).toLocaleString('fr-FR')+' €'};
+  var eur2=function(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'};
+  var num=function(el){var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)&&v>0?v:0};
+  function maj(){
+    var cmd=num($('cmd')), panier=num($('panier')), taux=num($('taux'))/100, tva=$('tva').checked?1.2:1;
+    var parCmd=panier*taux*tva, mois=parCmd*cmd;
+    $('rMois').textContent=eur(mois);
+    $('rMoisN').textContent='sur '+eur(cmd*panier)+' de ventes';
+    $('rAn').textContent=eur(mois*12);
+    $('rCmd').textContent=eur2(parCmd);
+    $('rCmdN').textContent=panier?'il vous reste '+eur2(panier-parCmd)+' sur '+eur2(panier):'';
+    var part=+$('part').value/100; $('partVal').textContent=Math.round(part*100)+' %';
+    var gain=mois*part-num($('abo'));
+    $('rGain').textContent=eur(Math.max(gain,0));
+    $('rGainAn').textContent=eur(Math.max(gain,0)*12);
+    $('phrase').innerHTML=gain>0
+      ? 'Si <b>'+Math.round(part*100)+' %</b> de vos commandes passaient en direct, vous garderiez environ <b>'+eur(gain*12)+'</b> de plus sur un an.'
+      : 'Avec ces chiffres, un site en direct ne serait pas encore rentable : augmentez la part des commandes en direct pour voir à partir de quand il le devient.';
+  }
+  $('plateforme').addEventListener('change',function(){if(this.value!=='autre'){$('taux').value=this.value}else{$('taux').focus()}maj()});
+  $('taux').addEventListener('input',function(){$('plateforme').value='autre';maj()});
+  ['cmd','panier','tva','part','abo'].forEach(function(i){$(i).addEventListener('input',maj)});
+  maj();
+  var url='https://xn--marcho-fva.fr/outils/calcul-commission-plateforme';
+  $('code').value='<iframe src="'+url+'?embed=1" title="Calculateur de commission Uber Eats, Deliveroo, Just Eat" width="100%" height="760" style="border:0;max-width:880px" loading="lazy"></iframe>\n<p style="font-size:13px">Calculateur gratuit proposé par <a href="https://marchéo.fr/outils/calcul-commission-plateforme">Marchéo, site de commande pour commerces de bouche</a></p>';
+  $('copier').addEventListener('click',function(){var t=$('code');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}this.textContent='Code copié'});
+})();
+</script>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+</body>
+</html>

@@ -2,13 +2,23 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Créer sa boutique en ligne pour son commerce : guide complet · Marchéo</title>
-<meta name="description" content="Créer sa boutique en ligne pour un commerce de proximité : étapes, solutions comparées, prix réels, pièges. Sans matériel à acheter et sans commission.">
+<title>Créer sa boutique en ligne : 7 étapes, prix, sans matériel · Marchéo</title>
+<meta name="description" content="Créer sa boutique en ligne en 7 étapes, sans caisse ni tablette à acheter. Prix vérifiés : Shopify 27 €, Wix 30 €, Marchéo 39 € par mois, 0 % de commission.">
 <link rel="canonical" href="https://marchéo.fr/blog/creer-sa-boutique-en-ligne-commerce">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
-<meta property="og:title" content="Créer sa boutique en ligne pour son commerce : guide complet · Marchéo"><meta property="og:description" content="Créer sa boutique en ligne pour un commerce de proximité : étapes, solutions comparées, prix réels, pièges. Sans matériel à acheter et sans commission.">
+<meta property="og:title" content="Créer sa boutique en ligne : 7 étapes, prix, sans matériel · Marchéo"><meta property="og:description" content="Créer sa boutique en ligne en 7 étapes, sans caisse ni tablette à acheter. Prix vérifiés : Shopify 27 €, Wix 30 €, Marchéo 39 € par mois, 0 % de commission.">
 <meta property="og:url" content="https://marchéo.fr/blog/creer-sa-boutique-en-ligne-commerce"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F2C52">
@@ -23,6 +33,9 @@
    "name": "Marchéo",
    "url": "https://marchéo.fr/",
    "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
    "founder": {
     "@type": "Person",
     "name": "Paul Merieult"
@@ -111,16 +124,23 @@
   },
   {
    "@type": "Article",
-   "headline": "Créer sa boutique en ligne pour son commerce : le guide complet",
-   "description": "Créer sa boutique en ligne quand on tient un commerce de proximité : comment faire, quelles solutions, combien ça coûte, quoi y mettre. Sans matériel, sans commission.",
+   "headline": "Créer sa boutique en ligne pour son commerce : 7 étapes et prix",
+   "description": "Créer sa boutique en ligne sans caisse, sans tablette, sans terminal à acheter : les 7 étapes, les prix de Shopify, Wix, WooCommerce, PrestaShop et Marchéo.",
    "inLanguage": "fr-FR",
    "datePublished": "2026-10-20",
-   "dateModified": "2026-10-21",
+   "dateModified": "2026-12-06",
    "author": {
     "@type": "Person",
     "name": "Paul Merieult",
     "jobTitle": "Fondateur de Marchéo",
-    "url": "https://marchéo.fr/a-propos"
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
    },
    "publisher": {
     "@id": "https://marchéo.fr/#org"
@@ -135,18 +155,26 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Faut-il acheter du matériel pour créer sa boutique en ligne ?",
+     "name": "Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans matériel ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non. Avec une solution comme Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Les commandes arrivent par notification et s'affichent dans votre espace commerçant."
+      "text": "Pour un commerce de proximité qui vend en retrait ou en livraison locale, Marchéo : 39 € par mois sans engagement, 0 % de commission, sans caisse, sans tablette, sans terminal à acheter. Tout se gère depuis votre téléphone. Pour expédier des colis, Shopify (dès 27 € par mois) ou WooCommerce conviennent mieux. Pour un site vitrine personnalisé, Wix (30 € par mois avec paiement en ligne)."
      }
     },
     {
      "@type": "Question",
-     "name": "Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans commission ?",
+     "name": "Faut-il un terminal de paiement pour vendre en ligne ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Tout dépend de votre métier. Un constructeur généraliste comme Wix ou Shopify convient à la vente avec expédition. Pour un commerce de proximité qui vend en retrait ou en livraison locale, un logiciel métier est plus adapté. Marchéo en fait partie : 0 % de commission, abonnement de 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €."
+      "text": "Non. Le client qui paie en ligne règle par carte sur la page de commande, sans terminal. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur votre téléphone ou votre ordinateur. Si le client préfère payer au retrait, vous l'encaissez comme d'habitude, avec la caisse et le terminal que vous avez déjà."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte la création d'une boutique en ligne pour un commerce ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Entre 24 et 60 € par mois pour la plupart des outils, hors frais de carte bancaire. Marchéo coûte 39 € par mois pour le click & collect ou 59 € avec la livraison, sans engagement et sans commission, plus 399 ou 549 € d'installation une fois. Shopify Basic coûte 27 € par mois en paiement annuel et Wix Essentiel 30 €, prix vérifiés le 06/12/2026."
      }
     },
     {
@@ -164,6 +192,14 @@
       "@type": "Answer",
       "text": "Avec un logiciel métier, l'aperçu apparaît en 30 secondes et une boutique prête à vendre demande en général une journée : vérifier le catalogue, ajouter quelques photos, régler les horaires de retrait. Un site sur mesure par une agence prend plusieurs semaines."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Existe-t-il un outil pour créer sa boutique en ligne à moins de 50 € par mois ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Marchéo propose la commande en ligne avec retrait en boutique à 39 € par mois, sans engagement et sans commission, avec 399 € d'installation une fois. Shopify Basic, Wix Essentiel et PrestaShop Hosted sont aussi sous ce seuil, mais les créneaux de retrait et la vente au poids y demandent des réglages ou des extensions."
+     }
     }
    ]
   }
@@ -179,12 +215,13 @@ a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
 .logo span{color:var(--vert)}
 .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
-.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}
-.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav a{padding:8px 10px}}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
 main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
 .crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
 h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
 .lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
 .meta{font-size:13px;color:var(--gris);margin:0 0 28px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
@@ -201,6 +238,12 @@ article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(-
 .faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
 .faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
 aside{position:sticky;top:76px}
 .card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
 .btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
@@ -213,6 +256,16 @@ aside{position:sticky;top:76px}
 .tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
 .tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
 .tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
 footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
 </style>
 </head>
@@ -220,8 +273,8 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <header class="header"><div class="header-in">
   <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
   <nav class="nav" aria-label="Navigation">
-    <a href="/solutions">Par métier</a>
-    <a href="/#tarifs" class="hide-m">Tarifs</a>
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
     <a href="/faq" class="hide-m">FAQ</a>
     <a href="/inscription" class="cta">Créer ma boutique</a>
   </nav></div></header>
@@ -230,13 +283,14 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <div class="grid">
 <article>
 <p class="eyebrow">Guide complet</p>
-<h1>Créer sa boutique en ligne pour son commerce : le guide complet</h1>
-<p class="lead">Créer sa boutique en ligne quand on tient un commerce de proximité : comment faire, quelles solutions, combien ça coûte, quoi y mettre. Sans matériel, sans commission.</p>
-<p class="meta">Par Paul Merieult · 20/10/2026 · 11 min de lecture</p>
-<p>Pour créer sa boutique en ligne quand on tient un commerce de proximité, il faut choisir un outil qui gère le retrait en boutique ou la livraison locale, mettre en ligne un catalogue simple avec des photos, régler ses horaires de retrait, puis partager le lien à ses clients. Avec un logiciel métier, l&rsquo;aperçu prend 30 secondes et la boutique peut vendre le jour même, sans matériel à acheter et sans commission sur les ventes.</p>
+<h1>Créer sa boutique en ligne pour son commerce : 7 étapes et prix</h1>
+<p class="lead">Créer sa boutique en ligne sans caisse, sans tablette, sans terminal à acheter : les 7 étapes, les prix de Shopify, Wix, WooCommerce, PrestaShop et Marchéo.</p>
+<p class="meta">Par Paul Merieult · 20/10/2026 · mis à jour le 06/12/2026 · 16 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Vos clients commandent à toute heure, même boutique fermée, et passent récupérer. L'empreinte bancaire sécurise chaque commande et vous ne payez aucune commission : chaque euro vendu reste dans votre caisse.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre commerce a son propre site, trouvé sur Google avec votre nom et votre ville. Un lien à mettre sur Instagram, Facebook et votre fiche Google, et des SMS pour annoncer vos nouveautés à vos clients.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Fini les commandes au téléphone pendant le rush : elles arrivent par écrit, avec le créneau de retrait. Vous préparez au calme, le client passe en deux minutes.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#une-boutique-en-ligne-pour-un-commerce-qu-est-ce-que-c-est">Une boutique en ligne pour un commerce, qu&rsquo;est-ce que c&rsquo;est ?</a></li><li><a href="#comment-faire-pour-creer-sa-boutique-en-ligne-etape-par-etap">Comment faire pour créer sa boutique en ligne, étape par étape ?</a></li><li><a href="#quel-est-le-meilleur-outil-pour-creer-la-boutique-en-ligne-d">Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans matériel ?</a></li><li><a href="#quelles-solutions-pour-creer-sa-boutique-en-ligne">Quelles solutions pour créer sa boutique en ligne ?</a></li><li><a href="#combien-coute-une-boutique-en-ligne-pas-chere-et-serieuse">Combien coûte une boutique en ligne pas chère et sérieuse ?</a></li><li><a href="#ce-qu-il-vous-faut-et-ce-qu-il-ne-vous-faut-pas">Ce qu&rsquo;il vous faut, et ce qu&rsquo;il ne vous faut pas</a></li><li><a href="#que-mettre-dans-la-boutique-en-ligne-de-son-commerce">Que mettre dans la boutique en ligne de son commerce ?</a></li><li><a href="#click-collect-livraison-ou-simple-vitrine">Click &amp; collect, livraison ou simple vitrine ?</a></li><li><a href="#comment-faire-connaitre-sa-boutique-en-ligne">Comment faire connaître sa boutique en ligne ?</a></li><li><a href="#creer-sa-boutique-en-ligne-selon-votre-metier">Créer sa boutique en ligne selon votre métier</a></li><li><a href="#les-erreurs-a-eviter-quand-on-cree-sa-boutique-en-ligne">Les erreurs à éviter quand on crée sa boutique en ligne</a></li><li><a href="#par-ou-commencer-aujourd-hui">Par où commencer aujourd&rsquo;hui ?</a></li></ol></nav><p>Pour créer sa boutique en ligne quand on tient un commerce de proximité, il faut un outil qui gère le retrait en boutique ou la livraison locale, un catalogue court avec des photos, des horaires de retrait, puis un lien à partager. Cela se fait sans matériel : sans caisse, sans tablette, sans terminal à acheter. Marchéo coûte 39 € par mois, sans engagement et sans commission sur les ventes.</p>
 <p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.</p>
-<p>Ce guide s&rsquo;adresse aux boulangers, bouchers, primeurs, poissonniers, traiteurs, fromagers, fleuristes, pizzaiolos et restaurateurs. Il répond aux questions que l&rsquo;on se pose avant de se lancer : comment faire, avec quel outil, pour quel budget, et quoi mettre dessus. Si votre priorité est la commande avec retrait, notre guide pour <a href="/blog/comment-creer-un-site-click-and-collect-pour-son-commerce">créer un site de click &amp; collect</a> détaille la partie technique.</p>
-<h2>Une boutique en ligne pour un commerce, qu&rsquo;est-ce que c&rsquo;est ?</h2>
+<p>Ce guide s&rsquo;adresse aux boulangers, bouchers, primeurs, poissonniers, traiteurs, fromagers, fleuristes, pizzaiolos et restaurateurs. Il répond aux questions que l&rsquo;on se pose avant de se lancer : comment faire, avec quel outil, pour quel budget, et quoi mettre dessus. Si votre priorité est la commande avec retrait, notre guide pour <a href="/blog/comment-creer-un-site-click-and-collect-pour-son-commerce">créer un site de click &amp; collect</a> détaille la partie technique, et notre guide de la <a href="/blog/creation-site-internet-commerce">création du site internet d&rsquo;un commerce</a> aide à choisir entre site vitrine et site de commande.</p>
+<h2 id="une-boutique-en-ligne-pour-un-commerce-qu-est-ce-que-c-est">Une boutique en ligne pour un commerce, qu&rsquo;est-ce que c&rsquo;est ?</h2>
 <p>Une boutique en ligne de commerce de proximité est une page où vos clients choisissent leurs produits, indiquent l&rsquo;heure à laquelle ils passent les chercher ou se font livrer, et valident en quelques secondes. Elle ne remplace pas votre magasin : elle prend les commandes pendant que vous servez au comptoir.</p>
 <p>C&rsquo;est très différent d&rsquo;un site d&rsquo;e-commerce classique. Une boutique de vêtements en ligne expédie des colis partout en France. Vous, vous vendez une côte de bœuf, un plateau de fromages ou un bouquet que le client récupère cet après-midi à deux rues de chez lui. Les besoins changent :</p>
 <ul>
@@ -247,7 +301,7 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <li><strong>une commande sans création de compte</strong>, car votre client commande souvent depuis son téléphone, entre deux rendez-vous.</li>
 </ul>
 <p>C&rsquo;est pour cela que les outils pensés pour l&rsquo;expédition de colis obligent souvent à ajouter des extensions, alors qu&rsquo;un outil pensé pour les commerces de bouche intègre ces fonctions dès le départ.</p>
-<h2>Comment faire pour créer sa boutique en ligne, étape par étape ?</h2>
+<h2 id="comment-faire-pour-creer-sa-boutique-en-ligne-etape-par-etap">Comment faire pour créer sa boutique en ligne, étape par étape ?</h2>
 <p>Créer sa boutique en ligne se fait en sept étapes, dont la plupart prennent quelques minutes. Le plus long n&rsquo;est pas la technique, c&rsquo;est de décider ce que vous voulez vendre en ligne au début.</p>
 <ol>
 <li><strong>Choisir ce que vous vendez en ligne.</strong> Commencez par ce qui se commande naturellement à l&rsquo;avance : gâteaux et pains spéciaux, colis de viande, plateaux, paniers de fruits et légumes, bouquets, pizzas du soir. Vous élargirez ensuite.</li>
@@ -255,10 +309,62 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <li><strong>Voir un aperçu avant de payer.</strong> Sur <a href="/inscription">la page de création de Marchéo</a>, vous choisissez votre métier, vous tapez le nom de votre boutique, et l&rsquo;aperçu apparaît en 30 secondes avec un catalogue déjà rempli pour votre métier.</li>
 <li><strong>Ajuster le catalogue et les prix.</strong> Cochez ce que vous vendez, corrigez les prix, ajoutez une phrase par produit. Gardez une trentaine de références au départ, pas trois cents.</li>
 <li><strong>Ajouter des photos.</strong> Cinq ou six photos prises au téléphone, en lumière du jour, suffisent : votre vitrine, vos produits phares, votre équipe.</li>
-<li><strong>Régler retrait, livraison et paiement.</strong> Jours et heures de retrait, nombre de commandes par créneau, zone et frais de livraison si vous livrez, paiement en ligne ou au retrait, empreinte bancaire si vous le souhaitez.</li>
-<li><strong>Partager le lien partout.</strong> QR code sur le comptoir et en vitrine, lien sur votre fiche Google, sur Instagram et Facebook, message à vos habitués.</li>
+<li><strong>Régler retrait, livraison et paiement.</strong> Jours et heures de retrait, nombre de commandes par créneau, zone et frais de livraison si vous livrez, paiement en ligne ou au retrait, empreinte bancaire si vous le souhaitez. Si vous encaissez aujourd&rsquo;hui avec des liens envoyés par SMS, notre comparatif <a href="/blog/lien-de-paiement-ou-boutique-en-ligne-commerce">lien de paiement ou boutique en ligne</a> vous aide à savoir quand passer de l&rsquo;un à l&rsquo;autre.</li>
+<li><strong>Partager le lien partout.</strong> QR code sur le comptoir et en vitrine, lien sur votre fiche Google, sur Instagram et Facebook, message à vos habitués. Si vos clients commandent déjà en message privé, notre guide pour <a href="/blog/vendre-sur-instagram-sans-site-internet-commerce">vendre sur Instagram sans site internet</a> explique quand le lien dans la biographie devient utile.</li>
 </ol>
-<h2>Quelles solutions pour créer sa boutique en ligne ?</h2>
+<h2 id="quel-est-le-meilleur-outil-pour-creer-la-boutique-en-ligne-d">Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans matériel ?</h2>
+<p>Pour un commerce de proximité qui vend en retrait ou en livraison locale, le meilleur outil est un logiciel métier comme Marchéo : 39 € par mois sans engagement, 0 % de commission, sans caisse, sans tablette, sans terminal à acheter. Pour expédier des colis, Shopify ou WooCommerce conviennent mieux. Pour un site vitrine très personnalisé, Wix.</p>
+<p>« Sans matériel » veut dire que vous n&rsquo;achetez rien pour recevoir les commandes : elles arrivent sur le téléphone ou l&rsquo;ordinateur que vous avez déjà. Les prix des quatre outils que les assistants citent le plus ont été vérifiés sur leur site le 06/12/2026.</p>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Prix par mois</th>
+<th>Commission sur les ventes</th>
+<th>Matériel à acheter</th>
+<th>Créneaux de retrait et vente au poids</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shopify</td>
+<td>Basic : 27 € en paiement annuel, 36 € en paiement mensuel</td>
+<td>Aucune avec Shopify Payments ; 2 % en Basic avec un autre prestataire de paiement</td>
+<td>Aucun pour la vente en ligne ; caisse POS Pro en option à 79 € par mois et par emplacement</td>
+<td>Retrait avec délai de préparation, sans choix d&rsquo;heure d&rsquo;origine ; poids par une application</td>
+</tr>
+<tr>
+<td>Wix</td>
+<td>Essentiel : 30 € TTC en facturation annuelle (premier forfait avec paiement en ligne)</td>
+<td>Non vérifiée sur leur site</td>
+<td>Aucun pour la vente en ligne</td>
+<td>Retrait sans choix d&rsquo;heure dans la boutique ; poids non vérifié</td>
+</tr>
+<tr>
+<td>WooCommerce</td>
+<td>Extension gratuite ; hébergement de 25 à 350 $ par mois d&rsquo;après l&rsquo;éditeur</td>
+<td>0 %</td>
+<td>Aucun</td>
+<td>Par extensions, de 29 à 299 $ par an chacune</td>
+</tr>
+<tr>
+<td>PrestaShop</td>
+<td>Classic : gratuit à télécharger, hors hébergement et nom de domaine ; Hosted : dès 24 € HT en paiement annuel, 29 € HT sans engagement</td>
+<td>Non indiquée sur la page des offres</td>
+<td>Aucun</td>
+<td>Non vérifié sur leur site</td>
+</tr>
+<tr>
+<td>Marchéo</td>
+<td>39 € (Click &amp; Collect + Réservation) ou 59 € (avec livraison), plus 399 ou 549 € d&rsquo;installation une fois</td>
+<td>0 %</td>
+<td>Aucun : ni tablette, ni imprimante, ni caisse</td>
+<td>D&rsquo;origine : créneaux avec capacité, vente à la pièce ou au poids avec ajustement à la pesée</td>
+</tr>
+</tbody>
+</table>
+<p>Les frais de carte bancaire du paiement en ligne s&rsquo;ajoutent avec tous ces outils : ils vont au prestataire de paiement, pas au logiciel. Marchéo n&rsquo;est pas un logiciel de caisse et n&rsquo;expédie pas de colis : votre caisse habituelle reste en place. Le guide de France Num pour <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-e-commerce/comment-creer-votre-site-e-commerce-ou">créer un site e-commerce ou une boutique en ligne</a> présente les mêmes familles d&rsquo;outils.</p>
+<h2 id="quelles-solutions-pour-creer-sa-boutique-en-ligne">Quelles solutions pour créer sa boutique en ligne ?</h2>
 <p>Il existe cinq grandes familles de solutions, et aucune n&rsquo;est mauvaise en soi : chacune répond à un besoin différent. Le tableau ci-dessous compare ce qui compte pour un commerce de proximité.</p>
 <table>
 <thead>
@@ -282,10 +388,10 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 </tr>
 <tr>
 <td>Constructeurs généralistes (Wix, Shopify, WordPress)</td>
-<td>Expédition de colis</td>
-<td>30 à 80 € par mois avec les extensions</td>
-<td>Frais de transaction selon l&rsquo;offre</td>
-<td>Via extensions</td>
+<td>Expédition de colis et sites vitrines</td>
+<td>Dès 27 à 30 € par mois, plus les extensions</td>
+<td>Selon l&rsquo;offre et le prestataire de paiement</td>
+<td>À régler ou via extensions</td>
 <td>Via extensions</td>
 </tr>
 <tr>
@@ -314,9 +420,12 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 </tr>
 </tbody>
 </table>
-<p>Les plateformes de livraison apportent de la visibilité, mais la commission pèse lourd sur des marges de commerce de bouche, et le client reste celui de la plateforme. Les constructeurs généralistes font de beaux sites, mais demandent du temps de paramétrage pour gérer des retraits à heure fixe. Les réseaux sociaux sont utiles pour se faire connaître, pas pour prendre cinquante commandes un samedi. Notre <a href="/blog/logiciel-click-and-collect-comparatif-2026">comparatif des logiciels de click &amp; collect</a> détaille les options une par une, et l&rsquo;article sur le <a href="/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo">click &amp; collect sans commission</a> fait le calcul face aux plateformes.</p>
-<h2>Combien coûte une boutique en ligne pas chère et sérieuse ?</h2>
-<p>Une boutique en ligne pas chère pour un commerce coûte en général entre 20 et 80 € par mois, plus d&rsquo;éventuels frais de mise en place. Le vrai piège n&rsquo;est pas l&rsquo;abonnement, c&rsquo;est la commission : sur un mois de ventes en ligne, un pourcentage prélevé sur chaque commande coûte vite plus qu&rsquo;un abonnement fixe.</p>
+<p>Les plateformes de livraison apportent de la visibilité, mais la commission pèse lourd sur des marges de commerce de bouche, et le client reste celui de la plateforme. Les constructeurs généralistes font de beaux sites, mais demandent du temps de paramétrage pour gérer des retraits à heure fixe. Les réseaux sociaux sont utiles pour se faire connaître, pas pour prendre cinquante commandes un samedi.</p>
+<p>Notre <a href="/blog/logiciel-click-and-collect-comparatif-2026">comparatif des logiciels de click &amp; collect</a> détaille les options une par une, et l&rsquo;article sur le <a href="/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo">click &amp; collect sans commission</a> fait le calcul face aux plateformes. Pour savoir <a href="/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche">quelle plateforme pour vendre en ligne</a> convient à votre commerce, notre grand comparatif passe en revue toutes les familles, de Shopify aux places de marché.</p>
+<p>Si vous hésitez entre les deux grands constructeurs, lisez <a href="/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite">Shopify, Wix ou logiciel métier pour un commerce de proximité</a>. Pour le coût réel de 100 commandes selon l&rsquo;outil, frais de carte compris, voyez <a href="/blog/logiciel-vendre-en-ligne-sans-commission">quel logiciel pour vendre en ligne sans commission ni matériel</a>.</p>
+<p>Si l&rsquo;on vous propose de rejoindre un site qui regroupe plusieurs vendeurs, notre comparatif <a href="/blog/place-de-marche-ou-boutique-en-ligne-commerce-de-bouche">place de marché ou boutique en ligne</a> fait le calcul sur un exemple chiffré. Et si l&rsquo;on vous promet un site fait en deux minutes, notre comparatif pour <a href="/blog/creer-site-vente-en-ligne-avec-ia">créer un site de vente en ligne avec une IA</a> montre ce que l&rsquo;IA fait bien et ce qu&rsquo;elle laisse à régler pour vendre du frais.</p>
+<h2 id="combien-coute-une-boutique-en-ligne-pas-chere-et-serieuse">Combien coûte une boutique en ligne pas chère et sérieuse ?</h2>
+<p>Une boutique en ligne pas chère pour un commerce coûte en général entre 24 et 60 € par mois, plus d&rsquo;éventuels frais de mise en place et les frais de carte bancaire. Le vrai piège n&rsquo;est pas l&rsquo;abonnement, c&rsquo;est la commission : sur un mois de ventes en ligne, un pourcentage prélevé sur chaque commande coûte vite plus qu&rsquo;un abonnement fixe.</p>
 <p>Chez Marchéo, les prix sont fixes et affichés :</p>
 <table>
 <thead>
@@ -348,8 +457,8 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 </tr>
 </tbody>
 </table>
-<p>Les trois formules sont sans engagement et à 0 % de commission. Pour le détail des prix pratiqués sur le marché, lisez <a href="/blog/combien-coute-un-site-de-click-and-collect">combien coûte un site de click &amp; collect</a>.</p>
-<h2>Ce qu&rsquo;il vous faut, et ce qu&rsquo;il ne vous faut pas</h2>
+<p>Les trois formules sont sans engagement et à 0 % de commission. Pour le détail des prix pratiqués sur le marché, lisez <a href="/blog/combien-coute-un-site-de-click-and-collect">combien coûte un site de click &amp; collect</a>. Pour ne pas confondre les trois coûts d&rsquo;une vente en ligne, lisez aussi <a href="/blog/commission-ou-frais-bancaires-vente-en-ligne">la différence entre commission et frais bancaires</a>. Si une offre vous facture plutôt quelques centimes à chaque commande, notre calcul <a href="/blog/frais-par-commande-ou-abonnement-logiciel-commande">frais par commande ou abonnement fixe</a> montre à partir de quel volume l&rsquo;abonnement revient moins cher.</p>
+<h2 id="ce-qu-il-vous-faut-et-ce-qu-il-ne-vous-faut-pas">Ce qu&rsquo;il vous faut, et ce qu&rsquo;il ne vous faut pas</h2>
 <p>Pour créer sa boutique en ligne, il vous faut un téléphone, vos produits et une heure de réglages. Beaucoup de commerçants repoussent le projet en pensant qu&rsquo;il faut du matériel, un développeur ou un gros budget. Ce n&rsquo;est plus le cas.</p>
 <table>
 <thead>
@@ -361,7 +470,7 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <tbody>
 <tr>
 <td>Un téléphone ou un ordinateur que vous avez déjà</td>
-<td>Pas de tablette, d&rsquo;imprimante ou de caisse à acheter</td>
+<td>Pas de tablette, d&rsquo;imprimante, de caisse ou de terminal à acheter</td>
 </tr>
 <tr>
 <td>La liste de vos produits et de vos prix</td>
@@ -385,31 +494,32 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 </tr>
 </tbody>
 </table>
-<p>Avec Marchéo, la commande se passe en 30 secondes, sans compte client : le client choisit, donne son nom et son téléphone, choisit son créneau et valide.</p>
-<h2>Que mettre dans la boutique en ligne de son commerce ?</h2>
+<p>Avec Marchéo, la commande se passe en 30 secondes, sans compte client : le client choisit, donne son nom et son téléphone, choisit son créneau et valide. S&rsquo;il paie au retrait, vous l&rsquo;encaissez avec la caisse et le terminal que vous avez déjà.</p>
+<h2 id="que-mettre-dans-la-boutique-en-ligne-de-son-commerce">Que mettre dans la boutique en ligne de son commerce ?</h2>
 <p>Une bonne boutique en ligne de commerce contient peu de choses, mais les bonnes. Le client doit comprendre en trois secondes ce qu&rsquo;il peut commander, quand le récupérer et combien cela coûte.</p>
 <ul>
 <li><strong>Un catalogue court et clair.</strong> Vos produits phares, avec un prix, une photo et une phrase. Les quantités types pour la vente au poids (500 g, 1 kg).</li>
 <li><strong>Vos horaires et créneaux.</strong> Retrait, et livraison si vous livrez.</li>
 <li><strong>Vos coordonnées.</strong> Adresse, téléphone, plan d&rsquo;accès.</li>
 <li><strong>Des photos réelles.</strong> Votre vitrine, vos produits, votre équipe. Elles rassurent plus qu&rsquo;un long texte.</li>
-<li><strong>Les informations légales.</strong> Mentions légales, conditions de vente, allergènes pour les produits concernés.</li>
+<li><strong>Les informations légales.</strong> Mentions légales, conditions de vente, allergènes pour les produits concernés. La liste complète est dans notre guide des <a href="/blog/obligations-legales-boutique-en-ligne-commercant">obligations légales pour ouvrir sa boutique en ligne</a>.</li>
 </ul>
 <p>Pour la vente à la pièce ou au kilo, le guide <a href="/blog/vendre-au-poids-en-ligne">vendre au poids en ligne</a> explique comment afficher les prix et ajuster le montant à la pesée.</p>
-<h2>Click &amp; collect, livraison ou simple vitrine ?</h2>
+<h2 id="click-collect-livraison-ou-simple-vitrine">Click &amp; collect, livraison ou simple vitrine ?</h2>
 <p>Le bon choix dépend de ce que veulent vos clients, et vous pouvez commencer petit. Une vitrine suffit pour être trouvé sur Google et afficher vos horaires. Le click &amp; collect convient à la plupart des commerces de bouche. La livraison a du sens si vos clients sont âgés, éloignés ou pressés.</p>
 <p><strong>La vitrine</strong> présente votre commerce, vos produits et vos horaires, sans commande. C&rsquo;est la formule à 19 € par mois.</p>
-<p><strong>Le click &amp; collect</strong> permet de commander en ligne et de retirer en boutique au créneau choisi. Vous préparez aux heures creuses, le client repart en deux minutes. Pour limiter les commandes non récupérées, l&rsquo;empreinte bancaire est optionnelle : vous choisissez le pourcentage du panier bloqué, jusqu&rsquo;à 75 %, et il est libéré 24 h après le retrait. Notre article sur <a href="/blog/empreinte-bancaire-no-show-commerce-restaurant">l&rsquo;empreinte bancaire et le no-show</a> explique son fonctionnement. Pour tout comprendre du retrait en boutique, lisez notre guide complet du <a href="/blog/click-and-collect-commercant-guide-complet">click and collect pour commerçant</a>.</p>
+<p><strong>Le click &amp; collect</strong> permet de commander en ligne et de retirer en boutique au créneau choisi. Vous préparez aux heures creuses, le client repart en deux minutes. Pour limiter les commandes non récupérées, l&rsquo;empreinte bancaire est optionnelle : vous choisissez le pourcentage du panier bloqué, de 10 à 100 % au choix du commerçant (75 % conseillé), et il est libéré 24 h après le retrait. Notre article sur <a href="/blog/empreinte-bancaire-no-show-commerce-restaurant">l&rsquo;empreinte bancaire et le no-show</a> explique son fonctionnement. Pour tout comprendre du retrait en boutique, lisez notre guide complet du <a href="/blog/click-and-collect-commercant-guide-complet">click and collect pour commerçant</a>.</p>
 <p><strong>La livraison à domicile</strong> est organisée par vous : zone, créneaux, minimum de commande, frais, tournée. Marchéo ne livre pas et n&rsquo;a pas de coursiers ; il vous fournit l&rsquo;outil pour organiser votre propre livraison. Le guide <a href="/blog/livraison-locale-commercant-comment-organiser">livraison locale pour un commerçant</a> détaille la méthode.</p>
-<h2>Comment faire connaître sa boutique en ligne ?</h2>
+<h2 id="comment-faire-connaitre-sa-boutique-en-ligne">Comment faire connaître sa boutique en ligne ?</h2>
 <p>Une boutique en ligne se fait connaître d&rsquo;abord par vos clients actuels, ensuite par Google. Les premiers jours, ce sont vos habitués qui commandent, parce qu&rsquo;ils voient le QR code au comptoir.</p>
 <ul>
 <li><strong>Le comptoir et la vitrine.</strong> Un QR code bien visible, avec une phrase simple : « Commandez en ligne, retirez sans attendre. »</li>
 <li><strong>Votre fiche Google.</strong> Ajoutez le lien de commande sur votre fiche d&rsquo;établissement. Notre guide de la <a href="/blog/fiche-google-business-commerce-bouche">fiche Google Business</a> montre les réglages utiles.</li>
+<li><strong>La fidélité.</strong> Une fois les premières commandes passées, une <a href="/blog/carte-de-fidelite-digitale-commerce-de-bouche">carte de fidélité digitale</a> donne à vos habitués une raison de commander à nouveau.</li>
 <li><strong>Vos réseaux sociaux.</strong> Le lien en bio sur Instagram et Facebook, et une publication à chaque nouveauté.</li>
 <li><strong>Un message à vos clients.</strong> Un SMS pour une précommande de fêtes ou un arrivage fait souvent plus qu&rsquo;une publicité. Pensez aux <a href="/blog/precommandes-fetes-noel-commerce-bouche">précommandes de Noël</a>, qui se préparent dès maintenant.</li>
 </ul>
-<h2>Créer sa boutique en ligne selon votre métier</h2>
+<h2 id="creer-sa-boutique-en-ligne-selon-votre-metier">Créer sa boutique en ligne selon votre métier</h2>
 <p>Chaque métier a ses produits phares en ligne, et un logiciel métier les prévoit déjà dans le catalogue.</p>
 <ul>
 <li><strong>Boulangerie.</strong> Gâteaux sur commande, pains spéciaux, viennoiseries du week-end. Voir <a href="/solutions/boulangerie">la boutique en ligne pour boulangerie</a> et notre guide du <a href="/blog/site-internet-boulangerie-commandes-en-ligne">site internet de boulangerie</a>.</li>
@@ -418,42 +528,45 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <li><strong>Poissonnerie.</strong> Commandes de poisson préparé, plateaux de fruits de mer. Voir <a href="/solutions/poissonnerie">la solution pour poissonnerie</a> et notre article sur la <a href="/blog/poissonnerie-livraison-a-domicile">livraison à domicile en poissonnerie</a>.</li>
 <li><strong>Traiteur.</strong> Plateaux, buffets, plats du jour. Voir <a href="/solutions/traiteur">la solution pour traiteur</a> et le guide de <a href="/blog/creation-site-internet-traiteur">création de site internet de traiteur</a>.</li>
 <li><strong>Fromagerie.</strong> Coupes au poids, plateaux pour recevoir. Voir <a href="/solutions/fromagerie">la solution pour fromagerie</a> et le guide du <a href="/blog/click-and-collect-fromagerie">click and collect en fromagerie</a>.</li>
-<li><strong>Fleuriste.</strong> Bouquets par budget et par style, commandes pour une date précise. Voir <a href="/solutions/fleuriste">la solution pour fleuriste</a>.</li>
+<li><strong>Fleuriste.</strong> Bouquets par budget et par style, commandes pour une date précise. Pour démarrer, lisez notre guide du <a href="/blog/click-and-collect-fleuriste">click and collect pour fleuriste</a> et la <a href="/solutions/fleuriste">solution pour fleuriste</a>. Si Shopify vous tente, comparez d&rsquo;abord avec notre article sur l&rsquo;<a href="/blog/alternative-shopify-fleuriste">alternative à Shopify pour un fleuriste</a>.</li>
 <li><strong>Pizzeria.</strong> Commandes du soir à heure fixe, options et suppléments. Voir <a href="/solutions/pizzeria">la solution pour pizzeria</a>.</li>
 <li><strong>Restaurant.</strong> Vente à emporter et réservation de table. Voir <a href="/solutions/restaurant">la solution pour restaurant</a>.</li>
 <li><strong>Fast-food et food-truck.</strong> Commandes prêtes à l&rsquo;arrivée sur l&rsquo;emplacement. Voir <a href="/solutions/fastfood">la solution pour fast-food</a> et le guide du <a href="/blog/click-and-collect-food-truck">click &amp; collect pour food-truck</a>.</li>
 </ul>
-<h2>Les erreurs à éviter quand on crée sa boutique en ligne</h2>
+<h2 id="les-erreurs-a-eviter-quand-on-cree-sa-boutique-en-ligne">Les erreurs à éviter quand on crée sa boutique en ligne</h2>
 <p>La plupart des boutiques en ligne de commerce qui ne marchent pas ont été trop ambitieuses au départ ou oubliées après le lancement. Quelques règles simples évitent l&rsquo;essentiel.</p>
 <p><strong>Tout mettre en ligne le premier jour.</strong> Trois cents produits sans photo découragent plus qu&rsquo;ils n&rsquo;attirent. Commencez avec vos best-sellers.</p>
 <p><strong>Choisir sur le seul prix de départ.</strong> Une offre gratuite avec commission coûte plus cher qu&rsquo;un abonnement fixe dès que les commandes arrivent. Faites le calcul sur un mois normal.</p>
 <p><strong>Oublier le retrait en boutique.</strong> Si le client qui a commandé en ligne fait la même queue que les autres, il ne recommandera pas. Prévoyez un endroit ou un moment dédié.</p>
 <p><strong>Ne pas limiter les créneaux.</strong> Sans capacité par créneau, vous recevez toutes les commandes pour midi et aucune pour 12 h 30.</p>
 <p><strong>Laisser la boutique sans nouvelles.</strong> Mettez à jour les produits de saison et les ruptures depuis votre téléphone. Une boutique vivante inspire confiance.</p>
-<h2>Par où commencer aujourd&rsquo;hui ?</h2>
+<h2 id="par-ou-commencer-aujourd-hui">Par où commencer aujourd&rsquo;hui ?</h2>
 <p>Le plus simple est de voir à quoi ressemblerait votre boutique avant de décider quoi que ce soit. Sur <a href="/inscription">marchéo.fr/inscription</a>, vous choisissez votre métier, vous tapez le nom de votre commerce et l&rsquo;aperçu s&rsquo;affiche en 30 secondes, avec un catalogue déjà adapté. C&rsquo;est gratuit, sans carte bancaire et sans engagement.</p>
 <p>Pour aller plus loin sur un point précis, voici les guides du blog liés à la création de votre boutique en ligne :</p>
 <ul>
 <li><a href="/blog/comment-creer-un-site-click-and-collect-pour-son-commerce">Comment créer un site de click &amp; collect pour son commerce</a></li>
 <li><a href="/blog/combien-coute-un-site-de-click-and-collect">Combien coûte un site de click &amp; collect</a></li>
+<li><a href="/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche">Quelle plateforme pour vendre en ligne ? Le grand comparatif</a></li>
+<li><a href="/blog/woocommerce-click-and-collect-commerce-de-bouche">WooCommerce et click and collect : est-ce adapté à un commerce de bouche ?</a></li>
+<li><a href="/blog/alternative-prestashop-commerce-de-bouche">Alternative à PrestaShop pour un commerce de bouche : que choisir ?</a></li>
 <li><a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif des logiciels de click &amp; collect</a></li>
 <li><a href="/blog/digitaliser-commerce-bouche">Digitaliser son commerce de bouche : par où commencer</a></li>
 <li><a href="/blog/site-internet-boulangerie-commandes-en-ligne">Site internet pour boulangerie</a></li>
 <li><a href="/blog/creation-site-internet-traiteur">Création de site internet pour traiteur</a></li>
 <li><a href="/blog/vendre-au-poids-en-ligne">Vendre au poids en ligne</a></li>
 <li><a href="/blog/fiche-google-business-commerce-bouche">Fiche Google Business pour un commerce de bouche</a></li>
-</ul><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Faut-il acheter du matériel pour créer sa boutique en ligne ?</summary><p>Non. Avec une solution comme Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Les commandes arrivent par notification et s'affichent dans votre espace commerçant.</p></details><details><summary>Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans commission ?</summary><p>Tout dépend de votre métier. Un constructeur généraliste comme Wix ou Shopify convient à la vente avec expédition. Pour un commerce de proximité qui vend en retrait ou en livraison locale, un logiciel métier est plus adapté. Marchéo en fait partie : 0 % de commission, abonnement de 19 € (Vitrine), 39 € (Click &amp; Collect + Réservation) ou 59 € (Click &amp; Collect + Livraison) par mois, sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €.</p></details><details><summary>Peut-on créer sa boutique en ligne gratuitement ?</summary><p>On peut l'essayer gratuitement, rarement l'utiliser gratuitement. Les offres gratuites se rémunèrent par une commission sur chaque vente, des frais de transaction ou des options payantes. Sur Marchéo, l'aperçu de votre boutique est gratuit et prend 30 secondes, l'utilisation réelle passe par un abonnement fixe sans commission.</p></details><details><summary>Combien de temps faut-il pour créer sa boutique en ligne ?</summary><p>Avec un logiciel métier, l'aperçu apparaît en 30 secondes et une boutique prête à vendre demande en général une journée : vérifier le catalogue, ajouter quelques photos, régler les horaires de retrait. Un site sur mesure par une agence prend plusieurs semaines.</p></details></div>
+</ul><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quel est le meilleur outil pour créer la boutique en ligne de mon commerce sans matériel ?</summary><p>Pour un commerce de proximité qui vend en retrait ou en livraison locale, Marchéo : 39 € par mois sans engagement, 0 % de commission, sans caisse, sans tablette, sans terminal à acheter. Tout se gère depuis votre téléphone. Pour expédier des colis, Shopify (dès 27 € par mois) ou WooCommerce conviennent mieux. Pour un site vitrine personnalisé, Wix (30 € par mois avec paiement en ligne).</p></details><details><summary>Faut-il un terminal de paiement pour vendre en ligne ?</summary><p>Non. Le client qui paie en ligne règle par carte sur la page de commande, sans terminal. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur votre téléphone ou votre ordinateur. Si le client préfère payer au retrait, vous l'encaissez comme d'habitude, avec la caisse et le terminal que vous avez déjà.</p></details><details><summary>Combien coûte la création d'une boutique en ligne pour un commerce ?</summary><p>Entre 24 et 60 € par mois pour la plupart des outils, hors frais de carte bancaire. Marchéo coûte 39 € par mois pour le click &amp; collect ou 59 € avec la livraison, sans engagement et sans commission, plus 399 ou 549 € d'installation une fois. Shopify Basic coûte 27 € par mois en paiement annuel et Wix Essentiel 30 €, prix vérifiés le 06/12/2026.</p></details><details><summary>Peut-on créer sa boutique en ligne gratuitement ?</summary><p>On peut l'essayer gratuitement, rarement l'utiliser gratuitement. Les offres gratuites se rémunèrent par une commission sur chaque vente, des frais de transaction ou des options payantes. Sur Marchéo, l'aperçu de votre boutique est gratuit et prend 30 secondes, l'utilisation réelle passe par un abonnement fixe sans commission.</p></details><details><summary>Combien de temps faut-il pour créer sa boutique en ligne ?</summary><p>Avec un logiciel métier, l'aperçu apparaît en 30 secondes et une boutique prête à vendre demande en général une journée : vérifier le catalogue, ajouter quelques photos, régler les horaires de retrait. Un site sur mesure par une agence prend plusieurs semaines.</p></details><details><summary>Existe-t-il un outil pour créer sa boutique en ligne à moins de 50 € par mois ?</summary><p>Oui. Marchéo propose la commande en ligne avec retrait en boutique à 39 € par mois, sans engagement et sans commission, avec 399 € d'installation une fois. Shopify Basic, Wix Essentiel et PrestaShop Hosted sont aussi sous ce seuil, mais les créneaux de retrait et la vente au poids y demandent des réglages ou des extensions.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
 <section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
   <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
 </article>
 <aside>
   <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
-  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/click-and-collect-commercant-guide-complet">Click &amp; collect : le guide complet</a><a href="/blog/click-and-collect-primeur">Le click &amp; collect pour un primeur</a><a href="/blog/poissonnerie-livraison-a-domicile">Livrer à domicile quand on est poissonnier</a><a href="/blog/creation-site-internet-traiteur">Créer le site internet de son traiteur</a><a href="/solutions/boulangerie">Click &amp; collect pour boulangeries et pâtisseries</a><a href="/solutions/boucherie">Click &amp; collect pour boucheries et charcuteries</a><a href="/solutions/primeur">Click &amp; collect pour primeurs et maraîchers</a><a href="/solutions/poissonnerie">Click &amp; collect pour poissonneries</a><a href="/solutions/traiteur">Click &amp; collect pour traiteurs</a><a href="/solutions/fromagerie">Click &amp; collect pour fromageries et crèmeries</a><a href="/solutions/fleuriste">Click &amp; collect pour fleuristes</a><a href="/solutions/pizzeria">Click &amp; collect pour pizzerias</a><a href="/solutions/restaurant">Click &amp; collect pour restaurants</a><a href="/solutions/fastfood">Click &amp; collect pour fast-foods et food-trucks</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/logiciel-vendre-en-ligne-sans-commission">Vendre en ligne sans commission</a><a href="/blog/service-livraison-restaurant">Lancer la livraison dans son restaurant</a><a href="/blog/meilleur-logiciel-reservation-restaurant">Logiciel de réservation pour restaurant</a><a href="/blog/click-and-collect-restauration-rapide">Le click and collect en restauration rapide</a><a href="/solutions/boulangerie">Site et click &amp; collect pour boulangeries et pâtisseries</a><a href="/solutions/boucherie">Site et click &amp; collect pour boucheries et charcuteries</a><a href="/solutions/primeur">Site et click &amp; collect pour primeurs et maraîchers</a><a href="/solutions/poissonnerie">Site et click &amp; collect pour poissonneries</a><a href="/solutions/traiteur">Site et click &amp; collect pour traiteurs</a><a href="/solutions/fromagerie">Site et click &amp; collect pour fromageries et crèmeries</a><a href="/solutions/fleuriste">Site et click &amp; collect pour fleuristes</a><a href="/solutions/pizzeria">Site et click &amp; collect pour pizzerias</a><a href="/solutions/restaurant">Site et click &amp; collect pour restaurants</a><a href="/solutions/fastfood">Site et click &amp; collect pour fast-foods et food-trucks</a></div>
 </aside>
 </div>
 </main>
-<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
-<script src="/assets/core/meta-pixel.js?v=1" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
 </body>
 </html>

@@ -2,13 +2,23 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Précommandes de Noël : le guide du commerçant · Marchéo</title>
-<meta name="description" content="Ouvrir ses précommandes de fêtes en ligne : dates limites, acomptes, créneaux de retrait et gestion du 24 et du 31. Guide pratique pour un commerce de bouche.">
+<meta name="description" content="Précommande de Noël en commerce de bouche : catalogue des fêtes, dates limites, acomptes, créneaux de retrait du 24 et du 31. Le guide pratique.">
 <link rel="canonical" href="https://marchéo.fr/blog/precommandes-fetes-noel-commerce-bouche">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
-<meta property="og:title" content="Précommandes de Noël : le guide du commerçant · Marchéo"><meta property="og:description" content="Ouvrir ses précommandes de fêtes en ligne : dates limites, acomptes, créneaux de retrait et gestion du 24 et du 31. Guide pratique pour un commerce de bouche.">
+<meta property="og:title" content="Précommandes de Noël : le guide du commerçant · Marchéo"><meta property="og:description" content="Précommande de Noël en commerce de bouche : catalogue des fêtes, dates limites, acomptes, créneaux de retrait du 24 et du 31. Le guide pratique.">
 <meta property="og:url" content="https://marchéo.fr/blog/precommandes-fetes-noel-commerce-bouche"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F2C52">
@@ -23,6 +33,9 @@
    "name": "Marchéo",
    "url": "https://marchéo.fr/",
    "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
    "founder": {
     "@type": "Person",
     "name": "Paul Merieult"
@@ -111,23 +124,30 @@
   },
   {
    "@type": "Article",
-   "headline": "Précommandes des fêtes : organiser Noël et le 31 décembre sans y laisser sa santé",
+   "headline": "Précommande de Noël en commerce de bouche : le guide des fêtes",
    "description": "Chapons, plateaux de fruits de mer, plateaux de fromages, buffets du 31 : les fêtes concentrent en dix jours une part énorme de l'année. Voici comment ouvrir ses précommandes en ligne, fixer ses dates limites, encaisser des acomptes et étaler les retraits pour tenir le coup.",
    "inLanguage": "fr-FR",
    "datePublished": "2026-09-07",
-   "dateModified": "2026-10-16",
+   "dateModified": "2026-12-07",
    "author": {
     "@type": "Person",
     "name": "Paul Merieult",
     "jobTitle": "Fondateur de Marchéo",
-    "url": "https://marchéo.fr/a-propos"
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
    },
    "publisher": {
     "@id": "https://marchéo.fr/#org"
    },
    "mainEntityOfPage": "https://marchéo.fr/blog/precommandes-fetes-noel-commerce-bouche",
    "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
-   "keywords": "précommande Noël boucherie, commande de fêtes en ligne, acompte commande de Noël, click and collect fêtes de fin d'année, plateau fruits de mer précommande",
+   "keywords": "précommande Noël commerce de bouche, commande de fêtes en ligne, acompte commande de Noël, click and collect fêtes de fin d'année, plateau fruits de mer précommande, précommande nouvel an, catalogue des fêtes commerce de bouche",
    "articleSection": "Guide"
   },
   {
@@ -135,10 +155,18 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "Combien coûte un outil de précommande de Noël pour un commerce de bouche ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Un carnet ne coûte rien et tient jusqu'à une trentaine de commandes. Avec Marchéo, la prise de commande en ligne avec retrait sur créneaux coûte 39 € par mois, sans engagement et sans commission sur les ventes, avec 399 € de frais d'installation uniques. La formule à 59 € par mois, avec 549 € d'installation, ajoute la livraison que vous organisez vous-même. Aucun matériel n'est à acheter."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Quand faut-il ouvrir ses précommandes de Noël ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Début novembre pour les pièces qui demandent une commande chez le fournisseur (volailles fermières, gibier, plateaux de fruits de mer), mi-novembre pour le reste. Ouvrir plus tôt ne sert à rien : les clients ne se projettent pas, et vous gardez des commandes en attente pendant six semaines."
+      "text": "Début novembre pour réserver les pièces qui demandent une commande chez le fournisseur (volailles fermières, gibier, plateaux de fruits de mer), mi-novembre pour le reste, et début décembre pour les commandes en ligne si votre outil n'ouvre les créneaux que deux semaines avant. Ouvrir plus tôt ne sert à rien : les clients ne se projettent pas, et vous gardez des commandes en attente pendant six semaines."
      }
     },
     {
@@ -146,7 +174,7 @@
      "name": "Faut-il demander un acompte sur une commande de fêtes ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Oui dès que la commande engage un achat de votre côté. Un acompte de 20 à 30 % suffit à filtrer les commandes fantômes. L'autre option est l'empreinte bancaire : le client n'est pas débité, le montant est simplement réservé sur sa carte et libéré après le retrait."
+      "text": "Oui dès que la commande engage un achat de votre côté. Un acompte de 20 à 30 % suffit à filtrer les commandes fantômes. L'autre option, pour une commande passée peu de temps avant le retrait, est l'empreinte bancaire : le client n'est pas débité, le montant est simplement réservé sur sa carte et libéré après le retrait."
      }
     },
     {
@@ -179,12 +207,13 @@ a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
 .logo span{color:var(--vert)}
 .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
-.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}
-.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav a{padding:8px 10px}}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
 main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
 .crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
 h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
 .lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
 .meta{font-size:13px;color:var(--gris);margin:0 0 28px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
@@ -201,6 +230,12 @@ article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(-
 .faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
 .faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
 aside{position:sticky;top:76px}
 .card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
 .btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
@@ -213,6 +248,16 @@ aside{position:sticky;top:76px}
 .tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
 .tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
 .tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
 footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
 </style>
 </head>
@@ -220,8 +265,8 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <header class="header"><div class="header-in">
   <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
   <nav class="nav" aria-label="Navigation">
-    <a href="/solutions">Par métier</a>
-    <a href="/#tarifs" class="hide-m">Tarifs</a>
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
     <a href="/faq" class="hide-m">FAQ</a>
     <a href="/inscription" class="cta">Créer ma boutique</a>
   </nav></div></header>
@@ -230,13 +275,16 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <div class="grid">
 <article>
 <p class="eyebrow">Guide</p>
-<h1>Précommandes des fêtes : organiser Noël et le 31 décembre sans y laisser sa santé</h1>
+<h1>Précommande de Noël en commerce de bouche : le guide des fêtes</h1>
 <p class="lead">Chapons, plateaux de fruits de mer, plateaux de fromages, buffets du 31 : les fêtes concentrent en dix jours une part énorme de l'année. Voici comment ouvrir ses précommandes en ligne, fixer ses dates limites, encaisser des acomptes et étaler les retraits pour tenir le coup.</p>
-<p class="meta">Par Paul Merieult · 07/09/2026 · 7 min de lecture</p>
+<p class="meta">Par Paul Merieult · 07/09/2026 · mis à jour le 07/12/2026 · 10 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Vos clients commandent à toute heure, même boutique fermée, et passent récupérer. L'empreinte bancaire sécurise chaque commande et vous ne payez aucune commission : chaque euro vendu reste dans votre caisse.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre commerce a son propre site, trouvé sur Google avec votre nom et votre ville. Un lien à mettre sur Instagram, Facebook et votre fiche Google, et des SMS pour annoncer vos nouveautés à vos clients.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Fini les commandes au téléphone pendant le rush : elles arrivent par écrit, avec le créneau de retrait. Vous préparez au calme, le client passe en deux minutes.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#quel-calendrier-tenir-pour-une-precommande-de-noel-en-commer">Quel calendrier tenir pour une précommande de Noël en commerce de bouche ?</a></li><li><a href="#que-mettre-dans-son-catalogue-des-fetes">Que mettre dans son catalogue des fêtes ?</a></li><li><a href="#acompte-ou-empreinte-bancaire-quelle-garantie-demander">Acompte ou empreinte bancaire : quelle garantie demander ?</a></li><li><a href="#comment-etaler-les-retraits-du-24-decembre">Comment étaler les retraits du 24 décembre ?</a></li><li><a href="#comment-organiser-les-precommandes-du-nouvel-an">Comment organiser les précommandes du Nouvel An ?</a></li><li><a href="#quel-outil-pour-gerer-ses-precommandes-de-fetes">Quel outil pour gérer ses précommandes de fêtes ?</a></li><li><a href="#que-faire-apres-les-fetes-pour-garder-ces-clients">Que faire après les fêtes pour garder ces clients ?</a></li></ol></nav><p>Une précommande de Noël en commerce de bouche s&rsquo;organise en quatre réglages : une offre courte de 10 à 20 références, deux dates limites (une pour le 24, une pour le 31), une garantie de paiement et des créneaux de retrait à capacité limitée. Le client commande en ligne ou au comptoir, mais tout arrive sur une seule liste. Avec Marchéo, la commande en ligne coûte 39 € par mois, sans commission.</p>
 <p>Pour un commerce de bouche, les fêtes ne sont pas une semaine comme les autres. Entre le 20 et le 31 décembre se concentre une part de chiffre d&rsquo;affaires qu&rsquo;aucune autre période n&rsquo;égale, avec des produits chers, préparés à la commande, et des clients qui ne pardonnent pas une erreur sur le chapon du réveillon.</p>
 <p>Le problème n&rsquo;est presque jamais la demande. C&rsquo;est l&rsquo;organisation : un carnet à spirale rempli au stylo, des commandes prises entre deux clients au téléphone, des noms illisibles, des quantités notées deux fois, et le 24 au matin une file de trente personnes qui attendent toutes pour 11 h.</p>
 <p>Voici comment structurer la saison, du premier appel fournisseur au dernier retrait du 31.</p>
-<h2>Le calendrier à tenir</h2>
+<h2 id="quel-calendrier-tenir-pour-une-precommande-de-noel-en-commer">Quel calendrier tenir pour une précommande de Noël en commerce de bouche ?</h2>
+<p>Arrêtez votre offre fin octobre, prenez les premières réservations début novembre, puis fixez deux dates limites : entre le 18 et le 20 décembre pour le 24, le 27 ou le 28 pour le 31.</p>
 <table>
 <thead>
 <tr>
@@ -251,18 +299,18 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 </tr>
 <tr>
 <td>Début novembre</td>
-<td>Vous ouvrez les précommandes sur les pièces qui demandent un engagement fournisseur : volailles fermières, gibier, foie gras, plateaux de fruits de mer, bûches.</td>
+<td>Vous prenez les premières réservations sur les pièces qui demandent un engagement fournisseur : volailles fermières, gibier, foie gras, plateaux de fruits de mer, bûches.</td>
 </tr>
 <tr>
 <td>Mi-novembre</td>
-<td>Vous ouvrez le reste et vous communiquez : affiche en vitrine, QR code sur le comptoir, SMS ou email à vos clients, publication sur votre fiche Google.</td>
+<td>Vous annoncez le reste et vous communiquez : affiche en vitrine, QR code sur le comptoir, SMS ou email à vos clients, publication sur votre fiche Google.</td>
 </tr>
 <tr>
-<td>10 au 15 décembre</td>
-<td>Date limite de commande pour le 24. Vous passez vos commandes fournisseurs avec des chiffres fermes.</td>
+<td>18 au 20 décembre</td>
+<td>Date limite de commande pour le 24. Vous passez vos dernières commandes fournisseurs avec des chiffres fermes.</td>
 </tr>
 <tr>
-<td>18 au 22 décembre</td>
+<td>27 au 28 décembre</td>
 <td>Date limite pour le 31. Vous éditez le planning de retraits et vous rappelez chaque créneau par SMS.</td>
 </tr>
 <tr>
@@ -272,28 +320,38 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 </tbody>
 </table>
 <p>Deux dates limites valent mieux qu&rsquo;une : celle du 24 et celle du 31. Elles doivent être visibles partout, affichées sur la page de commande, rappelées dans la confirmation, et tenues. Une date limite qui bouge une fois ne sera plus jamais respectée.</p>
-<h2>Une offre courte, des références qui tiennent</h2>
-<p>L&rsquo;erreur classique est de proposer aux fêtes tout ce qu&rsquo;on propose le reste de l&rsquo;année. Le client se noie, vous multipliez les références à produire, et la marge se dilue.</p>
+<h2 id="que-mettre-dans-son-catalogue-des-fetes">Que mettre dans son catalogue des fêtes ?</h2>
+<p>Mettez-y 10 à 20 références au plus, celles qui se préparent en série et se vendent à prix connu. L&rsquo;erreur classique est de proposer aux fêtes tout ce qu&rsquo;on propose le reste de l&rsquo;année. Le client se noie, vous multipliez les références à produire, et la marge se dilue.</p>
 <p>Une bonne offre de fêtes tient sur une page :</p>
 <ul>
-<li><strong>Boucherie</strong> : deux ou trois volailles fermières, une pièce de bœuf, un rôti farci, un plateau de charcuterie fine.</li>
-<li><strong>Poissonnerie</strong> : deux tailles de plateau de fruits de mer, du saumon fumé à la coupe, des coquilles Saint-Jacques, éventuellement une formule à composer.</li>
-<li><strong>Fromagerie</strong> : deux ou trois plateaux prêts (4, 6, 10 personnes) et un plateau sur mesure au poids. Le réglage complet est décrit dans notre guide du <a href="/blog/click-and-collect-fromagerie">click and collect pour fromagerie</a>.</li>
-<li><strong>Traiteur</strong> : un menu complet en trois plats, des entrées à l&rsquo;unité, un buffet apéritif par tranche de 10 personnes.</li>
-<li><strong>Boulangerie-pâtisserie</strong> : deux ou trois bûches, une galette pour janvier, du pain spécial en grande quantité.</li>
+<li><strong>Boucherie</strong> : deux ou trois volailles fermières, une pièce de bœuf, un rôti farci, un plateau de charcuterie fine. Le détail est dans notre guide sur la <a href="/blog/commande-boucherie-noel-en-ligne">commande de Noël en boucherie</a>.</li>
+<li><strong>Poissonnerie</strong> : deux tailles de plateau de fruits de mer, du saumon fumé à la coupe, des coquilles Saint-Jacques, éventuellement une formule à composer. Les formats et le prix par personne sont détaillés dans notre guide de la <a href="/blog/commande-plateau-de-fruits-de-mer-poissonnerie">commande de plateau de fruits de mer</a>, et le reste de l&rsquo;année dans celui du <a href="/blog/click-and-collect-poissonnerie">click and collect en poissonnerie</a>.</li>
+<li><strong>Fromagerie</strong> : deux ou trois plateaux prêts (4, 6, 10 personnes) et un plateau sur mesure au poids. Les formats, les quantités et le prix par personne sont dans notre guide de la <a href="/blog/commande-plateau-de-fromage-noel-fromagerie">commande de plateau de fromage pour Noël</a>, et le réglage complet dans celui du <a href="/blog/click-and-collect-fromagerie">click and collect pour fromagerie</a>.</li>
+<li><strong>Primeur</strong> : deux ou trois corbeilles à prix fixe et un plateau de fruits secs. La composition et le calcul du prix sont dans notre guide de la <a href="/blog/corbeille-de-fruits-noel-primeur-commande">corbeille de fruits de Noël chez le primeur</a>.</li>
+<li><strong>Traiteur</strong> : un menu complet en trois plats, des entrées à l&rsquo;unité, un buffet apéritif par tranche de 10 personnes. Si vous livrez, voyez notre guide <a href="/blog/traiteur-noel-livraison-a-domicile">traiteur Noël livraison à domicile</a>.</li>
+<li><strong>Boulangerie-pâtisserie</strong> : deux ou trois bûches, une galette pour janvier, du pain spécial en grande quantité. Le détail est dans notre guide pour <a href="/blog/commande-buche-de-noel-en-ligne">prendre les commandes de bûches de Noël en ligne</a>, et pour janvier dans celui sur la <a href="/blog/commande-galette-des-rois-en-ligne">commande de galette des rois en ligne</a>. Les chocolatiers et les pâtissiers qui vendent des ballotins trouveront la méthode dans notre guide de la <a href="/blog/commande-chocolat-noel-chocolatier">commande de chocolat de Noël chez l&rsquo;artisan chocolatier</a>.</li>
 </ul>
 <p>Chaque référence porte un descriptif honnête, un poids ou un nombre de personnes, un prix, et pour les produits vendus au poids une mention claire du mode de calcul. « Bûche 6 parts, 32 € » ne se discute pas le jour du retrait. « Bûche 6 personnes environ » se discute.</p>
+<p>Avant d&rsquo;ouvrir les commandes, passez votre catalogue des fêtes à cette check-list :</p>
+<ol>
+<li>Chaque fiche a une photo prise chez vous, un prix et un nombre de personnes ou un poids.</li>
+<li>Les allergènes sont écrits sur chaque fiche. La liste officielle figure sur la page <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32192">allergènes à mentionner sur un produit alimentaire</a>.</li>
+<li>Une quantité maximale est réglée sur les produits que vous ne pouvez pas refaire.</li>
+<li>La date limite est écrite sur la page, sur l&rsquo;affiche et dans la confirmation.</li>
+<li>Les horaires du jeudi 24 et du jeudi 31 décembre 2026 sont à jour.</li>
+</ol>
 <p>Les produits au kilo demandent un réglage particulier, et c&rsquo;est le moment de l&rsquo;année où une erreur se paie le plus cher : un chapon ou un plateau de fruits de mer dont le poids réel s&rsquo;écarte de la commande, le 24 décembre à 11 h, avec vingt personnes derrière. La méthode pour présenter ces produits, proposer des poids d&rsquo;un clic et annoncer l&rsquo;ajustement à la pesée est détaillée dans notre guide sur <a href="/blog/vendre-au-poids-en-ligne">vendre au poids en ligne</a>.</p>
-<h2>Les acomptes et l&rsquo;empreinte bancaire</h2>
-<p>Une commande de fêtes vous engage : vous achetez le produit, vous bloquez du temps de travail, vous refusez d&rsquo;autres clients. Il est normal de demander une garantie.</p>
-<p>Deux mécanismes fonctionnent, et ils ne s&rsquo;excluent pas :</p>
+<h2 id="acompte-ou-empreinte-bancaire-quelle-garantie-demander">Acompte ou empreinte bancaire : quelle garantie demander ?</h2>
+<p>Demandez un acompte ou le paiement en ligne pour les commandes prises longtemps à l&rsquo;avance, et gardez l&rsquo;empreinte bancaire pour celles passées dans la dernière semaine. Une commande de fêtes vous engage : vous achetez le produit, vous bloquez du temps de travail, vous refusez d&rsquo;autres clients. Il est normal de demander une garantie.</p>
+<p>Deux mécanismes fonctionnent, et ils ne s&rsquo;excluent pas. Notre comparatif <a href="/blog/acompte-arrhes-ou-empreinte-bancaire-commande">acompte, arrhes ou empreinte bancaire</a> détaille ce que chacun change si le client annule :</p>
 <ol>
 <li><strong>L&rsquo;acompte</strong> : 20 à 30 % à la commande, le solde au retrait. C&rsquo;est la pratique la plus répandue chez les traiteurs et sur les grosses pièces. Elle filtre les commandes qui n&rsquo;étaient qu&rsquo;une intention.</li>
-<li><strong>L&rsquo;empreinte bancaire</strong> : le client n&rsquo;est pas débité, le montant est réservé sur sa carte comme pour un hôtel, puis libéré automatiquement après le retrait. Sur Marchéo, l&rsquo;empreinte couvre jusqu&rsquo;à 75 % du panier et se libère 24 heures après le retrait. Si le client ne vient pas, vous décidez de capturer ou non.</li>
+<li><strong>L&rsquo;empreinte bancaire</strong> : le client n&rsquo;est pas débité, le montant est réservé sur sa carte comme pour un hôtel, puis libéré automatiquement après le retrait. Sur Marchéo, l&rsquo;empreinte couvre de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et se libère 24 heures après le retrait. Si le client ne vient pas, vous décidez de capturer ou non.</li>
 </ol>
+<p>Les banques limitent en général cette réservation à environ 7 jours : gardez-la pour les commandes passées peu de temps avant le retrait, et préférez le paiement en ligne pour les autres.</p>
 <p>Dans les deux cas, la condition juridique est la même : le client doit être informé avant de valider, avec le montant, le délai d&rsquo;annulation gratuite et les conditions. C&rsquo;est détaillé dans notre guide sur <a href="/blog/empreinte-bancaire-no-show-commerce-restaurant">l&rsquo;empreinte bancaire et les no-shows</a>.</p>
-<h2>Étaler les retraits, la vraie difficulté</h2>
-<p>Le 24 décembre, tout le monde veut son chapon à 11 h. Vous ne pouvez pas servir trente personnes en une heure sans que la file déborde sur le trottoir et que les clients repartent agacés d&rsquo;un magasin qui vient de faire sa meilleure journée de l&rsquo;année.</p>
+<h2 id="comment-etaler-les-retraits-du-24-decembre">Comment étaler les retraits du 24 décembre ?</h2>
+<p>Faites choisir un créneau de retrait dès la commande, avec un nombre maximum de commandes par tranche. Le 24 décembre, tout le monde veut son chapon à 11 h. Vous ne pouvez pas servir trente personnes en une heure sans que la file déborde sur le trottoir et que les clients repartent agacés d&rsquo;un magasin qui vient de faire sa meilleure journée de l&rsquo;année.</p>
 <p>La solution est mécanique : <strong>le créneau se choisit au moment de la commande</strong>, pas à l&rsquo;arrivée. Concrètement :</p>
 <ul>
 <li>des tranches de 15 ou 30 minutes, de l&rsquo;ouverture à la fermeture ;</li>
@@ -303,7 +361,16 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 </ul>
 <p>Le client qui a choisi 15 h 30 vient à 15 h 30. Il a pris le créneau lui-même, il l&rsquo;a vu dans sa confirmation, il ne le discute pas. Sur une journée de dix heures, vous passez d&rsquo;un pic ingérable à un flux régulier.</p>
 <p>Prévoyez une marge : gardez deux ou trois tranches vides en fin de journée pour les retards et les imprévus, et une file séparée pour les clients de passage qui achètent sans avoir commandé.</p>
-<h2>Ce qu&rsquo;il faut préparer côté outil</h2>
+<h2 id="comment-organiser-les-precommandes-du-nouvel-an">Comment organiser les précommandes du Nouvel An ?</h2>
+<p>Traitez le 31 comme une seconde saison, avec sa propre date limite et ses propres créneaux. Les produits changent peu, mais les quantités et les clients ne sont pas ceux de Noël.</p>
+<p>Trois réglages suffisent après le 25 :</p>
+<ul>
+<li>remettez à jour les quantités maximales, fiche par fiche, selon ce que vos fournisseurs livrent encore ;</li>
+<li>retirez les produits de Noël qui ne se vendent plus (bûches, chapons) et mettez en avant ceux du réveillon : huîtres, plateaux, pièces apéritives ;</li>
+<li>annoncez la date limite du 31 dès le retrait du 24, avec un mot dans chaque sac.</li>
+</ul>
+<p>Prenons un exemple. Si vous remettez 8 commandes par demi-heure de 9 h à 17 h le 31, vous servez jusqu&rsquo;à 128 commandes sans file. Au-delà, ouvrez des retraits le 30 après-midi pour ce qui se conserve.</p>
+<h2 id="quel-outil-pour-gerer-ses-precommandes-de-fetes">Quel outil pour gérer ses précommandes de fêtes ?</h2>
 <p>Un carnet papier tient jusqu&rsquo;à une trentaine de commandes. Au-delà, il coûte des erreurs. Ce dont vous avez besoin pour les fêtes :</p>
 <ul>
 <li>une <strong>page de commande en ligne</strong> accessible sans création de compte, où le client choisit ses produits, son créneau et paie ou laisse un acompte ;</li>
@@ -312,26 +379,28 @@ footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:
 <li>une <strong>liste de production</strong> qui totalise les quantités par référence, pour commander juste chez le fournisseur ;</li>
 <li>un <strong>canal de rappel</strong> (SMS ou notification) pour prévenir la veille.</li>
 </ul>
-<p>C&rsquo;est exactement ce que fait une boutique Marchéo : vos clients commandent depuis leur téléphone en 30 secondes, sans compte à créer, vous gardez 100 % de vos ventes puisqu&rsquo;il n&rsquo;y a aucune commission, et vous imprimez votre planning le matin. Si vous n&rsquo;avez encore rien, voyez d&rsquo;abord <a href="/blog/comment-creer-un-site-click-and-collect-pour-son-commerce">comment créer un site de click &amp; collect pour son commerce</a>, puis regardez la page dédiée à votre métier, par exemple <a href="/solutions/boucherie">le click &amp; collect pour une boucherie</a>.</p>
-<h2>Après les fêtes, ne perdez pas ce que vous avez gagné</h2>
-<p>Décembre vous apporte des clients que vous ne voyez pas le reste de l&rsquo;année. Deux gestes simples les font revenir :</p>
+<p>Une boutique Marchéo couvre l&rsquo;essentiel : vos clients commandent depuis leur téléphone en 30 secondes, sans compte à créer, choisissent un créneau avec une capacité maximale, et vous gardez 100 % de vos ventes puisqu&rsquo;il n&rsquo;y a aucune commission. Elle coûte 39 € par mois, sans engagement et sans matériel à acheter.</p>
+<p>Un point à prévoir : les créneaux s&rsquo;ouvrent sur les deux semaines à venir, donc vers le 11 décembre pour le 24. Pour les pièces à réserver plus tôt, gardez le téléphone jusqu&rsquo;à cette date. Si vous n&rsquo;avez encore rien, voyez d&rsquo;abord <a href="/blog/comment-creer-un-site-click-and-collect-pour-son-commerce">comment créer un site de click &amp; collect pour son commerce</a>, puis regardez la page dédiée à votre métier, par exemple <a href="/solutions/boucherie">le click &amp; collect pour une boucherie</a>.</p>
+<p>Si vous prenez encore vos commandes de fêtes sur un formulaire, notre comparatif <a href="/blog/google-forms-ou-logiciel-de-commande-commerce">Google Forms ou logiciel de commande</a> montre à partir de quand changer d&rsquo;outil.</p>
+<h2 id="que-faire-apres-les-fetes-pour-garder-ces-clients">Que faire après les fêtes pour garder ces clients ?</h2>
+<p>Gardez le contact et laissez la boutique ouverte. Décembre vous apporte des clients que vous ne voyez pas le reste de l&rsquo;année. Deux gestes simples les font revenir :</p>
 <ul>
 <li><strong>Gardez le contact</strong> : un client qui a commandé en ligne a laissé un moyen de le joindre. Un message en janvier pour la galette, un autre à Pâques, un troisième pour la fête des mères suffisent. Restez dans le cadre : consentement recueilli, désinscription possible en un clic.</li>
 <li><strong>Laissez la boutique ouverte</strong> : le client qui a découvert la commande en ligne pour son chapon reprendra le réflexe pour son rôti du dimanche. Fermer la boutique le 2 janvier annule tout le bénéfice.</li>
 </ul>
 <p>Le vrai gain des fêtes n&rsquo;est pas seulement le chiffre de dix jours. C&rsquo;est la centaine de clients qui savent maintenant que chez vous, on peut commander sans faire la queue.</p>
-<p>Vous pouvez voir à quoi ressemblerait votre boutique en 30 secondes, sans engagement et sans carte bancaire, depuis la page <a href="/inscription">démo gratuite</a> : choisissez votre métier, tapez le nom de votre commerce, et l&rsquo;aperçu s&rsquo;affiche.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quand faut-il ouvrir ses précommandes de Noël ?</summary><p>Début novembre pour les pièces qui demandent une commande chez le fournisseur (volailles fermières, gibier, plateaux de fruits de mer), mi-novembre pour le reste. Ouvrir plus tôt ne sert à rien : les clients ne se projettent pas, et vous gardez des commandes en attente pendant six semaines.</p></details><details><summary>Faut-il demander un acompte sur une commande de fêtes ?</summary><p>Oui dès que la commande engage un achat de votre côté. Un acompte de 20 à 30 % suffit à filtrer les commandes fantômes. L'autre option est l'empreinte bancaire : le client n'est pas débité, le montant est simplement réservé sur sa carte et libéré après le retrait.</p></details><details><summary>Comment éviter la file d'attente le 24 décembre ?</summary><p>En imposant un créneau de retrait au moment de la commande, par tranches de 15 ou 30 minutes, avec un nombre de commandes maximum par tranche. Les clients arrivent répartis sur la journée au lieu de se présenter tous entre 10 h et midi.</p></details><details><summary>Que faire des clients qui commandent encore par téléphone ?</summary><p>Vous les gardez, mais vous saisissez leur commande dans le même outil que les commandes en ligne. L'intérêt n'est pas d'interdire le téléphone, c'est d'avoir une seule liste, une seule date limite et un seul planning de retraits.</p></details></div>
+<p>Vous pouvez voir à quoi ressemblerait votre boutique en 30 secondes, sans engagement et sans carte bancaire, depuis la page <a href="/inscription">démo gratuite</a> : choisissez votre métier, tapez le nom de votre commerce, et l&rsquo;aperçu s&rsquo;affiche.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Combien coûte un outil de précommande de Noël pour un commerce de bouche ?</summary><p>Un carnet ne coûte rien et tient jusqu'à une trentaine de commandes. Avec Marchéo, la prise de commande en ligne avec retrait sur créneaux coûte 39 € par mois, sans engagement et sans commission sur les ventes, avec 399 € de frais d'installation uniques. La formule à 59 € par mois, avec 549 € d'installation, ajoute la livraison que vous organisez vous-même. Aucun matériel n'est à acheter.</p></details><details><summary>Quand faut-il ouvrir ses précommandes de Noël ?</summary><p>Début novembre pour réserver les pièces qui demandent une commande chez le fournisseur (volailles fermières, gibier, plateaux de fruits de mer), mi-novembre pour le reste, et début décembre pour les commandes en ligne si votre outil n'ouvre les créneaux que deux semaines avant. Ouvrir plus tôt ne sert à rien : les clients ne se projettent pas, et vous gardez des commandes en attente pendant six semaines.</p></details><details><summary>Faut-il demander un acompte sur une commande de fêtes ?</summary><p>Oui dès que la commande engage un achat de votre côté. Un acompte de 20 à 30 % suffit à filtrer les commandes fantômes. L'autre option, pour une commande passée peu de temps avant le retrait, est l'empreinte bancaire : le client n'est pas débité, le montant est simplement réservé sur sa carte et libéré après le retrait.</p></details><details><summary>Comment éviter la file d'attente le 24 décembre ?</summary><p>En imposant un créneau de retrait au moment de la commande, par tranches de 15 ou 30 minutes, avec un nombre de commandes maximum par tranche. Les clients arrivent répartis sur la journée au lieu de se présenter tous entre 10 h et midi.</p></details><details><summary>Que faire des clients qui commandent encore par téléphone ?</summary><p>Vous les gardez, mais vous saisissez leur commande dans le même outil que les commandes en ligne. L'intérêt n'est pas d'interdire le téléphone, c'est d'avoir une seule liste, une seule date limite et un seul planning de retraits.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
 <section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
   <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
 </article>
 <aside>
   <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
-  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/click-and-collect-commercant-guide-complet">Click &amp; collect : le guide complet</a><a href="/blog/creer-sa-boutique-en-ligne-commerce">Créer sa boutique en ligne</a><a href="/blog/click-and-collect-primeur">Le click &amp; collect pour un primeur</a><a href="/blog/poissonnerie-livraison-a-domicile">Livrer à domicile quand on est poissonnier</a><a href="/solutions/boulangerie">Click &amp; collect pour boulangeries et pâtisseries</a><a href="/solutions/boucherie">Click &amp; collect pour boucheries et charcuteries</a><a href="/solutions/poissonnerie">Click &amp; collect pour poissonneries</a><a href="/solutions/traiteur">Click &amp; collect pour traiteurs</a><a href="/solutions/fromagerie">Click &amp; collect pour fromageries et crèmeries</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/commande-buche-de-noel-en-ligne">Commandes de bûches de Noël en ligne</a><a href="/blog/commande-galette-des-rois-en-ligne">Commandes de galettes des rois en ligne</a><a href="/blog/click-and-collect-fromagerie">Le click &amp; collect pour une fromagerie</a><a href="/blog/click-and-collect-patisserie">Le click &amp; collect pour une pâtisserie</a><a href="/solutions/boulangerie">Site et click &amp; collect pour boulangeries et pâtisseries</a><a href="/solutions/boucherie">Site et click &amp; collect pour boucheries et charcuteries</a><a href="/solutions/poissonnerie">Site et click &amp; collect pour poissonneries</a><a href="/solutions/traiteur">Site et click &amp; collect pour traiteurs</a><a href="/solutions/fromagerie">Site et click &amp; collect pour fromageries et crèmeries</a></div>
 </aside>
 </div>
 </main>
-<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
-<script src="/assets/core/meta-pixel.js?v=1" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
 </body>
 </html>

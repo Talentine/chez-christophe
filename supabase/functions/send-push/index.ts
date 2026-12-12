@@ -86,6 +86,10 @@ serve(async (req) => {
         await webpush.sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
           payload,
+          // urgency 'high' : réveille le téléphone tout de suite (sinon Android
+          // retarde la notification quand il est en veille). TTL 1 h : si le
+          // téléphone est éteint, la notification arrive au rallumage.
+          { urgency: 'high', TTL: 3600 },
         );
         sent++;
       } catch (e: any) {

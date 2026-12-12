@@ -1,0 +1,625 @@
+/* Réseaux sociaux — admin Marchéo (version simple).
+ *
+ * 6 onglets, chacun utile :
+ *   Vue d'ensemble   ce qui a marché (nos meilleurs réels), nos performances sur 30 jours, ce que fait l'outil.
+ *   À valider        les conseils stories du soir, à valider avant 21 h.
+ *   Studio           les réels en préparation : à tourner → en montage → prêts → publiés.
+ *   Long format      nos vidéos YouTube et les extraits à en tirer.
+ *   Tendances        les 10 vidéos de la niche à refaire, choisies chaque lundi (automatique).
+ *   Connexion        Meta (Instagram + Facebook) et l'extension du PC.
+ *
+ * Données : fonction serveur public.social_crm (admin), tables social_contenus / social_projets / social_tendances
+ * (RLS admin), fonction Edge social-meta (Graph API).
+ */
+(function () {
+  'use strict';
+
+  var URL_SB = 'https://epvdzhzwfmtnioedyfgm.supabase.co';
+  var CLE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwdmR6aHp3Zm10bmlvZWR5ZmdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NDYwMTgsImV4cCI6MjA5MjAyMjAxOH0.NnMHas3OCJxfqQW3lUG9LDrklsuO_c9-Xpm41K5q1uc';
+
+  var ONGLETS = [['apercu', 'Vue d\'ensemble'], ['valider', 'À valider'], ['studio', 'Studio'], ['long', 'Long format'], ['tendances', 'Tendances de la semaine'], ['connexion', 'Connexion']];
+  var COLONNES = [
+    ['tourner', 'À tourner', ['idee', 'script', 'tournage'], 'idee'],
+    ['montage', 'En montage', ['montage'], 'montage'],
+    ['pret', 'À vérifier', ['pret'], 'pret'],
+    ['publie', 'Programmé / publié', ['programme', 'publie', 'analyse'], null]
+  ];
+  var TYPES_ACCROCHE = ['Étiquette', 'Conditionnelle', 'Ordre', 'Affirmation choc', 'Question', 'Chiffre', 'Récit', 'Scène', 'Prix', 'Secret', 'Avant/Après', 'Liste'];
+  var R = { onglet: 'apercu', racine: null, cache: {}, periode: 'tout' };
+
+  // ───────────────────────────── Outils ─────────────────────────────
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function lienSur(u) { return /^https:\/\//i.test(String(u || '')) ? esc(u) : ''; }
+  function nb(v) { var n = Number(v); return v != null && v !== '' && isFinite(n) ? n.toLocaleString('fr-FR') : '—'; }
+  function dt(v, heure) {
+    if (!v) return '—';
+    var d = new Date(v); if (isNaN(d)) return '—';
+    return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + (heure ? ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '');
+  }
+  function depuis(v) {
+    if (!v) return '—';
+    var m = Math.round((Date.now() - new Date(v).getTime()) / 60000);
+    if (m < 1) return 'à l\'instant'; if (m < 60) return 'il y a ' + m + ' min';
+    var h = Math.round(m / 60); if (h < 48) return 'il y a ' + h + ' h';
+    return 'il y a ' + Math.round(h / 24) + ' j';
+  }
+  function jeton() {
+    try { if (typeof sessionAdmin !== 'undefined' && sessionAdmin) return sessionAdmin; } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem('session_admin') || 'null'); if (s && s.access_token) return s.access_token; } catch (e) {}
+    return null;
+  }
+  function toast(m) { var t = document.createElement('div'); t.className = 'rs-toast'; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2800); }
+  async function api(op, p) {
+    var r = await fetch(URL_SB + '/rest/v1/rpc/social_crm', { method: 'POST', headers: { apikey: CLE_ANON, Authorization: 'Bearer ' + (jeton() || CLE_ANON), 'Content-Type': 'application/json' }, body: JSON.stringify({ p_op: op, p: p || {} }) });
+    var j = await r.json().catch(function () { return null; });
+    if (!r.ok) throw new Error((j && (j.message || j.error)) || ('Erreur ' + r.status));
+    return j;
+  }
+  async function rest(methode, chemin, corps, prefer) {
+    var h = { apikey: CLE_ANON, Authorization: 'Bearer ' + (jeton() || CLE_ANON), 'Content-Type': 'application/json' };
+    if (prefer) h.Prefer = prefer;
+    var r = await fetch(URL_SB + '/rest/v1/' + chemin, { method: methode, headers: h, body: corps == null ? undefined : JSON.stringify(corps) });
+    var t = await r.text(); var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+    if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('Erreur ' + r.status));
+    return j;
+  }
+  async function meta(action, corps) {
+    var r = await fetch(URL_SB + '/functions/v1/social-meta', { method: 'POST', headers: { apikey: CLE_ANON, Authorization: 'Bearer ' + (jeton() || ''), 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action: action }, corps || {})) });
+    var j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(j.error || ('Erreur ' + r.status));
+    return j;
+  }
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+  function zone() { return R.racine && R.racine.querySelector('#rsContenu'); }
+  function tag(t, c) { return '<span class="rs-tag ' + (c || '') + '">' + esc(t) + '</span>'; }
+  function texteDe(t) { if (t == null) return ''; if (Array.isArray(t)) return t.join('\n'); if (typeof t === 'string') return t; return JSON.stringify(t); }
+  function opts(liste, val) { return liste.map(function (o) { var v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (String(v) === String(val) ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join(''); }
+  function aller(o) { R.onglet = o; try { localStorage.setItem('rs_onglet', o); } catch (e) {} dessinerOnglets(); afficher(); }
+  function panneau(html) {
+    var v = el('<div class="rs-voile rs"><div class="rs-panneau">' + html + '</div></div>');
+    v.onclick = function (e) { if (e.target === v) v.remove(); };
+    document.body.appendChild(v);
+    v.querySelectorAll('[data-fermer]').forEach(function (f) { f.onclick = function () { v.remove(); }; });
+    return v;
+  }
+
+  // ───────────────────────────── Ouverture ─────────────────────────────
+  function ouvrir() {
+    var page = document.getElementById('page-reseaux');
+    if (!page) return;
+    if (!R.racine) {
+      page.innerHTML = '<div class="rs" id="rsRacine"><div class="rs-tete"><div><h1>Réseaux sociaux</h1><p>Instagram marcheo.fr et Page Facebook Marchéo.fr</p></div>' +
+        '<button class="rs-btn" id="rsActualiser">Actualiser</button></div><nav class="rs-onglets" id="rsOnglets"></nav><div id="rsContenu"></div></div>';
+      R.racine = page.querySelector('#rsRacine');
+      R.racine.querySelector('#rsActualiser').onclick = function () { R.cache = {}; afficher(); };
+      try { var o = localStorage.getItem('rs_onglet'); if (o && ONGLETS.some(function (x) { return x[0] === o; })) R.onglet = o; } catch (e) {}
+    }
+    dessinerOnglets(); afficher();
+  }
+  function dessinerOnglets() {
+    var nav = R.racine.querySelector('#rsOnglets');
+    nav.innerHTML = ONGLETS.map(function (o) {
+      var p = o[0] === 'valider' && R.cache.nbValider ? '<span class="rs-pastille">' + R.cache.nbValider + '</span>' : '';
+      return '<button data-o="' + o[0] + '" class="' + (o[0] === R.onglet ? 'actif' : '') + '">' + esc(o[1]) + p + '</button>';
+    }).join('');
+    nav.querySelectorAll('button').forEach(function (b) { b.onclick = function () { aller(b.dataset.o); }; });
+  }
+  async function afficher() {
+    var z = zone(); if (!z) return;
+    z.innerHTML = '<div class="rs-vide">Chargement…</div>';
+    try { await (VUES[R.onglet] || VUES.apercu)(z); } catch (e) { z.innerHTML = '<div class="rs-erreur">' + esc(e && e.message || e) + '</div>'; }
+  }
+  function pastilleMenu(n) {
+    R.cache.nbValider = n || 0;
+    var p = document.getElementById('navPastilleReseaux');
+    if (p) { p.hidden = !R.cache.nbValider; p.textContent = R.cache.nbValider || ''; }
+  }
+
+  // ───────────────────────────── Vue d'ensemble ─────────────────────────────
+  // Classement : la meilleure mesure disponible (vues + partages + enregistrements, sinon J'aime et commentaires).
+  function poids(c) {
+    var s = c.stats || {};
+    if (s.vues != null) return Number(s.vues) + 40 * (Number(s.partages) || 0) + 40 * (Number(s.enregistrements) || 0);
+    return (Number(s.likes) || 0) + 5 * (Number(s.commentaires) || 0) + 10 * (Number(s.partages) || 0);
+  }
+  function somme(liste, k) { return liste.reduce(function (a, c) { return a + (Number((c.stats || {})[k]) || 0); }, 0); }
+  function evol(a, b) {
+    if (!b) return '';
+    var p = Math.round(100 * (a - b) / b);
+    return ' <span class="rs-evol ' + (p >= 0 ? 'ok' : 'ko') + '">' + (p >= 0 ? '↑ +' : '↓ ') + p + ' %</span>';
+  }
+  async function vueApercu(z) {
+    var res = await Promise.all([
+      api('tableau'),
+      rest('GET', 'social_contenus?select=id,code,titre,accroche,legende,format,publie_le,lien,couverture,stats,gagnant,parent_id,ig_media_id&statut=in.(publie,analyse)&order=publie_le.desc.nullslast&limit=1000'),
+      api('connexion')
+    ]);
+    var t = res[0], cs = res[1] || [], cx = res[2] || {};
+    pastilleMenu(t.a_valider);
+    var maintenant = Date.now(), J = 86400000;
+    var publies = cs.filter(function (c) { return c.publie_le; });
+    var p30 = publies.filter(function (c) { return maintenant - new Date(c.publie_le) < 30 * J; });
+    var p60 = publies.filter(function (c) { var a = maintenant - new Date(c.publie_le); return a >= 30 * J && a < 60 * J; });
+    var sansVues = !cs.some(function (c) { return c.ig_media_id && c.stats && c.stats.portee != null; });
+    var ig = (cx.detail || {}).instagram || {};
+
+    // 1. Ce qui a marché
+    var base = R.periode === '30' ? p30 : cs;
+    var top = base.filter(function (c) { return !c.parent_id; }).sort(function (a, b) { return poids(b) - poids(a); }).slice(0, 12);
+    var cartes = top.map(function (c, i) {
+      var s = c.stats || {};
+      var m = [];
+      if (s.vues != null) m.push('<b>' + nb(s.vues) + '</b> vues');
+      if (s.partages != null) m.push('<b>' + nb(s.partages) + '</b> partages');
+      if (s.enregistrements != null) m.push('<b>' + nb(s.enregistrements) + '</b> enreg.');
+      m.push('<b>' + nb(s.likes) + '</b> J\'aime');
+      if (s.commentaires) m.push('<b>' + nb(s.commentaires) + '</b> com.');
+      return '<div class="rs-reel" role="button" tabindex="0" data-reel="' + c.id + '">' +
+        '<div class="rs-reel-img">' + (c.couverture ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<span class="rs-rang">' + (i + 1) + '</span></div>' +
+        '<div class="rs-reel-txt"><b>' + esc(c.accroche || c.titre || 'Réel').slice(0, 90) + '</b><div class="rs-reel-m">' + m.join(' · ') + '</div><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div></div>';
+    }).join('');
+
+    // 2. Nos performances
+    function bloc(l, v, a, b) { return '<div class="rs-carte rs-kpi"><div class="rs-kpi-l">' + l + '</div><div class="rs-kpi-v">' + v + '</div><div class="rs-kpi-s">' + (b != null ? 'mois d\'avant : ' + nb(b) + evol(a, b) : '&nbsp;') + '</div></div>'; }
+    var ab = t.abonnes || {};
+
+    // 3. L'outil
+    var k = t.kpi || {};
+    function mini(cle, l) { var v = k[cle] || {}; return '<div class="rs-mini"><b>' + nb(v.j7 || 0) + '</b><span>' + l + '</span></div>'; }
+
+    z.innerHTML =
+      (t.a_valider ? '<div class="rs-info"><b>' + t.a_valider + ' conseil' + (t.a_valider > 1 ? 's' : '') + ' story à valider</b> avant 21 h. <button class="rs-btn petit or" data-aller="valider">Valider</button></div>' : '') +
+      '<section class="rs-section"><div class="rs-section-tete"><h2>Nos réels qui ont marché</h2><div class="rs-choix">' +
+        '<button data-p="tout" class="' + (R.periode === 'tout' ? 'actif' : '') + '">Depuis le début</button><button data-p="30" class="' + (R.periode === '30' ? 'actif' : '') + '">30 derniers jours</button></div></div>' +
+        (sansVues ? '<div class="rs-info">Les <b>vues, partages et enregistrements</b> de tous nos réels arriveront dès que l\'autorisation statistiques sera ajoutée au jeton Meta (onglet Connexion). En attendant, le classement se fait sur les J\'aime et les commentaires.</div>' : '') +
+        (cartes ? '<div class="rs-reels">' + cartes + '</div>' : '<div class="rs-vide">Pas encore de réel publié sur cette période.</div>') + '</section>' +
+      '<section class="rs-section"><div class="rs-section-tete"><h2>Nos performances, 30 derniers jours</h2></div><div class="rs-grille">' +
+        bloc('Abonnés Instagram', nb(ig.followers_count), null, null) +
+        bloc('Nouveaux abonnés, 7 jours', nb(ab.j7 || 0), null, null) +
+        bloc('Publications', nb(p30.length), p30.length, p60.length) +
+        (sansVues ? '' : bloc('Vues', nb(somme(p30, 'vues')), somme(p30, 'vues'), somme(p60, 'vues'))) +
+        bloc('J\'aime', nb(somme(p30, 'likes')), somme(p30, 'likes'), somme(p60, 'likes')) +
+        bloc('Commentaires', nb(somme(p30, 'commentaires')), somme(p30, 'commentaires'), somme(p60, 'commentaires')) +
+        (sansVues ? '' : bloc('Partages', nb(somme(p30, 'partages')), somme(p30, 'partages'), somme(p60, 'partages'))) +
+      '</div></section>' +
+      '<section class="rs-section"><div class="rs-section-tete"><h2>Notre présence chez les commerçants, 7 derniers jours</h2><span class="rs-note">dernier passage de l\'outil ' + depuis((t.dernier_passage || {}).le) + '</span></div>' +
+        '<div class="rs-minis">' + mini('ig_story', 'stories aimées') + mini('ig_like', 'publications aimées (IG)') + mini('fb_like', 'J\'aime sur des Pages (FB)') +
+        mini('fb_partage', 'partages dans les groupes') + mini('ig_abonnement', 'abonnements IG') + mini('fb_abonnement', 'abonnements FB') + '</div></section>';
+    z.querySelectorAll('[data-aller]').forEach(function (b) { b.onclick = function () { aller(b.dataset.aller); }; });
+    z.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { R.periode = b.dataset.p; afficher(); }; });
+    z.querySelectorAll('[data-reel]').forEach(function (d) {
+      d.onclick = function () { var c = top.find(function (x) { return String(x.id) === d.dataset.reel; }); if (c) apercuReel(c, top.indexOf(c) + 1); };
+      d.onkeydown = function (e) { if (e.key === 'Enter') d.onclick(); };
+    });
+  }
+
+  // Aperçu d'un de nos réels (vidéo, chiffres, légende) et remix
+  function statsLigne(s) {
+    s = s || {}; var m = [];
+    [['vues', 'vues'], ['portee', 'comptes touchés'], ['likes', 'J\'aime'], ['commentaires', 'commentaires'], ['partages', 'partages'], ['enregistrements', 'enregistrements']].forEach(function (k) {
+      if (s[k[0]] != null) m.push('<div class="rs-mini"><b>' + nb(s[k[0]]) + '</b><span>' + k[1] + '</span></div>');
+    });
+    return '<div class="rs-minis">' + m.join('') + '</div>';
+  }
+  function apercuReel(c, rang) {
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (rang ? 'N° ' + rang + ' : ' : '') + esc(c.accroche || c.titre || 'Réel').slice(0, 110) + '</h2><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div>' +
+      '<div class="rs-outils"><button class="rs-btn or" id="aRemix">Remixer</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<div class="rs-apercu"><div class="rs-apercu-video" id="aVideo">' + (c.couverture ? '<img referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<div class="rs-note">' + (c.ig_media_id ? 'Chargement de la vidéo…' : 'Vidéo non reliée à Instagram.') + '</div></div>' +
+      '<div><h3>Ses chiffres</h3>' + statsLigne(c.stats) +
+      (c.legende ? '<h3>Légende</h3><div class="rs-legende">' + esc(c.legende).replace(/\n/g, '<br>') + '</div>' : '') +
+      (c.lien ? '<div class="rs-note" style="margin-top:10px"><a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">Ouvrir sur Instagram</a></div>' : '') + '</div></div>');
+    if (c.ig_media_id) meta('media', { ig_media_id: c.ig_media_id }).then(function (r) {
+      var z = v.querySelector('#aVideo'); if (!z) return;
+      if (r.media_url) z.innerHTML = '<video controls playsinline preload="metadata" src="' + esc(r.media_url) + '"' + (c.couverture ? ' poster="' + lienSur(c.couverture) + '"' : '') + '></video>';
+      else z.querySelector('.rs-note').textContent = 'Vidéo indisponible.';
+    }).catch(function (e) { var n = v.querySelector('#aVideo .rs-note'); if (n) n.textContent = 'Vidéo indisponible (' + e.message + ').'; });
+    v.querySelector('#aRemix').onclick = function () { remixer(c, v); };
+  }
+  var CHANGEMENTS = [['accroche', 'Nouvelle accroche (texte et premières secondes)'], ['couverture', 'Nouvelle couverture'], ['cadrage', 'Autre cadrage ou ordre des plans'],
+    ['couleurs', 'Autres couleurs et texte à l\'écran'], ['musique', 'Autre musique'], ['court', 'Version plus courte']];
+  function remixer(c, parent) {
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>Remixer ce réel</h2><div class="rs-note">Une autre version de « ' + esc((c.accroche || c.titre || '').slice(0, 70)) + ' ». Le PC prépare la vidéo, puis elle se publie toute seule.</div></div>' +
+      '<div class="rs-outils"><button class="rs-btn or" id="rOk">Créer la nouvelle version</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<label class="rs-champ">Ce qu\'on change</label>' + CHANGEMENTS.map(function (k, i) { return '<label class="rs-check"><input type="checkbox" data-ch="' + k[0] + '"' + (i < 3 ? ' checked' : '') + '> ' + k[1] + '</label>'; }).join('') +
+      '<label class="rs-champ">Nouvelle accroche</label><input id="rAcc" value="' + esc(c.accroche || (c.titre || '').split('\n')[0]) + '">' +
+      '<div class="rs-outils" style="margin:6px 0 0"><button class="rs-btn petit" id="rIdees">Idées d\'accroches</button></div>' +
+      '<div class="rs-form2"><div><label class="rs-champ">Publier en</label><select id="rFormat"><option value="reel_essai">Réel d\'essai</option><option value="reel">Réel normal</option></select></div>' +
+      '<div><label class="rs-champ">Publication prévue (vide = le PC choisit le prochain créneau)</label><input id="rDate" type="datetime-local"></div></div>' +
+      '<label class="rs-champ">Autre consigne (facultatif)</label><textarea id="rConsigne" rows="2" placeholder="Ex. : garder la scène du rideau, finir sur le chiffre."></textarea>');
+    v.querySelector('#rIdees').onclick = function () { accroches(function (h) { v.querySelector('#rAcc').value = h; }); };
+    v.querySelector('#rOk').onclick = async function () {
+      var ch = [].slice.call(v.querySelectorAll('[data-ch]:checked')).map(function (i) { return i.dataset.ch; });
+      var acc = v.querySelector('#rAcc').value.trim(), f = v.querySelector('#rFormat').value, d = v.querySelector('#rDate').value;
+      if (!ch.length) { toast('Cochez au moins un changement'); return; }
+      var b = this; b.disabled = true;
+      try {
+        await rest('POST', 'social_contenus', {
+          titre: 'Remix : ' + (acc || c.accroche || c.titre || 'réel').slice(0, 100), accroche: acc || null, legende: c.legende || null,
+          format: f, essai: f === 'reel_essai', statut: 'montage', parent_id: c.id, date_prevue: d ? new Date(d).toISOString() : null, tags: ['remix'],
+          script: { remix: { source_id: c.id, source_media_id: c.ig_media_id || null, source_lien: c.lien || null, changements: ch, consigne: v.querySelector('#rConsigne').value.trim() || null } },
+          notes: 'Remix demandé depuis la vue d\'ensemble.'
+        });
+        toast('Nouvelle version dans le Studio (En montage)'); v.remove(); if (parent) parent.remove();
+      } catch (e) { b.disabled = false; toast(e.message); }
+    };
+  }
+
+  // ───────────────────────────── À valider ─────────────────────────────
+  async function vueValider(z) {
+    var conseils = (await api('conseils')) || [];
+    var aval = conseils.filter(function (c) { return c.statut === 'a_valider'; });
+    pastilleMenu(aval.length); dessinerOnglets();
+    var envoyes = conseils.filter(function (c) { return c.statut === 'envoye' || c.statut === 'pret'; }).slice(0, 8);
+    function carte(c) {
+      var imgs = (c.stories || []).slice(0, 4).map(function (s) {
+        var u = String(s.url || ''); var href = u.indexOf('/') === 0 ? 'https://www.instagram.com' + u : c.lien;
+        return '<a href="' + lienSur(href) + '" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(s.image) + '" alt=""></a>';
+      }).join('');
+      return '<div class="rs-carte" style="margin-bottom:12px"><div class="rs-conseil"><div class="rs-conseil-imgs">' + (imgs || '<span class="rs-note">Stories expirées</span>') + '</div><div>' +
+        '<h3><span>' + esc(c.nom || c.compte) + ' <span class="rs-note">' + esc(c.compte) + '</span></span></h3>' +
+        '<textarea data-texte="' + c.id + '" rows="4">' + esc(texteDe(c.texte)) + '</textarea>' +
+        '<div class="rs-outils" style="margin-top:8px"><button class="rs-btn ok" data-valider="' + c.id + '">Valider</button><button class="rs-btn ko" data-refuser="' + c.id + '">Refuser</button>' +
+        '<a class="rs-btn petit" href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">Voir ses stories</a></div>' +
+        '<p class="rs-note">Vous pouvez corriger le texte : c\'est votre version qui part, vers 21 h.</p></div></div></div>';
+    }
+    z.innerHTML = (aval.length ? aval.map(carte).join('') : '<div class="rs-carte"><div class="rs-vide">Rien à valider pour l\'instant. Les conseils du soir sont prêts entre 17 h et 20 h.</div></div>') +
+      (envoyes.length ? '<section class="rs-section"><div class="rs-section-tete"><h2>Derniers conseils validés</h2></div><div class="rs-carte">' + envoyes.map(function (c) {
+        return '<div class="rs-ligne-l"><span>' + esc(c.compte) + '</span><span class="rs-note">' + esc(texteDe(c.texte)).slice(0, 160) + '</span>' + tag(c.statut === 'envoye' ? 'envoyé ' + dt(c.envoye_le, true) : 'part à 21 h', c.statut === 'envoye' ? 'ok' : 'or') + '</div>';
+      }).join('') + '</div></section>' : '');
+    z.querySelectorAll('[data-valider]').forEach(function (b) {
+      b.onclick = async function () {
+        var id = b.dataset.valider; var tx = z.querySelector('[data-texte="' + id + '"]').value.trim();
+        if (!tx) { toast('Le texte est vide'); return; }
+        b.disabled = true;
+        try { await api('conseil_valider', { id: Number(id), texte: tx }); toast('Validé : envoi vers 21 h'); afficher(); } catch (e) { b.disabled = false; toast(e.message); }
+      };
+    });
+    z.querySelectorAll('[data-refuser]').forEach(function (b) {
+      b.onclick = async function () { try { await api('conseil_refuser', { id: Number(b.dataset.refuser) }); afficher(); } catch (e) { toast(e.message); } };
+    });
+  }
+
+  // ───────────────────────────── Studio ─────────────────────────────
+  async function vueStudio(z) {
+    var cs = await rest('GET', 'social_contenus?select=*&ig_media_id=is.null&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=500');
+    var J = 86400000;
+    cs = cs.filter(function (c) { return !(c.statut === 'publie' || c.statut === 'analyse') || !c.publie_le || Date.now() - new Date(c.publie_le) < 14 * J; });
+    function rangPack(c) { var k = c.script || {}; return k.pack ? (k.lot || 9) * 100 + (k.numero || 0) : 0; }
+    cs.sort(function (x, y) { var a = rangPack(x), b = rangPack(y); return (a && b) ? a - b : 0; });
+    var versions = await rest('GET', 'social_contenus?select=id,parent_id,statut,date_prevue,ig_media_id,publication,fichier,accroche,legende,script,format,lien&tags=cs.{version}&statut=neq.archive&order=date_prevue.asc.nullslast,id&limit=2000');
+    cs = cs.filter(function (c) { return (c.tags || []).indexOf('version') < 0; });
+    function vDe(c) { return versions.filter(function (x) { return x.parent_id === c.id; }); }
+    function tagVersions(c) {
+      var l = vDe(c); if (!l.length) return '';
+      var pub = l.filter(function (x) { return x.ig_media_id; }).length, err = l.filter(function (x) { return (x.publication || {}).etat === 'erreur'; }).length;
+      return c.statut === 'pret' ? tag(l.length + ' versions à vérifier', 'or') : tag(pub + ' / ' + l.length + ' publiées', pub ? 'ok' : 'bleu') + (err ? tag(err + ' en échec', 'ko') : '');
+    }
+    z.innerHTML = '<div class="rs-outils"><button class="rs-btn or" id="sNouveau">+ Nouveau réel</button><span class="rs-note">Glissez une carte d\'une colonne à l\'autre pour la faire avancer.</span></div>' +
+      '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
+        var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0; });
+        return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
+          return '<div class="rs-carte-c" draggable="true" data-id="' + c.id + '"><b>' + esc((c.script || {}).pack ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
+            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + tagVersions(c) +
+            ((c.script || {}).a_refaire && c.statut === 'montage' ? tag('à refaire', 'ko') : '') +
+            (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
+            (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') +
+            (c.statut === 'programme' && !vDe(c).length ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+        }).join('') + (items.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
+      }).join('') + '</div>';
+    z.querySelector('#sNouveau').onclick = function () { fiche(null); };
+    z.querySelectorAll('.rs-carte-c').forEach(function (c) {
+      c.onclick = function (e) { if (e.target.closest('a')) return; var k = cs.find(function (k) { return String(k.id) === c.dataset.id; }); fiche(k, vDe(k)); };
+      c.ondragstart = function (e) { e.dataTransfer.setData('text/plain', c.dataset.id); };
+    });
+    z.querySelectorAll('.rs-col-k').forEach(function (col) {
+      col.ondragover = function (e) { e.preventDefault(); col.classList.add('survol'); };
+      col.ondragleave = function () { col.classList.remove('survol'); };
+      col.ondrop = async function (e) {
+        e.preventDefault(); col.classList.remove('survol');
+        var id = e.dataTransfer.getData('text/plain'); var def = COLONNES.find(function (x) { return x[0] === col.dataset.col; });
+        if (!id || !def) return;
+        var c = cs.find(function (k) { return String(k.id) === id; }); if (c && def[2].indexOf(c.statut) >= 0) return;
+        if (!def[3]) { toast('Ouvrez le réel pour le valider et le programmer'); return; }
+        try { await rest('PATCH', 'social_contenus?id=eq.' + encodeURIComponent(id), { statut: def[3] }); afficher(); } catch (err) { toast(err.message); }
+      };
+    });
+  }
+  function controles(d) {
+    var acc = (d.accroche || '').trim(), sc = d.script || {};
+    var tags = (String(d.legende || '')).match(/#[\wÀ-ÿ]+/g) || [];
+    return [
+      [acc && acc.split(/\s+/).length <= 12, 'Accroche courte (12 mots au plus), dite et écrite à l\'écran'],
+      [!!(sc.retenir || '').trim() && !!(sc.valeur || '').trim(), 'Le problème, puis la valeur donnée (la promesse est tenue)'],
+      [!!(sc.preuve || '').trim(), 'Une preuve : chiffre, vrai commerçant, avant/après'],
+      [tags.length <= 5, '5 mots-dièse au plus'],
+      [!!sc.charte, 'Logo marchéo.fr en haut, blanc et orange, une seule police']
+    ];
+  }
+  function fiche(c, versions) {
+    var nouveau = !c; versions = versions || [];
+    c = c || { titre: '', format: 'reel', statut: 'idee', script: {} };
+    var sc = c.script || {};
+    var dv = c.date_prevue ? new Date(new Date(c.date_prevue).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (nouveau ? 'Nouveau réel' : esc(sc.pack ? c.titre : (c.accroche || c.titre))) + '</h2></div>' +
+      '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<div class="rs-form2"><div><label class="rs-champ">Format</label><select id="fFormat">' + opts([['reel', 'Réel'], ['reel_essai', 'Réel d\'essai'], ['extrait', 'Extrait de vidéo YouTube'], ['carrousel', 'Carrousel'], ['story', 'Story']], c.format) + '</select></div>' +
+      '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '"></div></div>' +
+      (versions.length ? versionsHtml(c, versions) : '') + (!versions.length && c.fichier && !c.ig_media_id && (c.publication || {}).etat !== 'attente_fichier' ? '<div class="rs-carte rs-fiche-video" style="margin-top:12px"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') + (sc.a_refaire && c.statut === 'montage' ? '<div class="rs-pub-err" style="margin-top:12px">À refaire : ' + esc(sc.a_refaire.commentaire) + '</div>' : '') +
+      (sc.pack ? packHtml(sc) : '') +
+      '<div class="rs-script" style="margin-top:12px">' +
+        '<div><label class="rs-champ">1. Accroche (les 3 premières secondes)</label><input id="fAccroche" value="' + esc(c.accroche || c.titre || '') + '"><div class="rs-outils" style="margin:6px 0 0"><select id="fType"><option value="">Type d\'accroche…</option>' + opts(TYPES_ACCROCHE, c.type_accroche) + '</select><button class="rs-btn petit" id="fIdees">Idées d\'accroches</button></div></div>' +
+        '<div><label class="rs-champ">2. Le problème (ce qui retient)</label><textarea id="fRetenir" rows="2">' + esc(sc.retenir || '') + '</textarea></div>' +
+        '<div><label class="rs-champ">3. La valeur (ce qu\'on donne)</label><textarea id="fValeur" rows="3">' + esc(sc.valeur || '') + '</textarea></div>' +
+        '<div><label class="rs-champ">4. La preuve</label><textarea id="fPreuve" rows="2">' + esc(sc.preuve || '') + '</textarea></div>' +
+        '<div><label class="rs-champ">5. L\'appel doux</label><input id="fAppel" value="' + esc(sc.appel || '') + '" placeholder="Envoie ce réel à un commerçant qui en a besoin."></div>' +
+      '</div>' +
+      '<label class="rs-champ">Légende</label><textarea id="fLegende" rows="4">' + esc(c.legende || '') + '</textarea>' +
+      (versions.length ? '' : publicationHtml(c, nouveau)) +
+      '<label class="rs-champ">Notes de tournage</label><textarea id="fNotes" rows="3">' + esc(c.notes || '') + '</textarea>' +
+      '<label class="rs-check"><input type="checkbox" id="fCharte"' + (sc.charte ? ' checked' : '') + '> Charte respectée (logo marchéo.fr en haut, blanc et orange, une seule police)</label>' +
+      '<div id="fVerif" class="rs-carte" style="margin-top:12px"></div>');
+    var fichier = c.fichier || null;
+    function lire() {
+      var d = v.querySelector('#fDate').value, acc = v.querySelector('#fAccroche').value.trim(), f = v.querySelector('#fFormat').value;
+      return { titre: sc.pack ? c.titre : (acc || 'Réel sans titre'), accroche: acc || null, type_accroche: v.querySelector('#fType').value || null, format: f,
+        essai: f === 'reel_essai' || f === 'extrait' || !!c.essai, date_prevue: d ? new Date(d).toISOString() : null,
+        script: Object.assign({}, sc, { retenir: v.querySelector('#fRetenir').value, valeur: v.querySelector('#fValeur').value, preuve: v.querySelector('#fPreuve').value, appel: v.querySelector('#fAppel').value, charte: v.querySelector('#fCharte').checked }),
+        legende: v.querySelector('#fLegende').value || null, notes: v.querySelector('#fNotes').value || null, fichier: fichier || null };
+    }
+    function verif() {
+      var l = controles(lire()); var ok = l.filter(function (x) { return x[0]; }).length;
+      v.querySelector('#fVerif').innerHTML = '<h3>Avant de publier : ' + ok + ' / ' + l.length + '</h3>' + l.map(function (x) { return '<div class="rs-check ' + (x[0] ? 'ok' : '') + '">' + (x[0] ? '✓' : '○') + ' ' + esc(x[1]) + '</div>'; }).join('');
+    }
+    v.querySelectorAll('input,textarea,select').forEach(function (i) { i.addEventListener('input', verif); i.addEventListener('change', verif); });
+    verif();
+    v.querySelector('#fIdees').onclick = function () { accroches(function (h) { v.querySelector('#fAccroche').value = h; verif(); }); };
+    if (versions.length) brancherVersions(v, c, versions);
+    var fr = v.querySelector('#fRelancer');
+    if (fr) fr.onclick = async function () {
+      if (!confirm('Vérifiez d\'abord sur Instagram que le réel n\'a pas été publié. Relancer la publication ?')) return;
+      try { await rest('PATCH', 'social_contenus?id=eq.' + c.id, { publication: {} }); toast('Relancée : publication dans les 5 minutes si la date est passée'); v.remove(); afficher(); } catch (e) { toast(e.message); }
+    };
+    v.querySelector('#fSauver').onclick = async function () {
+      var d = lire(); if (nouveau) d.statut = 'idee';
+      var auto = v.querySelector('#fAuto');
+      if (auto && auto.checked) {
+        if (!d.date_prevue) { toast('Choisissez la date de publication'); return; }
+        if (!d.legende) { toast('Écrivez la légende'); return; }
+        d.statut = 'programme';
+      } else if (auto && c.statut === 'programme') d.statut = 'pret';
+      try { if (nouveau) await rest('POST', 'social_contenus', d); else await rest('PATCH', 'social_contenus?id=eq.' + c.id, d); toast('Enregistré'); v.remove(); afficher(); } catch (e) { toast(e.message); }
+    };
+    if (!nouveau) v.querySelector('#fSuppr').onclick = async function () { if (!confirm('Supprimer ce réel du studio ?')) return; try { await rest('DELETE', 'social_contenus?id=eq.' + c.id); v.remove(); afficher(); } catch (e) { toast(e.message); } };
+  }
+  // Versions montées d'un réel (5 accroches × 4 corps) : Paul les regarde, décoche celles qu'il ne veut pas,
+  // puis « Valider et programmer » les répartit (10 réels d'essai par jour au plus, jamais deux versions du même réel le même jour).
+  var CRENEAUX = [[8, 0], [9, 30], [11, 0], [12, 30], [14, 0], [15, 30], [17, 0], [18, 30], [20, 0], [21, 30]];
+  function nomVersion(x) { var k = (x.script || {}).version || {}; return (k.hook || '?') + ' × ' + (k.corps || '?'); }
+  function versionsHtml(c, l) {
+    var aVerifier = c.statut === 'pret';
+    return '<div class="rs-carte rs-versions" style="margin-top:12px"><h3>' + (aVerifier ? 'À vérifier : ' : '') + l.length + ' versions montées</h3>' +
+      (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai, une par jour, entre 8 h et 22 h.</div>' : '') +
+      '<div class="rs-versions-grille">' + l.map(function (x) {
+        var p = x.publication || {};
+        var etat = x.ig_media_id ? tag('publiée', 'ok') + (x.lien ? ' <a href="' + lienSur(x.lien) + '" target="_blank" rel="noopener">voir</a>' : '')
+          : p.etat === 'erreur' ? tag('échec', 'ko') : x.statut === 'programme' ? tag(dt(x.date_prevue, true), 'bleu') : '';
+        return '<div class="rs-version"><video controls preload="metadata" playsinline src="' + lienSur(x.fichier) + (x.fichier ? '#t=0.6' : '') + '"></video>' +
+          '<div class="rs-version-pied"><b>' + esc(nomVersion(x)) + '</b>' + (aVerifier ? '<label><input type="checkbox" data-garder="' + x.id + '" checked> garder</label>' : etat) + '</div></div>';
+      }).join('') + '</div>' +
+      (aVerifier ? '<div class="rs-outils" style="margin-top:12px"><button class="rs-btn ok" id="vValider">Valider et programmer</button></div>' +
+        '<label class="rs-champ">À refaire ? Dites ce qui ne va pas</label><textarea id="vCommentaire" rows="2" placeholder="Ex. : sous-titres trop rapides sur H3, couper le blanc au début du corps B…"></textarea>' +
+        '<div class="rs-outils" style="margin-top:6px"><button class="rs-btn ko petit" id="vRefaire">Renvoyer en montage</button></div>' : '') + '</div>';
+  }
+  function jourDe(d) { var x = new Date(d); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); }
+  async function repartir(parentId, n) {
+    var deja = await rest('GET', 'social_contenus?select=date_prevue,parent_id&statut=eq.programme&date_prevue=gte.' + encodeURIComponent(new Date().toISOString()));
+    var parJour = {}, dejaParent = {};
+    deja.forEach(function (d) { var k = jourDe(d.date_prevue); parJour[k] = (parJour[k] || 0) + 1; if (d.parent_id === parentId) dejaParent[k] = true; });
+    var dates = [], j = 1;
+    while (dates.length < n && j < 400) {
+      var d = new Date(); d.setDate(d.getDate() + j); j++;
+      var k = jourDe(d), pris = parJour[k] || 0;
+      if (dejaParent[k] || pris >= CRENEAUX.length) continue;
+      d.setHours(CRENEAUX[pris][0], CRENEAUX[pris][1] + Math.floor(Math.random() * 20), 0, 0);
+      parJour[k] = pris + 1; dejaParent[k] = true; dates.push(d.toISOString());
+    }
+    return dates;
+  }
+  function brancherVersions(v, c, l) {
+    var bv = v.querySelector('#vValider'), br = v.querySelector('#vRefaire');
+    if (bv) bv.onclick = async function () {
+      var garder = {}; v.querySelectorAll('[data-garder]').forEach(function (i) { garder[i.dataset.garder] = i.checked; });
+      var ok = l.filter(function (x) { return garder[x.id]; }), non = l.filter(function (x) { return !garder[x.id]; });
+      if (!ok.length) { toast('Aucune version gardée : renvoyez plutôt en montage'); return; }
+      if (!confirm(ok.length + ' version' + (ok.length > 1 ? 's' : '') + ' à programmer, une par jour. On y va ?')) return;
+      bv.disabled = true;
+      try {
+        // on alterne accroches et corps pour que les premiers jours testent déjà des combinaisons différentes
+        ok.sort(function (a, b) { var x = (a.script || {}).version || {}, y = (b.script || {}).version || {}; return ((x.rang || 0) - (y.rang || 0)) || (a.id - b.id); });
+        var dates = await repartir(c.id, ok.length);
+        if (dates.length < ok.length) throw new Error('Pas assez de créneaux libres');
+        await Promise.all(ok.map(function (x, i) { return rest('PATCH', 'social_contenus?id=eq.' + x.id, { statut: 'programme', date_prevue: dates[i] }); })
+          .concat(non.map(function (x) { return rest('PATCH', 'social_contenus?id=eq.' + x.id, { statut: 'archive' }); })));
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'programme', date_prevue: null });
+        toast('Programmé : du ' + dt(dates[0]) + ' au ' + dt(dates[dates.length - 1])); v.remove(); afficher();
+      } catch (e) { bv.disabled = false; toast(e.message); }
+    };
+    if (br) br.onclick = async function () {
+      var t = v.querySelector('#vCommentaire').value.trim();
+      if (!t) { toast('Dites ce qu\'il faut changer'); return; }
+      try {
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'montage', script: Object.assign({}, c.script || {}, { a_refaire: { commentaire: t, le: new Date().toISOString() } }) });
+        toast('Renvoyé en montage'); v.remove(); afficher();
+      } catch (e) { toast(e.message); }
+    };
+  }
+  function publicationHtml(c, nouveau) {
+    var p = (c && c.publication) || {};
+    var rx = c && c.script && c.script.remix;
+    var src = rx ? '<div class="rs-note" style="margin-bottom:8px">Remix ' + (rx.source_lien ? 'de <a href="' + lienSur(rx.source_lien) + '" target="_blank" rel="noopener">ce réel</a>' : '') +
+      ' : ' + esc((rx.changements || []).map(function (k) { var d = CHANGEMENTS.find(function (x) { return x[0] === k; }); return d ? d[1].toLowerCase() : k; }).join(', ')) + (rx.consigne ? '. ' + esc(rx.consigne) : '') + '</div>' : '';
+    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src + '<div class="rs-note">Publié' + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
+    var etat = p.etat === 'erreur' ? '<div class="rs-pub-err">La publication a échoué : ' + esc(p.erreur || '') + (nouveau ? '' : ' <button class="rs-btn petit" id="fRelancer">Relancer</button>') + '</div>'
+      : p.etat === 'conteneur' ? '<div class="rs-note">Meta prépare la vidéo, publication dans quelques minutes.</div>'
+      : p.etat === 'publication' ? '<div class="rs-note">Publication en cours…</div>' : '';
+    var f = c && c.fichier && p.etat !== 'attente_fichier';
+    return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src +
+      '<div class="rs-note">' + (f ? 'Vidéo reçue du PC. <a href="' + esc(c.fichier) + '" target="_blank" rel="noopener">voir</a>' : p.etat === 'attente_fichier' ? 'Le PC est en train d\'envoyer la vidéo…' : 'La vidéo arrivera du PC quand elle sera montée.') + '</div>' +
+      (f ? '<label class="rs-check"><input type="checkbox" id="fAuto"' + (c.statut === 'programme' ? ' checked' : '') + '> Publication automatique à la date prévue</label>' : '') +
+      etat + '</div>';
+  }
+  function packHtml(sc) {
+    var cs = sc.corps || {};
+    return '<div class="rs-carte rs-pack" style="margin-top:12px"><h3>Pack : 5 accroches × 4 corps = 20 versions</h3>' +
+      '<div class="rs-note">Lot ' + esc(sc.lot) + ' (' + esc(sc.theme_lot || '') + '). Accroche face caméra (5 s), corps en voix off (20 à 25 s), appel face caméra (5 s). Toutes les accroches se raccordent à tous les corps.</div>' +
+      '<h4>Accroches, face caméra</h4>' + (sc.hooks || []).map(function (h) {
+        return '<div class="rs-ligne-l"><b>' + esc(h.n) + '</b><span>« ' + esc(h.texte) + ' »</span><span class="rs-note">' + esc(h.accessoire || '') + '</span></div>';
+      }).join('') +
+      '<h4>Corps, en voix off</h4>' + ['A', 'B', 'C', 'D'].filter(function (k) { return cs[k]; }).map(function (k) {
+        return '<div class="rs-ligne-l"><b>' + k + '</b><span><b>' + esc(cs[k].type) + '.</b> ' + esc(cs[k].texte) + '</span></div>';
+      }).join('') +
+      '<h4>Appel, face caméra</h4><div class="rs-note">« ' + esc(sc.cta || '') + ' »</div></div>';
+  }
+  async function accroches(choisir) {
+    var b = R.cache.biblio || (R.cache.biblio = await rest('GET', 'social_bibliotheque?select=*&type=eq.accroche&order=id'));
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>Idées d\'accroches</h2><div class="rs-note">Remplissez 4 champs, choisissez une phrase.</div></div><button class="rs-btn" data-fermer>Fermer</button></div>' +
+      '<div class="rs-form2"><div><label class="rs-champ">Métier</label><input data-g="metier" value="boucher"></div><div><label class="rs-champ">Le problème</label><input data-g="douleur" value="fermé à 19 h"></div>' +
+      '<div><label class="rs-champ">Le résultat promis</label><input data-g="resultat" value="récupérer les commandes du soir"></div><div><label class="rs-champ">Un chiffre</label><input data-g="chiffre" value="12 commandes"></div></div><div id="gRes" style="margin-top:12px"></div>');
+    function gen() {
+      var val = {}; v.querySelectorAll('[data-g]').forEach(function (i) { val[i.dataset.g] = i.value.trim(); });
+      var map = { 'métier': val.metier, 'situation': val.douleur, 'douleur': val.douleur, 'problème': val.douleur, 'constat surprenant': val.douleur, 'promesse': val.resultat, 'résultat': val.resultat, 'chiffre': val.chiffre };
+      v.querySelector('#gRes').innerHTML = b.map(function (m) {
+        var h = m.texte.replace(/\[([^\]]+)\]/g, function (x, k) { var y = map[k.toLowerCase()]; if (!y) return x; return /^[A-ZÉ]/.test(k) ? y.charAt(0).toUpperCase() + y.slice(1) : y; });
+        if (/\[/.test(h)) return '';
+        return '<div class="rs-hook"><span>' + esc(h) + '</span><button class="rs-btn petit" data-h="' + esc(h) + '">Choisir</button></div>';
+      }).join('') || '<div class="rs-note">Aucun modèle complet avec ces champs.</div>';
+      v.querySelectorAll('[data-h]').forEach(function (bt) { bt.onclick = function () { choisir(bt.dataset.h); v.remove(); }; });
+    }
+    v.querySelectorAll('[data-g]').forEach(function (i) { i.oninput = gen; });
+    gen();
+  }
+
+  // ───────────────────────────── Long format ─────────────────────────────
+  async function vueLong(z) {
+    var res = await Promise.all([rest('GET', 'social_projets?select=*&statut=neq.archive&order=id.desc'), rest('GET', 'social_contenus?select=id,titre,statut,projet_id&projet_id=not.is.null')]);
+    var ps = res[0] || [], ex = res[1] || [];
+    function trouve(p, ch) { return ex.find(function (x) { return x.projet_id === p.id && (x.titre === ch.accroche || x.titre === ch.titre); }); }
+    z.innerHTML = '<div class="rs-outils"><button class="rs-btn" id="lNouveau">+ Nouvelle vidéo longue</button><span class="rs-note">Chaque chapitre devient un réel : « Créer le réel » l\'envoie dans le Studio.</span></div>' +
+      ps.map(function (p) {
+        var img = /^https:\/\/i\.ytimg\.com\//.test(p.fichier || '') ? p.fichier : null;
+        var faits = (p.plan || []).filter(function (ch) { return trouve(p, ch); }).length;
+        var chap = (p.plan || []).map(function (ch, i) {
+          var c = trouve(p, ch);
+          return '<div class="rs-chap"><span class="rs-chap-t">' + esc(ch.debut || '') + '</span><div><b>' + esc(ch.titre) + '</b>' + (ch.accroche ? '<div class="rs-note">« ' + esc(ch.accroche) + ' »</div>' : '') + '</div>' +
+            (c ? tag(c.statut === 'publie' ? 'publié' : 'dans le studio', c.statut === 'publie' ? 'ok' : 'bleu') : '<button class="rs-btn petit" data-creer="' + p.id + ':' + i + '">Créer le réel</button>') + '</div>';
+        }).join('');
+        return '<div class="rs-carte rs-long"><div class="rs-long-tete">' + (img ? '<a href="' + lienSur(p.lien) + '" target="_blank" rel="noopener"><img src="' + lienSur(img) + '" alt="" loading="lazy"></a>' : '') +
+          '<div><h3 style="display:block">' + esc(p.titre) + '</h3><div class="rs-note">' + esc(p.promesse || '') + '</div><div class="rs-outils" style="margin-top:8px">' +
+          (p.lien ? '<a class="rs-btn petit" href="' + lienSur(p.lien) + '" target="_blank" rel="noopener">Voir sur YouTube</a>' : '') +
+          tag(faits + ' / ' + (p.plan || []).length + ' extraits faits', faits ? 'ok' : '') + ((p.plan || []).length > faits ? '<button class="rs-btn petit" data-tout="' + p.id + '">Tout envoyer au studio</button>' : '') + '<button class="rs-btn petit" data-edit="' + p.id + '">Modifier</button></div></div></div>' +
+          '<div class="rs-chaps">' + (chap || '<div class="rs-note">Ajoutez les chapitres avec « Modifier ».</div>') + '</div></div>';
+      }).join('');
+    async function creer(p, liste) {
+      var a = liste.filter(function (ch) { return !trouve(p, ch); });
+      if (!a.length) { toast('Déjà dans le studio'); return; }
+      await rest('POST', 'social_contenus', a.map(function (ch) {
+        return { titre: ch.accroche || ch.titre, accroche: ch.accroche || null, format: 'extrait', statut: 'montage', projet_id: p.id, essai: true,
+          notes: 'Extrait de « ' + p.titre + ' » : ' + ch.titre + (ch.debut ? ', de ' + ch.debut : '') + (ch.fin ? ' à ' + ch.fin : '') + (p.lien ? '\n' + p.lien : ''), script: { valeur: ch.titre } };
+      }));
+      toast(a.length + ' réel' + (a.length > 1 ? 's' : '') + ' dans le studio (En montage)'); afficher();
+    }
+    z.querySelectorAll('[data-creer]').forEach(function (b) { b.onclick = function () { var x = b.dataset.creer.split(':'); var p = ps.find(function (q) { return String(q.id) === x[0]; }); creer(p, [p.plan[Number(x[1])]]).catch(function (e) { toast(e.message); }); }; });
+    z.querySelectorAll('[data-tout]').forEach(function (b) { b.onclick = function () { var p = ps.find(function (q) { return String(q.id) === b.dataset.tout; }); creer(p, p.plan || []).catch(function (e) { toast(e.message); }); }; });
+    z.querySelectorAll('[data-edit]').forEach(function (b) { b.onclick = function () { projet(ps.find(function (q) { return String(q.id) === b.dataset.edit; })); }; });
+    z.querySelector('#lNouveau').onclick = function () { projet(null); };
+  }
+  function projet(p) {
+    var nouveau = !p; p = p || { titre: '', plan: [] };
+    var plan = (p.plan || []).map(function (x) { return Object.assign({}, x); });
+    var v = panneau('<div class="rs-panneau-tete"><h2>' + (nouveau ? 'Nouvelle vidéo longue' : 'Modifier la vidéo') + '</h2><div class="rs-outils"><button class="rs-btn or" id="pSauver">Enregistrer</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<label class="rs-champ">Titre</label><input id="pTitre" style="width:100%" value="' + esc(p.titre) + '">' +
+      '<label class="rs-champ">La promesse de la vidéo</label><input id="pPromesse" style="width:100%" value="' + esc(p.promesse || '') + '">' +
+      '<label class="rs-champ">Lien YouTube</label><input id="pLien" style="width:100%" value="' + esc(p.lien || '') + '">' +
+      '<h3 style="margin-top:16px">Chapitres <button class="rs-btn petit" id="pAjout">+ Chapitre</button></h3><div id="pPlan"></div>');
+    function dessiner() {
+      v.querySelector('#pPlan').innerHTML = plan.map(function (ch, i) {
+        return '<div class="rs-ligne-chap"><input data-i="' + i + '" data-k="debut" placeholder="0:00" value="' + esc(ch.debut || '') + '"><input data-i="' + i + '" data-k="titre" placeholder="Chapitre" value="' + esc(ch.titre || '') + '"><input data-i="' + i + '" data-k="accroche" placeholder="Accroche du réel" value="' + esc(ch.accroche || '') + '"><button class="rs-btn petit ko" data-s="' + i + '">×</button></div>';
+      }).join('');
+      v.querySelectorAll('#pPlan input').forEach(function (i) { i.oninput = function () { plan[i.dataset.i][i.dataset.k] = i.value; }; });
+      v.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { plan.splice(Number(b.dataset.s), 1); dessiner(); }; });
+    }
+    dessiner();
+    v.querySelector('#pAjout').onclick = function () { plan.push({ titre: '', accroche: '' }); dessiner(); };
+    v.querySelector('#pSauver').onclick = async function () {
+      var lien = v.querySelector('#pLien').value.trim();
+      var idYt = (lien.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/) || [])[1];
+      var d = { titre: v.querySelector('#pTitre').value.trim() || 'Vidéo sans titre', promesse: v.querySelector('#pPromesse').value || null, lien: lien || null, plan: plan.filter(function (x) { return x.titre || x.accroche; }), type: 'long_format' };
+      if (idYt) d.fichier = 'https://i.ytimg.com/vi/' + idYt + '/hqdefault.jpg';
+      try { if (nouveau) await rest('POST', 'social_projets', Object.assign({ statut: 'idee' }, d)); else await rest('PATCH', 'social_projets?id=eq.' + p.id, d); v.remove(); afficher(); } catch (e) { toast(e.message); }
+    };
+  }
+
+  // ───────────────────────────── Tendances de la semaine ─────────────────────────────
+  function lundi(d) { d = new Date(d); var j = (d.getDay() + 6) % 7; d.setDate(d.getDate() - j); d.setHours(0, 0, 0, 0); return d; }
+  async function vueTendances(z) {
+    var ts = await rest('GET', 'social_tendances?select=*&semaine=not.is.null&order=semaine.desc,rang.asc&limit=60');
+    var sem = ts.length ? ts[0].semaine : null;
+    var liste = ts.filter(function (t) { return t.semaine === sem; });
+    var prochain = new Date(lundi(new Date()).getTime() + 7 * 86400000);
+    z.innerHTML = '<div class="rs-info">Chaque <b>lundi matin</b>, je passe en revue les dernières vidéos des commerçants de bouche les plus suivis et je choisis les <b>10 à refaire</b> pour Marchéo, avec pourquoi elles marchent et comment les refaire. ' +
+      (sem ? 'Sélection du ' + new Date(sem).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '. ' : '') + 'Prochaine sélection : lundi ' + prochain.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '.</div>' +
+      (liste.length ? '<div class="rs-tendances">' + liste.map(function (t) {
+        var s = t.stats || {};
+        var etat = t.statut === 'en_test' ? tag('dans le studio', 'bleu') : t.statut === 'abandonne' ? tag('écartée', 'ko') : '';
+        return '<div class="rs-carte rs-tendance' + (t.statut === 'abandonne' ? ' rs-passe' : '') + '"><div class="rs-tendance-tete"><span class="rs-rang">' + esc(t.rang || '') + '</span>' +
+          (t.couverture ? '<img src="' + lienSur(t.couverture) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+          '<div><b>' + esc(t.titre) + '</b><div class="rs-note">@' + esc(String(t.compte || '').replace(/^@/, '')) + (s.likes != null ? ' · ' + nb(s.likes) + ' J\'aime' : '') + (s.coms != null ? ' · ' + nb(s.coms) + ' com.' : '') + (s.surperf ? ' · ' + esc(String(s.surperf).replace('.', ',')) + '× son habitude' : '') + '</div></div></div>' +
+          (t.pourquoi ? '<p><b>Pourquoi ça marche :</b> ' + esc(t.pourquoi) + '</p>' : '') +
+          (t.adaptation ? '<p><b>À refaire chez nous :</b> ' + esc(t.adaptation) + '</p>' : '') +
+          '<div class="rs-outils" style="margin:8px 0 0">' + (t.lien ? '<a class="rs-btn petit" href="' + lienSur(t.lien) + '" target="_blank" rel="noopener">Voir la vidéo</a>' : '') +
+          (t.statut === 'a_tester' ? '<button class="rs-btn petit or" data-faire="' + t.id + '">On la refait</button><button class="rs-btn petit" data-passer="' + t.id + '">Pas pour nous</button>' : etat) + '</div></div>';
+      }).join('') + '</div>' : '<div class="rs-carte"><div class="rs-vide">La première sélection arrive lundi matin.<br>Pour lire les comptes de la niche, elle a besoin de l\'autorisation statistiques sur le jeton Meta (onglet Connexion).</div></div>');
+    z.querySelectorAll('[data-faire]').forEach(function (b) {
+      b.onclick = async function () {
+        var t = liste.find(function (x) { return String(x.id) === b.dataset.faire; });
+        try {
+          var r = await rest('POST', 'social_contenus', { titre: t.titre, format: 'reel', statut: 'idee', notes: 'Tendance de la semaine (@' + (t.compte || '') + ') : ' + (t.adaptation || '') + (t.lien ? '\nModèle : ' + t.lien : ''), script: {} }, 'return=representation');
+          await rest('PATCH', 'social_tendances?id=eq.' + t.id, { statut: 'en_test', contenu_id: r[0].id }); toast('Ajoutée au studio (À tourner)'); afficher();
+        } catch (e) { toast(e.message); }
+      };
+    });
+    z.querySelectorAll('[data-passer]').forEach(function (b) { b.onclick = async function () { try { await rest('PATCH', 'social_tendances?id=eq.' + b.dataset.passer, { statut: 'abandonne' }); afficher(); } catch (e) { toast(e.message); } }; });
+  }
+
+  // ───────────────────────────── Connexion ─────────────────────────────
+  async function vueConnexion(z) {
+    var c = await api('connexion');
+    var ext = c.extension || {}, d = c.detail || {}, ig = d.instagram || {};
+    var etat = { connecte: ['Connecté', 'ok'], non_connecte: ['Non connecté', 'ko'], a_verifier: ['À vérifier', 'or'], jeton_expire: ['Jeton expiré', 'ko'], sans_instagram: ['Page sans Instagram', 'or'] }[c.statut] || [c.statut, ''];
+    var enLigne = ext.vue_le && (Date.now() - new Date(ext.vue_le).getTime()) < 20 * 60000;
+    z.innerHTML = '<div class="rs-deux"><div class="rs-carte"><h3>Instagram + Facebook (Meta) ' + tag(etat[0], etat[1]) + '</h3>' +
+      (c.statut === 'connecte' ? '<div class="rs-ligne-l"><span>Compte</span><b>@' + esc(ig.username || '') + ' · ' + nb(ig.followers_count) + ' abonnés</b></div><div class="rs-ligne-l"><span>Page</span><b>' + esc(d.page || '') + '</b></div>' +
+        '<div class="rs-ligne-l"><span>Mise à jour automatique</span><b>4 fois par jour · dernière ' + depuis(c.derniere_synchro) + '</b></div><div class="rs-ligne-l"><span>Jeton</span><b>expire le ' + dt(c.expire_le) + '</b></div>' : '') +
+      (d.stats_refusees ? '<div class="rs-erreur" style="margin-top:10px"><b>Il manque l\'autorisation statistiques.</b> Meta donne nos publications mais pas les vues, partages et enregistrements, ni les comptes de la niche pour les tendances. Refaites le jeton en cochant aussi <code>instagram_manage_insights</code>, puis collez-le ci-dessous.</div>' : '') +
+      '<label class="rs-champ">Nouveau jeton Meta (commence par EAA…)</label><input id="cJeton" type="password" autocomplete="off" style="width:100%" placeholder="Collez le jeton longue durée">' +
+      '<div class="rs-outils" style="margin-top:8px"><button class="rs-btn or" id="cEnreg">Enregistrer et synchroniser</button>' + (c.statut === 'connecte' ? '<button class="rs-btn" id="cSync">Synchroniser maintenant</button>' : '') + '</div>' +
+      '<p class="rs-note">Le jeton reste sur le serveur, il n\'est jamais réaffiché. Pour le faire : developers.facebook.com/tools/explorer → votre application → cochez <code>instagram_basic</code>, <code>instagram_manage_insights</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>business_management</code> → « Generate Access Token » → prolongez-le dans « Access Token Debugger ».</p></div>' +
+      '<div class="rs-carte"><h3>Extension Marchéo Social (PC) ' + tag(enLigne ? 'en marche' : 'hors ligne', enLigne ? 'ok' : 'ko') + '</h3><div class="rs-ligne-l"><span>Version</span><b>' + esc(ext.version || '—') + '</b></div><div class="rs-ligne-l"><span>Dernier signe de vie</span><b>' + depuis(ext.vue_le) + '</b></div>' +
+      '<p class="rs-note">Elle fait les J\'aime, les abonnements, les partages dans les groupes et envoie les conseils validés. Le PC doit rester allumé avec Chrome ouvert.</p></div></div>';
+    async function synchro(b) { if (b) { b.disabled = true; b.textContent = 'Synchronisation…'; } var r = await meta('synchro', { max: 500 }); await api('scores').catch(function () {}); toast(r.lus + ' publications à jour' + (r.stats_refusees ? ' (sans les vues : autorisation manquante)' : '')); }
+    z.querySelector('#cEnreg').onclick = async function () {
+      var j = z.querySelector('#cJeton').value.trim(); if (!j) return;
+      this.disabled = true; this.textContent = 'Synchronisation…';
+      try { await api('connexion_jeton', { jeton: j }); z.querySelector('#cJeton').value = ''; await meta('verifier'); await synchro(); meta('veille').catch(function () {}); } catch (e) { toast(e.message); }
+      afficher();
+    };
+    var s = z.querySelector('#cSync'); if (s) s.onclick = async function () { try { await synchro(s); } catch (e) { toast(e.message); } afficher(); };
+  }
+
+  var VUES = { apercu: vueApercu, valider: vueValider, studio: vueStudio, long: vueLong, tendances: vueTendances, connexion: vueConnexion };
+
+  async function precharger() { try { var t = await api('conseils'); pastilleMenu((t || []).filter(function (c) { return c.statut === 'a_valider'; }).length); } catch (e) {} }
+
+  window.reseauxOuvrirPage = ouvrir;
+  window.reseauxPrecharger = precharger;
+})();

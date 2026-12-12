@@ -44,6 +44,12 @@ const cors = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
+// Journal des échecs d'empreinte (lu par la surveillance des commandes).
+// Ne bloque jamais le flux si l'insert échoue.
+async function logEchec(step: string, data: Record<string, unknown>) {
+  try { await supabase.from('webhook_debug_logs').insert({ source: 'stripe-empreinte', step, data }); } catch (_) {}
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
@@ -57,7 +63,7 @@ async function getAuthUser(req: Request) {
   return data.user;
 }
 
-// ── Ownership : l'utilisateur est-il le commerçant propriétaire (ou admin) de la commande ?
+// ── Ownership : l'utilisateur est-il propriétaire, membre de la boutique (commercant/salarie) ou admin ?
 async function ownsCommande(userId: string, commande_id: string): Promise<boolean> {
   if (!commande_id) return false;
   const { data: cmd } = await supabase.from('commandes').select('commercant_id').eq('id', commande_id).single();
@@ -66,7 +72,11 @@ async function ownsCommande(userId: string, commande_id: string): Promise<boolea
     .select('id').eq('id', cmd.commercant_id).eq('auth_user_id', userId).maybeSingle();
   if (owner) return true;
   const { data: admin } = await supabase.from('roles_utilisateurs')
-    .select('user_id').eq('user_id', userId).eq('role', 'admin').maybeSingle();
+    .select('user_id').eq('user_id', userId)
+    // Admin, ou membre de la boutique (patron, co-gérant, salarié) : le salarié qui
+    // remet une commande doit pouvoir libérer l'empreinte du client.
+    .or('role.eq.admin,and(commercant_id.eq.' + cmd.commercant_id + ',role.in.(commercant,salarie))')
+    .limit(1).maybeSingle();
   return !!admin;
 }
 
@@ -124,16 +134,14 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
   const connectId = (cmd?.commercants as any)?.stripe_connect_id;
   const connectActif = (cmd?.commercants as any)?.stripe_connect_actif;
 
-  // Find or create Stripe customer
-  // Si Connect actif → customer sur le compte connecté, sinon sur le compte plateforme
-  let customer;
-  if (connectId && connectActif) {
-    const existing = await stripe.customers.list({ email, limit: 1 }, { stripeAccount: connectId });
-    customer = existing.data[0] ?? await stripe.customers.create({ email, name: nom }, { stripeAccount: connectId });
-  } else {
-    const existing = await stripe.customers.list({ email, limit: 1 });
-    customer = existing.data[0] ?? await stripe.customers.create({ email, name: nom });
-  }
+  // Find or create Stripe customer — TOUJOURS sur le compte plateforme.
+  // Le PaymentIntent est une "destination charge" créée sur la plateforme
+  // (on_behalf_of + transfer_data) : le customer doit donc exister sur la
+  // plateforme. Avant, avec Connect actif, le customer était créé sur le compte
+  // connecté → Stripe répondait "No such customer" et toutes les commandes
+  // étaient annulées.
+  const existing = email ? await stripe.customers.list({ email, limit: 1 }) : { data: [] as any[] };
+  const customer = existing.data[0] ?? await stripe.customers.create({ email, name: nom });
 
   // PaymentIntent with manual capture
   // Si le commerçant a un compte Connect actif → on_behalf_of pour router les fonds
@@ -174,10 +182,12 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
 // Appelé par le panier après la confirmation de la carte côté navigateur.
 // Bascule le statut de la commande d'après le VRAI statut du PaymentIntent
 // (le PATCH commandes en anon est bloqué par RLS owner-only).
-async function actionFinalize({ commande_id }: any) {
+async function actionFinalize({ commande_id, client_error }: any) {
   if (!commande_id) return json({ error: 'Missing commande_id' }, 400);
+  // Message d'erreur affiché au client par Stripe.js (texte libre, borné)
+  const msgClient = typeof client_error === 'string' ? client_error.slice(0, 500) : null;
   const { data: cmd, error } = await supabase
-    .from('commandes').select('stripe_payment_intent_id, statut, empreinte_status').eq('id', commande_id).single();
+    .from('commandes').select('numero, stripe_payment_intent_id, statut, empreinte_status').eq('id', commande_id).single();
   if (error || !cmd) return json({ error: 'Commande introuvable' }, 404);
 
   // Idempotent : n'agir que sur une commande encore en attente d'empreinte
@@ -193,7 +203,11 @@ async function actionFinalize({ commande_id }: any) {
     await supabase.from('commandes').update({
       statut: 'annulee',
       empreinte_status: 'failed',
+      annulee_le: new Date().toISOString(),
     }).eq('id', commande_id);
+    await logEchec('empreinte_echec', {
+      commande_id, numero: cmd.numero, raison: 'empreinte jamais créée', message_client: msgClient,
+    });
     return json({ ok: false, statut: 'annulee', raison: 'empreinte jamais créée' });
   }
 
@@ -211,7 +225,16 @@ async function actionFinalize({ commande_id }: any) {
   await supabase.from('commandes').update({
     statut: 'annulee',
     empreinte_status: 'failed',
+    annulee_le: new Date().toISOString(),
   }).eq('id', commande_id);
+  const lpe: any = pi.last_payment_error || null;
+  await logEchec('empreinte_echec', {
+    commande_id, numero: cmd.numero, payment_intent: pi.id, pi_status: pi.status,
+    message_client: msgClient,
+    stripe_code: lpe?.code ?? null,
+    stripe_decline_code: lpe?.decline_code ?? null,
+    stripe_message: lpe?.message ?? null,
+  });
   return json({ ok: false, statut: 'annulee', pi_status: pi.status });
 }
 

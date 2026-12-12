@@ -1,4 +1,4 @@
-// Edge Function — notify-segment v3 (RGPD + auth + remontée du plafond SMS)
+// Edge Function — notify-segment v4 (RGPD + auth + remontée du plafond SMS)
 // Envoi marketing à un segment de clients : exige sms_marketing_consent=true
 //
 // v2 (2026-09-01) : ajout de l'authentification. Avant, verify_jwt=true suffisait,
@@ -7,6 +7,7 @@
 // frais du commerçant et en son nom. Désormais : JWT utilisateur + ownership.
 // v3 (2026-09-01) : compte les envois refusés pour quota SMS épuisé (quota_bloques)
 // afin que le dashboard puisse proposer l'achat d'un pack.
+// v4 (2026-11-28) : autorise aussi les gérants de la boutique (rôle commercant).
 //
 // POST body :
 // {
@@ -71,7 +72,7 @@ Deno.serve(async (req) => {
       })
     }
 
-    // ── OWNERSHIP : l'appelant doit être le commerçant ciblé (ou un admin) ──
+    // ── OWNERSHIP : propriétaire, gérant de la boutique (rôle commercant) ou admin ──
     const { data: proprio } = await supabase
       .from('commercants').select('id')
       .eq('id', commercant_id).eq('auth_user_id', user.id).maybeSingle()
@@ -79,7 +80,10 @@ Deno.serve(async (req) => {
     if (!autorise) {
       const { data: admin } = await supabase
         .from('roles_utilisateurs').select('user_id')
-        .eq('user_id', user.id).eq('role', 'admin').maybeSingle()
+        .eq('user_id', user.id)
+        // Admin, ou gérant de la boutique (rôle commercant). Les salariés n'envoient pas de campagnes.
+        .or('role.eq.admin,and(commercant_id.eq.' + commercant_id + ',role.eq.commercant)')
+        .limit(1).maybeSingle()
       autorise = !!admin
     }
     if (!autorise) {

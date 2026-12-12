@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un site internet pour son restaurant : les 7 étapes · Marchéo</title>
+<meta name="description" content="Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission.">
+<link rel="canonical" href="https://marchéo.fr/blog/creer-site-internet-restaurant">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="Créer un site internet pour son restaurant : les 7 étapes · Marchéo"><meta property="og:description" content="Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission.">
+<meta property="og:url" content="https://marchéo.fr/blog/creer-site-internet-restaurant"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Créer le site internet de son restaurant",
+     "item": "https://marchéo.fr/blog/creer-site-internet-restaurant"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Créer un site internet pour son restaurant : les 7 étapes",
+   "description": "Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/creer-site-internet-restaurant",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "créer un site internet pour restaurant, créer site internet restaurant, création site internet pour restaurant, créer site web restaurant, site web pour restaurant, créer site internet restaurant gratuit",
+   "articleSection": "Métier"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quel outil choisir pour créer le site internet de son restaurant ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Trois familles existent : les constructeurs généralistes (Wix, WordPress, Hostinger), peu chers mais à monter soi-même, avec la réservation et la commande à ajouter en modules ; les agences et freelances, qui font du sur-mesure facturé à la création puis à chaque modification ; et les logiciels métier comme Marchéo, où la carte, la réservation de table et la vente à emporter sont déjà prévues. Marchéo coûte 19 € par mois pour un site vitrine, 39 € avec le click & collect et la réservation, 59 € avec la livraison, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Peut-on créer un site internet de restaurant gratuitement ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui pour une simple page avec l'adresse, les horaires et la carte : plusieurs constructeurs ont une formule gratuite, et la fiche Google Business ne coûte rien. La formule gratuite impose en général la publicité de l'outil et une adresse peu lisible, et la réservation ou la commande en ligne sont presque toujours payantes. Marchéo n'a pas de formule gratuite : la démo est gratuite, puis l'abonnement va de 19 à 59 € par mois."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour créer le site de son restaurant ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Vous modifiez la carte et recevez les réservations et les commandes à emporter sur le téléphone ou l'ordinateur que vous avez déjà. Votre caisse et votre terminal de paiement ne changent pas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien de temps faut-il pour créer le site d'un restaurant ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Avec un logiciel métier, l'aperçu du site s'affiche en 30 secondes, et il faut compter une à deux soirées pour saisir la carte, les horaires et les photos. Avec un constructeur généraliste, prévoyez plusieurs jours pour choisir un modèle et brancher la réservation. Avec une agence, le délai se compte plutôt en semaines."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+article{max-width:720px}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › Créer le site internet de son restaurant</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Métier</p>
+<h1>Créer un site internet pour son restaurant : les 7 étapes</h1>
+<p class="lead">Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission.</p>
+<p class="meta">Par Paul Merieult · 04/12/2026 · 7 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte pour votre restaurant</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Vente à emporter et réservations sans commission, et l'empreinte bancaire vous protège des tables réservées qui ne viennent pas.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre carte et vos réservations en ligne sur Google, un lien pour Instagram et des SMS pour remplir les services creux.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Les commandes et réservations arrivent par écrit, réparties par créneau : moins d'appels pendant le service, moins d'erreurs.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription?metier=restaurant">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#etape-1-que-doit-faire-le-site-de-votre-restaurant">Étape 1 : que doit faire le site de votre restaurant ?</a></li><li><a href="#etape-2-quel-outil-choisir-pour-creer-le-site">Étape 2 : quel outil choisir pour créer le site ?</a></li><li><a href="#etape-3-comment-mettre-la-carte-du-restaurant-en-ligne">Étape 3 : comment mettre la carte du restaurant en ligne ?</a></li><li><a href="#etape-4-comment-ouvrir-la-reservation-en-ligne">Étape 4 : comment ouvrir la réservation en ligne ?</a></li><li><a href="#etape-5-faut-il-ajouter-la-vente-a-emporter">Étape 5 : faut-il ajouter la vente à emporter ?</a></li><li><a href="#etape-6-quelles-photos-et-quelles-mentions-prevoir">Étape 6 : quelles photos et quelles mentions prévoir ?</a></li><li><a href="#etape-7-comment-faire-connaitre-le-site">Étape 7 : comment faire connaître le site ?</a></li><li><a href="#que-faut-il-pour-demarrer-et-que-ne-faut-il-pas">Que faut-il pour démarrer, et que ne faut-il pas ?</a></li><li><a href="#combien-ca-coute-en-resume">Combien ça coûte, en résumé ?</a></li><li><a href="#par-ou-commencer-cette-semaine">Par où commencer cette semaine ?</a></li></ol></nav><p>Créer un site internet pour son restaurant demande sept étapes : décider ce que le site doit faire, choisir l&rsquo;outil, mettre la carte en ligne, ouvrir la réservation, ajouter la vente à emporter si vous en faites, soigner les photos et les mentions obligatoires, puis relier le site à votre fiche Google. Un restaurateur peut le faire seul, sans développeur, en une à deux soirées avec un outil pensé pour son métier.</p>
+<p>Cet article suit ces étapes une par une. La méthode valable pour tous les commerces est dans notre guide de la <a href="/blog/creation-site-internet-commerce">création du site internet d&rsquo;un commerce</a>, et le détail des budgets dans notre article sur le <a href="/blog/prix-site-internet-restaurant">prix d&rsquo;un site internet de restaurant</a>. Ici, on parle de la marche à suivre.</p>
+<h2 id="etape-1-que-doit-faire-le-site-de-votre-restaurant">Étape 1 : que doit faire le site de votre restaurant ?</h2>
+<p>Il doit répondre à trois questions en quelques secondes : êtes-vous ouvert, qu&rsquo;est-ce qu&rsquo;on mange, comment réserver. Avant de choisir un outil, notez ce que vous attendez du site, car c&rsquo;est ce qui fixe le budget et le temps à y passer.</p>
+<table>
+<thead>
+<tr>
+<th>Votre objectif</th>
+<th>Ce que le site doit contenir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Être trouvé et rassurer</td>
+<td>Adresse, horaires de service, carte avec les prix, photos</td>
+</tr>
+<tr>
+<td>Ne plus décrocher pendant le service</td>
+<td>Réservation en ligne, ouverte jour et nuit</td>
+</tr>
+<tr>
+<td>Ne plus garder des tables pour des absents</td>
+<td>Réservation avec empreinte bancaire</td>
+</tr>
+<tr>
+<td>Vendre des plats à emporter</td>
+<td>Commande en ligne avec créneaux de retrait</td>
+</tr>
+<tr>
+<td>Livrer autour du restaurant</td>
+<td>Commande en ligne, zone et frais de livraison</td>
+</tr>
+</tbody>
+</table>
+<p>Commencez petit. Un site simple et à jour vaut mieux qu&rsquo;un site complet que personne n&rsquo;entretient.</p>
+<h2 id="etape-2-quel-outil-choisir-pour-creer-le-site">Étape 2 : quel outil choisir pour créer le site ?</h2>
+<p>Choisissez l&rsquo;outil que vous saurez mettre à jour vous-même, un mardi à 11 h, depuis votre téléphone. La carte d&rsquo;un restaurant change souvent : c&rsquo;est le premier critère.</p>
+<ul>
+<li><strong>Constructeur généraliste</strong> (Wix, WordPress, Hostinger) : quelques dizaines d&rsquo;euros par mois, un grand choix de modèles. La réservation et la commande s&rsquo;ajoutent en modules, parfois payants, et le montage vous revient.</li>
+<li><strong>Agence ou freelance</strong> : un site sur mesure, de quelques centaines à plusieurs milliers d&rsquo;euros. Vérifiez qui modifie la carte ensuite, et à quel prix.</li>
+<li><strong>Logiciel métier</strong> : la carte, la réservation et la vente à emporter sont déjà prévues, pour un abonnement fixe.</li>
+</ul>
+<p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Pour un restaurant, la formule Click &amp; Collect + Réservation ajoute la réservation de table. Le comparatif des familles d&rsquo;outils est dans notre article <a href="/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite">Shopify, Wix ou logiciel métier</a>.</p>
+<h2 id="etape-3-comment-mettre-la-carte-du-restaurant-en-ligne">Étape 3 : comment mettre la carte du restaurant en ligne ?</h2>
+<p>Saisissez la carte en texte, plat par plat, et jamais en PDF. Un PDF se lit mal sur un téléphone, Google le comprend mal, et il faut le refaire à chaque changement de prix.</p>
+<ol>
+<li>Classez la carte en rubriques courtes : entrées, plats, desserts, menus, boissons.</li>
+<li>Pour chaque plat, écrivez le nom, une ligne de description et le prix TTC.</li>
+<li>Indiquez les allergènes, plat par plat. C&rsquo;est une obligation, en salle comme en ligne.</li>
+<li>Mettez le menu du jour ou la suggestion en tête, et changez-le le matin.</li>
+<li>Retirez un plat épuisé dès qu&rsquo;il n&rsquo;y en a plus, au lieu de décevoir à table.</li>
+</ol>
+<h2 id="etape-4-comment-ouvrir-la-reservation-en-ligne">Étape 4 : comment ouvrir la réservation en ligne ?</h2>
+<p>Ajoutez un bouton « Réserver » en haut de la page d&rsquo;accueil, qui demande le jour, l&rsquo;heure et le nombre de couverts. Le client réserve à minuit comme à midi, et vous ne décrochez plus en plein coup de feu.</p>
+<p>Réglez trois choses avant d&rsquo;ouvrir : vos services et vos horaires, le nombre de couverts que vous acceptez en ligne, et ce qui se passe en cas d&rsquo;absence. Sur Marchéo, vous pouvez demander une empreinte bancaire à la réservation : vous fixez le montant par couvert et le délai d&rsquo;annulation gratuite, et rien n&rsquo;est prélevé si le client vient. Le principe est expliqué dans notre article sur <a href="/blog/empreinte-bancaire-no-show-commerce-restaurant">l&rsquo;empreinte bancaire et le no-show</a>, et les outils sont comparés dans notre guide du <a href="/blog/meilleur-logiciel-reservation-restaurant">meilleur logiciel de réservation pour restaurant</a>.</p>
+<h2 id="etape-5-faut-il-ajouter-la-vente-a-emporter">Étape 5 : faut-il ajouter la vente à emporter ?</h2>
+<p>Oui si vos clients vous le demandent déjà par téléphone, non si votre cuisine est pleine à chaque service. La vente à emporter sur votre propre site ne coûte aucune commission, alors que les plateformes de livraison retiennent en général 14 à 30 % de chaque commande.</p>
+<p>Ne mettez pas toute la carte : gardez les plats qui voyagent bien. Fixez des créneaux de retrait et un nombre de commandes par créneau, pour que la salle ne soit pas pénalisée. Sur Marchéo, le client commande en 30 secondes, sans créer de compte. Si vous voulez livrer, sachez que Marchéo ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour fixer votre zone, vos créneaux, votre minimum et vos frais. Notre guide de l&rsquo;<a href="/blog/application-click-and-collect-restaurant">application click and collect pour restaurant</a> détaille le fonctionnement.</p>
+<h2 id="etape-6-quelles-photos-et-quelles-mentions-prevoir">Étape 6 : quelles photos et quelles mentions prévoir ?</h2>
+<p>Prévoyez cinq à dix vraies photos et une page d&rsquo;informations légales. Les photos vendent la table, les mentions vous mettent en règle.</p>
+<ul>
+<li><strong>Photos</strong> : la salle, la terrasse, la devanture pour être reconnu de la rue, trois ou quatre plats signature pris à la lumière du jour, et l&rsquo;équipe si elle est d&rsquo;accord.</li>
+<li><strong>Mentions légales</strong> : nom de la société, adresse, numéro SIRET, contact, hébergeur du site.</li>
+<li><strong>Si vous vendez en ligne</strong> : conditions générales de vente, prix TTC et allergènes avant la commande.</li>
+</ul>
+<p>Le détail est dans notre article sur les <a href="/blog/obligations-legales-boutique-en-ligne-commercant">obligations légales d&rsquo;une boutique en ligne</a>. Pour l&rsquo;adresse du site, un nom de domaine à vous est un plus, pas une obligation : sur Marchéo, le site a son adresse dès la création, de la forme marchéo.fr/nom-du-restaurant.</p>
+<h2 id="etape-7-comment-faire-connaitre-le-site">Étape 7 : comment faire connaître le site ?</h2>
+<p>Reliez-le d&rsquo;abord à votre fiche Google Business, car c&rsquo;est elle qui s&rsquo;affiche quand quelqu&rsquo;un cherche un restaurant près de lui. Ajoutez-y le lien du site, celui de la réservation et celui de la carte. Le réglage est expliqué dans notre guide de la <a href="/blog/fiche-google-business-commerce-bouche">fiche Google Business</a>.</p>
+<p>Mettez ensuite le lien dans vos profils Instagram et Facebook, et un QR code sur l&rsquo;addition, la vitrine et les sacs à emporter. Vérifiez enfin que les horaires sont les mêmes partout : un client qui trouve porte close ne revient pas.</p>
+<h2 id="que-faut-il-pour-demarrer-et-que-ne-faut-il-pas">Que faut-il pour démarrer, et que ne faut-il pas ?</h2>
+<p>Il vous faut votre carte, vos horaires et quelques photos, et rien de nouveau à acheter.</p>
+<table>
+<thead>
+<tr>
+<th>Ce qu&rsquo;il vous faut</th>
+<th>Ce qu&rsquo;il ne vous faut pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Votre carte avec les prix et les allergènes</td>
+<td>Une tablette, une imprimante ou une caisse en plus</td>
+</tr>
+<tr>
+<td>Vos horaires de service et vos jours de fermeture</td>
+<td>Un développeur ou une agence</td>
+</tr>
+<tr>
+<td>Cinq à dix photos de la salle et des plats</td>
+<td>Une commission sur chaque commande</td>
+</tr>
+<tr>
+<td>Le téléphone ou l&rsquo;ordinateur que vous avez déjà</td>
+<td>Un engagement de longue durée</td>
+</tr>
+</tbody>
+</table>
+<h2 id="combien-ca-coute-en-resume">Combien ça coûte, en résumé ?</h2>
+<p>De quelques dizaines d&rsquo;euros par mois avec un constructeur à plusieurs milliers d&rsquo;euros avec une agence. Chez Marchéo, l&rsquo;abonnement est de 19 € par mois pour la Vitrine, 39 € pour le Click &amp; Collect + Réservation et 59 € pour le Click &amp; Collect + Livraison, sans engagement et avec 0 % de commission. Les frais d&rsquo;installation sont uniques : 249, 399 ou 549 €.</p>
+<h2 id="par-ou-commencer-cette-semaine">Par où commencer cette semaine ?</h2>
+<p>Commencez par voir le résultat avant de décider. Sur <a href="/inscription">la page d&rsquo;inscription</a>, choisissez « restaurant », tapez le nom de votre établissement, et l&rsquo;aperçu de votre site s&rsquo;affiche en 30 secondes, gratuitement. Vous saisissez ensuite votre carte et vos horaires à votre rythme. Toutes les fonctions prévues pour votre métier sont présentées sur <a href="/solutions/restaurant">la solution pour restaurant</a>.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quel outil choisir pour créer le site internet de son restaurant ?</summary><p>Trois familles existent : les constructeurs généralistes (Wix, WordPress, Hostinger), peu chers mais à monter soi-même, avec la réservation et la commande à ajouter en modules ; les agences et freelances, qui font du sur-mesure facturé à la création puis à chaque modification ; et les logiciels métier comme Marchéo, où la carte, la réservation de table et la vente à emporter sont déjà prévues. Marchéo coûte 19 € par mois pour un site vitrine, 39 € avec le click &amp; collect et la réservation, 59 € avec la livraison, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €.</p></details><details><summary>Peut-on créer un site internet de restaurant gratuitement ?</summary><p>Oui pour une simple page avec l'adresse, les horaires et la carte : plusieurs constructeurs ont une formule gratuite, et la fiche Google Business ne coûte rien. La formule gratuite impose en général la publicité de l'outil et une adresse peu lisible, et la réservation ou la commande en ligne sont presque toujours payantes. Marchéo n'a pas de formule gratuite : la démo est gratuite, puis l'abonnement va de 19 à 59 € par mois.</p></details><details><summary>Faut-il acheter du matériel pour créer le site de son restaurant ?</summary><p>Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Vous modifiez la carte et recevez les réservations et les commandes à emporter sur le téléphone ou l'ordinateur que vous avez déjà. Votre caisse et votre terminal de paiement ne changent pas.</p></details><details><summary>Combien de temps faut-il pour créer le site d'un restaurant ?</summary><p>Avec un logiciel métier, l'aperçu du site s'affiche en 30 secondes, et il faut compter une à deux soirées pour saisir la carte, les horaires et les photos. Avec un constructeur généraliste, prévoyez plusieurs jours pour choisir un modèle et brancher la réservation. Avec une agence, le délai se compte plutôt en semaines.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/menu-noel-a-emporter-restaurant">Le menu de Noël à emporter au restaurant</a><a href="/blog/service-livraison-restaurant">Lancer la livraison dans son restaurant</a><a href="/blog/meilleur-logiciel-reservation-restaurant">Logiciel de réservation pour restaurant</a><a href="/blog/application-click-and-collect-restaurant">Le click &amp; collect pour un restaurant</a><a href="/solutions/restaurant">Site et click &amp; collect pour restaurants</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>

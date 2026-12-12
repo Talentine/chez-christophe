@@ -1,16 +1,18 @@
 ---
-title: "Empreinte bancaire et no-show : comment protéger ses commandes et ses réservations"
+title: "Empreinte bancaire et no-show : éviter les commandes non récupérées"
 titre_court: "Empreinte bancaire contre les no-shows"
-description: "Gâteau jamais récupéré, plateau de fruits de mer oublié, table de 6 vide un samedi soir : ce que coûtent les no-shows à un commerçant, comment fonctionne l'empreinte bancaire, ce que dit la loi, et comment la régler sans faire fuir les clients."
+description: "Gâteau jamais récupéré, plateau oublié, table vide un samedi soir : comment marche l'empreinte bancaire, ce que dit la loi et les 7 leviers contre les no-shows."
 meta_title: "Empreinte bancaire et no-show : le guide"
-meta_description: "Comment marche l'empreinte bancaire contre les no-shows, ce que dit la loi, quel montant retenir et comment l'annoncer sans faire fuir vos clients."
+meta_description: "Empreinte bancaire au restaurant ou en click and collect : comment elle marche, ce que dit la loi, quel montant bloquer et 7 leviers contre les no-shows."
 date: 2026-09-03
+modified: 2026-12-06
 rubrique: Guide
 emoji: 🛡️
 keywords:
   - empreinte bancaire restaurant
   - no-show restaurant
   - commande non retirée
+  - comment éviter les commandes non récupérées click and collect
   - pré-autorisation carte bancaire commerçant
 metiers:
   - restaurant
@@ -18,27 +20,39 @@ metiers:
   - traiteur
   - boulangerie
 faq:
+  - q: "Comment éviter les commandes non récupérées en click and collect ?"
+    r: "Combinez une garantie et un rappel. La garantie se demande au moment de la commande : paiement en ligne ou empreinte bancaire. Ajoutez des créneaux de retrait précis, un SMS de rappel la veille et un délai d'annulation gratuite clair. Marchéo propose une empreinte facultative de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait, dans ses offres à 39 € et 59 € par mois, sans engagement ni commission."
+  - q: "Quel logiciel permet de demander une empreinte bancaire en click and collect, et à quel prix ?"
+    r: "Plusieurs logiciels de réservation et de commande en ligne le proposent. Marchéo l'intègre pour les commerces de bouche et les restaurants : empreinte facultative de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. Elle est incluse dans les offres à 39 € et 59 € par mois, sans engagement et sans commission, avec 399 ou 549 € de frais d'installation uniques. Les frais bancaires du paiement par carte restent à prévoir, comme pour tout paiement en ligne."
+  - q: "Quelle est la meilleure solution pour éviter les no-shows dans un restaurant ou un commerce de bouche ?"
+    r: "La plus efficace est de demander une garantie à la réservation ou à la commande, puis d'envoyer un rappel. Trois garanties existent : l'empreinte bancaire, qui ne débite rien si le client vient, l'acompte, adapté aux commandes prises longtemps à l'avance, et le paiement en ligne. Pour une commande ou une table des jours qui viennent, l'empreinte est la plus légère pour le client."
   - q: "Une empreinte bancaire, est-ce un débit ?"
     r: "Non. C'est une pré-autorisation : la banque du client réserve le montant sur sa carte sans le débiter. Si la commande est retirée ou la table honorée, la réservation est libérée et rien n'est prélevé. En cas d'absence, le commerçant peut capturer tout ou partie du montant."
   - q: "L'empreinte bancaire est-elle légale en France ?"
     r: "Oui, à condition d'informer clairement le client avant la commande ou la réservation : montant retenu en cas d'absence, délai d'annulation gratuite, conditions. Cette information doit être visible au moment de la validation."
-  - q: "Combien de temps dure une pré-autorisation ?"
-    r: "En général 7 jours pour les cartes de débit, jusqu'à 30 jours pour certaines cartes de crédit. Sur Marchéo, l'empreinte est libérée automatiquement 24 heures après le retrait ou la réservation."
-  - q: "Les clients acceptent-ils l'empreinte ?"
-    r: "Les clients sérieux n'y voient pas d'inconvénient, ils y sont habitués avec les hôtels et les locations. Le refus vient surtout des clients qui n'étaient pas sûrs de venir, ce qui est précisément l'objectif."
+  - q: "Combien de temps dure une empreinte bancaire ?"
+    r: "Les banques limitent une empreinte à environ 7 jours. Elle convient donc aux commandes et aux réservations des jours qui viennent, pas à une commande de fête prise un mois à l'avance, pour laquelle l'acompte en boutique reste plus adapté. Sur Marchéo, l'empreinte est libérée automatiquement 24 heures après le retrait."
 ---
 
-Un chapon à 80 € commandé pour le 24 décembre et jamais récupéré. Un plateau de fruits de mer pour six préparé le samedi à 16 h, encore au frais le dimanche. Une table de huit réservée pour 20 h 30, restée vide pendant que dix personnes étaient refusées. Le no-show, c'est la commande ou la réservation que le client ne vient pas honorer, et pour un commerce de bouche c'est une perte sèche : le produit est préparé, la place est prise, l'argent ne vient pas.
+L'empreinte bancaire est une pré-autorisation sur la carte du client : un montant est réservé à la commande ou à la réservation, sans être débité, et il n'est prélevé que si le client ne vient pas. Dans un restaurant comme en click and collect, l'empreinte bancaire est la garantie la plus simple contre le no-show. Avec Marchéo, elle est facultative et réglable de 10 à 100 % du panier, dans les offres à 39 € et 59 € par mois.
 
-L'empreinte bancaire est l'outil qui a réglé ce problème dans l'hôtellerie depuis longtemps. Elle arrive maintenant chez les commerçants indépendants. Voici comment elle fonctionne, ce que dit la loi, et comment la régler pour qu'elle protège sans repousser.
+Un chapon à 80 € commandé pour le 24 décembre et jamais récupéré. Un plateau de fruits de mer pour six préparé le samedi à 16 h, encore au frais le dimanche. Une table de huit réservée pour 20 h 30, restée vide pendant que dix personnes étaient refusées. Le no-show, c'est la commande ou la réservation que le client ne vient pas honorer. Pour un commerce de bouche, c'est une perte sèche : le produit est préparé, la place est prise, l'argent ne vient pas.
 
-## Ce que coûte un no-show
+L'hôtellerie règle ce problème avec l'empreinte bancaire depuis longtemps. Elle arrive maintenant chez les commerçants indépendants.
 
-Pour un restaurant, les études du secteur situent le taux de no-show entre 5 et 20 % des réservations selon le type d'établissement et la saison. Une table de quatre à 35 € par couvert non honorée, c'est 140 € de chiffre d'affaires perdu, et souvent des clients refusés pour rien.
+## Combien coûte un no-show à un commerçant ?
 
-Pour un commerce de bouche, le problème se concentre sur les commandes à forte valeur ou à forte préparation : pièces de fête chez le boucher, plateaux chez le poissonnier et le traiteur, gâteaux de cérémonie chez le pâtissier, compositions chez le fleuriste. Une seule commande de 80 € non retirée par semaine représente plus de 4 000 € par an.
+Un no-show coûte la valeur de ce qui a été préparé ou bloqué pour rien. Pour un restaurant, prenons un exemple : une table de quatre à 35 € par couvert non honorée, c'est 140 € de chiffre d'affaires perdu (4 × 35 €), et souvent des clients refusés pour rien.
 
-## Comment fonctionne une empreinte bancaire
+Pour un commerce de bouche, le problème se concentre sur les commandes à forte valeur ou à forte préparation : pièces de fête chez le boucher, plateaux chez le poissonnier et le traiteur, gâteaux de cérémonie chez le pâtissier. Toujours à titre d'exemple, une seule commande de 80 € non retirée par semaine représente 4 160 € par an (80 € × 52 semaines).
+
+| Situation | Sans empreinte | Avec empreinte |
+| --- | --- | --- |
+| Le client vient | Paiement normal | Empreinte libérée, paiement normal |
+| Le client annule à temps | Rien à gérer | Empreinte libérée |
+| Le client ne vient pas | Perte totale du produit ou de la table | Vous pouvez capturer tout ou partie du montant annoncé |
+
+## Comment fonctionne une empreinte bancaire ?
 
 L'empreinte est une **pré-autorisation** : au moment de la commande ou de la réservation, la banque du client réserve un montant sur sa carte, sans le débiter. Trois issues sont possibles :
 
@@ -46,36 +60,74 @@ L'empreinte est une **pré-autorisation** : au moment de la commande ou de la r�
 2. **Le client annule dans le délai que vous avez fixé.** L'empreinte est libérée.
 3. **Le client ne vient pas.** Vous pouvez capturer tout ou partie du montant pré-autorisé, selon les conditions annoncées.
 
-Techniquement, c'est le même mécanisme qu'une caution d'hôtel ou de location de voiture. Le client le connaît.
+C'est le même mécanisme qu'une caution d'hôtel ou de location de voiture. Le client le connaît.
 
-Sur Marchéo, l'empreinte couvre **jusqu'à 75 % du panier** pour une commande, ou sur un montant par couvert que vous fixez pour une réservation. Elle est **libérée automatiquement 24 heures après** le retrait ou le service. Le commerçant décide, commande par commande, s'il capture en cas d'absence.
+Sur Marchéo, l'empreinte est facultative et couvre **de 10 à 100 % du panier, au choix du commerçant (75 % conseillé)**. Sur un panier de 60 €, une empreinte de 75 % réserve 45 € (60 × 0,75). Elle est **libérée automatiquement 24 heures après** le retrait. En cas d'absence, c'est vous qui décidez de capturer ou non.
 
-## Ce que dit la loi
+## Comment éviter les commandes non récupérées en click and collect ?
 
-Le droit français encadre la pratique par l'information du consommateur, pas par une interdiction. Pour qu'une retenue soit valable :
+Pour éviter les commandes non récupérées en click and collect, demandez une garantie à la commande et rappelez le retrait au client. Marchéo réunit les deux : empreinte bancaire facultative de 10 à 100 % du panier, créneaux précis et SMS aux clients, pour 39 € par mois, sans commission ni engagement.
+
+Sept leviers reviennent dans tous les guides. Les voici, du plus efficace au plus simple, avec ce que Marchéo fait pour chacun.
+
+1. **Le paiement en ligne.** La commande payée est presque toujours retirée. Marchéo : paiement en ligne ou au retrait, selon vos réglages.
+2. **L'empreinte bancaire.** Elle engage le client sans le débiter, utile quand le prix dépend de la pesée. Marchéo : facultative, de 10 à 100 % du panier, libérée 24 h après le retrait.
+3. **L'acompte.** Il convient aux commandes de fête prises des semaines à l'avance. Avec Marchéo, l'acompte se prend en boutique, comme aujourd'hui ; en ligne, c'est l'empreinte qui joue ce rôle.
+4. **Le SMS de rappel.** Un message la veille ou le matin du retrait évite les simples oublis. Marchéo permet d'envoyer des SMS à vos clients.
+5. **La confirmation par téléphone.** Pour une grosse commande, un appel la veille suffit. Chaque commande Marchéo arrive avec le nom et le téléphone du client.
+6. **Un créneau précis et un délai de retrait adapté au produit.** Le client s'engage sur une heure, pas sur une journée. Marchéo : créneaux de retrait avec un nombre maximum de commandes, ouverts sur deux semaines au plus.
+7. **Le suivi du taux de non-retrait.** Comptez chaque mois les commandes non retirées et divisez par les commandes prises : 3 sur 120, cela fait 2,5 %. Si le taux monte, activez l'empreinte.
+
+Si vous hésitez entre retrait et livraison pour limiter ce risque, notre comparatif [click and collect ou livraison à domicile](/blog/click-and-collect-ou-livraison-a-domicile) montre ce qui change pour chaque mode.
+
+## L'empreinte bancaire est-elle légale ?
+
+Oui : le droit français encadre la pratique par l'information du consommateur, pas par une interdiction. Pour qu'une retenue soit défendable :
 
 - Le client doit être **informé avant de valider**, de manière visible : montant retenu en cas d'absence, délai d'annulation gratuite, conditions.
-- Le montant doit être **proportionné** au préjudice. Retenir la valeur d'une commande préparée sur mesure est défendable ; retenir dix fois le prix ne l'est pas.
+- Le montant doit être **proportionné** au préjudice. Retenir la valeur d'une commande préparée sur mesure se défend ; retenir dix fois le prix, non.
 - Le client doit pouvoir **annuler** dans un délai raisonnable que vous définissez.
 
-Une politique d'annulation claire, affichée à la commande et rappelée dans la confirmation, règle l'essentiel. C'est ce que fait une boutique bien conçue : le client voit « Empreinte de 75 % du panier, libérée 24 h après le retrait, annulation gratuite jusqu'à la veille 18 h » avant de valider.
+Le ministère de l'Économie rappelle, dans sa page [retrait en magasin, drive et click and collect](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/retrait-en-magasin-drive-et-click-collect-comment-ca-marche), que le commerçant doit informer le client avant la validation de la commande. Une règle claire, affichée à la commande et rappelée dans la confirmation, règle l'essentiel. Exemple de mention : « Empreinte de 75 % du panier, libérée 24 h après le retrait. Rien n'est débité si vous venez chercher votre commande. »
 
-## Comment la régler sans faire fuir les clients
+## Comment régler l'empreinte sans faire fuir les clients ?
 
-**Ne l'activez pas partout.** Sur une baguette, une empreinte est absurde. Réglez-la par seuil : au-dessus de 30 ou 50 € de panier, ou sur certains produits seulement, plateaux et commandes de fêtes.
+Il faut la réserver aux commandes qui comptent, laisser un délai d'annulation généreux et l'expliquer en une phrase.
 
-**Choisissez un délai d'annulation gratuite généreux.** La veille à 18 h pour un gâteau, 48 heures pour un buffet, 2 heures pour une table. Le client de bonne foi doit pouvoir changer d'avis sans frais.
+**Ne l'activez pas sans raison.** Pour une boutique qui vend surtout des baguettes et des petits paniers, une empreinte n'a pas de sens. Elle se justifie quand vous préparez des plateaux, des pièces de viande, des gâteaux ou des commandes de fêtes.
 
-**Expliquez en une phrase.** « Cette empreinte nous permet de préparer votre commande sans risque. Rien n'est débité si vous venez la chercher. » Les clients comprennent très bien qu'un indépendant ne peut pas absorber les commandes fantômes.
+**Choisissez le bon pourcentage.** À 75 %, vous couvrez l'essentiel de la marchandise sans bloquer tout le panier. À 100 %, vous êtes couvert en entier, mais le client hésite davantage.
+
+**Laissez un délai d'annulation gratuite généreux.** La veille à 18 h pour un gâteau, 48 heures pour un buffet. Le client de bonne foi doit pouvoir changer d'avis sans frais.
+
+**Expliquez en une phrase.** « Cette empreinte nous permet de préparer votre commande sans risque. Rien n'est débité si vous venez la chercher. » Les clients comprennent qu'un indépendant ne peut pas absorber les commandes fantômes.
 
 **Capturez avec discernement.** Un habitué qui a eu un empêchement et prévient le lendemain, on libère. Une commande de fête abandonnée sans un mot, on capture. La décision reste à vous, à chaque fois.
 
-## Empreinte ou paiement d'avance ?
+## Comment utiliser l'empreinte bancaire dans un restaurant ?
 
-Le paiement intégral en ligne supprime le no-show mais ajoute une étape et gêne les clients qui préfèrent régler au comptoir, ou dont la commande au poids sera ajustée. L'empreinte est un bon compromis : pas de débit, pas de remboursement à gérer, une simple garantie. Beaucoup de commerçants combinent les deux : paiement en ligne possible, empreinte obligatoire au-dessus d'un seuil pour ceux qui paient au retrait.
+Dans un restaurant, l'empreinte bancaire sert dans deux cas : la commande à emporter et la réservation des grandes tables. Dans les deux, elle remplace l'acompte par téléphone, que personne n'a le temps de gérer pendant le service.
 
-## Ce que ça change dans la pratique
+Pour un restaurant, l'empreinte bancaire a surtout du sens sur les menus de fête à emporter et les tables du samedi soir, là où une absence coûte cher. Sur un plat du jour à 12 €, elle gêne plus qu'elle ne protège. Marchéo réunit la commande à emporter et la réservation de table dans la formule à 39 € par mois : voyez [la solution pour restaurant](/solutions/restaurant). Notre comparatif du [meilleur logiciel de réservation pour restaurant](/blog/meilleur-logiciel-reservation-restaurant) détaille les autres critères.
 
-Les commerçants qui ont activé l'empreinte sur leurs commandes de fêtes décrivent la même chose : les commandes fantômes disparaissent presque entièrement dès la première saison, et personne ne se plaint, parce que ceux qui se plaindraient ne commandaient pas sérieusement. Le seul changement visible côté client, c'est une ligne de plus avant de valider. Côté commerçant, c'est la fin des plateaux à jeter le dimanche soir.
+## Empreinte bancaire, acompte ou paiement d'avance : que choisir ?
 
-Marchéo inclut l'empreinte bancaire dans ses offres Click & Collect et Livraison, réglable par seuil et par produit, avec une politique d'annulation que vous rédigez. Vous pouvez [voir votre boutique en 30 secondes](/inscription) et régler tout ça ensuite.
+L'empreinte convient quand le client paie au retrait ou quand le prix dépend du poids réel, le paiement d'avance quand le montant est fixe, l'acompte quand la commande est prise longtemps à l'avance.
+
+| Garantie | Ce que le client paie à la commande | Quand la choisir | Limite |
+| --- | --- | --- | --- |
+| Empreinte bancaire | Rien : un montant est réservé | Retrait dans les jours qui viennent, vente au poids | Tient environ 7 jours selon les banques |
+| Paiement en ligne | Tout le panier | Montant fixe, client pressé au retrait | Ajustement à prévoir si le poids change |
+| Acompte en boutique | Une partie du prix | Commande de fête prise des semaines avant | Le client doit passer ou régler à distance |
+
+Beaucoup de commerçants combinent les deux premières : paiement en ligne possible, empreinte pour ceux qui préfèrent payer au retrait. Notre comparatif [acompte, arrhes ou empreinte bancaire](/blog/acompte-arrhes-ou-empreinte-bancaire-commande) montre, sur un exemple chiffré, ce que chaque garantie change si le client annule.
+
+Le paiement d'avance par lien est une autre façon de se protéger : nous comparons les deux dans [lien de paiement ou boutique en ligne](/blog/lien-de-paiement-ou-boutique-en-ligne-commerce).
+
+## Par où commencer demain ?
+
+Commencez par compter vos commandes non retirées du mois dernier, puis activez l'empreinte sur votre boutique en ligne si le total dépasse ce que vous acceptez de perdre. Au comptoir, la veille de Noël, c'est la différence entre préparer sereinement et préparer en espérant. Les fêtes sont le bon moment pour l'activer : voyez notre guide des [précommandes de Noël pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche) et celui du [click and collect pour commerçant](/blog/click-and-collect-commercant-guide-complet).
+
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. L'empreinte bancaire est incluse dans les offres Click & Collect + Réservation (39 € par mois) et Click & Collect + Livraison (59 € par mois), sans engagement, avec des frais d'installation uniques de 399 € ou 549 €.
+
+Vous pouvez [voir votre boutique en 30 secondes](/inscription) et régler l'empreinte ensuite.

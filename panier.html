@@ -2,6 +2,18 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  var d=false;try{d=/[?&]demo=1(&|$)/.test(location.search)||sessionStorage.getItem('marcheo_demo_pub')==='1';}catch(e){}
+  if(!d)return; /* boutiques : seulement en visite « démo » venue d'une publicité */
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Mon panier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +86,11 @@
   .creneau-date{font-size:13px;font-weight:500;margin-bottom:4px;}
   .creneau-heure{font-size:14px;font-weight:500;color:var(--vert);}
   .creneau-dispo{font-size:11px;color:var(--texte-doux);margin-top:2px;}
+  .creneau-lieu{font-size:11.5px;font-weight:600;color:var(--texte);margin-top:6px;line-height:1.3;}
+  .point-groupe{margin-bottom:18px;}
+  .point-groupe:last-child{margin-bottom:0;}
+  .point-groupe-titre{font-size:14px;font-weight:600;margin-bottom:2px;}
+  .point-groupe-adr{font-size:12px;color:var(--texte-doux);margin-bottom:10px;line-height:1.4;}
 
   /* EMPREINTE */
   .empreinte-info{background:#fff8e7;border:1px solid #f0d080;border-radius:12px;padding:14px;margin-bottom:14px;font-size:13px;line-height:1.6;}
@@ -113,9 +130,14 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="assets/core/init.js?v=brandv2"></script>
+<script src="/assets/core/init.js?v=slugabs1"></script>
+<script src="/assets/core/modes-vente.js?v=1"></script>
+<script src="/assets/core/formules.js?v=3"></script>
+<script src="/assets/core/poids-indicatif.js?v=1"></script>
 <script src="/assets/core/vitrine-mode.js?v=1" defer></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/demo-pub.js?v=4" defer></script>
+<script src="/assets/core/demo-prive.js?v=3" defer></script>
 </head>
 <body>
 
@@ -141,6 +163,7 @@
 <div id="step1">
   <div class="section">
     <div class="section-titre">🛒 Vos articles</div>
+    <div id="modesVenteAlerte" style="display:none;background:#FFF4E0;border:1px solid #F0C98A;color:#6b4510;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.4;margin-bottom:12px;"></div>
     <div id="lignesPanier"></div>
   </div>
   <div class="section">
@@ -185,7 +208,7 @@
       </div>
     </div>
     <div class="form-erreur" id="adresseErreur">⚠️ Veuillez remplir votre adresse complète</div>
-    <div class="info-box">🚚 Livraison dans un rayon de 10 km · Frais : 3,90 €</div>
+    <div class="info-box" id="livraisonInfo">🚚 Frais de livraison</div>
   </div>
 </div>
 
@@ -349,9 +372,139 @@
 const SUPABASE_URL = 'https://epvdzhzwfmtnioedyfgm.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwdmR6aHp3Zm10bmlvZWR5ZmdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NDYwMTgsImV4cCI6MjA5MjAyMjAxOH0.NnMHas3OCJxfqQW3lUG9LDrklsuO_c9-Xpm41K5q1uc';
 const STRIPE_PK = 'pk_live_51TNZXSEFuhD5VmbykaqK1Bwbs7Jhq3mZHPXNazRTK8WqVL1dbIWXnBdRMCL0TzCaRGlex38ZKzhWh0Ke3mTjXOSo00tL0YAlLt';
-const FRAIS_LIVRAISON = 3.90;
+// ── LIVRAISON : réglages du commerçant (Réglages → Livraison) ──
+// Proposée seulement si l'offre l'inclut (commercants.offre === 'livraison',
+// même règle que boutique.html / app-commercant.html — option_livraison n'est
+// pas fiable) ET si au moins un créneau actif de type 'livraison' existe.
+let LIVRAISON_DISPO = false;
+
+function fmtEuro(n) { return Number(n || 0).toFixed(2).replace('.', ','); }
+
+function fraisLivraisonBase() {
+  const f = Number(__BIZ__ && __BIZ__.frais_livraison);
+  return isFinite(f) && f > 0 ? f : 0;
+}
+
+function seuilLivraisonGratuite() {
+  const s = Number(__BIZ__ && __BIZ__.seuil_livraison_gratuite);
+  return isFinite(s) && s > 0 ? s : null;
+}
+
+// Frais réellement facturés : 0 en retrait, 0 au-dessus du seuil de gratuité.
+// Seule source de vérité pour l'affichage, le CTA et la commande envoyée.
+function calcFraisLivraison(sousTotal) {
+  if (modeCommande !== 'livraison') return 0;
+  const seuil = seuilLivraisonGratuite();
+  if (seuil !== null && Number(sousTotal) >= seuil) return 0;
+  return fraisLivraisonBase();
+}
+
+async function chargerDispoLivraison() {
+  LIVRAISON_DISPO = false;
+  if (!__CID__ || !__BIZ__ || __BIZ__.offre !== 'livraison') return;
+  try {
+    const data = await sb('creneaux', `?actif=eq.true&commercant_id=eq.${__CID__}&type=eq.livraison&select=id&limit=1`);
+    LIVRAISON_DISPO = Array.isArray(data) && data.length > 0;
+  } catch (e) { LIVRAISON_DISPO = false; }
+}
+
+function appliquerConfigLivraison() {
+  const carte = document.getElementById('modeLivraison');
+  const grille = carte && carte.parentElement;
+  // Restaurants / pizzerias : la vente à emporter peut être coupée
+  const carteR = document.getElementById('modeRetrait');
+  if (carteR) carteR.style.display = (typeof RETRAIT_DISPO === 'undefined' || RETRAIT_DISPO) ? '' : 'none';
+  if (typeof RETRAIT_DISPO !== 'undefined' && !RETRAIT_DISPO && LIVRAISON_DISPO && modeCommande === 'retrait') choisirMode('livraison');
+  if (!LIVRAISON_DISPO) {
+    if (carte) carte.style.display = 'none';
+    if (grille) grille.style.gridTemplateColumns = '1fr';
+    if (modeCommande === 'livraison') choisirMode('retrait');
+    return;
+  }
+  if (carte) carte.style.display = '';
+  if (grille) grille.style.gridTemplateColumns = (typeof RETRAIT_DISPO === 'undefined' || RETRAIT_DISPO) ? '' : '1fr';
+  const base = fraisLivraisonBase();
+  const seuil = seuilLivraisonGratuite();
+  const prixEl = carte.querySelector('.mode-card-prix');
+  if (prixEl) {
+    prixEl.textContent = (base > 0 ? '+' + fmtEuro(base) + ' €' : 'Gratuite')
+      + (base > 0 && seuil !== null ? ' · offerte dès ' + fmtEuro(seuil) + ' €' : '');
+  }
+  const info = document.getElementById('livraisonInfo');
+  if (info) {
+    info.textContent = '🚚 Frais de livraison : ' + (base > 0 ? fmtEuro(base) + ' €' : 'gratuits')
+      + (base > 0 && seuil !== null ? ' · offerts dès ' + fmtEuro(seuil) + ' € d\'achat' : '');
+  }
+}
 
 let panier = JSON.parse(localStorage.getItem('panier') || '[]');
+
+// ── MODES DE VENTE (restaurants / pizzerias) ──────────────
+// Le restaurateur peut couper la vente à emporter ou la livraison, pour toute
+// la carte ou plat par plat (ex. seuls les burgers à emporter). Le panier ne
+// propose que les modes valables pour TOUS les plats choisis.
+// Garde-fou serveur : trigger modes_vente_verifier.
+let RETRAIT_DISPO = true;
+let LIVRAISON_BASE = false;      // livraison possible côté boutique (offre + créneaux)
+let MODES_MAP = {};              // produit_base_id → { vente_retrait, vente_livraison }
+let MODES_BLOQUE = false;        // aucun mode commun → commande impossible
+let MODES_RETIRES = [];          // plats « sur place uniquement » retirés du panier
+
+async function chargerModesVente() {
+  LIVRAISON_BASE = LIVRAISON_DISPO;
+  MODES_MAP = {};
+  if (!window.ModesVente || !ModesVente.concerne(__BIZ__)) return;
+  const ids = [...new Set(panier.map(p => p.id).filter(Boolean))];
+  if (ids.length) {
+    try {
+      const rows = await sb('catalogue', `?commercant_id=eq.${__CID__}&produit_base_id=in.(${ids.join(',')})&select=produit_base_id,vente_retrait,vente_livraison`);
+      (Array.isArray(rows) ? rows : []).forEach(r => { MODES_MAP[r.produit_base_id] = r; });
+    } catch (e) { /* le serveur reste le garde-fou */ }
+  }
+  // Plats servis sur place uniquement : retirés du panier
+  MODES_RETIRES = [];
+  panier = panier.filter(p => {
+    if (ModesVente.commandable(MODES_MAP[p.id] || {}, __BIZ__)) return true;
+    MODES_RETIRES.push(p.nom || 'Un plat');
+    return false;
+  });
+  if (MODES_RETIRES.length) localStorage.setItem('panier', JSON.stringify(panier));
+  recalculerModesVente();
+}
+
+function recalculerModesVente() {
+  MODES_BLOQUE = false;
+  const alerte = document.getElementById('modesVenteAlerte');
+  if (!window.ModesVente || !ModesVente.concerne(__BIZ__)) {
+    if (alerte) alerte.style.display = 'none';
+    return;
+  }
+  const s = ModesVente.boutique(__BIZ__);
+  let ret = s.retrait, liv = s.livraison && LIVRAISON_BASE;
+  const sansRet = [], sansLiv = [];
+  panier.forEach(p => {
+    const m = ModesVente.produit(MODES_MAP[p.id] || {}, __BIZ__);
+    if (!m.retrait) { ret = false; sansRet.push(p.nom); }
+    if (!m.livraison) { liv = false; sansLiv.push(p.nom); }
+  });
+  RETRAIT_DISPO = ret;
+  LIVRAISON_DISPO = liv;
+  const msgs = [];
+  if (MODES_RETIRES.length) msgs.push('🍽️ Servi sur place uniquement, retiré du panier : <b>' + MODES_RETIRES.join(', ') + '</b>.');
+  if (panier.length && !ret && !liv) {
+    MODES_BLOQUE = true;
+    if (s.retrait && s.livraison && LIVRAISON_BASE && sansRet.length && sansLiv.length) {
+      msgs.push('⚠️ Ces plats ne peuvent pas être commandés ensemble : <b>' + [...new Set(sansRet)].join(', ') + '</b> uniquement en livraison, <b>' + [...new Set(sansLiv)].join(', ') + '</b> uniquement à emporter. Retirez-en un pour continuer.');
+    } else {
+      msgs.push('⚠️ La commande en ligne n\'est pas disponible pour ces plats. Retirez-les pour continuer.');
+    }
+  }
+  if (alerte) {
+    alerte.innerHTML = msgs.join('<br>');
+    alerte.style.display = msgs.length ? 'block' : 'none';
+  }
+  appliquerConfigLivraison();
+}
 
 // Calcul du total d'une ligne avec offre lot appliquée si applicable
 function calcTotalLignePanier(p) {
@@ -368,6 +521,7 @@ let etape = 1;
 let modeCommande = 'retrait';
 let creneaux = [];
 let creneauSelectionne = null;
+let pointsRetrait = []; // points de retrait multiples (configurés par l'admin Marchéo)
 let stripe = null;
 let stripeCard = null;
 let stripeSecret = null;
@@ -404,6 +558,39 @@ function adresseBoutique() {
   return [b.adresse, b.code_postal, b.ville].filter(Boolean).join(', ');
 }
 
+function escHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+// ── POINTS DE RETRAIT MULTIPLES ───────────────────────
+// Une boutique peut avoir plusieurs lieux de retrait (plusieurs magasins, ou
+// marchés itinérants : lundi Caen, mardi Le Havre…). Chaque créneau de retrait
+// est rattaché à un point ; sans point = adresse de la fiche boutique.
+async function chargerPointsRetrait() {
+  pointsRetrait = [];
+  if (!__CID__) return;
+  try {
+    const data = await sb('points_retrait', `?commercant_id=eq.${__CID__}&actif=eq.true&order=ordre.asc,nom.asc&select=*`);
+    if (Array.isArray(data)) pointsRetrait = data;
+  } catch (e) { pointsRetrait = []; }
+}
+
+function multiPointsActif() {
+  return pointsRetrait.length > 0;
+}
+
+function adressePoint(p) {
+  if (!p) return '';
+  return [p.adresse, [p.code_postal, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+}
+
+// Lieu de retrait d'un créneau : { nom, adresse, infos }
+function lieuCreneau(c) {
+  const p = c && c.pointId ? pointsRetrait.find(x => x.id === c.pointId) : null;
+  if (p) return { nom: p.nom, adresse: adressePoint(p), infos: p.infos || '' };
+  return { nom: (__BIZ__ && __BIZ__.nom_boutique) || 'La boutique', adresse: adresseBoutique(), infos: '' };
+}
+
 async function bootCommerce() {
   const cfg = await window.CC.initBusiness();
   if (!cfg) return null;
@@ -422,6 +609,18 @@ async function bootCommerce() {
   // Note pour le commerçant
   const noteLabel = document.querySelector('.form-label-note');
   if (noteLabel) noteLabel.textContent = 'Note pour ' + (cfg.business.nom_boutique || 'le commerçant');
+  // Livraison : uniquement si l'offre l'inclut et que des créneaux existent
+  await chargerDispoLivraison();
+  await chargerModesVente();
+  appliquerConfigLivraison();
+  // Points de retrait multiples
+  await chargerPointsRetrait();
+  if (multiPointsActif()) {
+    const t = document.querySelector('#modeRetrait .mode-card-titre');
+    if (t) t.textContent = pointsRetrait.length > 1 ? 'Retrait sur place' : 'Retrait';
+    const ic = document.querySelector('#modeRetrait .mode-card-icon');
+    if (ic) ic.textContent = '📍';
+  }
   return cfg;
 }
 
@@ -438,6 +637,7 @@ function init() {
 
 // ── PANIER ────────────────────────────────────────────
 function renderPanier() {
+  if (typeof recalculerModesVente === 'function' && __BIZ__) recalculerModesVente();
   const container = document.getElementById('lignesPanier');
   container.innerHTML = panier.map((p, i) => {
     const totalLigne = calcTotalLignePanier(p).toFixed(2).replace('.', ',');
@@ -463,14 +663,19 @@ function renderPanier() {
     const promoBadge = promoApplique
       ? `<div style="font-size:11px;color:#C44616;font-weight:700;margin-top:2px;">🔖 Promo lot appliquée</div>`
       : '';
+    // Poids indicatif : « environ 1,2 kg · 32,00 €/kg — prix ajusté à la pesée »
+    const piBadge = (window.PoidsIndicatif && PoidsIndicatif.estPI(p))
+      ? `<div style="font-size:11.5px;color:#5b4a8a;margin-top:3px;">⚖️ ${PoidsIndicatif.libelle(p)} · ajusté à la pesée</div>`
+      : '';
     return `<div class="ligne-produit">
       <img class="ligne-img" src="${p.photo_url || ''}" onerror="this.style.display='none'">
       <div style="flex:1">
         <div class="ligne-nom">${p.nom}</div>
         ${qteSection}
         ${promoBadge}
+        ${piBadge}
       </div>
-      <div class="ligne-prix">${totalLigne} €</div>
+      <div class="ligne-prix">${p.poids_indicatif ? '≈ ' : ''}${totalLigne} €</div>
     </div>`;
   }).join('');
 
@@ -560,13 +765,17 @@ function modifierQte(idx, delta) {
 
 function renderRecap() {
   const sous_total = panier.reduce((s,p) => s + calcTotalLignePanier(p), 0);
-  const frais = modeCommande === 'livraison' ? FRAIS_LIVRAISON : 0;
+  const frais = calcFraisLivraison(sous_total);
   const total = sous_total + frais;
+  const seuilLiv = seuilLivraisonGratuite();
+  const livOfferte = modeCommande === 'livraison' && frais === 0 && fraisLivraisonBase() > 0;
 
   const html = `
     <div class="total-ligne"><span>Sous-total (${panier.length} article${panier.length>1?'s':''})</span><span>${sous_total.toFixed(2).replace('.',',')} €</span></div>
-    ${frais > 0 ? `<div class="total-ligne"><span class="total-livraison">🚚 Livraison</span><span class="total-livraison">+${frais.toFixed(2).replace('.',',')} €</span></div>` : ''}
-    <div class="total-ligne" style="font-weight:500;font-size:15px;padding-top:10px;"><span>Total</span><span style="color:var(--vert)">${total.toFixed(2).replace('.',',')} €</span></div>
+    ${frais > 0 ? `<div class="total-ligne"><span class="total-livraison">🚚 Livraison${seuilLiv !== null ? ` <small>(offerte dès ${fmtEuro(seuilLiv)} €)</small>` : ''}</span><span class="total-livraison">+${fmtEuro(frais)} €</span></div>` : ''}
+    ${livOfferte ? `<div class="total-ligne"><span class="total-livraison">🚚 Livraison</span><span class="total-livraison">Offerte</span></div>` : ''}
+    <div class="total-ligne" style="font-weight:500;font-size:15px;padding-top:10px;"><span>${panier.some(p => p.poids_indicatif) ? 'Total estimé' : 'Total'}</span><span style="color:var(--vert)">${total.toFixed(2).replace('.',',')} €</span></div>
+    ${window.PoidsIndicatif ? PoidsIndicatif.notePanier(panier) : ''}
   `;
 
   const r1 = document.getElementById('recapStep1');
@@ -577,6 +786,8 @@ function renderRecap() {
 
 // ── MODE ──────────────────────────────────────────────
 function choisirMode(mode) {
+  if (mode === 'livraison' && !LIVRAISON_DISPO) mode = 'retrait';
+  if (mode === 'retrait' && typeof RETRAIT_DISPO !== 'undefined' && !RETRAIT_DISPO && LIVRAISON_DISPO) mode = 'livraison';
   modeCommande = mode;
   document.getElementById('modeRetrait').classList.toggle('actif', mode === 'retrait');
   document.getElementById('modeLivraison').classList.toggle('actif', mode === 'livraison');
@@ -691,6 +902,11 @@ async function verifierZoneLivraison(adresse, cp, ville) {
 }
 
 async function etapeSuivante() {
+  if (etape === 1 && MODES_BLOQUE) {
+    afficherToastPanier('⚠️ Ces plats ne peuvent pas être commandés ensemble', 'remove');
+    document.getElementById('modesVenteAlerte')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
   if (etape === 1) {
     // Vérifier connexion (sauf boutique démo : commande test sans compte)
     const estDemo = !!(__BIZ__ && __BIZ__.abonnement_actif !== true);
@@ -714,6 +930,16 @@ async function etapeSuivante() {
         return;
       }
       document.getElementById('adresseErreur').classList.remove('visible');
+
+      // Minimum de commande pour la livraison (Réglages → Livraison)
+      const minLiv = Number(__BIZ__ && __BIZ__.min_commande_livraison);
+      const sousTotalLiv = panier.reduce((s,p) => s + calcTotalLignePanier(p), 0);
+      if (isFinite(minLiv) && minLiv > 0 && sousTotalLiv < minLiv) {
+        const erreur = document.getElementById('adresseErreur');
+        erreur.textContent = '⚠️ Livraison possible dès ' + fmtEuro(minLiv) + ' € d\'achat — il manque ' + fmtEuro(minLiv - sousTotalLiv) + ' €';
+        erreur.classList.add('visible');
+        return;
+      }
 
       // Vérification zone de livraison — ne pas écraser innerHTML du btnAction (sinon btnTxt/btnMontant disparaissent)
       const btn = document.getElementById('btnAction');
@@ -760,7 +986,7 @@ function mettreAJourCTA() {
   if (!btn || !btnTxt || !btnMontant) return; // Protection null
   
   const sous_total = panier.reduce((s,p) => s + calcTotalLignePanier(p), 0);
-  const frais = modeCommande === 'livraison' ? FRAIS_LIVRAISON : 0;
+  const frais = calcFraisLivraison(sous_total);
   const total = (sous_total + frais).toFixed(2).replace('.',',') + ' €';
 
   if (etape === 1) {
@@ -803,11 +1029,24 @@ async function chargerCreneaux() {
 
   if (modeCommande === 'livraison') {
     document.getElementById('creneauTitre').textContent = '🕐 Créneau de livraison';
-    document.getElementById('creneauSub').textContent = 'Livraison à domicile dans un rayon de 10 km';
+    const bizLiv = __BIZ__ || {};
+    const villesLiv = (bizLiv.zone_livraison || [])
+      .map(z => String(z).replace(/\b\d{4,5}\b/g, '').trim()).filter(Boolean);
+    document.getElementById('creneauSub').textContent = villesLiv.length
+      ? 'Livraison à domicile : ' + villesLiv.join(', ')
+      : (bizLiv.rayon_livraison_km
+          ? 'Livraison à domicile dans un rayon de ' + bizLiv.rayon_livraison_km + ' km'
+          : 'Livraison à domicile');
   } else {
     document.getElementById('creneauTitre').textContent = '🕐 Créneau de retrait';
-    const adrRetrait = adresseBoutique();
-    document.getElementById('creneauSub').textContent = 'Retrait en boutique' + (adrRetrait ? ' — ' + adrRetrait : '');
+    if (multiPointsActif()) {
+      document.getElementById('creneauSub').textContent = pointsRetrait.length > 1
+        ? 'Choisissez le lieu et l\'horaire qui vous conviennent'
+        : 'Retrait — ' + pointsRetrait[0].nom + (adressePoint(pointsRetrait[0]) ? ' · ' + adressePoint(pointsRetrait[0]) : '');
+    } else {
+      const adrRetrait = adresseBoutique();
+      document.getElementById('creneauSub').textContent = 'Retrait en boutique' + (adrRetrait ? ' — ' + adrRetrait : '');
+    }
   }
 
   const commercantId = __CID__;
@@ -821,12 +1060,79 @@ async function chargerCreneaux() {
   }
 
   await chargerDatesFermees(commercantId); // congés → dates à exclure
-  creneaux = genererCreneauxSemaine(data);
+  // Plusieurs points : on garde plus de créneaux (répartis ensuite par lieu)
+  const multi = type === 'retrait' && multiPointsActif();
+  // Créneau rattaché à un point désactivé / supprimé → masqué
+  const dataVisibles = multi
+    ? data.filter(c => !c.point_retrait_id || pointsRetrait.some(p => p.id === c.point_retrait_id))
+    : data;
+  const limiteAff = multi ? 200 : 12;
+  creneaux = genererCreneauxSemaine(dataVisibles, multi ? 200 : 60);
+  // Livraison : on retire les créneaux qui ont atteint leur nombre max de livraisons
+  // (le serveur revérifie à la création de la commande, trigger trg_livraison_capacite).
+  if (type === 'livraison') {
+    try {
+      const occ = await sb('rpc/livraisons_occupation', '', 'POST', { p_commercant: commercantId });
+      if (Array.isArray(occ)) {
+        const caps = new Map(dataVisibles.map(c => [c.id, Number(c.capacite_max) || 0]));
+        const pris = new Map(occ.map(o => [o.creneau_id + '|' + o.debut, Number(o.n) || 0]));
+        creneaux = creneaux.filter(c => {
+          const cap = caps.get(c.id) || 0;
+          return !cap || (pris.get(c.id + '|' + c.dateISO) || 0) < cap;
+        });
+      }
+    } catch (e) { /* en cas d'erreur réseau, le serveur reste le garde-fou */ }
+  }
+  // Capacité du four : on retire les créneaux où le panier ne rentre plus
+  await chargerFour(commercantId);
+  const qFour = qtePanierFour();
+  let nbComplets = 0;
+  if (FOUR && qFour > 0) {
+    creneaux = creneaux.filter(c => {
+      const ok = fourRestant(c) >= qFour;
+      if (!ok) nbComplets++;
+      return ok;
+    });
+  }
+  creneaux = creneaux.slice(0, limiteAff);
   renderCreneaux();
+  if (nbComplets > 0 && creneaux.length > 0) {
+    grid.insertAdjacentHTML('afterbegin',
+      '<div style="grid-column:1/-1;font-size:12.5px;color:var(--texte-doux);background:#fff8e7;border-radius:10px;padding:10px 12px;margin-bottom:4px;">🔥 Le four est complet sur certains créneaux : seuls ceux où votre commande peut être préparée sont proposés.</div>');
+  }
 }
 
-function genererCreneauxSemaine(data) {
-  const jours = ['', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+// ── CAPACITÉ DU FOUR ──────────────────────────────────
+// Le commerçant fixe un nombre max d'articles (ex. pizzas) par créneau.
+// four_etat ne renvoie que des quantités agrégées ; le serveur revérifie
+// à la création de la commande (trigger trg_four_capacite).
+let FOUR = null;
+async function chargerFour(commercantId) {
+  FOUR = null;
+  try {
+    const ids = panier.map(p => p.id).filter(Boolean);
+    if (!ids.length) return;
+    const r = await sb('rpc/four_etat', '', 'POST', { p_commercant: commercantId, p_produits: ids });
+    if (r && Number(r.max) > 0) FOUR = r;
+  } catch (e) { FOUR = null; }
+}
+function qtePanierFour() {
+  if (!FOUR) return 0;
+  const ids = new Set(FOUR.produits || []);
+  return panier.filter(p => ids.has(p.id)).reduce((s, p) => s + Number(p.qte || 0), 0);
+}
+function fourRestant(c) {
+  if (!FOUR || !c.dateISO) return Infinity;
+  const fin = c.dateISO.slice(0, 11) + c.fin + ':00';
+  const occ = (FOUR.occupation || [])
+    .filter(o => o.debut >= c.dateISO && o.debut < fin)
+    .reduce((s, o) => s + Number(o.qte || 0), 0);
+  return Number(FOUR.max) - occ;
+}
+
+function genererCreneauxSemaine(data, limite) {
+  // jour_semaine suit la convention JS : 0 = dimanche … 6 = samedi
+  const jours = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
   const now = new Date();
   const result = [];
 
@@ -881,6 +1187,7 @@ function genererCreneauxSemaine(data) {
         fin: c.heure_fin.slice(0,5),
         emoji: c.emoji || '🕐',
         type: c.type || 'retrait',
+        pointId: c.point_retrait_id || null,
       });
     }
   });
@@ -894,24 +1201,69 @@ function genererCreneauxSemaine(data) {
     return true;
   });
 
-  return unique.sort((a,b) => new Date(a.dateISO) - new Date(b.dateISO)).slice(0, 12);
+  return unique.sort((a,b) => new Date(a.dateISO) - new Date(b.dateISO)).slice(0, limite || 12);
+}
+
+function carteCreneauHtml(c, i, avecLieu) {
+  const lieu = avecLieu ? lieuCreneau(c) : null;
+  return `
+    <div class="creneau-card" id="creneau-${i}" data-idx="${i}" onclick="selectionnerCreneau(${i})">
+      <div class="creneau-jour">${c.jour}</div>
+      <div class="creneau-date">${c.date}</div>
+      <div class="creneau-heure">${c.debut} – ${c.fin}</div>
+      ${lieu ? `<div class="creneau-lieu">📍 ${escHtml(lieu.nom)}</div>` : ''}
+    </div>`;
 }
 
 function renderCreneaux() {
   const grid = document.getElementById('creneauxGrid');
-  grid.innerHTML = creneaux.map((c, i) => `
-    <div class="creneau-card" id="creneau-${i}" onclick="selectionnerCreneau(${i})">
-      <div class="creneau-jour">${c.jour}</div>
-      <div class="creneau-date">${c.date}</div>
-      <div class="creneau-heure">${c.debut} – ${c.fin}</div>
-    </div>
-  `).join('');
+  const multi = modeCommande !== 'livraison' && multiPointsActif();
+
+  if (!multi) {
+    grid.style.display = '';
+    grid.innerHTML = creneaux.map((c, i) => carteCreneauHtml(c, i, false)).join('');
+    return;
+  }
+
+  if (creneaux.length === 0) {
+    grid.style.display = '';
+    grid.innerHTML = '<div style="text-align:center;padding:20px;color:var(--texte-doux);grid-column:span 2">Aucun créneau disponible</div>';
+    return;
+  }
+
+  const affichage = (__BIZ__ && __BIZ__.points_retrait_affichage) || 'par_point';
+
+  // Mode « marchés » : liste par date, le lieu du jour sur chaque créneau
+  if (affichage === 'chronologique') {
+    grid.style.display = '';
+    grid.innerHTML = creneaux.slice(0, 16).map((c, i) => carteCreneauHtml(c, i, true)).join('');
+    return;
+  }
+
+  // Mode « boutiques » : créneaux regroupés par point de retrait
+  const groupes = pointsRetrait.map(p => ({ id: p.id, nom: p.nom, adresse: adressePoint(p), infos: p.infos || '', photo: p.photo_url || '' }));
+  if (creneaux.some(c => !c.pointId)) {
+    groupes.push({ id: null, nom: (__BIZ__ && __BIZ__.nom_boutique) || 'La boutique', adresse: adresseBoutique(), infos: '' });
+  }
+  const html = groupes.map(g => {
+    const items = creneaux.map((c, i) => ({ c, i })).filter(x => (x.c.pointId || null) === g.id).slice(0, 8);
+    if (items.length === 0) return '';
+    return `
+      <div class="point-groupe">
+        ${g.photo ? `<img src="${escHtml(g.photo)}" alt="${escHtml(g.nom)}" loading="lazy" style="width:100%;height:110px;object-fit:cover;border-radius:12px;margin-bottom:8px;display:block;">` : ''}
+        <div class="point-groupe-titre">📍 ${escHtml(g.nom)}</div>
+        <div class="point-groupe-adr">${escHtml(g.adresse)}${g.infos ? (g.adresse ? ' · ' : '') + escHtml(g.infos) : ''}</div>
+        <div class="creneaux-grid">${items.map(x => carteCreneauHtml(x.c, x.i, false)).join('')}</div>
+      </div>`;
+  }).join('');
+  grid.style.display = 'block';
+  grid.innerHTML = html || '<div style="text-align:center;padding:20px;color:var(--texte-doux)">Aucun créneau disponible</div>';
 }
 
 function selectionnerCreneau(i) {
   creneauSelectionne = i;
-  document.querySelectorAll('.creneau-card').forEach((el, idx) => {
-    el.classList.toggle('actif', idx === i);
+  document.querySelectorAll('.creneau-card').forEach(el => {
+    el.classList.toggle('actif', Number(el.dataset.idx) === i);
   });
   mettreAJourCTA();
 }
@@ -1023,14 +1375,17 @@ async function confirmerCommande() {
 
   const creneau = creneaux[creneauSelectionne];
   const sous_total = panier.reduce((s,p) => s + calcTotalLignePanier(p), 0);
-  const frais = modeCommande === 'livraison' ? FRAIS_LIVRAISON : 0;
+  const frais = calcFraisLivraison(sous_total);
   const total = sous_total + frais;
   const numero = 'CCB-' + new Date().getFullYear() + '-' + Date.now().toString().slice(-4);
   const prenom = document.getElementById('prenom').value.trim();
   const nom = document.getElementById('nom').value.trim();
   const telephone = document.getElementById('telephone').value.trim();
   const email = document.getElementById('email').value.trim();
-  const note = document.getElementById('note').value.trim();
+  const noteSaisie = document.getElementById('note').value.trim();
+  // Formules : les choix du client (boisson, viennoiserie…) partent dans la note
+  const recapFormules = window.Formules ? Formules.recap(panier) : '';
+  const note = [noteSaisie, recapFormules].filter(Boolean).join('\n\n');
 
   const empreinteRequise = !!(__BIZ__ && __BIZ__.empreinte_obligatoire && __BIZ__.abonnement_actif === true);
   let commandeId = null;
@@ -1145,11 +1500,34 @@ async function confirmerCommande() {
         prix_unitaire: p.prix_marche_indicatif || 0,
         tva_pct: 5.50,
         total_ligne: calcTotalLignePanier(p),
+        // Options choisies (préparation, suppléments…) : revérifiées et tarifées côté serveur
+        options: Array.isArray(p.options) && p.options.length ? p.options : null,
       })),
     });
 
     commandeId = rpcResp?.commande_id || null;
     clientId = rpcResp?.client_id || null;
+    if (!commandeId) {
+      const msg = String(rpcResp?.message || '');
+      const four = msg.match(/FOUR_COMPLET: il reste (\d+)/);
+      if (four) {
+        const reste = Number(four[1]);
+        afficherToastPanier(reste > 0
+          ? `🔥 Le four est presque complet sur ce créneau : il reste ${reste} place${reste > 1 ? 's' : ''}. Choisissez un autre créneau.`
+          : '🔥 Le four est complet sur ce créneau. Choisissez un autre créneau.', 'remove');
+        await chargerCreneaux();
+      } else if (/MODE_INDISPONIBLE: /.test(msg)) {
+        afficherToastPanier('⚠️ ' + msg.replace(/^.*MODE_INDISPONIBLE: /, ''), 'remove');
+      } else if (msg.includes('CRENEAU_COMPLET')) {
+        afficherToastPanier('🚚 Ce créneau de livraison vient d\'être complété. Choisissez un autre créneau.', 'remove');
+        await chargerCreneaux();
+      } else {
+        afficherToastPanier(msg ? '⚠️ ' + msg : '⚠️ La commande n\'a pas pu être enregistrée, réessayez.', 'remove');
+      }
+      btn.disabled = false;
+      if (btnTxtEl) btnTxtEl.textContent = 'Confirmer la commande →';
+      return;
+    }
     if (commandeId) {
       // Empreinte bancaire (si activée par le commerçant)
       if (empreinteRequise && commandeId && stripeCard) {
@@ -1168,7 +1546,7 @@ async function confirmerCommande() {
         const fin = await fetch(SUPABASE_URL + '/functions/v1/stripe-empreinte', {
           method: 'POST',
           headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'finalize', commande_id: commandeId })
+          body: JSON.stringify({ action: 'finalize', commande_id: commandeId, client_error: res.ok ? null : (res.error || null) })
         }).then(r => r.json()).catch(() => null);
 
         if (!res.ok || !fin || fin.statut !== 'nouvelle') {
@@ -1231,7 +1609,13 @@ async function confirmerCommande() {
   if (tel) {
     const cMsg = modeCommande === 'livraison'
       ? `Bonjour ${prenom} ! Commande ${numero} confirmée. Livraison : ${creneau.jour} ${creneau.date} entre ${creneau.debut} et ${creneau.fin}. À bientôt !`
-      : `Bonjour ${prenom} ! Commande ${numero} confirmée. Retrait : ${creneau.jour} ${creneau.date} entre ${creneau.debut} et ${creneau.fin}.${adresseBoutique() ? ' ' + adresseBoutique() + '.' : ''} À bientôt !`;
+      : (() => {
+          const lieu = lieuCreneau(creneau);
+          const lieuTxt = multiPointsActif()
+            ? ' Lieu : ' + lieu.nom + (lieu.adresse ? ', ' + lieu.adresse : '') + '.'
+            : (lieu.adresse ? ' ' + lieu.adresse + '.' : '');
+          return `Bonjour ${prenom} ! Commande ${numero} confirmée. Retrait : ${creneau.jour} ${creneau.date} entre ${creneau.debut} et ${creneau.fin}.${lieuTxt} À bientôt !`;
+        })();
     fetch(SUPABASE_URL + '/functions/v1/send-sms', {
       method: 'POST',
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
@@ -1272,6 +1656,19 @@ async function confirmerCommande() {
     document.getElementById('adresseConfirmTxt').textContent = adresse;
     document.getElementById('lienMaps').href = 'https://maps.google.com/?q=' + encodeURIComponent(adresse);
     document.getElementById('lienWaze').href = 'https://waze.com/ul?q=' + encodeURIComponent(adresse) + '&navigate=yes';
+  } else if (multiPointsActif()) {
+    // Retrait sur un point précis : on rappelle le lieu + liens GPS
+    const lieu = lieuCreneau(creneau);
+    document.getElementById('succesRetrait').textContent += ' · ' + lieu.nom;
+    if (lieu.adresse) {
+      const nav = document.getElementById('navMaps');
+      nav.style.display = 'block';
+      const t = nav.querySelector('div');
+      if (t) t.textContent = '🗺️ Se rendre au point de retrait';
+      document.getElementById('adresseConfirmTxt').textContent = lieu.nom + ' — ' + lieu.adresse + (lieu.infos ? ' (' + lieu.infos + ')' : '');
+      document.getElementById('lienMaps').href = 'https://maps.google.com/?q=' + encodeURIComponent(lieu.adresse);
+      document.getElementById('lienWaze').href = 'https://waze.com/ul?q=' + encodeURIComponent(lieu.adresse) + '&navigate=yes';
+    }
   }
 
   localStorage.removeItem('panier');
