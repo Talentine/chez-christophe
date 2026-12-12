@@ -132,9 +132,11 @@
     var res = await Promise.all([
       api('tableau'),
       rest('GET', 'social_contenus?select=id,code,titre,accroche,legende,format,publie_le,lien,couverture,stats,gagnant,parent_id,ig_media_id&statut=in.(publie,analyse)&order=publie_le.desc.nullslast&limit=1000'),
-      api('connexion')
+      api('connexion'),
+      rest('GET', 'social_contenus?select=id,parent_id,statut,ig_media_id,date_prevue,maj&tags=cs.{remix}&parent_id=not.is.null&statut=neq.archive&order=id.desc&limit=1000').catch(function () { return []; })
     ]);
     var t = res[0], cs = res[1] || [], cx = res[2] || {};
+    R.remix = {}; (res[3] || []).forEach(function (x) { (R.remix[x.parent_id] = R.remix[x.parent_id] || []).push(x); });
     pastilleMenu(t.a_valider);
     var maintenant = Date.now(), J = 86400000;
     var publies = cs.filter(function (c) { return c.publie_le; });
@@ -155,7 +157,7 @@
       m.push('<b>' + nb(s.likes) + '</b> J\'aime');
       if (s.commentaires) m.push('<b>' + nb(s.commentaires) + '</b> com.');
       return '<div class="rs-reel" role="button" tabindex="0" data-reel="' + c.id + '">' +
-        '<div class="rs-reel-img">' + (c.couverture ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<span class="rs-rang">' + (i + 1) + '</span></div>' +
+        '<div class="rs-reel-img">' + (c.couverture ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<span class="rs-rang">' + (i + 1) + '</span>' + badgeRemix(c) + '</div>' +
         '<div class="rs-reel-txt"><b>' + esc(c.accroche || c.titre || 'Réel').slice(0, 90) + '</b><div class="rs-reel-m">' + m.join(' · ') + '</div><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div></div>';
     }).join('');
 
@@ -193,6 +195,22 @@
     });
   }
 
+  // Indicateur « déjà remixé » sur les réels qui ont marché (remix = fiche enfant taguée remix, hors archivées)
+  function resumeRemix(c) {
+    var l = (R.remix || {})[c.id] || []; if (!l.length) return null;
+    var pub = l.filter(function (x) { return x.ig_media_id || x.statut === 'publie' || x.statut === 'analyse'; }).length;
+    var prog = l.filter(function (x) { return x.statut === 'programme' && !x.ig_media_id; }).length;
+    var reste = l.length - pub - prog, m = [];
+    if (pub) m.push(pub + ' publié' + (pub > 1 ? 's' : ''));
+    if (prog) m.push(prog + ' programmé' + (prog > 1 ? 's' : ''));
+    if (reste) m.push(reste + ' en préparation');
+    return { n: l.length, pub: pub, texte: 'Déjà remixé ' + (l.length > 1 ? l.length + ' fois' : 'une fois') + ' : ' + m.join(', ') };
+  }
+  function badgeRemix(c) {
+    var r = resumeRemix(c); if (!r) return '';
+    return '<span class="rs-remixe' + (r.pub ? ' ok' : '') + '" title="' + esc(r.texte) + '">↻ Remixé' + (r.n > 1 ? ' ×' + r.n : '') + '</span>';
+  }
+
   // Aperçu d'un de nos réels (vidéo, chiffres, légende) et remix
   function statsLigne(s) {
     s = s || {}; var m = [];
@@ -203,9 +221,9 @@
   }
   function apercuReel(c, rang) {
     var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (rang ? 'N° ' + rang + ' : ' : '') + esc(c.accroche || c.titre || 'Réel').slice(0, 110) + '</h2><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div>' +
-      '<div class="rs-outils"><button class="rs-btn or" id="aRemix">Remixer</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<div class="rs-outils"><button class="rs-btn or" id="aRemix">' + (resumeRemix(c) ? 'Remixer encore' : 'Remixer') + '</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
       '<div class="rs-apercu"><div class="rs-apercu-video" id="aVideo">' + (c.couverture ? '<img referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<div class="rs-note">' + (c.ig_media_id ? 'Chargement de la vidéo…' : 'Vidéo non reliée à Instagram.') + '</div></div>' +
-      '<div><h3>Ses chiffres</h3>' + statsLigne(c.stats) +
+      '<div>' + (resumeRemix(c) ? '<div class="rs-info">' + esc(resumeRemix(c).texte) + '. Les remix sont dans le Studio.</div>' : '') + '<h3>Ses chiffres</h3>' + statsLigne(c.stats) +
       (c.legende ? '<h3>Légende</h3><div class="rs-legende">' + esc(c.legende).replace(/\n/g, '<br>') + '</div>' : '') +
       (c.lien ? '<div class="rs-note" style="margin-top:10px"><a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">Ouvrir sur Instagram</a></div>' : '') + '</div></div>');
     if (c.ig_media_id) meta('media', { ig_media_id: c.ig_media_id }).then(function (r) {
@@ -239,7 +257,7 @@
           script: { remix: { source_id: c.id, source_media_id: c.ig_media_id || null, source_lien: c.lien || null, changements: ch, consigne: v.querySelector('#rConsigne').value.trim() || null } },
           notes: 'Remix demandé depuis la vue d\'ensemble.'
         });
-        toast('Nouvelle version dans le Studio (En montage)'); v.remove(); if (parent) parent.remove();
+        toast('Nouvelle version dans le Studio (En montage)'); v.remove(); if (parent) parent.remove(); if (R.onglet === 'apercu') afficher();
       } catch (e) { b.disabled = false; toast(e.message); }
     };
   }
