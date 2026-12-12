@@ -5,6 +5,7 @@ description: "Boulangerie et livraison à domicile : quoi livrer, tournée du ma
 meta_title: "Boulangerie livraison à domicile : le guide du boulanger"
 meta_description: "Lancer la livraison à domicile dans votre boulangerie : pain du matin, viennoiseries, gâteaux, zone, créneaux et frais. Sans plateforme et sans commission."
 date: 2026-11-24
+modified: 2026-12-12
 rubrique: Métier
 emoji: 🥖
 keywords:
@@ -126,7 +127,7 @@ Marchéo a aussi ses limites : il ne livre pas, et il n'apporte pas de clients c
 
 Le plus efficace reste le comptoir : un mot à chaque client habitué et une affiche en vitrine avec un QR code vers votre boutique en ligne. Ajoutez le lien sur votre fiche Google et sur les sacs à pain si vous en imprimez.
 
-Pour les entreprises, déposez une carte avec vos formules petit déjeuner dans les bureaux et les commerces voisins. Pour les fêtes, annoncez la date limite de commande des [bûches de Noël en ligne](/blog/commande-buche-de-noel-en-ligne) au moins trois semaines avant. Si vous n'avez pas encore de site, notre guide du [site internet pour boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne) explique quelles pages créer.
+Pour les entreprises, déposez une carte avec vos formules petit déjeuner dans les bureaux et les commerces voisins. En janvier, ajoutez-y la [livraison de galettes des rois aux entreprises](/blog/livraison-galette-des-rois-entreprise). Pour les fêtes, annoncez la date limite de commande des [bûches de Noël en ligne](/blog/commande-buche-de-noel-en-ligne) au moins trois semaines avant. Si vous n'avez pas encore de site, notre guide du [site internet pour boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne) explique quelles pages créer.
 
 ## Par où commencer cette semaine ?
 

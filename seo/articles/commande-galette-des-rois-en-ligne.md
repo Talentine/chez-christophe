@@ -3,6 +3,7 @@ title: "Commande galette des rois en ligne : le guide du boulanger"
 titre_court: "Commandes de galettes des rois en ligne"
 description: "Boulangerie ou pâtisserie : prendre la commande de galette des rois en ligne, avec tailles, stock, créneaux de retrait, commandes d'entreprises et prix."
 date: 2026-12-03
+modified: 2026-12-12
 rubrique: Guide
 emoji: 👑
 keywords:
@@ -103,7 +104,7 @@ Trois réglages suffisent :
 2. **Le paiement en ligne** : la commande est ferme.
 3. **Un créneau du matin** : les galettes partent avant le rush de midi.
 
-Certaines entreprises demandent la livraison. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre tournée, avec une zone, un minimum de commande et des frais. Notre guide de la [livraison à domicile en boulangerie](/blog/boulangerie-livraison-a-domicile) explique comment la régler sans y perdre votre matinée.
+Certaines entreprises demandent la livraison. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre tournée, avec une zone, un minimum de commande et des frais. Notre guide de la [livraison à domicile en boulangerie](/blog/boulangerie-livraison-a-domicile) explique comment la régler sans y perdre votre matinée. Pour les bureaux, notre guide de la [livraison de galette des rois en entreprise](/blog/livraison-galette-des-rois-entreprise) donne le nombre de galettes par personne, le minimum et la tournée.
 
 ## Comment éviter les galettes commandées et jamais retirées ?
 

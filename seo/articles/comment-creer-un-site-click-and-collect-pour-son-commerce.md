@@ -5,7 +5,7 @@ description: "Le guide pas à pas pour un boulanger, un boucher, un primeur ou u
 meta_title: "Créer un site de click & collect pour son commerce"
 meta_description: "Les étapes pour créer un site de click & collect : catalogue, créneaux de retrait, paiement, mise en ligne. Guide pratique pour un commerçant."
 date: 2026-09-05
-modified: 2026-11-21
+modified: 2026-12-12
 rubrique: Guide
 emoji: 🧭
 keywords:
@@ -25,8 +25,6 @@ faq:
     r: "Non. Les solutions dédiées aux commerçants fournissent la boutique clé en main : vous choisissez votre métier, vous ajustez le catalogue et les horaires depuis votre téléphone. Le code, l'hébergement et les paiements sont gérés pour vous."
   - q: "Combien de temps faut-il pour être en ligne ?"
     r: "Avec une solution spécialisée, entre 30 minutes et une journée : le temps de vérifier le catalogue pré-rempli, d'ajouter quelques photos et de fixer vos créneaux de retrait. Un site sur mesure prend plusieurs semaines."
-  - q: "Mes clients doivent-ils télécharger une application ?"
-    r: "Non, et c'est un critère de choix important. Une boutique accessible par un simple lien ou un QR code, sans téléchargement ni création de compte, est plus simple pour le client qu'une application à installer."
   - q: "Quel logiciel pour créer un site de click and collect sans commission pour mon commerce ?"
     r: "Plusieurs options existent : un constructeur de site généraliste comme Wix ou Shopify avec des applications pour les créneaux, une solution de commande pour restaurants, ou un logiciel conçu pour les commerces de bouche. Marchéo fait partie de cette dernière famille : 0 % de commission, 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €. Si vous expédiez surtout des colis dans toute la France, Shopify vous conviendra mieux."
   - q: "Faut-il acheter du matériel pour faire du click and collect ?"
@@ -35,11 +33,17 @@ faq:
     r: "C'est le principal risque du click & collect. Vous pouvez demander le paiement en ligne ou activer une empreinte bancaire. Avec Marchéo, elle est optionnelle : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est bloqué sur la carte du client, sans débit s'il vient, et la somme est libérée 24 heures après le retrait."
 ---
 
-Pour créer un site de click & collect, partez d'une solution déjà prête pour votre métier, vérifiez le catalogue, réglez vos créneaux de retrait, puis partagez le lien et un QR code : une journée suffit en général. Avec Marchéo, logiciel français pour les commerces de bouche, l'aperçu s'affiche en 30 secondes, avec 0 % de commission et sans matériel à acheter, pour 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, plus des frais d'installation uniques de 399 ou 549 €. Le client commande en 30 secondes sans créer de compte, puis retire sa commande en boutique à l'heure choisie.
+Pour créer un site de click & collect, partez d'une solution déjà prête pour votre métier, vérifiez le catalogue, réglez vos créneaux de retrait, puis partagez le lien et un QR code : une journée suffit en général. Avec Marchéo, logiciel français pour les commerces de bouche, cela coûte 39 ou 59 € par mois, sans engagement, avec 0 % de commission, sans matériel à acheter, plus 399 ou 549 € de frais d'installation uniques.
+
+L'offre à 39 € couvre le click & collect et la réservation, celle à 59 € ajoute la livraison que vous organisez vous-même. Le client commande en 30 secondes sans créer de compte, puis retire sa commande en boutique à l'heure choisie.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Pour un commerce de bouche, le click & collect fait la différence entre un samedi matin où l'on note des commandes de gâteaux sur un carnet pendant que la file s'allonge, et un samedi où tout est préparé d'avance.
 
-Ce guide s'adresse aux commerçants indépendants : boulangers, bouchers, primeurs, poissonniers, traiteurs, fromagers, fleuristes, restaurateurs. Il compare les cinq façons de s'y prendre, avec les prix et les pièges, puis donne la méthode pour être en ligne cette semaine. Si vous cherchez d'abord le bon outil, lisez notre comparatif pour [choisir un logiciel pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission). Pour la vue d'ensemble (vitrine, click & collect, livraison, budget), commencez par notre guide pour [créer sa boutique en ligne pour son commerce](/blog/creer-sa-boutique-en-ligne-commerce). Si vous êtes traiteur, notre guide dédié à la [création d'un site internet de traiteur](/blog/creation-site-internet-traiteur) détaille les pages, les photos et les réglages propres aux plateaux et aux buffets. Si vous tenez un primeur, notre guide du [click and collect primeur](/blog/click-and-collect-primeur) traite des paniers, de la vente au kilo et des ruptures.
+Ce guide s'adresse aux commerçants indépendants : boulangers, bouchers, primeurs, poissonniers, traiteurs, fromagers, fleuristes, restaurateurs. Il compare les cinq façons de s'y prendre, avec les prix et les pièges, puis donne la méthode pour être en ligne cette semaine. Ce qui est prévu métier par métier se trouve sur nos pages de solutions, par exemple le [logiciel pour boulangerie](/solutions/boulangerie).
+
+Si vous cherchez d'abord le bon outil, lisez notre comparatif pour [choisir un logiciel pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission). Pour la vue d'ensemble (vitrine, click & collect, livraison, budget), commencez par notre guide pour [créer sa boutique en ligne pour son commerce](/blog/creer-sa-boutique-en-ligne-commerce).
+
+Si vous êtes traiteur, notre guide dédié à la [création d'un site internet de traiteur](/blog/creation-site-internet-traiteur) détaille les pages, les photos et les réglages propres aux plateaux et aux buffets. Si vous tenez un primeur, notre guide du [click and collect primeur](/blog/click-and-collect-primeur) traite des paniers, de la vente au kilo et des ruptures.
 
 ## Quelles sont les 5 façons de créer un site de click & collect ?
 
@@ -63,7 +67,9 @@ Elles existent depuis longtemps pour la restauration et couvrent bien la carte �
 
 ### 5. Une solution pensée pour les commerces de bouche
 
-C'est la catégorie de Marchéo : une boutique en ligne prête pour votre métier, avec le catalogue déjà rempli, les créneaux de retrait, l'empreinte bancaire contre les commandes non retirées, la vente au poids, les SMS aux clients et, avec l'offre à 59 €, la livraison locale organisée par vous. Marchéo ne livre pas : il fournit l'outil. **39 ou 59 € par mois pour prendre des commandes, 0 % de commission**, sans engagement, frais d'installation uniques de 399 ou 549 €. L'offre Vitrine à 19 € par mois présente votre commerce.
+C'est la catégorie de Marchéo : une boutique en ligne prête pour votre métier, avec le catalogue déjà rempli, les créneaux de retrait, l'empreinte bancaire contre les commandes non retirées, la vente au poids, les SMS aux clients et, avec l'offre à 59 €, la livraison locale organisée par vous. Marchéo ne livre pas : il fournit l'outil.
+
+**39 ou 59 € par mois pour prendre des commandes, 0 % de commission**, sans engagement, frais d'installation uniques de 399 ou 549 €. L'offre Vitrine à 19 € par mois présente votre commerce.
 
 ## Quelle solution choisir pour un commerce de proximité ?
 
@@ -115,4 +121,4 @@ Le piège le plus courant est de vouloir tout mettre en ligne d'un coup. Les qua
 
 ## Que retenir pour créer son site de click & collect ?
 
-Créer un site de click & collect pour son commerce ne demande plus ni développeur ni budget à quatre chiffres. La bonne question n'est plus « comment créer un site » mais « quelle solution comprend mon métier ». Prenez celle qui a déjà votre catalogue, vos créneaux, votre protection contre les no-shows, et qui ne prend pas de commission sur ce que vous vendez à vos propres clients.
+Créer un site de click & collect pour son commerce ne demande plus ni développeur ni budget à quatre chiffres. Pour un accompagnement public et gratuit sur ces démarches, le site [France Num](https://www.francenum.gouv.fr/) du ministère de l'Économie recense des guides et des conseillers près de chez vous. La bonne question n'est plus « comment créer un site » mais « quelle solution comprend mon métier ». Prenez celle qui a déjà votre catalogue, vos créneaux, votre protection contre les no-shows, et qui ne prend pas de commission sur ce que vous vendez à vos propres clients.
