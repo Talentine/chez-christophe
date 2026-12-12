@@ -66,3 +66,12 @@ Interdit (même si des outils comme Sorank le proposent) : réseaux d'échange d
 | Date | Site | Page | Type | Lien suivi par Google ? |
 | --- | --- | --- | --- | --- |
 | | | | | |
+
+
+## Relations presse et articles invités (12/12/2026)
+
+- Outil gratuit publié : /outils/calcul-commission-plateforme (calculateur de commission Uber Eats, Deliveroo, Just Eat, avec code d'intégration qui fait un lien vers marchéo.fr).
+- Communiqué « un primeur normand crée Marchéo » (tiré du doc Personal branding de Paul) envoyé le 12/12/2026 via Resend (expéditeur Paul Merieult, réponses sur marcheo.contact@gmail.com) à : Tendance Ouest Caen (redactioncaen@tendanceouest.com), Liberté Caen (liberte@actu.fr), ICI Normandie / France 3 Caen (infodoc@francetv.fr), Caen Mag (caenmag@caen.fr), Le Monde des Artisans (lemondedesartisans@groupe-atc.com).
+- Article invité « ce que coûtent vraiment les plateformes à un commerçant de proximité » proposé à L'Écho des Commerces (redaction@lechommerces.fr).
+- Ne pas renvoyer aux mêmes adresses. Sans adresse publique fiable (formulaire à passer) : Ouest-France, Le Pays d'Auge (actu.fr), Rungis Actualités, Le Journal des Entreprises Normandie, La Gazette Normandie.
+- Relance possible une seule fois, une semaine plus tard, si aucune réponse.
