@@ -568,12 +568,15 @@
   }
   // Versions montées d'un réel (5 accroches × 4 corps) : Paul les regarde, décoche celles qu'il ne veut pas,
   // puis « Valider et programmer » les répartit (10 réels d'essai par jour au plus, jamais deux versions du même réel le même jour).
-  var CRENEAUX = [[8, 0], [9, 30], [11, 0], [12, 30], [14, 0], [15, 30], [17, 0], [18, 30], [20, 0], [21, 30]];
+  // Pas de plafond maison (Paul, 13/12) : seulement la limite Meta de 100 publications par l'API sur 24 h.
+  // Une seule version d'une même fiche par jour. Grille : un créneau toutes les 8 min de 8 h à 22 h.
+  var MAX_JOUR = 100, PAR_FICHE = 1;
+  var CRENEAUX = []; for (var mm = 8 * 60; mm < 22 * 60; mm += 8) CRENEAUX.push([Math.floor(mm / 60), mm % 60]);
   function nomVersion(x) { var k = (x.script || {}).version || {}; return (k.hook || '?') + ' × ' + (k.corps || '?'); }
   function versionsHtml(c, l) {
     var aVerifier = c.statut === 'pret';
     return '<div class="rs-carte rs-versions" style="margin-top:12px"><h3>' + (aVerifier ? 'À vérifier : ' : '') + l.length + ' versions montées</h3>' +
-      (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai, une par jour, entre 8 h et 22 h.</div>' : '') +
+      (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai dès demain, une par jour, entre 8 h et 22 h.</div>' : '') +
       '<div class="rs-versions-grille">' + l.map(function (x) {
         var p = x.publication || {};
         var ep = etatPub(x), libelle = ep[0] === 'vert' ? 'publiée · vérifiée' : ep[0] === 'rouge' ? (p.etat === 'erreur' ? 'échec' : 'pas publiée') : x.ig_media_id ? 'publiée · à vérifier' : dt(x.date_prevue, true);
@@ -589,14 +592,16 @@
   async function repartir(parentId, n) {
     var deja = await rest('GET', 'social_contenus?select=date_prevue,parent_id&statut=eq.programme&date_prevue=gte.' + encodeURIComponent(new Date().toISOString()));
     var parJour = {}, dejaParent = {};
-    deja.forEach(function (d) { var k = jourDe(d.date_prevue); parJour[k] = (parJour[k] || 0) + 1; if (d.parent_id === parentId) dejaParent[k] = true; });
+    deja.forEach(function (d) { var k = jourDe(d.date_prevue); parJour[k] = (parJour[k] || 0) + 1; if (d.parent_id === parentId) dejaParent[k] = (dejaParent[k] || 0) + 1; });
     var dates = [], j = 1;
     while (dates.length < n && j < 400) {
       var d = new Date(); d.setDate(d.getDate() + j); j++;
       var k = jourDe(d), pris = parJour[k] || 0;
-      if (dejaParent[k] || pris >= CRENEAUX.length) continue;
-      d.setHours(CRENEAUX[pris][0], CRENEAUX[pris][1] + Math.floor(Math.random() * 20), 0, 0);
-      parJour[k] = pris + 1; dejaParent[k] = true; dates.push(d.toISOString());
+      if ((dejaParent[k] || 0) >= PAR_FICHE || pris >= MAX_JOUR) continue;
+      // créneaux étalés sur la journée (pas tous le matin) : on saute d'un pas fixe dans la grille
+      var c = CRENEAUX[(pris * 37) % CRENEAUX.length];
+      d.setHours(c[0], c[1] + Math.floor(Math.random() * 6), 0, 0);
+      parJour[k] = pris + 1; dejaParent[k] = (dejaParent[k] || 0) + 1; dates.push(d.toISOString());
     }
     return dates;
   }
