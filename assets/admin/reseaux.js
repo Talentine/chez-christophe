@@ -423,6 +423,16 @@
         if (col[0] === 'pret') items = items.map(function (c, i) { return [c, i]; }).sort(function (x, y) {
           var a = rangPack(x[0]) || 1e6, b = rangPack(y[0]) || 1e6; return (a - b) || (x[1] - y[1]);
         }).map(function (x) { return x[0]; });
+        // « Programmé / publié » : une fiche du pack (sans date à elle) se range à la date de sa prochaine version,
+        // sinon elle tombait tout en bas, après des centaines de réels datés (Paul ne la voyait pas)
+        if (col[0] === 'publie') {
+          var prochaine = function (c) {
+            var l = vDe(c), now = Date.now(), t = l.map(function (x) { return x.date_prevue && !x.ig_media_id ? new Date(x.date_prevue).getTime() : null; }).filter(function (x) { return x && x >= now - 3600000; });
+            if (t.length) return Math.min.apply(null, t);
+            return c.date_prevue ? new Date(c.date_prevue).getTime() : (c.publie_le ? new Date(c.publie_le).getTime() : 9e15);
+          };
+          items = items.map(function (c, i) { return [c, i, prochaine(c)]; }).sort(function (x, y) { return (x[2] - y[2]) || (x[1] - y[1]); }).map(function (x) { return x[0]; });
+        }
         var lotVu = null;
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
           var sp = c.script || {}, titreLot = '';
