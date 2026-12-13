@@ -312,13 +312,13 @@
 
       <div class="field">
         <label>Nom de la boutique *</label>
-        <input id="iNom" placeholder="Paul Primeur" oninput="slugAuto()">
+        <input id="iNom" oninput="slugAuto()">
       </div>
 
       <div class="field">
         <label>Adresse de votre site *</label>
         <div style="display:flex;align-items:center;gap:6px;">
-          <input id="iSlug" placeholder="paul-primeur" style="font-family:monospace;flex:1;">
+          <input id="iSlug" style="font-family:monospace;flex:1;">
           <span style="color:rgba(10,20,40,0.4);font-size:13px;">.marchéo.fr</span>
         </div>
         <div class="hint">Lettres minuscules, chiffres et tirets uniquement.</div>
@@ -326,7 +326,7 @@
 
       <div class="field">
         <label>Votre email *</label>
-        <input id="iEmail" type="email" placeholder="paul@boutique.fr" autocomplete="email" onblur="verifierEmailUI()" oninput="resetEmailFeedback();majBlocMotDePasse()">
+        <input id="iEmail" type="email" autocomplete="email" onblur="verifierEmailUI()" oninput="resetEmailFeedback();majBlocMotDePasse()">
         <div class="hint">Pour vous envoyer l'accès à votre démo. Il ne s'affiche pas sur votre site.</div>
         <div id="emailFeedback" style="font-size:12px;margin-top:6px;display:none;line-height:1.4;"></div>
         <!-- Affiché quand on est déjà connecté avec cet email : la boutique s'ajoute au compte sans ressaisir le mot de passe -->
@@ -338,17 +338,17 @@
       <div class="grid2">
         <div class="field">
           <label>Ville</label>
-          <input id="iVille" placeholder="Caen">
+          <input id="iVille">
         </div>
         <div class="field">
           <label>Téléphone</label>
-          <input id="iTel" placeholder="02 31 00 00 00">
+          <input id="iTel">
         </div>
       </div>
 
       <div class="field">
         <label>Adresse</label>
-        <input id="iAdresse" placeholder="2 rue de la Mer, 14000 Caen">
+        <input id="iAdresse">
       </div>
 
       <!-- LOGO BOUTIQUE (optionnel) -->
