@@ -732,14 +732,28 @@
     motion: ['Motion design', 'bleu', 'Animation façon réel de Saïd : maquettes de téléphone, chiffres en orange, carte DÉMO'],
     carrousel: ['En carrousel', 'or', 'Carrousel de photos avec le texte sur les images, sans voix off, dernière image « Écris DÉMO »'] };
   MODES.photos = MODES.carrousel; // anciennes sélections
+  // Deux sources : les commerçants de la niche (tendances normales) et les comptes qui conseillent les
+  // commerçants (Marvin Ndiaye, Alex Hormozi…), rangés avec source = 'createurs' (demande de Paul, 13/12).
+  var sourceTendances = 'niche';
   async function vueTendances(z) {
-    var ts = await rest('GET', 'social_tendances?select=*&semaine=not.is.null&order=semaine.desc,rang.asc&limit=60');
+    var tous = await rest('GET', 'social_tendances?select=*&semaine=not.is.null&order=semaine.desc,rang.asc&limit=120');
+    function deSource(t) { return t.source === 'createurs' ? 'createurs' : 'niche'; }
+    var aTester = { niche: 0, createurs: 0 }, sems = {};
+    tous.forEach(function (t) { var k = deSource(t); if (!sems[k]) sems[k] = t.semaine; if (t.semaine === sems[k] && t.statut === 'a_tester') aTester[k]++; });
+    var ts = tous.filter(function (t) { return deSource(t) === sourceTendances; });
     var sem = ts.length ? ts[0].semaine : null;
     var liste = ts.filter(function (t) { return t.semaine === sem; });
     function interet(t) { var i = Number((t.stats || {}).interet); return isNaN(i) ? -1 : i; }
     liste.sort(function (a, b) { return (interet(b) - interet(a)) || ((a.rang || 99) - (b.rang || 99)); });
     var prochain = new Date(lundi(new Date()).getTime() + 7 * 86400000);
-    z.innerHTML = '<div class="rs-info">Chaque <b>lundi matin</b>, je passe en revue les vidéos qui marchent dans la niche et je garde les <b>10 qu\'on peut refaire à la manière de Marchéo</b> : dans notre style (plans de commerce, sous-titres blanc et orange, carte « Écris DÉMO »), <b>sans facecam</b>, en un clic dans le Studio, en motion design ou en carrousel (sans voix off). Elles sont classées par intérêt pour nous. ' +
+    var conseils = sourceTendances === 'createurs';
+    var onglets = '<div class="rs-outils" style="margin:0 0 10px">' + [['niche', 'Tendances de la niche'], ['createurs', 'Comptes conseils aux commerçants']].map(function (o) {
+      return '<button class="rs-btn petit' + (sourceTendances === o[0] ? ' or' : '') + '" data-source="' + o[0] + '">' + o[1] + (aTester[o[0]] ? ' (' + aTester[o[0]] + ')' : '') + '</button>';
+    }).join('') + '</div>';
+    var intro = conseils
+      ? 'Ici, les vidéos qui marchent le mieux chez les comptes qui <b>conseillent les commerçants et les patrons</b> (Marvin Ndiaye, Alex Hormozi, Philippe Etchebest, L\'echommerces…). Ils parlent souvent face caméra : on ne garde que <b>l\'idée</b>, réécrite pour un commerçant de bouche et refaite <b>dans notre style, sans facecam</b>. '
+      : 'Chaque <b>lundi matin</b>, je passe en revue les vidéos qui marchent dans la niche et je garde les <b>10 qu\'on peut refaire à la manière de Marchéo</b> : dans notre style (plans de commerce, sous-titres blanc et orange, carte « Écris DÉMO »), <b>sans facecam</b>, en un clic dans le Studio, en motion design ou en carrousel (sans voix off). Elles sont classées par intérêt pour nous. ';
+    z.innerHTML = onglets + '<div class="rs-info">' + intro +
       (sem ? 'Sélection du ' + new Date(sem).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '. ' : '') + 'Prochaine sélection : lundi ' + prochain.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '.</div>' +
       (liste.length ? '<div class="rs-tendances">' + liste.map(function (t, n) {
         var s = t.stats || {}, m = MODES[s.mode];
@@ -754,12 +768,12 @@
           (Array.isArray(s.carrousel) && s.carrousel.length ? '<details class="rs-carrousel"><summary>En carrousel (' + s.carrousel.length + ' images, sans voix off)</summary><ol>' + s.carrousel.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol></details>' : '') +
           '<div class="rs-outils" style="margin:8px 0 0">' + (t.lien ? '<a class="rs-btn petit" href="' + lienSur(t.lien) + '" target="_blank" rel="noopener">Voir la vidéo</a>' : '') +
           (t.statut === 'a_tester' ? '<button class="rs-btn petit or" data-faire="' + t.id + '">On la refait</button>' + (s.mode !== 'carrousel' && s.mode !== 'photos' ? '<button class="rs-btn petit" data-faire="' + t.id + '" data-carrousel="1">En carrousel</button>' : '') + '<button class="rs-btn petit" data-passer="' + t.id + '">Pas pour nous</button>' : etat) + '</div></div>';
-      }).join('') + '</div>' : '<div class="rs-carte"><div class="rs-vide">La première sélection arrive lundi matin.<br>Pour lire les comptes de la niche, elle a besoin de l\'autorisation statistiques sur le jeton Meta (onglet Connexion).</div></div>');
+      }).join('') + '</div>' : '<div class="rs-carte"><div class="rs-vide">' + (conseils ? 'La première sélection des comptes conseils arrive lundi matin.' : 'La première sélection arrive lundi matin.') + '<br>Pour lire les comptes de la niche, elle a besoin de l\'autorisation statistiques sur le jeton Meta (onglet Connexion).</div></div>');
     z.querySelectorAll('[data-faire]').forEach(function (b) {
       b.onclick = async function () {
         var t = liste.find(function (x) { return String(x.id) === b.dataset.faire; });
         var s = t.stats || {}, mode = b.dataset.carrousel ? 'carrousel' : (s.mode === 'photos' ? 'carrousel' : (MODES[s.mode] ? s.mode : 'clic')), modele = Number(s.modele_id) || null;
-        var consigne = 'Tendance de la semaine (@' + String(t.compte || '').replace(/^@/, '') + ', ' + MODES[mode][0].toLowerCase() + ') : ' + (t.adaptation || t.titre) + (t.lien ? '\nModèle externe : ' + t.lien : '');
+        var consigne = (t.source === 'createurs' ? 'Idée d\'un compte conseil (@' : 'Tendance de la semaine (@') + String(t.compte || '').replace(/^@/, '') + ', ' + MODES[mode][0].toLowerCase() + ') : ' + (t.adaptation || t.titre) + (t.lien ? '\nModèle externe : ' + t.lien : '');
         b.disabled = true;
         try {
           var car = mode === 'carrousel';
@@ -776,6 +790,7 @@
       };
     });
     z.querySelectorAll('[data-aller]').forEach(function (b) { b.onclick = function () { aller(b.dataset.aller); }; });
+    z.querySelectorAll('[data-source]').forEach(function (b) { b.onclick = function () { sourceTendances = b.dataset.source; afficher(); }; });
     z.querySelectorAll('[data-passer]').forEach(function (b) { b.onclick = async function () { try { await rest('PATCH', 'social_tendances?id=eq.' + b.dataset.passer, { statut: 'abandonne' }); afficher(); } catch (e) { toast(e.message); } }; });
   }
 
