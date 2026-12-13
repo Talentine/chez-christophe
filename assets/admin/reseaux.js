@@ -773,20 +773,30 @@
       b.onclick = async function () {
         var t = liste.find(function (x) { return String(x.id) === b.dataset.faire; });
         var s = t.stats || {}, mode = b.dataset.carrousel ? 'carrousel' : (s.mode === 'photos' ? 'carrousel' : (MODES[s.mode] ? s.mode : 'clic')), modele = Number(s.modele_id) || null;
-        var consigne = (t.source === 'createurs' ? 'Idée d\'un compte conseil (@' : 'Tendance de la semaine (@') + String(t.compte || '').replace(/^@/, '') + ', ' + MODES[mode][0].toLowerCase() + ') : ' + (t.adaptation || t.titre) + (t.lien ? '\nModèle externe : ' + t.lien : '');
-        b.disabled = true;
+        var car = mode === 'carrousel';
+        var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (car ? 'On la refait en carrousel' : 'On la refait') + '</h2><div class="rs-note">« ' + esc(t.titre || '') + ' » (@' + esc(String(t.compte || '').replace(/^@/, '')) + ', ' + esc(MODES[mode][0].toLowerCase()) + '). Dis-moi comment tu la veux : je pars de ta note pour le montage.</div></div>' +
+          '<div class="rs-outils"><button class="rs-btn or" id="tOk">Envoyer au montage</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+          (t.adaptation ? '<label class="rs-champ">Ce que je proposais</label><div class="rs-legende">' + esc(t.adaptation) + '</div>' : '') +
+          '<label class="rs-champ">Accroche</label><input id="tAcc" value="' + esc(s.accroche || '') + '">' +
+          '<label class="rs-champ">Ta note : comment tu veux qu\'on la refasse, l\'angle à prendre</label><textarea id="tNote" rows="5" placeholder="Ex. : prends l\'angle du boucher qui perd des clients le samedi, finis sur le chiffre, ton plus direct."></textarea>' +
+          '<div class="rs-note" style="margin-top:6px">Ta note passe avant ma proposition pendant le montage. Tu peux laisser vide.</div>');
+        setTimeout(function () { var n = v.querySelector('#tNote'); if (n) n.focus(); }, 50);
+        v.querySelector('#tOk').onclick = async function () {
+        var note = v.querySelector('#tNote').value.trim(), acc = v.querySelector('#tAcc').value.trim() || s.accroche || null;
+        var consigne = (note ? 'Note de Paul (prioritaire) : ' + note + '\n' : '') + (t.source === 'createurs' ? 'Idée d\'un compte conseil (@' : 'Tendance de la semaine (@') + String(t.compte || '').replace(/^@/, '') + ', ' + MODES[mode][0].toLowerCase() + ') : ' + (t.adaptation || t.titre) + (t.lien ? '\nModèle externe : ' + t.lien : '');
+        var bo = this; bo.disabled = true;
         try {
-          var car = mode === 'carrousel';
-          var fiche = { titre: 'Tendance : ' + t.titre, accroche: s.accroche || null, format: car ? 'carrousel' : 'reel_essai', essai: !car, statut: 'montage', tags: ['tendance', mode], notes: consigne,
-            script: { tendance: { id: t.id, mode: mode, lien: t.lien || null, adaptation: t.adaptation || null, modele_id: modele } } };
+          var fiche = { titre: 'Tendance : ' + t.titre, accroche: acc, format: car ? 'carrousel' : 'reel_essai', essai: !car, statut: 'montage', tags: ['tendance', mode], notes: consigne,
+            script: { tendance: { id: t.id, mode: mode, lien: t.lien || null, adaptation: t.adaptation || null, modele_id: modele, note: note || null } } };
           if (car) fiche.script.carrousel = { diapos: Array.isArray(s.carrousel) ? s.carrousel : [], voix_off: false };
           if (mode === 'clic' && modele) {
             fiche.parent_id = modele; fiche.tags = ['remix', 'tendance', mode];
             fiche.script.remix = { source_id: modele, changements: ['accroche', 'cadrage', 'couleurs'], consigne: consigne };
           }
           var r = await rest('POST', 'social_contenus', fiche, 'return=representation');
-          await rest('PATCH', 'social_tendances?id=eq.' + t.id, { statut: 'en_test', contenu_id: r[0].id }); toast('Ajoutée au Studio, colonne En montage'); afficher();
-        } catch (e) { b.disabled = false; toast(e.message); }
+          await rest('PATCH', 'social_tendances?id=eq.' + t.id, { statut: 'en_test', contenu_id: r[0].id }); toast('Ajoutée au Studio, colonne En montage'); v.remove(); afficher();
+        } catch (e) { bo.disabled = false; toast(e.message); }
+        };
       };
     });
     z.querySelectorAll('[data-aller]').forEach(function (b) { b.onclick = function () { aller(b.dataset.aller); }; });
