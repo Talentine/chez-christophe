@@ -419,9 +419,19 @@
     z.innerHTML = '<div class="rs-outils"><button class="rs-btn or" id="sNouveau">+ Nouveau réel</button><span class="rs-note">Glissez une carte d\'une colonne à l\'autre pour la faire avancer.</span></div>' +
       '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
         var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0 && (col[0] !== 'publie' || aAfficherProgramme(c, vDe(c))); });
+        // « À vérifier » : fiches du pack rangées par lot (lot 1, 2, 3…), puis par numéro, avec un titre par lot (demande de Paul)
+        if (col[0] === 'pret') items = items.map(function (c, i) { return [c, i]; }).sort(function (x, y) {
+          var a = rangPack(x[0]) || 1e6, b = rangPack(y[0]) || 1e6; return (a - b) || (x[1] - y[1]);
+        }).map(function (x) { return x[0]; });
+        var lotVu = null;
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
+          var sp = c.script || {}, titreLot = '';
+          if (col[0] === 'pret') {
+            var lotC = sp.pack ? 'Lot ' + (sp.lot || '?') + (sp.theme_lot ? ' · ' + sp.theme_lot : '') : 'Autres réels';
+            if (lotC !== lotVu) { titreLot = '<div class="rs-lot-titre" style="margin:10px 2px 4px;font-weight:700;font-size:13px;color:#F58230">' + esc(lotC) + '</div>'; lotVu = lotC; }
+          }
           var e = col[0] === 'publie' ? etatPack(c, vDe(c)) : null;
-          return '<div class="rs-carte-c' + (e ? ' rs-etat-' + e[0] : '') + '" draggable="true" data-id="' + c.id + '"' + (e ? ' title="' + esc(e[1]) + '"' : '') + '><b>' + esc((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
+          return titreLot + '<div class="rs-carte-c' + (e ? ' rs-etat-' + e[0] : '') + '" draggable="true" data-id="' + c.id + '"' + (e ? ' title="' + esc(e[1]) + '"' : '') + '><b>' + esc((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
             (e ? tag(e[1].length > 48 ? e[1].slice(0, 46) + '…' : e[1], COUL_TAG[e[0]]) : '') +
             ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + (e ? '' : tagVersions(c)) + (col[0] === 'pret' ? '<span class="rs-carte-act"><button class="rs-btn petit ok" data-programmer="' + c.id + '">Programmer</button><button class="rs-btn petit ko" data-revoir="' + c.id + '">À revoir</button></span>' : '') +
             ((c.script || {}).a_refaire && c.statut === 'montage' ? tag('à refaire', 'ko') : '') +
