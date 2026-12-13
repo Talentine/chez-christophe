@@ -403,7 +403,7 @@
   }
   var COUL_TAG = { vert: 'ok', orange: 'or', rouge: 'ko' };
   async function vueStudio(z) {
-    var cs = await rest('GET', 'social_contenus?select=*&or=(ig_media_id.is.null,source.eq.admin)&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=500');
+    var cs = await rest('GET', 'social_contenus?select=*&and=(or(ig_media_id.is.null,source.eq.admin),or(tags.is.null,tags.not.cs.{version}))&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=1000');
     var J = 86400000;
     cs = cs.filter(function (c) { return !(c.statut === 'publie' || c.statut === 'analyse') || !c.publie_le || Date.now() - new Date(c.publie_le) < 14 * J; });
     function rangPack(c) { var k = c.script || {}; return k.pack ? (k.lot || 9) * 100 + (k.numero || 0) : 0; }
