@@ -305,19 +305,30 @@
   // Bouton « Programmer » des réels à vérifier : prend le premier créneau libre de la grille du jour (heure de Paris),
   // en tenant compte de tout ce qui est déjà programmé (un réel par créneau, jamais deux enfants du même réel le même jour).
   var GRILLE = [[10, 15], [12, 30], [16, 15], [18, 30], [21, 0]];
-  function videoPrete(c) { return !!c.fichier && String(c.fichier).indexOf('/storage/v1/object/public/social-videos/') >= 0 && (c.publication || {}).etat !== 'attente_fichier'; }
+  // Carrousel : prêt quand ses images sont en ligne (script.carrousel.images), un carrousel par jour à 14 h (choix de Paul).
+  var GRILLE_CARROUSEL = [[14, 0]];
+  function imagesCarrousel(c) { var l = ((c.script || {}).carrousel || {}).images; return Array.isArray(l) ? l.filter(Boolean) : []; }
+  function estCarrousel(c) { return c.format === 'carrousel'; }
+  function apercuCarrousel(c) {
+    var l = imagesCarrousel(c); if (!l.length) return '<div class="rs-note">Les images de ce carrousel ne sont pas encore en ligne.</div>';
+    return '<div class="rs-carrousel-apercu" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px">' + l.map(function (u, i) {
+      return '<figure style="flex:0 0 auto;width:min(70%,300px);margin:0;scroll-snap-align:start"><img referrerpolicy="no-referrer" src="' + lienSur(u) + '" alt="Image ' + (i + 1) + '" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block"><figcaption class="rs-note" style="text-align:center">' + (i + 1) + ' / ' + l.length + '</figcaption></figure>';
+    }).join('') + '</div>';
+  }
+  function videoPrete(c) { if (estCarrousel(c)) return imagesCarrousel(c).length >= 2; return !!c.fichier && String(c.fichier).indexOf('/storage/v1/object/public/social-videos/') >= 0 && (c.publication || {}).etat !== 'attente_fichier'; }
   async function prochainCreneau(c) {
-    var deja = await rest('GET', 'social_contenus?select=id,date_prevue,parent_id&statut=eq.programme&date_prevue=gte.' + encodeURIComponent(new Date().toISOString()) + '&limit=2000');
+    var car = estCarrousel(c), grille = car ? GRILLE_CARROUSEL : GRILLE;
+    var deja = await rest('GET', 'social_contenus?select=id,date_prevue,parent_id,format&statut=eq.programme&date_prevue=gte.' + encodeURIComponent(new Date().toISOString()) + '&limit=2000');
     deja = (deja || []).filter(function (x) { return x.id !== c.id && x.date_prevue; });
     var M = 60000, debut = Date.now() + 30 * M;
     for (var j = 0; j < 90; j++) {
-      for (var i = 0; i < GRILLE.length; i++) {
-        var d = new Date(); d.setDate(d.getDate() + j); d.setHours(GRILLE[i][0], GRILLE[i][1], 0, 0);
+      for (var i = 0; i < grille.length; i++) {
+        var d = new Date(); d.setDate(d.getDate() + j); d.setHours(grille[i][0], grille[i][1], 0, 0);
         if (d.getTime() < debut) continue;
         var t = d.getTime(), jour = d.toDateString();
         var pris = deja.some(function (x) {
           var u = new Date(x.date_prevue);
-          return Math.abs(u.getTime() - t) < 45 * M || (c.parent_id && x.parent_id === c.parent_id && u.toDateString() === jour);
+          return Math.abs(u.getTime() - t) < 45 * M || (car && x.format === 'carrousel' && u.toDateString() === jour) || (c.parent_id && x.parent_id === c.parent_id && u.toDateString() === jour);
         });
         if (!pris) return d;
       }
@@ -325,7 +336,7 @@
     return null;
   }
   async function programmerAuto(c) {
-    if (!videoPrete(c)) throw new Error('La vidéo n\'est pas encore arrivée du PC');
+    if (!videoPrete(c)) throw new Error(estCarrousel(c) ? 'Les images du carrousel ne sont pas encore en ligne' : 'La vidéo n\'est pas encore arrivée du PC');
     if (!(c.legende || '').trim()) throw new Error('Écrivez d\'abord la légende (ouvrez le réel)');
     var d = await prochainCreneau(c);
     if (!d) throw new Error('Aucun créneau libre dans les 90 prochains jours');
@@ -337,7 +348,7 @@
   function aRevoir(c, apres) {
     var v = panneau('<div class="rs-panneau-tete"><div><h2>À revoir</h2><div class="rs-note">« ' + esc((c.accroche || c.titre || 'Réel').slice(0, 90)) + ' » repart en montage avec vos remarques.</div></div>' +
       '<div class="rs-outils"><button class="rs-btn ko" id="rvOk">Renvoyer en montage</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
-      (videoPrete(c) ? '<div class="rs-carte rs-fiche-video"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') +
+      (estCarrousel(c) ? '<div class="rs-carte">' + apercuCarrousel(c) + '</div>' : '') + (!estCarrousel(c) && videoPrete(c) ? '<div class="rs-carte rs-fiche-video"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') +
       '<label class="rs-champ">Ce qui ne va pas</label>' + POINTS_REVOIR.map(function (k) { return '<label class="rs-check"><input type="checkbox" data-pt="' + k[0] + '"> ' + k[1] + '</label>'; }).join('') +
       '<label class="rs-champ">Précisez</label><textarea id="rvTxt" rows="3" placeholder="Ex. : enlever l\'accroche du début, elle est en trop."></textarea>');
     v.querySelector('#rvTxt').focus();
@@ -401,7 +412,7 @@
             ((c.tags || []).indexOf('tendance') >= 0 ? tag('tendance de la semaine', 'or') : '') + (c.format === 'carrousel' ? tag('carrousel', 'bleu') : '') +
             (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
             (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') +
-            (c.statut === 'programme' && !vDe(c).length && !e ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' && !e ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+            (c.statut === 'programme' && !vDe(c).length && !e ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' && !e ? tag('publication échouée', 'ko') : '') + (c.lien && !(estCarrousel(c) && !c.ig_media_id) ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
         }).join('') + (items.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
       }).join('') + '</div>';
     z.querySelector('#sNouveau').onclick = function () { fiche(null); };
@@ -458,7 +469,7 @@
         : '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>') +
       '<div class="rs-form2"><div><label class="rs-champ">Format</label><select id="fFormat">' + opts([['reel', 'Réel'], ['reel_essai', 'Réel d\'essai'], ['extrait', 'Extrait de vidéo YouTube'], ['carrousel', 'Carrousel'], ['story', 'Story']], c.format) + '</select></div>' +
       '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '">' + (!nouveau && !versions.length && !verifier ? '<button class="rs-btn petit" id="fCreneau" style="margin-top:6px">Prochain créneau libre</button>' : '') + '</div></div>' +
-      (versions.length ? versionsHtml(c, versions) : '') + (!versions.length && c.fichier && !c.ig_media_id && (c.publication || {}).etat !== 'attente_fichier' ? '<div class="rs-carte rs-fiche-video" style="margin-top:12px"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') + (sc.a_refaire && c.statut === 'montage' ? '<div class="rs-pub-err" style="margin-top:12px">À refaire : ' + esc(sc.a_refaire.commentaire) + '</div>' : '') +
+      (versions.length ? versionsHtml(c, versions) : '') + (estCarrousel(c) && !nouveau ? '<div class="rs-carte" style="margin-top:12px">' + apercuCarrousel(c) + '</div>' : '') + (!versions.length && !estCarrousel(c) && c.fichier && !c.ig_media_id && (c.publication || {}).etat !== 'attente_fichier' ? '<div class="rs-carte rs-fiche-video" style="margin-top:12px"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') + (sc.a_refaire && c.statut === 'montage' ? '<div class="rs-pub-err" style="margin-top:12px">À refaire : ' + esc(sc.a_refaire.commentaire) + '</div>' : '') +
       (sc.pack ? packHtml(sc) : '') +
       '<div class="rs-script" style="margin-top:12px">' +
         '<div><label class="rs-champ">1. Accroche (les 3 premières secondes)</label><input id="fAccroche" value="' + esc(c.accroche || c.titre || '') + '"><div class="rs-outils" style="margin:6px 0 0"><select id="fType"><option value="">Type d\'accroche…</option>' + opts(TYPES_ACCROCHE, c.type_accroche) + '</select><button class="rs-btn petit" id="fIdees">Idées d\'accroches</button></div></div>' +
