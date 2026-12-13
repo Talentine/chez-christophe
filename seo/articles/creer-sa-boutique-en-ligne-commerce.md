@@ -5,7 +5,7 @@ description: "Créer sa boutique en ligne sans caisse, sans tablette, sans termi
 meta_title: "Créer sa boutique en ligne : 7 étapes, prix, sans matériel"
 meta_description: "Créer sa boutique en ligne en 7 étapes, sans caisse ni tablette à acheter. Prix vérifiés : Shopify 27 €, Wix 30 €, Marchéo 39 € par mois, 0 % de commission."
 date: 2026-10-20
-modified: 2026-12-06
+modified: 2026-12-13
 rubrique: Guide complet
 emoji: 🛍️
 keywords:
@@ -146,7 +146,7 @@ Une bonne boutique en ligne de commerce contient peu de choses, mais les bonnes.
 - **Vos horaires et créneaux.** Retrait, et livraison si vous livrez.
 - **Vos coordonnées.** Adresse, téléphone, plan d'accès.
 - **Des photos réelles.** Votre vitrine, vos produits, votre équipe. Elles rassurent plus qu'un long texte.
-- **Les informations légales.** Mentions légales, conditions de vente, allergènes pour les produits concernés. La liste complète est dans notre guide des [obligations légales pour ouvrir sa boutique en ligne](/blog/obligations-legales-boutique-en-ligne-commercant).
+- **Les informations légales.** Mentions légales, conditions de vente, allergènes pour les produits concernés. La liste complète est dans notre guide des [obligations légales pour ouvrir sa boutique en ligne](/blog/obligations-legales-boutique-en-ligne-commercant), et les mentions propres aux produits frais dans celui sur la [réglementation de la vente en ligne alimentaire](/blog/vente-en-ligne-alimentaire-reglementation).
 
 Pour la vente à la pièce ou au kilo, le guide [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne) explique comment afficher les prix et ajuster le montant à la pesée.
 

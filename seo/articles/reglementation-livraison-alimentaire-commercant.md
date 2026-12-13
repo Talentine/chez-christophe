@@ -3,8 +3,9 @@ title: "Réglementation livraison alimentaire : le guide du commerçant"
 titre_court: "Réglementation livraison alimentaire"
 description: "Réglementation de la livraison alimentaire pour un commerçant : textes, températures, véhicule, règle des 80 km, allergènes et assurance, expliqués simplement."
 meta_title: "Réglementation livraison alimentaire : ce que dit la loi"
-meta_description: "Livrer des produits frais quand on est commerçant : textes à connaître, températures, véhicule isotherme, règle des 80 km, allergènes, assurance, rétractation."
+meta_description: "Réglementation livraison alimentaire pour commerçant : textes, températures, véhicule isotherme, règle des 80 km, allergènes, assurance, rétractation."
 date: 2026-11-22
+modified: 2026-12-13
 rubrique: Guide
 emoji: 🧊
 keywords:
@@ -29,6 +30,8 @@ faq:
     r: "Il faut un outil qui limite la zone, fixe des créneaux courts et un nombre maximum de commandes par créneau, pour que la tournée reste courte. Marchéo le fait dans sa formule Click & Collect + Livraison : 59 € par mois, sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Marchéo ne livre pas : c'est vous qui organisez la tournée et qui restez responsable du froid."
   - q: "Le client peut-il se rétracter après une livraison de produits frais ?"
     r: "Non, en règle générale. Le Code de la consommation exclut du droit de rétractation de 14 jours les biens qui peuvent se détériorer ou se périmer rapidement, comme la viande, le poisson ou un plat traiteur. Indiquez-le clairement dans vos conditions générales de vente."
+  - q: "Combien coûte la mise en conformité pour livrer des produits frais ?"
+    r: "Pour une tournée locale, l'essentiel est du petit matériel : caisses ou sacs isothermes, plaques eutectiques et un thermomètre, à des prix très variables selon la taille. Le logiciel de commande s'ajoute : avec Marchéo, la formule avec livraison coûte 59 € par mois, sans engagement, avec 0 % de commission et 549 € de frais d'installation uniques. Un véhicule réfrigéré n'est utile qu'au-delà d'un certain volume."
 ---
 
 La réglementation de la livraison alimentaire impose à un commerçant de garder ses produits à la bonne température jusqu'à la remise au client, avec un transport propre, des relevés de température et une information complète sur les allergènes. Pour une tournée locale de moins de 80 km sans rupture de charge, un véhicule sans attestation technique peut suffire, à condition de tenir les températures. Les textes de référence sont le règlement européen 852/2004 et l'arrêté du 21 décembre 2009.
@@ -86,7 +89,7 @@ Votre plan de maîtrise sanitaire doit couvrir la livraison comme le reste de l'
 
 ## Quelles informations donner au client qui commande en ligne ?
 
-Le client qui commande à distance doit avoir, avant de payer, les mêmes informations qu'au comptoir. C'est le point le plus souvent oublié.
+Le client qui commande à distance doit avoir, avant de payer, les mêmes informations qu'au comptoir. C'est le point le plus souvent oublié de la réglementation de la livraison alimentaire. Le détail par métier est dans notre article sur la [réglementation de la vente en ligne alimentaire](/blog/vente-en-ligne-alimentaire-reglementation), et la DRAAF Occitanie rappelle ces règles dans sa page sur le [commerce à distance de denrées](https://draaf.occitanie.agriculture.gouv.fr/commerce-a-distance-a6016.html).
 
 - **Les allergènes** de chaque produit, en particulier pour les plats traiteur, la charcuterie et les préparations.
 - **La dénomination** et le prix, au kilo si vous vendez au poids.
@@ -116,7 +119,9 @@ Pour livrer dans les règles, il vous faut du matériel de transport adapté et 
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre tournée, et vous restez maître du froid.
 
-Les réglages qui aident à respecter les règles sont simples : une zone de livraison limitée, des créneaux courts, un nombre maximum de commandes par créneau pour ne pas allonger la tournée, et un minimum de commande. Les commandes apparaissent par créneau, avec les adresses, ce qui permet de préparer au dernier moment. Le client commande en 30 secondes, sans créer de compte. L'empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans le débiter et se libère 24 heures après la remise : elle limite les absences, et donc les produits frais qui reviennent en boutique.
+Les réglages qui aident à respecter les règles sont simples : une zone de livraison limitée, des créneaux courts, un nombre maximum de commandes par créneau pour ne pas allonger la tournée, et un minimum de commande. Les commandes apparaissent par créneau, avec les adresses, ce qui permet de préparer au dernier moment.
+
+Le client commande en 30 secondes, sans créer de compte. L'empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans le débiter et se libère 24 heures après la remise : elle limite les absences, et donc les produits frais qui reviennent en boutique.
 
 La formule qui couvre la livraison est Click & Collect + Livraison : 59 € par mois, sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Les fonctions prévues pour votre métier sont sur [la solution pour boucherie](/solutions/boucherie) et [la solution pour poissonnerie](/solutions/poissonnerie).
 

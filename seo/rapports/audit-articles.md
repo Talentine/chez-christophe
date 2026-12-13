@@ -1,17 +1,15 @@
-# Audit des articles selon les 100 principes (2026-12-12)
+# Audit des articles selon les 100 principes (2026-12-13)
 
 Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/regles-articles.md`). Règle : au moins 90/100 et aucun point bloquant. Chaque jour, la routine SEO corrige l'article le plus bas de cette liste.
 
-**Moyenne : 93/100. Articles conformes : 72/99.**
+**Moyenne : 94/100. Articles conformes : 76/101.**
 
 | Article | Score | Bloquants | Principes à corriger |
 | --- | --- | --- | --- |
 | acompte-arrhes-ou-empreinte-bancaire-commande | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (105 mots); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
 | fleuriste-livraison-a-domicile | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (104 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (0 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
 | logiciel-livraison-pizza | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (92 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (0 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
-| obligations-legales-boutique-en-ligne-commercant | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (97 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (1 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°85 une question de FAQ sur le prix ou le coût |
 | place-de-marche-ou-boutique-en-ligne-commerce-de-bouche | 84 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (94 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
-| reglementation-livraison-alimentaire-commercant | 84 | - | n°19 mot-clé dans la description; n°37 paragraphes de 90 mots au plus (1 trop longs); n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (1 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°85 une question de FAQ sur le prix ou le coût |
 | livraison-locale-commercant-comment-organiser | 87 | n°11 | n°11 mot-clé dans le titre (Livraison à domicile pour commerçant : le guide complet); n°16 adresse courte, sans accents, avec le mot-clé (livraison-locale-commercant-comment-organiser); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | click-and-collect-ou-livraison-a-domicile | 87 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (106 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
 | coffret-epicerie-fine-noel-precommande | 87 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
@@ -57,12 +55,14 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | message-commande-prete-modeles-sms-commerce | 95 | - | n°60 au moins un lien vers une source fiable (1 liens sortants); n°75 au moins une image |
 | nom-de-domaine-commerce | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | precommandes-fetes-noel-commerce-bouche | 95 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.0 %); n°75 au moins une image |
+| reglementation-livraison-alimentaire-commercant | 95 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.0 %); n°75 au moins une image |
 | site-internet-pas-cher-commerce-de-proximite | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | site-internet-poissonnerie | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | site-internet-primeur | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | woocommerce-click-and-collect-commerce-de-bouche | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | alternative-shopify-fleuriste | 97 | - | n°75 au moins une image |
 | alternative-uber-eats-garder-ses-clients | 97 | - | n°75 au moins une image |
+| alternative-wix-commerce-de-bouche | 97 | - | n°75 au moins une image |
 | boucherie-livraison-a-domicile | 97 | - | n°75 au moins une image |
 | boucherie-pantalacci-propriano-commande-en-ligne | 97 | - | n°75 au moins une image |
 | click-and-collect-boucherie | 97 | - | n°75 au moins une image |
@@ -96,6 +96,7 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | logiciel-click-and-collect-comparatif-2026 | 97 | - | n°75 au moins une image |
 | logiciel-pour-livrer-ses-clients-soi-meme | 97 | - | n°75 au moins une image |
 | logiciel-vendre-en-ligne-sans-commission | 97 | - | n°75 au moins une image |
+| obligations-legales-boutique-en-ligne-commercant | 97 | - | n°75 au moins une image |
 | primeur-livraison-a-domicile | 97 | - | n°75 au moins une image |
 | prix-site-internet-restaurant | 97 | - | n°75 au moins une image |
 | qr-code-commande-en-ligne-commerce | 97 | - | n°75 au moins une image |
@@ -105,3 +106,4 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | site-internet-food-truck | 97 | - | n°75 au moins une image |
 | site-internet-pizzeria | 97 | - | n°75 au moins une image |
 | vendre-au-poids-en-ligne | 97 | - | n°75 au moins une image |
+| vente-en-ligne-alimentaire-reglementation | 97 | - | n°75 au moins une image |
