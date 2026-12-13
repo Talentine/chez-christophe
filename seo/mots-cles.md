@@ -144,7 +144,7 @@ Sources : GSC = Search Console (impressions et position sur 28 jours au moment d
 | créer sa boutique en ligne gratuitement | site | tous | GS (20/10) | moyenne | couvert en FAQ par la page pilier (2026-10-20) ; article dédié possible avec « site click and collect gratuit » |
 | ouvrir sa boutique en ligne | site | tous | GS (20/10) | moyenne | variante de la page pilier creer-sa-boutique-en-ligne-commerce |
 | créer une boutique en ligne prix | site | tous | GS (20/10) | moyenne | à renforcer dans combien-coute-un-site-de-click-and-collect |
-| boutique en ligne comment se faire connaitre | transverse | tous | GS (20/10) | moyenne | à faire (angle commerce local : QR code, fiche Google, SMS) |
+| boutique en ligne comment se faire connaitre | transverse | tous | GS (20/10) + IA | moyenne | publié le 2026-12-13 faire-connaitre-boutique-en-ligne-commerce |
 | comment créer une boutique en ligne sur facebook | site | tous | GS (20/10) | basse | à faire (angle : Facebook pour montrer, boutique pour commander) |
 | comment créer une boutique en ligne sur whatsapp | site | tous | GS (20/10) | moyenne | à faire (beaucoup de commerçants prennent les commandes par WhatsApp : limites et alternative) |
 | boutique en ligne viande | site | boucherie | GS (20/10) | moyenne | à faire avec « site boucherie en ligne » (dominé par les e-boucheries qui expédient, angle boucher de quartier) |
@@ -700,3 +700,4 @@ Sources : GSC = Search Console (impressions et position sur 28 jours au moment d
 | commande poisson frais en ligne | click & collect | poissonnerie | GS (13/12 : « commande poisson frais en ligne », « poisson commande en ligne », « poissonnerie commande ») | moyenne | à faire au prochain rafraîchissement de click-and-collect-poissonnerie (variante dans keywords, H2 préparation du poisson choisie par le client) |
 | boucherie commande en ligne halal | click & collect | boucherie | GS (13/12 : « boucherie commande en ligne halal », « vente de viande halal en ligne ») | moyenne | à faire : vérifier la demande commerçant (requête surtout de consommateurs) ; angle possible « boucherie halal : prendre les commandes de l'Aïd et du week-end en ligne », à publier 6 semaines avant l'Aïd |
 | vendre des produits alimentaires sur les marchés | click & collect | tous | GS (13/12) | basse | couvert par click-and-collect-marche-commercant-ambulant |
+| site fleuriste avec choix de la date de livraison et petit mot | site | fleuriste | IA (13/12 : ChatGPT cite ces deux critères sur n°17, Shopify 1er ; aperçu IA de Google cite Bloomy et Sessile) | moyenne | à faire : vérifier dans le code ce que Marchéo permet (date de retrait ou de livraison par créneau, note de commande) avant d'enrichir creation-site-internet-fleuriste ; pas de nouvel article |

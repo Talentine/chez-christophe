@@ -3,7 +3,7 @@ title: "QR code pour commander en ligne : le guide du commerçant"
 titre_court: "QR code de commande en ligne"
 description: "QR code de commande en ligne : ce qu'il doit ouvrir, où l'afficher, combien il coûte et la différence avec la commande à table. Le guide du commerçant."
 date: 2026-11-24
-modified: 2026-12-06
+modified: 2026-12-13
 rubrique: Guide
 emoji: 📱
 keywords:
@@ -57,7 +57,7 @@ Avec Marchéo, le client commande en 30 secondes sans créer de compte. Une empr
 
 ## Où afficher le QR code de commande ?
 
-Affichez-le là où le client attend et là où il rentre chez lui avec vos produits. C'est à ces deux moments qu'il pense à recommander.
+Affichez-le là où le client attend et là où il rentre chez lui avec vos produits. C'est à ces deux moments qu'il pense à recommander. Le QR code n'est qu'un des supports : notre guide pour [faire connaître sa boutique en ligne](/blog/faire-connaitre-boutique-en-ligne-commerce) les classe tous par coût et par effort.
 
 | Emplacement | Pour qui | Pourquoi ça marche |
 | --- | --- | --- |

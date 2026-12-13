@@ -162,7 +162,7 @@ Le bon choix dépend de ce que veulent vos clients, et vous pouvez commencer pet
 
 ## Comment faire connaître sa boutique en ligne ?
 
-Une boutique en ligne se fait connaître d'abord par vos clients actuels, ensuite par Google. Les premiers jours, ce sont vos habitués qui commandent, parce qu'ils voient le QR code au comptoir.
+Une boutique en ligne se fait connaître d'abord par vos clients actuels, ensuite par Google. Les premiers jours, ce sont vos habitués qui commandent, parce qu'ils voient le QR code au comptoir. L'ordre à suivre et le coût de chaque support sont détaillés dans notre guide pour [faire connaître sa boutique en ligne](/blog/faire-connaitre-boutique-en-ligne-commerce).
 
 - **Le comptoir et la vitrine.** Un QR code bien visible, avec une phrase simple : « Commandez en ligne, retirez sans attendre. »
 - **Votre fiche Google.** Ajoutez le lien de commande sur votre fiche d'établissement. Notre guide de la [fiche Google Business](/blog/fiche-google-business-commerce-bouche) montre les réglages utiles.

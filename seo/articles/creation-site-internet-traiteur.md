@@ -5,7 +5,7 @@ description: "Création d'un site internet pour traiteur : les pages indispensab
 meta_title: "Création site traiteur : prix 2026, pages, commandes"
 meta_description: "Création de site traiteur : 3 solutions comparées, de 19 € par mois à plusieurs milliers d'euros, les pages à prévoir et la commande de plateaux en ligne."
 date: 2026-10-17
-modified: 2026-12-12
+modified: 2026-12-13
 rubrique: Métier
 emoji: 🍽️
 keywords:
@@ -29,11 +29,17 @@ faq:
     r: "Si vous vendez des plats en ligne, le client doit pouvoir connaître les allergènes avant d'acheter, comme en boutique. Le plus simple est de les indiquer sur chaque fiche produit. En cas de doute sur vos obligations, votre chambre des métiers ou la DDPP de votre département peut vous renseigner."
   - q: "Peut-on prendre des commandes de plateaux repas sur le site d'un traiteur ?"
     r: "Oui. Chaque plateau devient une fiche avec un prix par personne, un minimum de commande et un délai de préparation. Le client choisit la date et le créneau de retrait ou de livraison, et vous recevez la commande par écrit, avec les quantités."
+  - q: "Un traiteur doit-il choisir un site de devis, un site de commandes ou les deux ?"
+    r: "Cela dépend de ce que vous vendez. L'événementiel sur devis demande seulement un site vitrine avec formulaire, et Wix ou WordPress suffisent. Les plateaux, plats du jour et menus à prix fixe se vendent mieux avec un site de commande. La plupart des traiteurs font les deux : avec Marchéo, à 39 € par mois sans commission, le client commande seul les plateaux et vous contacte pour le reste."
   - q: "Faut-il un site pour les mariages et les grands événements ?"
     r: "Une page dédiée suffit : des exemples de menus, des photos de buffets réels, une fourchette de prix par personne et un moyen simple de vous contacter. Les événements sur devis se règlent ensuite au téléphone ou en rendez-vous. Le site sert à donner envie et à rassurer."
 ---
 
 La création d'un site internet de traiteur commence par une question simple : voulez-vous seulement être trouvé, ou aussi prendre des commandes ? Un site vitrine présente vos menus et vos prestations. Un site de commande permet en plus à vos clients de réserver plateaux, buffets et plats du jour en ligne, avec une date et un créneau.
+
+## Comment créer un site internet pour un traiteur ?
+
+Décidez d'abord si le site doit recevoir des devis, des commandes ou les deux, puis prévoyez six pages : accueil, carte, événements, zone et horaires, contact, mentions légales. Pour les devis seuls, Wix ou WordPress suffisent. Pour vendre des plateaux en ligne, Marchéo coûte 39 € par mois, sans commission ni engagement, plus 399 € d'installation.
 
 Un traiteur vend deux choses très différentes. D'un côté, des produits simples et répétitifs : plats du jour, plateaux repas, pièces cocktail. De l'autre, des prestations sur mesure : mariages, séminaires, repas de famille. Votre site doit servir les deux, sans les mélanger.
 
@@ -47,6 +53,14 @@ Tout dépend de ce que vos clients vous demandent aujourd'hui au téléphone. Po
 | Plats du jour à emporter | Un site de commande avec créneaux de retrait |
 | Plateaux repas pour les entreprises | Un site de commande avec minimum par commande et livraison |
 | Un peu de tout | Un site de commande, avec une page événements à part |
+
+La même question, posée sous l'angle de l'outil, donne ce tableau :
+
+| Vous voulez surtout… | Outil adapté | Ce qu'il faut savoir |
+| --- | --- | --- |
+| Recevoir des demandes de devis | Wix, WordPress ou Squarespace avec un formulaire | Suffisant pour l'événementiel, rien à vendre en ligne |
+| Prendre des commandes à prix fixe | Logiciel de commande pour traiteur, comme Marchéo (39 € par mois) | Créneaux, minimum de couverts, délai de préparation, 0 % de commission |
+| Les deux | Logiciel de commande avec une page événements et un bouton de contact | Le simple se commande seul, le sur-mesure arrive par téléphone ou e-mail |
 
 La plupart des traiteurs indépendants sont dans le dernier cas. Le plateau repas et le plat du jour se commandent très bien en ligne : notre guide de la [livraison de plateaux repas en entreprise](/blog/livraison-plateau-repas-entreprise-traiteur) détaille le minimum, l'heure limite et la tournée du midi. Le mariage, lui, se vend en rendez-vous. Un bon site laisse le client commander seul ce qui est simple, et vous amène les demandes qui méritent une discussion.
 
@@ -65,7 +79,7 @@ Inutile d'en faire trop. Six pages couvrent l'essentiel.
 3. **Les événements.** Mariages, anniversaires, séminaires : quelques exemples de menus, une fourchette de prix par personne et vos coordonnées.
 4. **La zone et les horaires.** Où vous livrez, quand on peut retirer, à partir de quel montant.
 5. **Le contact.** Téléphone cliquable, adresse, carte, email.
-6. **Les mentions légales et les conditions de vente.** Obligatoires dès que vous vendez en ligne : délai de commande, conditions d'annulation, modes de paiement.
+6. **Les mentions légales et les conditions de vente.** Obligatoires dès que vous vendez en ligne : délai de commande, conditions d'annulation, modes de paiement. Les règles officielles sont sur la fiche [faire du commerce en ligne](https://entreprendre.service-public.gouv.fr/vosdroits/F23455) de Service Public Entreprendre.
 
 Ajoutez les allergènes sur chaque fiche produit. Un client qui organise un repas pour vingt personnes a souvent un invité intolérant. S'il trouve l'information sans appeler, il commande.
 
