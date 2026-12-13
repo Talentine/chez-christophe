@@ -888,12 +888,16 @@ function etape(n) {
     state.ville = document.getElementById('iVille').value.trim();
     state.tel = document.getElementById('iTel').value.trim();
     state.adresse = document.getElementById('iAdresse').value.trim();
+    const errS2 = document.getElementById('errStep2');
     if (!state.nom || !state.slug) {
-      alert('Nom et adresse du site obligatoires.');
+      errS2.textContent = !state.nom
+        ? 'Indiquez le nom de votre boutique pour continuer.'
+        : 'Choisissez l\'adresse de votre site : lettres, chiffres et tirets uniquement.';
+      errS2.style.display = 'block';
+      document.getElementById(!state.nom ? 'iNom' : 'iSlug').focus();
       return;
     }
     // Email demandé dès l'étape 2 : on peut recontacter la personne même si elle s'arrête aux photos
-    const errS2 = document.getElementById('errStep2');
     const emailS2 = (document.getElementById('iEmail').value || '').trim();
     const checkS2 = validerEmail(emailS2);
     if (!checkS2.ok) {
