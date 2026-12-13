@@ -324,6 +324,17 @@
         <div class="hint">Lettres minuscules, chiffres et tirets uniquement.</div>
       </div>
 
+      <div class="field">
+        <label>Votre email *</label>
+        <input id="iEmail" type="email" placeholder="paul@boutique.fr" autocomplete="email" onblur="verifierEmailUI()" oninput="resetEmailFeedback();majBlocMotDePasse()">
+        <div class="hint">Pour vous envoyer l'accès à votre démo. Il ne s'affiche pas sur votre site.</div>
+        <div id="emailFeedback" style="font-size:12px;margin-top:6px;display:none;line-height:1.4;"></div>
+        <!-- Affiché quand on est déjà connecté avec cet email : la boutique s'ajoute au compte sans ressaisir le mot de passe -->
+        <div id="sessionNote" style="display:none;font-size:13px;margin-top:8px;line-height:1.45;color:#2D6E17;background:rgba(15,44,82,0.08);border:1px solid rgba(15,44,82,0.3);border-radius:10px;padding:10px 12px;">
+          ✓ Vous êtes déjà connecté avec ce compte : la boutique y sera ajoutée, <b>pas besoin de mot de passe</b>.
+        </div>
+      </div>
+
       <div class="grid2">
         <div class="field">
           <label>Ville</label>
@@ -376,6 +387,7 @@
         <button class="btn btn-secondary" onclick="etape(1)">Retour</button>
         <button class="btn btn-primary" onclick="etape(3)" id="btnNext2">Continuer</button>
       </div>
+      <div class="err" id="errStep2"></div>
     </div>
 
     <!-- ÉTAPE 3 — PHOTOS & VIDÉOS -->
@@ -444,16 +456,6 @@
       <div class="step-sub">Vous l'utiliserez pour gérer votre boutique.</div>
 
       <div class="recap" id="recap"></div>
-
-      <div class="field">
-        <label>Email *</label>
-        <input id="iEmail" type="email" placeholder="paul@boutique.fr" autocomplete="email" onblur="verifierEmailUI()" oninput="resetEmailFeedback();majBlocMotDePasse()">
-        <div id="emailFeedback" style="font-size:12px;margin-top:6px;display:none;line-height:1.4;"></div>
-        <!-- Affiché quand on est déjà connecté avec cet email : la boutique s'ajoute au compte sans ressaisir le mot de passe -->
-        <div id="sessionNote" style="display:none;font-size:13px;margin-top:8px;line-height:1.45;color:#2D6E17;background:rgba(15,44,82,0.08);border:1px solid rgba(15,44,82,0.3);border-radius:10px;padding:10px 12px;">
-          ✓ Vous êtes déjà connecté avec ce compte : la boutique y sera ajoutée, <b>pas besoin de mot de passe</b>.
-        </div>
-      </div>
 
       <div class="field" id="blocMdp">
         <label>Mot de passe *</label>
@@ -890,13 +892,26 @@ function etape(n) {
       alert('Nom et adresse du site obligatoires.');
       return;
     }
+    // Email demandé dès l'étape 2 : on peut recontacter la personne même si elle s'arrête aux photos
+    const errS2 = document.getElementById('errStep2');
+    const emailS2 = (document.getElementById('iEmail').value || '').trim();
+    const checkS2 = validerEmail(emailS2);
+    if (!checkS2.ok) {
+      errS2.textContent = emailS2 ? checkS2.raison : 'Indiquez votre email pour continuer.';
+      errS2.style.display = 'block';
+      document.getElementById('iEmail').focus();
+      return;
+    }
+    errS2.style.display = 'none';
+    enregistrerLead(emailS2);
   }
   if (n === 4) {
     // Recap avant création du compte
     document.getElementById('recap').innerHTML =
       `<div class="recap-label">Métier</div><div>${state.type}</div>` +
       `<div class="recap-label" style="margin-top:8px;">Boutique</div><div>${state.nom}</div>` +
-      `<div class="recap-label" style="margin-top:8px;">Site</div><div style="font-family:monospace;">marchéo.fr/${state.slug}</div>`;
+      `<div class="recap-label" style="margin-top:8px;">Site</div><div style="font-family:monospace;">marchéo.fr/${state.slug}</div>` +
+      `<div class="recap-label" style="margin-top:8px;">Email</div><div>${(document.getElementById('iEmail').value || '').trim().replace(/[<>&"]/g, '')} <a href="#" onclick="etape(2);return false;" style="color:inherit;text-decoration:underline;font-size:13px;">Modifier</a></div>`;
     // Le champ email reste vide : on ne propose jamais l'email d'une session ouverte sur l'appareil
     majBlocMotDePasse();
   }
