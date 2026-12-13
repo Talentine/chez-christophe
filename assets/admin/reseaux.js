@@ -384,6 +384,16 @@
     if (retard < (enCours ? 90 : 20) * M) return ['orange', 'publication en cours'];
     return ['rouge', 'heure passée · pas publié'];
   }
+  // Colonne « Programmé / publié » : seulement aujourd'hui et la suite, plus tout ce qui est en rouge (pas publié)
+  function aAfficherProgramme(c, l) {
+    var minuit = new Date(); minuit.setHours(0, 0, 0, 0);
+    function garde(x) {
+      if (etatPub(x)[0] === 'rouge') return true;
+      var d = x.publie_le || x.date_prevue;
+      return !d || new Date(d) >= minuit;
+    }
+    return l.length ? l.some(garde) : garde(c);
+  }
   function etatPack(c, l) {
     if (!l.length) return etatPub(c);
     var e = l.map(etatPub), r = e.filter(function (k) { return k[0] === 'rouge'; }).length, v = e.filter(function (k) { return k[0] === 'vert'; }).length;
@@ -408,7 +418,7 @@
     }
     z.innerHTML = '<div class="rs-outils"><button class="rs-btn or" id="sNouveau">+ Nouveau réel</button><span class="rs-note">Glissez une carte d\'une colonne à l\'autre pour la faire avancer.</span></div>' +
       '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
-        var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0; });
+        var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0 && (col[0] !== 'publie' || aAfficherProgramme(c, vDe(c))); });
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
           var e = col[0] === 'publie' ? etatPack(c, vDe(c)) : null;
           return '<div class="rs-carte-c' + (e ? ' rs-etat-' + e[0] : '') + '" draggable="true" data-id="' + c.id + '"' + (e ? ' title="' + esc(e[1]) + '"' : '') + '><b>' + esc((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
