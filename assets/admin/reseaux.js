@@ -22,7 +22,8 @@
     ['tourner', 'À tourner', ['idee', 'script', 'tournage'], 'idee'],
     ['montage', 'En montage', ['montage'], 'montage'],
     ['pret', 'À vérifier', ['pret'], 'pret'],
-    ['publie', 'Programmé / publié', ['programme', 'publie', 'analyse'], null]
+    ['programme', 'Programmé', ['programme'], null],
+    ['publie', 'Publié', ['publie', 'analyse'], null]
   ];
   var TYPES_ACCROCHE = ['Étiquette', 'Conditionnelle', 'Ordre', 'Affirmation choc', 'Question', 'Chiffre', 'Récit', 'Scène', 'Prix', 'Secret', 'Avant/Après', 'Liste'];
   var R = { onglet: 'apercu', racine: null, cache: {}, periode: 'tout' };
@@ -408,7 +409,7 @@
     cs = cs.filter(function (c) { return !(c.statut === 'publie' || c.statut === 'analyse') || !c.publie_le || Date.now() - new Date(c.publie_le) < 14 * J; });
     function rangPack(c) { var k = c.script || {}; return k.pack ? (k.lot || 9) * 100 + (k.numero || 0) : 0; }
     cs.sort(function (x, y) { var a = rangPack(x), b = rangPack(y); return (a && b) ? a - b : 0; });
-    var versions = await rest('GET', 'social_contenus?select=id,parent_id,statut,date_prevue,ig_media_id,publication,fichier,accroche,legende,script,format,lien&tags=cs.{version}&statut=neq.archive&order=date_prevue.asc.nullslast,id&limit=2000');
+    var versions = await rest('GET', 'social_contenus?select=id,parent_id,titre,statut,date_prevue,publie_le,ig_media_id,publication,fichier,accroche,legende,script,format,lien&tags=cs.{version}&statut=neq.archive&order=date_prevue.asc.nullslast,id&limit=2000');
     cs = cs.filter(function (c) { return (c.tags || []).indexOf('version') < 0; });
     function vDe(c) { return versions.filter(function (x) { return x.parent_id === c.id; }); }
     function tagVersions(c) {
@@ -416,23 +417,54 @@
       var pub = l.filter(function (x) { return x.ig_media_id; }).length, err = l.filter(function (x) { return (x.publication || {}).etat === 'erreur'; }).length;
       return c.statut === 'pret' ? tag(l.length + ' versions à vérifier', 'or') : tag(pub + ' / ' + l.length + ' publiées', pub ? 'ok' : 'bleu') + (err ? tag(err + ' en échec', 'ko') : '');
     }
+    // « Programmé » et « Publié » (demande de Paul, 13/12) : un réel par carte, versions du pack comprises,
+    // rangés par jour ; plus de regroupement par fiche ni par lot dans ces deux colonnes
+    function colonneReels(col) {
+      var parents = {}; cs.forEach(function (c) { parents[c.id] = c; });
+      var publie = function (x) { return !!x.ig_media_id || x.statut === 'publie' || x.statut === 'analyse'; };
+      var l = [];
+      cs.forEach(function (c) {
+        if (vDe(c).length) return; // une fiche à versions : on montre ses versions, pas la fiche
+        if (col[0] === 'programme' ? (c.statut === 'programme' && !publie(c)) : publie(c)) l.push({ c: c, p: null });
+      });
+      versions.forEach(function (x) {
+        if (!parents[x.parent_id]) return;
+        if (col[0] === 'programme' ? (x.statut === 'programme' && !publie(x)) : publie(x)) l.push({ c: x, p: parents[x.parent_id] });
+      });
+      var quand = function (o) { var d = col[0] === 'publie' ? (o.c.publie_le || o.c.date_prevue) : o.c.date_prevue; return d ? new Date(d).getTime() : 9e15; };
+      if (col[0] === 'publie') l = l.filter(function (o) { return Date.now() - quand(o) < 14 * J; });
+      l.sort(function (a, b) { return col[0] === 'publie' ? quand(b) - quand(a) : quand(a) - quand(b); });
+      var nomJour = function (t) { return new Date(t).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); };
+      var jours = [], parJour = {};
+      l.forEach(function (o) {
+        var t = quand(o), k = t >= 9e15 ? 'sans date' : nomJour(t);
+        if (!parJour[k]) { parJour[k] = []; jours.push(k); } parJour[k].push(o);
+      });
+      var ouverts = [nomJour(Date.now()), nomJour(Date.now() + J)];
+      var carte = function (o) {
+        var c = o.c, p = o.p, v = (c.script || {}).version || {}, e = etatPub(c);
+        var titre = p ? p.titre : ((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre));
+        var d = col[0] === 'publie' ? (c.publie_le || c.date_prevue) : c.date_prevue;
+        return '<div class="rs-carte-c rs-etat-' + e[0] + '" data-id="' + (p ? p.id : c.id) + '" title="' + esc(e[1]) + '"><b>' + esc(titre || 'Réel') + '</b><div class="rs-meta">' +
+          (d ? tag(new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), 'bleu') : '') +
+          (p && v.hook ? tag('accroche ' + String(v.hook).replace('H', '') + ', corps ' + v.corps, 'or') : '') +
+          (e[0] !== 'orange' || col[0] === 'publie' ? tag(e[1].length > 40 ? e[1].slice(0, 38) + '…' : e[1], COUL_TAG[e[0]]) : '') +
+          tag(typeContenu(p || c), typeCarrousel(p || c) ? 'or' : 'bleu') + (c.essai || c.format === 'reel_essai' ? tag('essai', 'or') : '') +
+          (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+      };
+      return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + l.length + '</span></h4>' +
+        jours.map(function (k) {
+          return '<details' + (col[0] === 'publie' || ouverts.indexOf(k) >= 0 ? ' open' : '') + ' style="margin:6px 0"><summary style="cursor:pointer;font-weight:700;font-size:13px;color:#F58230;margin:8px 2px 4px">' + esc(k.charAt(0).toUpperCase() + k.slice(1)) + ' · ' + parJour[k].length + ' réel' + (parJour[k].length > 1 ? 's' : '') + '</summary>' + parJour[k].map(carte).join('') + '</details>';
+        }).join('') + (l.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
+    }
     z.innerHTML = '<div class="rs-outils"><button class="rs-btn or" id="sNouveau">+ Nouveau réel</button><span class="rs-note">Glissez une carte d\'une colonne à l\'autre pour la faire avancer.</span></div>' +
       '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
+        if (col[0] === 'programme' || col[0] === 'publie') return colonneReels(col);
         var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0 && (col[0] !== 'publie' || aAfficherProgramme(c, vDe(c))); });
         // « À vérifier » : fiches du pack rangées par lot (lot 1, 2, 3…), puis par numéro, avec un titre par lot (demande de Paul)
         if (col[0] === 'pret') items = items.map(function (c, i) { return [c, i]; }).sort(function (x, y) {
           var a = rangPack(x[0]) || 1e6, b = rangPack(y[0]) || 1e6; return (a - b) || (x[1] - y[1]);
         }).map(function (x) { return x[0]; });
-        // « Programmé / publié » : une fiche du pack (sans date à elle) se range à la date de sa prochaine version,
-        // sinon elle tombait tout en bas, après des centaines de réels datés (Paul ne la voyait pas)
-        if (col[0] === 'publie') {
-          var prochaine = function (c) {
-            var l = vDe(c), now = Date.now(), t = l.map(function (x) { return x.date_prevue && !x.ig_media_id ? new Date(x.date_prevue).getTime() : null; }).filter(function (x) { return x && x >= now - 3600000; });
-            if (t.length) return Math.min.apply(null, t);
-            return c.date_prevue ? new Date(c.date_prevue).getTime() : (c.publie_le ? new Date(c.publie_le).getTime() : 9e15);
-          };
-          items = items.map(function (c, i) { return [c, i, prochaine(c)]; }).sort(function (x, y) { return (x[2] - y[2]) || (x[1] - y[1]); }).map(function (x) { return x[0]; });
-        }
         var lotVu = null;
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
           var sp = c.script || {}, titreLot = '';
