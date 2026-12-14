@@ -526,6 +526,7 @@ let stripe = null;
 let stripeCard = null;
 let stripeSecret = null;
 let stripePaymentMethodId = null;
+let stripeCardComplete = false;
 let __FIDELITE_REMISE_CENTS__ = 0; // remise fidélité appliquée à la dernière commande
 
 async function sb(table, params='', method='GET', body=null) {
@@ -1283,14 +1284,34 @@ function validerFormulaire() {
   const prenom = document.getElementById('prenom').value.trim();
   const nom = document.getElementById('nom').value.trim();
   const tel = document.getElementById('telephone').value.trim();
-  const email = document.getElementById('email').value.trim();
+  const emailEl = document.getElementById('email');
+  const email = emailEl.value.trim();
   const erreur = document.getElementById('coordErreur');
   if (!prenom || !nom || !tel || !email) {
+    erreur.textContent = '⚠️ Veuillez remplir tous les champs obligatoires';
     erreur.classList.add('visible');
+    erreur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+  // E-mail mal formé (ex. « la ») : Stripe le refuse et la commande était annulée.
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    erreur.textContent = '⚠️ Votre adresse e-mail semble incorrecte (ex. marie@email.fr)';
+    erreur.classList.add('visible');
+    emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    emailEl.focus();
     return false;
   }
   erreur.classList.remove('visible');
   return true;
+}
+
+// Affiche une erreur carte de façon visible sur mobile : le bouton est fixé en
+// bas de l'écran, le message sous le champ carte était souvent hors de vue.
+function afficherErreurCarte(msg) {
+  const err = document.getElementById('stripe-card-errors');
+  if (err) { err.textContent = msg; err.style.display = 'block'; }
+  document.getElementById('stripe-card-element')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (typeof afficherToastPanier === 'function') afficherToastPanier('💳 ' + msg, 'remove');
 }
 
 // ── STRIPE ────────────────────────────────────────────
@@ -1321,7 +1342,9 @@ async function initialiserStripe() {
     document.getElementById('stripeLoading').style.display = 'none';
     document.getElementById('stripeForm').style.display = 'block';
     stripeCard.mount('#stripe-card-element');
+    stripeCardComplete = false;
     stripeCard.on('change', e => {
+      stripeCardComplete = !!e.complete;
       const err = document.getElementById('stripe-card-errors');
       err.textContent = e.error ? e.error.message : '';
       err.style.display = e.error ? 'block' : 'none';
@@ -1333,7 +1356,7 @@ async function initialiserStripe() {
 
 // Crée le PaymentIntent côté Edge Function PUIS confirme la carte côté client.
 // Renvoie { ok, error?, payment_intent_id? }
-async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing) {
+async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing, paymentMethodId) {
   // 1) Edge Function : crée PaymentIntent capture_method=manual
   const r = await fetch(SUPABASE_URL + '/functions/v1/stripe-empreinte', {
     method: 'POST',
@@ -1345,7 +1368,7 @@ async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing) {
 
   // 2) Stripe.js : confirme la carte → l'auth passe en 'requires_capture'
   const { paymentIntent, error } = await stripe.confirmCardPayment(data.client_secret, {
-    payment_method: { card: stripeCard, billing_details: billing }
+    payment_method: paymentMethodId || { card: stripeCard, billing_details: billing }
   });
   if (error) return { ok: false, error: error.message };
   if (paymentIntent.status !== 'requires_capture') {
@@ -1465,6 +1488,36 @@ async function confirmerCommande() {
       document.getElementById('livraisonVille').value.trim()
     ) : null;
 
+    // ── Garde-fou carte : vérifiée AVANT de créer la commande ──────────
+    // Avant, la commande était créée puis annulée à la moindre faute de frappe
+    // sur la carte (« numéro incomplet »), et le client devait tout recommencer.
+    // Ici, une carte incomplète ou invalide bloque juste le bouton, sans rien créer.
+    let paymentMethodId = null;
+    if (empreinteRequise) {
+      const reactiver = () => { btn.disabled = false; if (btnTxtEl) btnTxtEl.textContent = 'Confirmer la commande →'; };
+      if (!stripe || !stripeCard) {
+        afficherErreurCarte('Le formulaire de carte ne s\'est pas chargé. Rechargez la page.');
+        reactiver();
+        return;
+      }
+      if (!stripeCardComplete) {
+        afficherErreurCarte('Complétez votre carte : numéro, date d\'expiration et code à 3 chiffres.');
+        stripeCard.focus();
+        reactiver();
+        return;
+      }
+      const pm = await stripe.createPaymentMethod({
+        type: 'card', card: stripeCard,
+        billing_details: { name: prenom + ' ' + nom, email },
+      });
+      if (pm.error || !pm.paymentMethod) {
+        afficherErreurCarte(pm.error?.message || 'Carte invalide, vérifiez les informations saisies.');
+        reactiver();
+        return;
+      }
+      paymentMethodId = pm.paymentMethod.id;
+    }
+
     // RPC security definer : crée (ou retrouve) le client + insère la commande + ses lignes
     // en une transaction. Évite la dépendance au SELECT public (PII) et aux PATCH anon.
     const rpcResp = await sb('rpc/checkout_create_order', '', 'POST', {
@@ -1539,7 +1592,7 @@ async function confirmerCommande() {
         const res = await creerEtConfirmerEmpreinte(commandeId, montantCents, {
           name: prenom + ' ' + nom,
           email,
-        });
+        }, paymentMethodId);
         // La bascule de statut se fait côté Edge Function (service_role) : le PATCH
         // commandes en anon est bloqué par RLS owner-only. finalize lit le vrai statut
         // du PaymentIntent et passe la commande en 'nouvelle' ou 'annulee'.
@@ -1550,9 +1603,7 @@ async function confirmerCommande() {
         }).then(r => r.json()).catch(() => null);
 
         if (!res.ok || !fin || fin.statut !== 'nouvelle') {
-          const err = document.getElementById('stripe-card-errors');
-          err.textContent = res.error || 'Empreinte refusée';
-          err.style.display = 'block';
+          afficherErreurCarte((res.error || 'Carte refusée par votre banque.') + ' Vous pouvez réessayer ou utiliser une autre carte.');
           btn.disabled = false;
           document.getElementById('btnTxt').textContent = 'Confirmer la commande →';
           return;
