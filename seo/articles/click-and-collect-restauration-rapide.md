@@ -3,7 +3,7 @@ title: "Click and collect restauration rapide : gérer le rush du midi"
 titre_court: "Le click and collect en restauration rapide"
 description: "Click and collect en restauration rapide : créneaux du midi, menus et sauces en ligne, paiement, prix et alternative à la borne de commande, sans commission."
 date: 2026-11-05
-modified: 2026-12-06
+modified: 2026-12-14
 rubrique: Guide
 emoji: 🍔
 keywords:
@@ -116,7 +116,7 @@ En restauration rapide, le click and collect en direct coûte un abonnement fixe
 | Click & Collect + Réservation | 39 € | 399 € |
 | Click & Collect + Livraison | 59 € | 549 € |
 
-À comparer avec les plateformes de livraison, dont la commission tourne généralement autour de 14 à 30 % selon les offres. Notre article [Marchéo ou Uber Eats pour un restaurant](/blog/marcheo-ou-uber-eats-restaurant) fait le calcul sur un exemple. Si vous voulez aussi livrer vous-même le soir, la formule à 59 € ajoute la livraison : Marchéo ne livre pas et n'a pas de coursiers, il vous fournit l'outil pour fixer votre zone, vos créneaux, votre minimum et vos frais.
+À comparer avec les plateformes de livraison, dont la commission tourne généralement autour de 14 à 30 % selon les offres. Notre article [Marchéo ou Uber Eats pour un restaurant](/blog/marcheo-ou-uber-eats-restaurant) fait le calcul sur un exemple. Si vous voulez aussi livrer vous-même le soir, la formule à 59 € ajoute la livraison : Marchéo ne livre pas et n'a pas de coursiers, il vous fournit l'outil pour fixer votre zone, vos créneaux, votre minimum et vos frais. La méthode est dans notre guide de la [livraison fast food à domicile](/blog/fast-food-livraison-a-domicile).
 
 ## Comment faire connaître sa commande en ligne à ses clients ?
 

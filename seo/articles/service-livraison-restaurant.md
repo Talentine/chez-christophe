@@ -5,6 +5,7 @@ description: "Service de livraison restaurant : qui livre, quelle zone, quels cr
 meta_title: "Service de livraison restaurant : le guide du restaurateur"
 meta_description: "Mettre en place un service de livraison dans votre restaurant : livreur, zone, créneaux, frais, plats qui voyagent bien. Sans plateforme ni commission."
 date: 2026-11-19
+modified: 2026-12-14
 rubrique: Métier
 emoji: 🛵
 keywords:
@@ -62,7 +63,7 @@ Ne mettez en livraison que les plats qui arrivent bons après 20 minutes de traj
 
 - **Voyagent bien** : plats mijotés, currys, pâtes en sauce, burgers montés à part, salades composées, desserts en pot.
 - **Voyagent mal** : fritures qui ramollissent, viandes saignantes, plats montés à l'assiette, soufflés.
-- **À adapter** : frites dans un emballage ventilé, sauces à part, pain à part.
+- **À adapter** : frites dans un emballage ventilé, sauces à part, pain à part. Si vous tenez un snack ou un burger, notre guide de la [livraison fast food à domicile](/blog/fast-food-livraison-a-domicile) détaille ce point et le minimum adapté à un petit panier.
 
 Une carte de livraison plus courte que la carte de la salle est normale. Huit à quinze références suffisent pour commencer, et c'est plus simple pour la cuisine.
 

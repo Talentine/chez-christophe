@@ -3,7 +3,7 @@ title: "Logiciel livraison pizza : livrer vous-même sans commission"
 titre_court: "Le logiciel de livraison pour pizzeria"
 description: "Logiciel livraison pizza : prendre les commandes en ligne, régler la zone, les créneaux du soir et les frais, préparer la tournée, sans commission."
 date: 2026-10-26
-modified: 2026-11-25
+modified: 2026-12-14
 rubrique: Métier
 emoji: 🍕
 keywords:
@@ -17,7 +17,7 @@ metiers:
   - pizzeria
 faq:
   - q: "Quel est le meilleur logiciel de livraison pour une pizzeria indépendante ?"
-    r: "Il n'y a pas de meilleur logiciel dans l'absolu, le bon choix dépend de qui livre. Trois familles existent : les plateformes de livraison, qui prennent la commande, fournissent le coursier et prélèvent une commission de l'ordre de 14 à 30 % ; les optimiseurs de tournée, qui calculent l'ordre des arrêts mais ne prennent pas les commandes ; et les logiciels de commande en ligne pour commerçants. Marchéo fait partie de cette dernière famille : la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, avec 0 % de commission et des frais d'installation uniques de 549 €. Marchéo ne livre pas : c'est vous ou votre livreur qui faites la tournée. La démo est gratuite en 30 secondes sur marchéo.fr/inscription."
+    r: "Le bon choix dépend de qui livre. Trois familles existent : les plateformes, qui fournissent le coursier contre une commission de l'ordre de 14 à 30 % ; les optimiseurs de tournée, qui ne prennent pas les commandes ; et les logiciels de commande en ligne pour commerçants. Marchéo fait partie de cette dernière famille : 59 € par mois avec la livraison, sans engagement, 0 % de commission, 549 € d'installation unique. Marchéo ne livre pas : c'est votre livreur qui fait la tournée."
   - q: "Faut-il acheter du matériel pour prendre les commandes de livraison en ligne ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si un client paie par carte à la porte, il le fait avec votre terminal de paiement habituel, à condition qu'il soit portable."
   - q: "Existe-t-il un logiciel de livraison pizza gratuit ?"
@@ -26,7 +26,9 @@ faq:
     r: "Demandez le paiement en ligne à la commande, ou activez l'empreinte bancaire : elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur la carte du client sans le débiter, et la somme est libérée automatiquement 24 heures après la commande récupérée. Un SMS au départ du livreur réduit aussi les absences."
 ---
 
-Un logiciel de livraison pour pizzeria prend les commandes en ligne, applique votre zone, vos créneaux du soir, votre minimum et vos frais, puis prépare la tournée de votre propre livreur. Contrairement à une plateforme de livraison, qui prélève en général 14 à 30 % de chaque commande, il coûte un abonnement fixe et le fichier clients reste à la pizzeria. Marchéo en fait partie : 59 € par mois avec la livraison, sans engagement, 0 % de commission, 549 € de frais d'installation uniques, sans matériel à acheter. Marchéo ne livre pas : la pizzeria livre elle-même.
+Un logiciel livraison pizza prend les commandes en ligne, applique votre zone, vos créneaux du soir, votre minimum et vos frais, puis prépare la tournée de votre propre livreur. Contrairement à une plateforme, qui prélève en général 14 à 30 % de chaque commande, il coûte un abonnement fixe et le fichier clients reste à la pizzeria.
+
+Marchéo en fait partie : 59 € par mois avec la livraison, sans engagement, 0 % de commission, 549 € de frais d'installation uniques, sans matériel à acheter. Marchéo ne livre pas : la pizzeria livre elle-même.
 
 La livraison est un réflexe pour beaucoup de clients de pizzeria, et c'est souvent par une plateforme qu'elle a commencé. Ce guide s'adresse au pizzaiolo indépendant qui veut livrer lui-même, ou avec un livreur, avec un outil simple. Il applique à la pizza notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser).
 
@@ -46,7 +48,7 @@ Les deux peuvent cohabiter : la plateforme pour se faire découvrir, votre propr
 
 ## Que doit faire un bon logiciel de commande pour pizzeria ?
 
-Il doit prendre la commande et préparer la livraison, sans vous obliger à recopier quoi que ce soit. Voici la liste des fonctions qui comptent vraiment le soir du coup de feu :
+Un bon logiciel livraison pizza doit prendre la commande et préparer la livraison, sans vous obliger à recopier quoi que ce soit. Voici la liste des fonctions qui comptent vraiment le soir du coup de feu :
 
 1. **Une carte claire** : pizzas par base tomate ou crème, formats, boissons, desserts, avec un champ précisions pour « sans olives » ou « bien cuite ». La mise en ligne de la carte et les pages utiles sont détaillées dans notre guide du [site internet pour pizzeria](/blog/site-internet-pizzeria).
 2. **Une commande rapide** : chez Marchéo, le client commande en 30 secondes, sans créer de compte.
@@ -91,7 +93,9 @@ Marchéo ne livre pas et n'a pas de coursiers. C'est vous, un salarié ou un liv
 
 Les deux sont possibles, et le paiement en ligne est le plus sûr pour la livraison. Une pizza livrée à une porte qui ne s'ouvre pas est perdue, et le trajet aussi.
 
-Si vos clients préfèrent payer à la porte, gardez cette option pour les habitués et activez l'empreinte bancaire pour les autres. Elle bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter la carte, et la somme est libérée automatiquement 24 heures après la remise de la commande. Le principe est expliqué dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant). Pour le paiement par carte à la porte, il faut un terminal portable, celui que vous avez déjà si c'est le cas.
+Si vos clients préfèrent payer à la porte, gardez cette option pour les habitués et activez l'empreinte bancaire pour les autres.
+
+L'empreinte bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter la carte, et la somme est libérée automatiquement 24 heures après la remise de la commande. Le principe est expliqué dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant). Pour le paiement par carte à la porte, il faut un terminal portable, celui que vous avez déjà si c'est le cas.
 
 ## Combien coûte un logiciel de livraison pour pizzeria ?
 
@@ -107,7 +111,7 @@ Toutes les formules sont sans engagement, avec 0 % de commission. Beaucoup de pi
 
 ## Que faut-il pour ouvrir la livraison en ligne dans une pizzeria ?
 
-Une pizzeria peut ouvrir la livraison en ligne sans matériel à acheter et sans développeur. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà.
+Une pizzeria peut ouvrir la livraison en ligne sans matériel à acheter et sans développeur. Avec un logiciel livraison pizza comme Marchéo, les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Indiquez les allergènes de chaque pizza sur sa fiche : la page officielle sur [les allergènes à mentionner sur un produit alimentaire](https://entreprendre.service-public.gouv.fr/vosdroits/F32192) en donne la liste.
 
 | Ce qu'il vous faut | Ce qu'il ne vous faut pas |
 | --- | --- |
