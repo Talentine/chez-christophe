@@ -1334,7 +1334,7 @@ async function initialiserStripe() {
 
   try {
     stripe = Stripe(STRIPE_PK);
-    const elements = stripe.elements();
+    const elements = stripe.elements({ locale: 'fr' });
     stripeCard = elements.create('card', {
       style: { base: { fontSize: '15px', color: '#1f3028', fontFamily: 'DM Sans, sans-serif', '::placeholder': { color: '#aaa' } } },
       hidePostalCode: true,
