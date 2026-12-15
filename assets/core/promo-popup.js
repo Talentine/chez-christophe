@@ -17,7 +17,7 @@
   var OFFRE = {
     code: 'NOEL',
     fin: new Date('2026-12-31T23:59:59+01:00'),
-    lien: '/inscription.html?code=NOEL'
+    lien: '/inscription.html?code=NOEL&offre=clickcollect'
   };
   var CLE_VU = 'marcheo_popup_noel_vu';
   var CLE_TEMPS = 'marcheo_popup_noel_temps';
@@ -122,7 +122,7 @@
             '<div class="mnoel-chiffre"><b>-15&nbsp;%</b><span>sur les frais d\'installation</span></div>' +
             '<div class="mnoel-chiffre vert"><b>2&nbsp;mois</b><span>d\'abonnement offerts</span></div>' +
           '</div>' +
-          '<p class="mnoel-prix">Sur l\'offre avec livraison, l\'installation passe à <strong>466,65&nbsp;€</strong> au lieu de <s>549&nbsp;€</s>.</p>' +
+          '<p class="mnoel-prix">Avec l\'offre Click &amp; Collect, l\'installation passe à <strong>339,15&nbsp;€</strong> au lieu de <s>399&nbsp;€</s>, et les deux premiers mois à 39&nbsp;€ sont offerts.</p>' +
           '<div class="mnoel-code"><div><small>Votre code promo</small><strong>' + OFFRE.code + '</strong></div>' +
             '<button type="button" class="mnoel-copier">Copier le code</button></div>' +
           '<a class="mnoel-cta" href="' + OFFRE.lien + '">Créer ma démo</a>' +
