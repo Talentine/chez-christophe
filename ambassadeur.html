@@ -242,14 +242,27 @@ async function inscrire() {
 
   try {
     // 1) Signup auth
-    const sup = await fetch(SUPABASE_URL + '/auth/v1/signup', {
+    // Compte créé côté serveur (pas d'attente de confirmation d'e-mail), puis connexion.
+    const cr = await fetch(SUPABASE_URL + '/functions/v1/compte-email', {
       method: 'POST',
-      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password: mdp })
-    });
-    const supData = await sup.json();
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'creer', email, password: mdp, type: 'ambassadeur' })
+    }).catch(() => null);
+    const crData = cr ? await cr.json().catch(() => ({})) : {};
+    if (cr && cr.status === 400) throw new Error(crData.code === 'weak_password'
+      ? 'Ce mot de passe a été trouvé dans une fuite publique. Choisissez-en un autre.'
+      : 'Email ou mot de passe invalide.');
+    const viaFonction = !!cr && (cr.ok || cr.status === 409);
+    const sup = viaFonction
+      ? { ok: false }
+      : await fetch(SUPABASE_URL + '/auth/v1/signup', {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: mdp })
+        });
+    const supData = viaFonction ? {} : await sup.json();
     let userId, accessToken;
-    if (sup.ok) {
+    if (sup.ok && (supData.access_token || supData.session?.access_token)) {
       userId = supData.user?.id || supData.id;
       accessToken = supData.access_token || supData.session?.access_token;
     } else {

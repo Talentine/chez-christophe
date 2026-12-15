@@ -532,6 +532,30 @@
     <!-- ÉTAPE 6 : ✉ Vérifiez votre email (apparaît uniquement si Supabase
          « Confirm email » est activé : la session n'est pas créée tant que
          l'utilisateur n'a pas cliqué le lien dans son email). -->
+    <!-- ÉTAPE 4 (fin) : VALIDEZ VOTRE E-MAIL — compte créé et boutique prête ;
+         le lien reçu valide l'adresse et ouvre directement la boutique. -->
+    <div class="step" id="stepValider">
+      <div class="success">
+        <div class="step-title" style="font-size:22px;">Validez votre e-mail</div>
+        <div class="step-sub" style="margin-top:14px;font-size:14.5px;line-height:1.6;">
+          Votre boutique est prête. Nous venons d'envoyer un e-mail à<br>
+          <strong id="validerEmailDisplay" style="color:#2D6E17;"></strong>
+        </div>
+        <div style="margin:20px 0;padding:14px 16px;background:rgba(15,44,82,0.08);border:1px solid rgba(15,44,82,0.3);border-radius:12px;text-align:left;font-size:13.5px;line-height:1.55;color:rgba(10,20,40,0.85);">
+          <ol style="margin:0 0 0 18px;padding:0;">
+            <li style="margin-bottom:6px;">Ouvrez votre boîte mail (regardez aussi dans les <strong>spams</strong>).</li>
+            <li style="margin-bottom:6px;">Cliquez sur le bouton <strong>« Valider mon e-mail »</strong>.</li>
+            <li>Vous arrivez directement sur votre boutique.</li>
+          </ol>
+        </div>
+        <div style="font-size:12px;color:rgba(10,20,40,0.55);margin-top:8px;">
+          Pas reçu après 2 minutes ?
+          <button onclick="renvoyerEmailValidation()" id="btnRenvoiValidation" style="background:none;border:none;color:#2D6E17;font-weight:600;cursor:pointer;text-decoration:underline;font-family:inherit;font-size:12px;padding:0;">Renvoyer l'e-mail</button>
+        </div>
+        <div id="renvoiValidationFeedback" style="margin-top:10px;font-size:12px;display:none;"></div>
+      </div>
+    </div>
+
     <div class="step" id="step6">
       <div class="success">
         <div class="success-emoji"><svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></svg></div>
@@ -1432,6 +1456,32 @@ async function creerBoutique() {
         // (d) Pas de connexion possible → création du compte.
         //     Passe redirect_to pour que le lien email pointe vers la page d'inscription en
         //     finalize=1 (permet de reprendre la création commerçant après confirmation).
+        // Création directe du compte (sans attendre la confirmation d'e-mail) :
+        // l'adresse est validée à la fin, par un lien qui ouvre la boutique.
+        const cree = await creerCompteDirect(state.email, state.mdp, 'commercant');
+        if (cree.ok) {
+          const si2 = await fetchSolide(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+            method: 'POST',
+            headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: state.email, password: state.mdp })
+          });
+          const si2Data = await si2.json().catch(() => ({}));
+          if (si2.ok && si2Data.access_token) {
+            userId = si2Data.user.id;
+            accessToken = si2Data.access_token;
+            refreshToken = si2Data.refresh_token;
+            state.compteNouveau = true;
+          }
+        } else if (cree.existe) {
+          const mdpEl0 = document.getElementById('iMdp');
+          if (mdpEl0) { mdpEl0.value = ''; setTimeout(() => mdpEl0.focus(), 50); }
+          const e0 = new Error('Cet email a déjà un compte Marchéo, mais le mot de passe ne correspond pas.');
+          e0.mdpExistant = true;
+          throw e0;
+        } else if (cree.erreur) {
+          throw new Error(cree.erreur);
+        }
+        if (!userId) {
         const sup = await fetchSolide(SUPABASE_URL + '/auth/v1/signup?redirect_to=' + encodeURIComponent(REDIRECT_URL), {
           method: 'POST',
           headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
@@ -1512,6 +1562,7 @@ async function creerBoutique() {
           e2.mdpExistant = true;
           throw e2;
         }
+        } // fin du repli /auth/v1/signup
       }
     }
 
@@ -1801,7 +1852,13 @@ async function creerBoutique() {
           <b>Conseil :</b> ajoutez ces 2 liens en favoris dans votre navigateur. Le QR code de votre boutique sera disponible dans le dashboard pour l'imprimer et le coller en vitrine.
         </div>
       </div>`;
-    etape(5);
+    if (state.compteNouveau) {
+      // Dernière étape : valider l'e-mail. Le lien reçu ouvre directement la boutique.
+      try { await envoyerEmailValidation(); } catch (eV) { console.warn('[validation email]', eV); }
+      afficherEtapeValidation();
+    } else {
+      etape(5);
+    }
 
   } catch (e) {
     err.textContent = estErreurReseau(e)
@@ -1821,6 +1878,95 @@ async function creerBoutique() {
 // (flow « Confirm email » activé). L'URL ressemble à :
 //   https://marchéo.fr/inscription#access_token=...&refresh_token=...&type=signup
 // ──────────────────────────────────────────────────────────────
+// Compte créé côté serveur (fonction compte-email). Renvoie {ok}, {existe} ou
+// {erreur} ; {} si la fonction est injoignable (repli sur l'inscription classique).
+async function creerCompteDirect(email, password, type) {
+  try {
+    const r = await fetchSolide(SUPABASE_URL + '/functions/v1/compte-email', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'creer', email, password, type })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) return { ok: true };
+    if (r.status === 409) return { existe: true };
+    if (r.status === 400) {
+      return { erreur: d.code === 'weak_password'
+        ? 'Ce mot de passe a été trouvé dans une fuite publique de mots de passe. Choisissez un mot de passe inédit, jamais utilisé sur un autre site.'
+        : 'Email invalide ou mot de passe non conforme. Vérifiez le format de l\'email et la force du mot de passe.' };
+    }
+    return {};
+  } catch (_) { return {}; }
+}
+
+// Envoie l'e-mail « Validez votre e-mail » (lien qui ouvre directement la boutique).
+async function envoyerEmailValidation() {
+  const r = await fetch(SUPABASE_URL + '/functions/v1/compte-email', {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + state.accessToken, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'envoyer_validation', redirectTo: REDIRECT_URL })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || ('erreur ' + r.status));
+  return d;
+}
+
+function afficherEtapeValidation() {
+  const el = document.getElementById('validerEmailDisplay');
+  if (el) el.textContent = state.email;
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('actif'));
+  document.getElementById('stepValider').classList.add('actif');
+  for (let i = 1; i <= 4; i++) document.querySelector('.bar' + i)?.classList.add('actif');
+  const sl = document.getElementById('stepLabel'); if (sl) { sl.textContent = 'Étape 4 sur 4'; sl.style.display = ''; }
+  window.scrollTo(0, 0);
+}
+
+async function renvoyerEmailValidation() {
+  const btn = document.getElementById('btnRenvoiValidation');
+  const fb = document.getElementById('renvoiValidationFeedback');
+  if (btn) btn.disabled = true;
+  try {
+    await envoyerEmailValidation();
+    if (fb) { fb.style.display = 'block'; fb.style.color = '#2D6E17'; fb.textContent = 'E-mail renvoyé. Pensez à regarder dans les spams.'; }
+  } catch (e) {
+    if (fb) { fb.style.display = 'block'; fb.style.color = '#9a2d24'; fb.textContent = 'Envoi impossible pour le moment. Réessayez dans une minute.'; }
+  } finally {
+    setTimeout(() => { if (btn) btn.disabled = false; }, 30000);
+  }
+}
+
+// Retour du lien « Valider mon e-mail » : on valide l'adresse, on ouvre la
+// session du commerçant et on l'emmène directement sur sa boutique.
+async function finaliserValidationEmail(accessToken, refreshToken) {
+  const wrap = document.querySelector('.wrap');
+  if (wrap) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('actif'));
+    const tmp = document.createElement('div');
+    tmp.className = 'step actif';
+    tmp.innerHTML = '<div style="text-align:center;padding:40px 20px;"><div style="font-size:16px;font-weight:600;margin-bottom:6px;">E-mail validé !</div><div style="font-size:13.5px;color:rgba(10,20,40,0.6);">Ouverture de votre boutique…</div></div>';
+    wrap.appendChild(tmp);
+  }
+  let c = null;
+  try {
+    const r = await fetch(SUPABASE_URL + '/functions/v1/compte-email', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'valider' })
+    });
+    const d = await r.json().catch(() => ({}));
+    c = d.commercant || null;
+  } catch (_) {}
+  let userId = null;
+  try { userId = JSON.parse(atob(accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch (_) {}
+  try {
+    const s = { access_token: accessToken, refresh_token: refreshToken, user_id: userId, role: 'commercant' };
+    if (c) { s.commercant_id = c.id; s.slug = c.slug; s.nom_boutique = c.nom_boutique; }
+    localStorage.setItem('session_commercant', JSON.stringify(s));
+  } catch (_) {}
+  try { nettoyerEtatPending(); } catch (_) {}
+  location.replace(c && c.slug ? '/' + c.slug : '/app-commercant.html');
+}
+
 async function reprendreInscriptionDepuisCallback() {
   const err = document.getElementById('err');
   // 1. Parser les tokens du hash
@@ -1831,6 +1977,7 @@ async function reprendreInscriptionDepuisCallback() {
   if (!accessToken) return; // pas un callback Supabase
   // Nettoie l'URL (retire le hash pour ne pas exposer le token)
   try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+  if (params.get('type') === 'magiclink') return finaliserValidationEmail(accessToken, refreshToken);
 
   // 2. Récupère le user.id depuis le JWT
   let userId = null;
