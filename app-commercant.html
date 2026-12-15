@@ -7419,8 +7419,9 @@ function ouvrirEditionProduit(catalogueId) {
   const metierEdit = window.__CONFIG__?.business?.business_type || '';
   const boxOptEdit = document.getElementById('editOptionsConteneur');
   if (boxOptEdit) boxOptEdit.innerHTML = '';
-  // + restauration, et tout produit qui a déjà une formule (ex. formules d'une boulangerie) : modifiable par le commerçant
-  if (window.OptionsEditeur && (['poissonnerie','fromagerie','restaurant','fastfood','pizzeria','traiteur'].includes(metierEdit) || !!((p.custom_fields || {}).formule))) OptionsEditeur.monter('editOptionsConteneur', (p.custom_fields || {}).formule || null, {
+  // + boutiques activées une par une (business_config.formules_modifiables = true, ex. Relais de Maisonnay)
+  const formulesOkEdit = !!(window.__CONFIG__?.business?.business_config?.formules_modifiables === true);
+  if (window.OptionsEditeur && (['poissonnerie','fromagerie'].includes(metierEdit) || formulesOkEdit)) OptionsEditeur.monter('editOptionsConteneur', (p.custom_fields || {}).formule || null, {
     metier: metierEdit, produit: p, champPrix: 'editPrix', champNom: 'editNom',
   });
 
@@ -7676,7 +7677,8 @@ function ajouterProduit() {
   document.querySelectorAll('.btn-unite').forEach(b => b.classList.remove('actif'));
   if (window.PoidsIndicatif) PoidsIndicatif.charger('produit', {});
   const metierAjout = window.__CONFIG__?.business?.business_type || '';
-  if (window.OptionsEditeur && ['poissonnerie','fromagerie','restaurant','fastfood','pizzeria','traiteur'].includes(metierAjout)) OptionsEditeur.monter('produitOptionsConteneur', null, {
+  const formulesOkAjout = !!(window.__CONFIG__?.business?.business_config?.formules_modifiables === true);
+  if (window.OptionsEditeur && (['poissonnerie','fromagerie'].includes(metierAjout) || formulesOkAjout)) OptionsEditeur.monter('produitOptionsConteneur', null, {
     metier: metierAjout, produit: {}, champPrix: 'produitPrix', champNom: 'produitNom',
   });
 }
