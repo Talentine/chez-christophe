@@ -1656,6 +1656,10 @@ async function chargerRayons(commercantId) {
     const rang = (c) => { const i = rayonsCfg.ordre.indexOf(c.slug); return i < 0 ? 999 : i; };
     cats = cats.map((c, i) => ({ c, i })).sort((a, b) => (rang(a.c) - rang(b.c)) || (a.i - b.i)).map(x => x.c);
   }
+  // Plus aucun rayon paniers visible → pas d'onglet « Paniers » qui mènerait à une page vide
+  if (!(b.business_config || {}).formules_rayon && !cats.some((c => ['paniers','plateaux','plateaux-fromage','plats-cuisines-bouch','buffets'].includes(c.slug) || String(c.slug || '').startsWith('paniers-')))) {
+    document.querySelectorAll('.bottom-nav .nav-item[href*="cat=paniers"]').forEach(a => a.style.display = 'none');
+  }
   if (!cats.length) { grid.innerHTML = '<p style="text-align:center;color:var(--texte-doux);grid-column:span 2;">Aucun rayon à afficher.</p>'; return; }
   const cfg = window.__CONFIG__;
   const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
