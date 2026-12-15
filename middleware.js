@@ -1,0 +1,20 @@
+// Bloque les robots d'entraînement des IA et les logiciels qui aspirent les sites.
+// Les robots de recherche restent autorisés (Googlebot, Bingbot, OAI-SearchBot,
+// ChatGPT-User, Claude-User, Claude-SearchBot, PerplexityBot…) pour garder le
+// référencement et la visibilité dans les assistants IA.
+const BLOQUES = /(GPTBot|ClaudeBot|anthropic-ai|CCBot|Bytespider|meta-externalagent|FacebookBot|Amazonbot|cohere-ai|cohere-training|Diffbot|ImagesiftBot|omgili|Timpibot|PanguBot|AI2Bot|img2dataset|PetalBot|HTTrack|SiteSucker|WebCopier|Offline Explorer|WebZIP|Teleport Pro|WebReaper|Website Downloader)/i;
+
+export const config = {
+  // Pas sur les images, vidéos et polices (inutile et coûteux).
+  matcher: '/((?!.*\\.(?:png|jpe?g|webp|gif|svg|ico|mp4|webm|woff2?|ttf)$).*)',
+};
+
+export default function middleware(request) {
+  const ua = request.headers.get('user-agent') || '';
+  if (BLOQUES.test(ua)) {
+    return new Response('Accès refusé aux robots de collecte.', {
+      status: 403,
+      headers: { 'content-type': 'text/plain; charset=utf-8' },
+    });
+  }
+}
