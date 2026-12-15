@@ -2747,8 +2747,16 @@ function appliquerConfigUI(cfg) {
 
   // Hero info par métier
   const bt = b.business_type || 'primeur';
-  const heroInfo = HEROES_PAR_METIER[bt] || HEROES_PAR_METIER.primeur;
-  const labelMetier = cfg.label || heroInfo.label;
+  // Textes du haut de page : business_config.label_metier / hero_titre / hero_sous_titre
+  // remplacent ceux du métier (ex. une pâtisserie rangée en boulangerie)
+  const bc = b.business_config || {};
+  const heroDefaut = HEROES_PAR_METIER[bt] || HEROES_PAR_METIER.primeur;
+  const heroInfo = {
+    titre: bc.hero_titre || heroDefaut.titre,
+    sousTitre: bc.hero_sous_titre || heroDefaut.sousTitre,
+    label: bc.label_metier || heroDefaut.label,
+  };
+  const labelMetier = bc.label_metier || cfg.label || heroInfo.label;
   const nom = b.nom_boutique || b.nom || 'Boutique';
 
   // Titre du document (onglet navigateur) : celui écrit par le serveur (api/page-boutique.js) fait foi

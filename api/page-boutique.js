@@ -88,7 +88,9 @@ function poser(html, regex, balise) {
 
 function construire(html, page, b, produits) {
   const slug = b.slug;
-  const m = METIERS[b.business_type] || { label: 'Commerce', nom: 'commerce', schema: 'LocalBusiness' };
+  const m0 = METIERS[b.business_type] || { label: 'Commerce', nom: 'commerce', schema: 'LocalBusiness' };
+  const lm = propre(b.business_config && b.business_config.label_metier);
+  const m = lm ? { ...m0, label: lm, nom: lm.toLowerCase() } : m0;
   const nom = propre(b.nom_boutique) || 'Boutique';
   const ville = villeAffichee(b.ville);
   const indexable = b.actif === true && b.abonnement_actif === true && !b.supprime_at && b.is_fixture !== true && b.est_demo_ambassadeur !== true;
@@ -194,7 +196,7 @@ export default async function handler(req, res) {
 
   try {
     if (!/^[a-z0-9-]{1,80}$/.test(slug)) throw new Error('slug');
-    const champs = 'id,slug,nom_boutique,business_type,ville,code_postal,adresse,telephone,description,slogan,texte_histoire,horaires,hero_photo_url,photo_banniere_url,logo_url,instagram,facebook,pays,latitude,longitude,adresse_latitude,adresse_longitude,option_click_collect,option_livraison,actif,abonnement_actif,is_fixture,est_demo_ambassadeur,supprime_at';
+    const champs = 'id,slug,nom_boutique,business_type,ville,code_postal,adresse,telephone,description,slogan,texte_histoire,horaires,hero_photo_url,photo_banniere_url,logo_url,instagram,facebook,pays,latitude,longitude,adresse_latitude,adresse_longitude,option_click_collect,option_livraison,business_config,actif,abonnement_actif,is_fixture,est_demo_ambassadeur,supprime_at';
     const arr = await sb('commercants?slug=eq.' + encodeURIComponent(slug) + '&select=' + champs + '&limit=1');
     const b = arr && arr[0];
     if (!b) {
