@@ -5,7 +5,7 @@ description: "Créer sa boutique en ligne sans caisse, sans tablette, sans termi
 meta_title: "Créer sa boutique en ligne : 7 étapes, prix, sans matériel"
 meta_description: "Créer sa boutique en ligne en 7 étapes, sans caisse ni tablette à acheter. Prix vérifiés : Shopify 27 €, Wix 30 €, Marchéo 39 € par mois, 0 % de commission."
 date: 2026-10-20
-modified: 2026-12-13
+modified: 2026-12-15
 rubrique: Guide complet
 emoji: 🛍️
 keywords:
@@ -105,7 +105,7 @@ Les plateformes de livraison apportent de la visibilité, mais la commission pè
 
 Notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) détaille les options une par une, et l'article sur le [click & collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo) fait le calcul face aux plateformes. Pour savoir [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche) convient à votre commerce, notre grand comparatif passe en revue toutes les familles, de Shopify aux places de marché.
 
-Si vous hésitez entre les deux grands constructeurs, lisez [Shopify, Wix ou logiciel métier pour un commerce de proximité](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Pour le coût réel de 100 commandes selon l'outil, frais de carte compris, voyez [quel logiciel pour vendre en ligne sans commission ni matériel](/blog/logiciel-vendre-en-ligne-sans-commission).
+Si vous hésitez entre les deux grands constructeurs, lisez [Shopify, Wix ou logiciel métier pour un commerce de proximité](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Pour le coût réel de 100 commandes selon l'outil, frais de carte compris, voyez [quel logiciel pour vendre en ligne sans commission ni matériel](/blog/logiciel-vendre-en-ligne-sans-commission). Si un assistant IA vous a conseillé un outil de tunnels de vente, notre article [alternative à Systeme.io pour un commerce de bouche](/blog/alternative-systeme-io-commerce-de-bouche) explique ce qu'il fait bien et ce qui manque pour le retrait en boutique.
 
 Si l'on vous propose de rejoindre un site qui regroupe plusieurs vendeurs, notre comparatif [place de marché ou boutique en ligne](/blog/place-de-marche-ou-boutique-en-ligne-commerce-de-bouche) fait le calcul sur un exemple chiffré. Et si l'on vous promet un site fait en deux minutes, notre comparatif pour [créer un site de vente en ligne avec une IA](/blog/creer-site-vente-en-ligne-avec-ia) montre ce que l'IA fait bien et ce qu'elle laisse à régler pour vendre du frais.
 

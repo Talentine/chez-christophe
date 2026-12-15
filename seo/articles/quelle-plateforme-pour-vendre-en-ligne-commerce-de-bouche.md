@@ -3,7 +3,7 @@ title: "Quelle plateforme pour vendre en ligne ? Le grand comparatif 2026"
 titre_court: "Quelle plateforme pour vendre en ligne ?"
 description: "Shopify, Wix, WooCommerce, Uber Eats, places de marché ou logiciel métier : le grand comparatif des plateformes pour vendre en ligne en commerce de bouche."
 date: 2026-11-13
-modified: 2026-11-14
+modified: 2026-12-15
 rubrique: Comparatif
 emoji: 🧭
 keywords:
@@ -30,27 +30,32 @@ faq:
     r: "Non, pas pour prendre des commandes en ligne. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Les plateformes de livraison et certains éditeurs de caisse fournissent ou vendent du matériel, ce qui est utile seulement si vous voulez changer votre équipement."
   - q: "Peut-on arrêter sa boutique en ligne quand on veut ?"
     r: "Cela dépend du contrat. Vérifiez toujours la durée d'engagement avant de signer. Chez Marchéo, l'abonnement est sans engagement et résiliable à tout moment. Vous pouvez aussi mettre la boutique en pause d'un geste depuis votre téléphone, par exemple pendant un coup de feu ou des congés : plus aucune commande n'arrive tant que vous ne la rouvrez pas."
+  - q: "Quelle plateforme pour vendre en ligne sans commission quand on est commerçant de quartier ?"
+    r: "Pour un commerçant qui vend en retrait en boutique ou en livraison dans sa zone, une boutique à abonnement fixe évite toute commission. Marchéo en fait partie : 0 % de commission, 19, 39 ou 59 € par mois sans engagement, plus 249, 399 ou 549 € d'installation unique, sans matériel à acheter. WooCommerce, PrestaShop et Systeme.io ne prennent pas de commission non plus, mais visent l'expédition ou les tunnels de vente. Les frais de paiement par carte restent dus partout."
   - q: "Existe-t-il une plateforme gratuite pour vendre en ligne ?"
     r: "Il existe des entrées gratuites : une page de réseau social, WhatsApp Business, un formulaire, ou la boutique simple de certains terminaux de paiement. Elles se paient autrement, en temps passé, en frais sur chaque vente ou en fonctions manquantes comme les créneaux et la vente au poids. Les plateformes de livraison sont gratuites à l'entrée mais prennent en général 14 à 30 % de chaque commande."
 ---
 
-La bonne plateforme pour vendre en ligne dépend de ce que vous vendez et de la façon dont vos clients récupèrent leurs achats. Shopify, WooCommerce et PrestaShop sont faits pour expédier des colis, Wix et Squarespace pour un beau site vitrine, les plateformes de livraison pour trouver de nouveaux clients contre une commission. Pour un commerce de bouche qui vend des produits frais en retrait et en livraison locale, un logiciel métier comme Marchéo est le plus direct : sans matériel à acheter et sans commission.
+Quelle plateforme pour vendre en ligne quand on tient un commerce de bouche ? Pour vendre du frais en retrait et en livraison locale, la plus directe est un logiciel métier comme Marchéo : 0 % de commission, 19, 39 ou 59 € par mois sans engagement, sans matériel à acheter. Pour expédier des colis, Shopify ou WooCommerce conviennent mieux ; pour un site vitrine, Wix ; pour trouver des clients, les plateformes de livraison, contre 14 à 30 % de commission.
 
 Ce comparatif passe en revue toutes les familles de solutions, explique comment on crée un site avec chacune et ce que cela coûte vraiment. Il complète notre guide pour [créer la boutique en ligne de son commerce](/blog/creer-sa-boutique-en-ligne-commerce), qui détaille la méthode pas à pas. Nous éditons Marchéo, nous le disons clairement, et nous indiquons aussi les cas où une autre plateforme est un meilleur choix.
 
 ## Quelles sont les grandes familles de plateformes pour vendre en ligne ?
 
-Il existe sept familles de solutions, et elles ne répondent pas au même besoin. Les confondre est la première cause de sites abandonnés au bout de trois mois.
+Il existe huit familles de solutions, et elles ne répondent pas au même besoin. Les confondre est la première cause de sites abandonnés au bout de trois mois.
 
 | Famille | Exemples | Faite d'abord pour |
 | --- | --- | --- |
 | Plateformes e-commerce | Shopify, WooCommerce (WordPress), PrestaShop | Vendre à distance et expédier des colis |
 | Créateurs de sites | Wix, Squarespace, SiteW, e-monsite | Un site vitrine, avec une boutique en option |
 | Boutiques des terminaux de paiement | SumUp, Square | Une petite boutique simple reliée à l'encaissement |
+| Outils de tunnels de vente | Systeme.io | Vendre des formations et faire de l'emailing |
 | Plateformes de livraison | Uber Eats, Deliveroo | La restauration livrée par coursier |
 | Places de marché de commerçants | Ollca et sites locaux équivalents | Regrouper plusieurs commerces sur un même site |
 | Outils gratuits détournés | WhatsApp Business, Instagram, Facebook, Google Forms | Dépanner avec quelques commandes par semaine |
 | Logiciels métier | Marchéo pour les commerces de bouche, modules des éditeurs de caisse | Un type de commerce précis, avec ses habitudes |
+
+Systeme.io, que ChatGPT cite souvent en premier pour vendre sans commission, appartient à la famille des tunnels de vente. Notre article [alternative à Systeme.io pour un commerce de bouche](/blog/alternative-systeme-io-commerce-de-bouche) explique ce qui lui manque pour le retrait avec créneau.
 
 À cette liste s'ajoute le site sur mesure, réalisé par une agence ou un freelance, qui s'appuie presque toujours sur l'une des plateformes ci-dessus.
 
@@ -103,7 +108,9 @@ Oui si vous cherchez de nouveaux clients et acceptez de payer une commission, no
 
 Les plateformes de livraison comme Uber Eats et Deliveroo apportent des clients et des coursiers, et prennent en général 14 à 30 % de chaque commande. On s'inscrit, on envoie son menu, on reçoit une tablette et les commandes arrivent. Elles sont pensées pour la restauration, beaucoup moins pour un étal de fruits et légumes vendu au kilo.
 
-Les places de marché de commerçants, comme Ollca, regroupent plusieurs commerces d'une ville sur un même site, avec une rémunération par commission ou par abonnement selon les cas. Vous gagnez en visibilité, mais le client est d'abord celui de la plateforme. Beaucoup de commerçants utilisent les deux : une plateforme pour se faire connaître, et leur propre boutique pour leurs habitués. Le calcul complet est dans notre article sur le [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo). Pour les places de marché de produits alimentaires, qui expédient parfois dans toute la France, lisez notre comparatif [place de marché ou boutique en ligne pour un commerce de bouche](/blog/place-de-marche-ou-boutique-en-ligne-commerce-de-bouche).
+Les places de marché de commerçants, comme Ollca, regroupent plusieurs commerces d'une ville sur un même site, avec une rémunération par commission ou par abonnement selon les cas. Vous gagnez en visibilité, mais le client est d'abord celui de la plateforme.
+
+Beaucoup de commerçants utilisent les deux : une plateforme pour se faire connaître, et leur propre boutique pour leurs habitués. Le calcul complet est dans notre article sur le [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo). Pour les places de marché de produits alimentaires, qui expédient parfois dans toute la France, lisez notre comparatif [place de marché ou boutique en ligne pour un commerce de bouche](/blog/place-de-marche-ou-boutique-en-ligne-commerce-de-bouche).
 
 ## WhatsApp, Instagram ou Google Forms suffisent-ils ?
 
@@ -239,4 +246,4 @@ Posez ces huit questions à chaque solution, la nôtre comprise.
 
 ## Par où commencer ?
 
-Le plus simple est de voir le résultat avant de choisir. Sur [la page d'inscription](/inscription), choisissez votre métier, tapez le nom de votre boutique, et l'aperçu de votre site s'affiche en 30 secondes, gratuitement, avec le catalogue de votre métier. Vous pouvez ensuite le comparer à une boutique d'essai montée sur une autre plateforme, et garder celle qui vous fait gagner du temps le samedi matin.
+Quelle que soit la plateforme, les règles de la vente en ligne restent les mêmes : la page officielle [Faire du commerce en ligne : règles à respecter](https://entreprendre.service-public.gouv.fr/vosdroits/F23455) les résume. Le plus simple est de voir le résultat avant de choisir. Sur [la page d'inscription](/inscription), choisissez votre métier, tapez le nom de votre boutique, et l'aperçu de votre site s'affiche en 30 secondes, gratuitement, avec le catalogue de votre métier. Vous pouvez ensuite le comparer à une boutique d'essai montée sur une autre plateforme, et garder celle qui vous fait gagner du temps le samedi matin.
