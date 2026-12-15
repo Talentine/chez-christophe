@@ -4385,7 +4385,7 @@ window.ouvrirPortalAbonnement = async function() {
       headers: {
         'Content-Type': 'application/json',
         'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_KEY
+        'Authorization': 'Bearer ' + (await getValidToken())
       },
       body: JSON.stringify({
         commercant_id: commercantId,
@@ -4658,7 +4658,7 @@ async function chargerStripeConnect(commercantId) {
   try {
     const r = await fetch(SUPABASE_URL + '/functions/v1/stripe-connect', {
       method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (await getValidToken()), 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'status', commercant_id: commercantId })
     });
     const d = await r.json();
@@ -4767,7 +4767,7 @@ async function lancerOnboardingStripe(commercantId) {
   try {
     const r = await fetch(SUPABASE_URL + '/functions/v1/stripe-connect', {
       method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (await getValidToken()), 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'onboarding', commercant_id: commercantId })
     });
     const d = await r.json();
@@ -4796,7 +4796,7 @@ async function ouvrirDashboardStripe(commercantId) {
   try {
     const r = await fetch(SUPABASE_URL + '/functions/v1/stripe-connect', {
       method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (await getValidToken()), 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'dashboard-link', commercant_id: commercantId })
     });
     const d = await r.json();
