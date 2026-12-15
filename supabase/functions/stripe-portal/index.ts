@@ -46,6 +46,26 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
+// ── Contrôle d'accès : seul le propriétaire de la boutique, un rôle autorisé
+//    sur cette boutique, un admin ou un appel serveur (service role) passe. ──
+async function verifierAcces(req: Request, commercant_id: string, roles: string[]) {
+  if (!/^[0-9a-f-]{36}$/i.test(String(commercant_id))) return { ok: false, status: 400, error: 'commercant_id invalide' };
+  const h = req.headers.get('Authorization') || '';
+  const jwt = h.startsWith('Bearer ') ? h.slice(7) : '';
+  if (!jwt) return { ok: false, status: 401, error: 'Authentification requise' };
+  if (jwt === Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')) return { ok: true };
+  const { data, error } = await supabase.auth.getUser(jwt);
+  const user = error ? null : data?.user;
+  if (!user) return { ok: false, status: 401, error: 'Session invalide ou expirée' };
+  const { data: proprio } = await supabase.from('commercants').select('id')
+    .eq('id', commercant_id).eq('auth_user_id', user.id).maybeSingle();
+  if (proprio) return { ok: true };
+  const { data: role } = await supabase.from('roles_utilisateurs').select('user_id').eq('user_id', user.id)
+    .or('role.eq.admin,and(commercant_id.eq.' + commercant_id + ',role.in.(' + roles.join(',') + '))')
+    .limit(1).maybeSingle();
+  return role ? { ok: true } : { ok: false, status: 403, error: 'Accès refusé' };
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
@@ -53,6 +73,8 @@ serve(async (req) => {
     const body = await req.json();
     const { commercant_id, return_url } = body || {};
     if (!commercant_id) return json({ error: 'commercant_id requis' }, 400);
+    const acces = await verifierAcces(req, commercant_id, ['commercant']);
+    if (!acces.ok) return json({ error: acces.error }, acces.status);
 
     const { data: commercant, error: errC } = await supabase
       .from('commercants')
