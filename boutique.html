@@ -2833,10 +2833,12 @@ function appliquerConfigUI(cfg) {
   showIf('statutOuverture', true);
 
   // Labels sections
-  setText('titreRayons',    cfg.labels?.produits    || 'Nos rayons');
-  setText('titreArrivage',  cfg.labels?.arrivage    || 'Nouveautés');
-  setText('titreCoupsCoeur', cfg.labels?.coups_coeur || 'Nos sélections');
-  setText('badgeArrivage',  cfg.labels?.arrivage    || 'Arrivage du jour');
+  // business_config.labels (par boutique) l'emporte sur les libellés du métier
+  const lbl = Object.assign({}, cfg.labels || {}, bc.labels || {});
+  setText('titreRayons',    lbl.produits    || 'Nos rayons');
+  setText('titreArrivage',  lbl.arrivage    || 'Nouveautés');
+  setText('titreCoupsCoeur', lbl.coups_coeur || 'Nos sélections');
+  setText('badgeArrivage',  lbl.arrivage    || 'Arrivage du jour');
 
   // Seuil livraison
   const seuil = b.seuil_livraison_gratuite || b.min_commande_livraison || 25;
