@@ -7495,9 +7495,8 @@ async function sauvegarderEdition() {
         method: 'POST',
         headers: {
           'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Authorization': 'Bearer ' + (await getValidToken()),
           'Content-Type': 'image/webp',
-          'x-upsert': 'true',
         },
         body: photoFileEdit,
       });
@@ -7772,9 +7771,8 @@ async function sauvegarderProduit() {
         method: 'POST',
         headers: {
           'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Authorization': 'Bearer ' + (await getValidToken()),
           'Content-Type': 'image/webp',
-          'x-upsert': 'true',
         },
         body: photoFile,
       });
