@@ -1,94 +1,255 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": ".",
   "cleanUrls": false,
   "functions": {
-    "api/page-boutique.js": { "includeFiles": "{boutique,catalogue,notre-histoire}.html" }
+    "api/page-boutique.js": {
+      "includeFiles": "{boutique,catalogue,notre-histoire}.html"
+    }
   },
   "trailingSlash": false,
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "(www\\.)?marcheo\\.pro" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?marcheo\\.pro"
+        }
+      ],
       "destination": "https://xn--marcho-fva.fr/:path*",
       "permanent": true
     },
-    { "source": "/landing.html", "destination": "/", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/blog/:slug.html", "destination": "/blog/:slug", "permanent": true },
-    { "source": "/solutions/:metier.html", "destination": "/solutions/:metier", "permanent": true },
-    { "source": "/solutions/index", "destination": "/solutions/", "permanent": true },
-    { "source": "/a-propos.html", "destination": "/a-propos", "permanent": true },
-    { "source": "/outils/calcul-commission-plateforme.html", "destination": "/outils/calcul-commission-plateforme", "permanent": true }
+    {
+      "source": "/landing.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug.html",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/:metier.html",
+      "destination": "/solutions/:metier",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/index",
+      "destination": "/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/a-propos.html",
+      "destination": "/a-propos",
+      "permanent": true
+    },
+    {
+      "source": "/outils/calcul-commission-plateforme.html",
+      "destination": "/outils/calcul-commission-plateforme",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/", "destination": "/landing.html" },
-    { "source": "/a-propos", "destination": "/a-propos.html" },
-    { "source": "/solutions", "destination": "/solutions/index.html" },
-    { "source": "/solutions/", "destination": "/solutions/index.html" },
-    { "source": "/solutions/:metier", "destination": "/solutions/:metier.html" },
-    { "source": "/blog/:slug", "destination": "/blog/:slug.html" },
-    { "source": "/inscription", "destination": "/inscription.html" },
-    { "source": "/app", "destination": "/app-commercant.html" },
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/catalogue", "destination": "/catalogue.html" },
-    { "source": "/panier", "destination": "/panier.html" },
-    { "source": "/compte", "destination": "/compte.html" },
-    { "source": "/notre-histoire", "destination": "/notre-histoire.html" },
-    { "source": "/cgv", "destination": "/cgv.html" },
-    { "source": "/confidentialite", "destination": "/confidentialite.html" },
-    { "source": "/charte", "destination": "/charte.html" },
-    { "source": "/mentions-legales", "destination": "/mentions-legales.html" },
-    { "source": "/blog", "destination": "/blog.html" },
-    { "source": "/faq", "destination": "/faq.html" },
-    { "source": "/sans-commission", "destination": "/sans-commission.html" },
-    { "source": "/outils/calcul-commission-plateforme", "destination": "/outils/calcul-commission-plateforme.html" },
-    { "source": "/unsubscribe", "destination": "/unsubscribe.html" },
-    { "source": "/contester", "destination": "/contester.html" },
-    { "source": "/litige", "destination": "/contester.html" },
-    { "source": "/avis/:token", "destination": "/avis.html?token=:token" },
-
-    { "source": "/ambassadeur", "destination": "/ambassadeur.html" },
-    { "source": "/ambassadeur/dashboard", "destination": "/ambassadeur-dashboard.html" },
-    { "source": "/ambassadeur/conditions", "destination": "/ambassadeur-conditions.html" },
-
-    { "source": "/:slug", "destination": "/api/page-boutique?slug=:slug&page=boutique" },
-    { "source": "/:slug/", "destination": "/api/page-boutique?slug=:slug&page=boutique" },
-    { "source": "/:slug/manifest.json", "destination": "/manifest-client.json" },
-    { "source": "/:slug/catalogue", "destination": "/api/page-boutique?slug=:slug&page=catalogue" },
-    { "source": "/:slug/panier", "destination": "/panier.html?slug=:slug" },
-    { "source": "/:slug/compte", "destination": "/compte.html?slug=:slug" },
-    { "source": "/:slug/notre-histoire", "destination": "/api/page-boutique?slug=:slug&page=notre-histoire" }
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/",
+      "destination": "/landing.html"
+    },
+    {
+      "source": "/a-propos",
+      "destination": "/a-propos.html"
+    },
+    {
+      "source": "/solutions",
+      "destination": "/solutions/index.html"
+    },
+    {
+      "source": "/solutions/",
+      "destination": "/solutions/index.html"
+    },
+    {
+      "source": "/solutions/:metier",
+      "destination": "/solutions/:metier.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug.html"
+    },
+    {
+      "source": "/inscription",
+      "destination": "/inscription.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app-commercant.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/catalogue",
+      "destination": "/catalogue.html"
+    },
+    {
+      "source": "/panier",
+      "destination": "/panier.html"
+    },
+    {
+      "source": "/compte",
+      "destination": "/compte.html"
+    },
+    {
+      "source": "/notre-histoire",
+      "destination": "/notre-histoire.html"
+    },
+    {
+      "source": "/cgv",
+      "destination": "/cgv.html"
+    },
+    {
+      "source": "/confidentialite",
+      "destination": "/confidentialite.html"
+    },
+    {
+      "source": "/charte",
+      "destination": "/charte.html"
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/mentions-legales.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/sans-commission",
+      "destination": "/sans-commission.html"
+    },
+    {
+      "source": "/outils/calcul-commission-plateforme",
+      "destination": "/outils/calcul-commission-plateforme.html"
+    },
+    {
+      "source": "/unsubscribe",
+      "destination": "/unsubscribe.html"
+    },
+    {
+      "source": "/contester",
+      "destination": "/contester.html"
+    },
+    {
+      "source": "/litige",
+      "destination": "/contester.html"
+    },
+    {
+      "source": "/avis/:token",
+      "destination": "/avis.html?token=:token"
+    },
+    {
+      "source": "/ambassadeur",
+      "destination": "/ambassadeur.html"
+    },
+    {
+      "source": "/ambassadeur/dashboard",
+      "destination": "/ambassadeur-dashboard.html"
+    },
+    {
+      "source": "/ambassadeur/conditions",
+      "destination": "/ambassadeur-conditions.html"
+    },
+    {
+      "source": "/:slug",
+      "destination": "/api/page-boutique?slug=:slug&page=boutique"
+    },
+    {
+      "source": "/:slug/",
+      "destination": "/api/page-boutique?slug=:slug&page=boutique"
+    },
+    {
+      "source": "/:slug/manifest.json",
+      "destination": "/manifest-client.json"
+    },
+    {
+      "source": "/:slug/catalogue",
+      "destination": "/api/page-boutique?slug=:slug&page=catalogue"
+    },
+    {
+      "source": "/:slug/panier",
+      "destination": "/panier.html?slug=:slug"
+    },
+    {
+      "source": "/:slug/compte",
+      "destination": "/compte.html?slug=:slug"
+    },
+    {
+      "source": "/:slug/notre-histoire",
+      "destination": "/api/page-boutique?slug=:slug&page=notre-histoire"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
       ]
     },
     {
       "source": "/(.*)\\.html",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/audit-(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/manifest.json",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     }
   ]
