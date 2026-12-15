@@ -526,6 +526,7 @@ let stripe = null;
 let stripeCard = null;
 let stripeSecret = null;
 let stripePaymentMethodId = null;
+let stripeCardComplete = false;
 let __FIDELITE_REMISE_CENTS__ = 0; // remise fidélité appliquée à la dernière commande
 
 async function sb(table, params='', method='GET', body=null) {
@@ -579,6 +580,50 @@ function multiPointsActif() {
   return pointsRetrait.length > 0;
 }
 
+// Option « reception_par_point » (opt-in : business_config.reception_par_point = true) : chaque point de retrait
+// devient une carte à l'étape « Mode de réception » (ex. Retrait en boutique / Point de
+// livraison), empilées dans l'ordre des points. Le client choisit d'abord le lieu, puis
+// ne voit que les créneaux de ce lieu. Les autres boutiques ne changent pas.
+let pointChoisi = null;
+function choixPointActif() {
+  return !!(__BIZ__ && __BIZ__.business_config && __BIZ__.business_config.reception_par_point === true && pointsRetrait.length > 1);
+}
+function installerCartesPoints() {
+  if (!choixPointActif()) return;
+  const carteR = document.getElementById('modeRetrait');
+  const grille = carteR && carteR.parentElement;
+  if (!grille || document.querySelector('.mode-card-point')) return;
+  carteR.style.display = 'none';
+  grille.style.gridTemplateColumns = '1fr';
+  grille.classList.add('grille-points');
+  if (!document.getElementById('style-grille-points')) {
+    const st = document.createElement('style');
+    st.id = 'style-grille-points';
+    st.textContent = '.grille-points{grid-template-columns:1fr!important}.grille-points>#modeRetrait{display:none!important}';
+    document.head.appendChild(st);
+  }
+  pointsRetrait.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'mode-card mode-card-point';
+    d.dataset.point = p.id;
+    d.style.textAlign = 'left';
+    d.innerHTML = '<div class="mode-card-titre" style="font-size:15px;font-weight:700;">' + (i === 0 ? '🏪 ' : '📍 ') + escHtml(p.nom) + '</div>'
+      + '<div class="mode-card-prix">' + escHtml([adressePoint(p), p.infos].filter(Boolean).join(' · ') || 'Gratuit') + '</div>';
+    d.onclick = () => choisirPoint(p.id);
+    grille.insertBefore(d, carteR);
+  });
+  choisirPoint(pointsRetrait[0].id);
+}
+function choisirPoint(id) {
+  pointChoisi = id;
+  choisirMode('retrait');
+}
+function majCartesPoints() {
+  document.querySelectorAll('.mode-card-point').forEach(el => {
+    el.classList.toggle('actif', modeCommande === 'retrait' && el.dataset.point === pointChoisi);
+  });
+}
+
 function adressePoint(p) {
   if (!p) return '';
   return [p.adresse, [p.code_postal, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
@@ -615,7 +660,8 @@ async function bootCommerce() {
   appliquerConfigLivraison();
   // Points de retrait multiples
   await chargerPointsRetrait();
-  if (multiPointsActif()) {
+  installerCartesPoints();
+  if (multiPointsActif() && !choixPointActif()) {
     const t = document.querySelector('#modeRetrait .mode-card-titre');
     if (t) t.textContent = pointsRetrait.length > 1 ? 'Retrait sur place' : 'Retrait';
     const ic = document.querySelector('#modeRetrait .mode-card-icon');
@@ -793,6 +839,7 @@ function choisirMode(mode) {
   document.getElementById('modeLivraison').classList.toggle('actif', mode === 'livraison');
   document.getElementById('adresseSection').style.display = mode === 'livraison' ? 'block' : 'none';
   document.getElementById('adresseErreur').classList.remove('visible');
+  if (typeof majCartesPoints === 'function') majCartesPoints();
   renderRecap();
   mettreAJourCTA();
 }
@@ -1039,7 +1086,10 @@ async function chargerCreneaux() {
           : 'Livraison à domicile');
   } else {
     document.getElementById('creneauTitre').textContent = '🕐 Créneau de retrait';
-    if (multiPointsActif()) {
+    const pc = choixPointActif() && pointChoisi ? pointsRetrait.find(p => p.id === pointChoisi) : null;
+    if (pc) {
+      document.getElementById('creneauSub').textContent = pc.nom + (adressePoint(pc) ? ' · ' + adressePoint(pc) : '') + (pc.infos ? ' · ' + pc.infos : '');
+    } else if (multiPointsActif()) {
       document.getElementById('creneauSub').textContent = pointsRetrait.length > 1
         ? 'Choisissez le lieu et l\'horaire qui vous conviennent'
         : 'Retrait — ' + pointsRetrait[0].nom + (adressePoint(pointsRetrait[0]) ? ' · ' + adressePoint(pointsRetrait[0]) : '');
@@ -1063,10 +1113,11 @@ async function chargerCreneaux() {
   // Plusieurs points : on garde plus de créneaux (répartis ensuite par lieu)
   const multi = type === 'retrait' && multiPointsActif();
   // Créneau rattaché à un point désactivé / supprimé → masqué
-  const dataVisibles = multi
+  let dataVisibles = multi
     ? data.filter(c => !c.point_retrait_id || pointsRetrait.some(p => p.id === c.point_retrait_id))
     : data;
-  const limiteAff = multi ? 200 : 12;
+  if (multi && choixPointActif() && pointChoisi) dataVisibles = dataVisibles.filter(c => c.point_retrait_id === pointChoisi);
+  const limiteAff = multi ? ((choixPointActif() && pointChoisi) ? 16 : 200) : 12;
   creneaux = genererCreneauxSemaine(dataVisibles, multi ? 200 : 60);
   // Livraison : on retire les créneaux qui ont atteint leur nombre max de livraisons
   // (le serveur revérifie à la création de la commande, trigger trg_livraison_capacite).
@@ -1217,7 +1268,7 @@ function carteCreneauHtml(c, i, avecLieu) {
 
 function renderCreneaux() {
   const grid = document.getElementById('creneauxGrid');
-  const multi = modeCommande !== 'livraison' && multiPointsActif();
+  const multi = modeCommande !== 'livraison' && multiPointsActif() && !(choixPointActif() && pointChoisi);
 
   if (!multi) {
     grid.style.display = '';
@@ -1283,14 +1334,34 @@ function validerFormulaire() {
   const prenom = document.getElementById('prenom').value.trim();
   const nom = document.getElementById('nom').value.trim();
   const tel = document.getElementById('telephone').value.trim();
-  const email = document.getElementById('email').value.trim();
+  const emailEl = document.getElementById('email');
+  const email = emailEl.value.trim();
   const erreur = document.getElementById('coordErreur');
   if (!prenom || !nom || !tel || !email) {
+    erreur.textContent = '⚠️ Veuillez remplir tous les champs obligatoires';
     erreur.classList.add('visible');
+    erreur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+  // E-mail mal formé (ex. « la ») : Stripe le refuse et la commande était annulée.
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    erreur.textContent = '⚠️ Votre adresse e-mail semble incorrecte (ex. marie@email.fr)';
+    erreur.classList.add('visible');
+    emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    emailEl.focus();
     return false;
   }
   erreur.classList.remove('visible');
   return true;
+}
+
+// Affiche une erreur carte de façon visible sur mobile : le bouton est fixé en
+// bas de l'écran, le message sous le champ carte était souvent hors de vue.
+function afficherErreurCarte(msg) {
+  const err = document.getElementById('stripe-card-errors');
+  if (err) { err.textContent = msg; err.style.display = 'block'; }
+  document.getElementById('stripe-card-element')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (typeof afficherToastPanier === 'function') afficherToastPanier('💳 ' + msg, 'remove');
 }
 
 // ── STRIPE ────────────────────────────────────────────
@@ -1313,7 +1384,7 @@ async function initialiserStripe() {
 
   try {
     stripe = Stripe(STRIPE_PK);
-    const elements = stripe.elements();
+    const elements = stripe.elements({ locale: 'fr' });
     stripeCard = elements.create('card', {
       style: { base: { fontSize: '15px', color: '#1f3028', fontFamily: 'DM Sans, sans-serif', '::placeholder': { color: '#aaa' } } },
       hidePostalCode: true,
@@ -1321,7 +1392,9 @@ async function initialiserStripe() {
     document.getElementById('stripeLoading').style.display = 'none';
     document.getElementById('stripeForm').style.display = 'block';
     stripeCard.mount('#stripe-card-element');
+    stripeCardComplete = false;
     stripeCard.on('change', e => {
+      stripeCardComplete = !!e.complete;
       const err = document.getElementById('stripe-card-errors');
       err.textContent = e.error ? e.error.message : '';
       err.style.display = e.error ? 'block' : 'none';
@@ -1333,7 +1406,7 @@ async function initialiserStripe() {
 
 // Crée le PaymentIntent côté Edge Function PUIS confirme la carte côté client.
 // Renvoie { ok, error?, payment_intent_id? }
-async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing) {
+async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing, paymentMethodId) {
   // 1) Edge Function : crée PaymentIntent capture_method=manual
   const r = await fetch(SUPABASE_URL + '/functions/v1/stripe-empreinte', {
     method: 'POST',
@@ -1345,7 +1418,7 @@ async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing) {
 
   // 2) Stripe.js : confirme la carte → l'auth passe en 'requires_capture'
   const { paymentIntent, error } = await stripe.confirmCardPayment(data.client_secret, {
-    payment_method: { card: stripeCard, billing_details: billing }
+    payment_method: paymentMethodId || { card: stripeCard, billing_details: billing }
   });
   if (error) return { ok: false, error: error.message };
   if (paymentIntent.status !== 'requires_capture') {
@@ -1465,6 +1538,36 @@ async function confirmerCommande() {
       document.getElementById('livraisonVille').value.trim()
     ) : null;
 
+    // ── Garde-fou carte : vérifiée AVANT de créer la commande ──────────
+    // Avant, la commande était créée puis annulée à la moindre faute de frappe
+    // sur la carte (« numéro incomplet »), et le client devait tout recommencer.
+    // Ici, une carte incomplète ou invalide bloque juste le bouton, sans rien créer.
+    let paymentMethodId = null;
+    if (empreinteRequise) {
+      const reactiver = () => { btn.disabled = false; if (btnTxtEl) btnTxtEl.textContent = 'Confirmer la commande →'; };
+      if (!stripe || !stripeCard) {
+        afficherErreurCarte('Le formulaire de carte ne s\'est pas chargé. Rechargez la page.');
+        reactiver();
+        return;
+      }
+      if (!stripeCardComplete) {
+        afficherErreurCarte('Complétez votre carte : numéro, date d\'expiration et code à 3 chiffres.');
+        stripeCard.focus();
+        reactiver();
+        return;
+      }
+      const pm = await stripe.createPaymentMethod({
+        type: 'card', card: stripeCard,
+        billing_details: { name: prenom + ' ' + nom, email },
+      });
+      if (pm.error || !pm.paymentMethod) {
+        afficherErreurCarte(pm.error?.message || 'Carte invalide, vérifiez les informations saisies.');
+        reactiver();
+        return;
+      }
+      paymentMethodId = pm.paymentMethod.id;
+    }
+
     // RPC security definer : crée (ou retrouve) le client + insère la commande + ses lignes
     // en une transaction. Évite la dépendance au SELECT public (PII) et aux PATCH anon.
     const rpcResp = await sb('rpc/checkout_create_order', '', 'POST', {
@@ -1539,7 +1642,7 @@ async function confirmerCommande() {
         const res = await creerEtConfirmerEmpreinte(commandeId, montantCents, {
           name: prenom + ' ' + nom,
           email,
-        });
+        }, paymentMethodId);
         // La bascule de statut se fait côté Edge Function (service_role) : le PATCH
         // commandes en anon est bloqué par RLS owner-only. finalize lit le vrai statut
         // du PaymentIntent et passe la commande en 'nouvelle' ou 'annulee'.
@@ -1550,9 +1653,7 @@ async function confirmerCommande() {
         }).then(r => r.json()).catch(() => null);
 
         if (!res.ok || !fin || fin.statut !== 'nouvelle') {
-          const err = document.getElementById('stripe-card-errors');
-          err.textContent = res.error || 'Empreinte refusée';
-          err.style.display = 'block';
+          afficherErreurCarte((res.error || 'Carte refusée par votre banque.') + ' Vous pouvez réessayer ou utiliser une autre carte.');
           btn.disabled = false;
           document.getElementById('btnTxt').textContent = 'Confirmer la commande →';
           return;

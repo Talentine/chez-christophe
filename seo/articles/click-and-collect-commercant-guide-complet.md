@@ -5,7 +5,7 @@ description: "Click and collect, ça veut dire quoi pour un commerçant ? La dé
 meta_title: "Click and collect, ça veut dire quoi ? Définition, exemple"
 meta_description: "Click and collect, ça veut dire quoi ? Le client commande en ligne et retire en boutique. Les 5 étapes, un exemple chiffré en boucherie et les prix."
 date: 2026-10-21
-modified: 2026-12-11
+modified: 2026-12-15
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -65,7 +65,7 @@ Dans la grande distribution, le client vient chercher un colis préparé à part
 
 Le click and collect fonctionne en cinq étapes, du côté du client comme du vôtre. La commande prend environ 30 secondes au client, et la préparation se fait quand cela vous arrange, avant le créneau choisi.
 
-1. **Le client ouvre votre boutique en ligne** depuis votre fiche Google, votre Instagram, un lien envoyé par SMS ou le QR code de votre comptoir. Il n'a rien à télécharger : notre comparatif explique s'il faut [une application mobile pour son commerce](/blog/application-mobile-ou-site-de-commande-commerce) ou si un site de commande suffit.
+1. **Le client ouvre votre boutique en ligne** depuis votre fiche Google, votre Instagram (voir où placer votre [lien de commande Instagram](/blog/lien-de-commande-instagram-commerce)), un lien envoyé par SMS ou le QR code de votre comptoir. Il n'a rien à télécharger : notre comparatif explique s'il faut [une application mobile pour son commerce](/blog/application-mobile-ou-site-de-commande-commerce) ou si un site de commande suffit.
 2. **Il choisit ses produits** et indique un créneau de retrait, par exemple samedi entre 10 h et 10 h 30.
 3. **Il valide sa commande** avec son nom et son téléphone, sans créer de compte. Selon vos réglages, il paie en ligne ou au retrait.
 4. **Vous recevez une notification** et la commande s'affiche dans votre espace commerçant, avec le créneau et le détail. Vous la préparez quand vous voulez avant l'heure.
@@ -199,7 +199,7 @@ Chaque métier a ses produits qui se commandent naturellement en retrait. Un log
 
 - **Boulangerie.** Gâteaux sur commande, pains spéciaux, viennoiseries du dimanche. Voir [la solution pour boulangerie](/solutions/boulangerie), le guide du [site internet de boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne) et notre méthode pour [prendre les commandes de bûches de Noël en ligne](/blog/commande-buche-de-noel-en-ligne).
 - **Boucherie.** Colis, rôtis, découpes à la demande, vente au kilo. Lire notre guide de la [commande de boucherie à Noël](/blog/commande-boucherie-noel-en-ligne) et voir [la solution pour boucherie](/solutions/boucherie).
-- **Primeur.** Paniers de la semaine, vente au kilo, fruits de saison. Voir [la solution pour primeur](/solutions/primeur) et le guide du [click and collect primeur](/blog/click-and-collect-primeur).
+- **Primeur.** Paniers de la semaine, vente au kilo, fruits de saison. Voir [la solution pour primeur](/solutions/primeur) et le guide du [click and collect primeur](/blog/click-and-collect-primeur). Si vous hésitez avec une formule gratuite, lisez notre comparatif [Achil ou Marchéo pour un primeur](/blog/achil-ou-marcheo-primeur).
 - **Poissonnerie.** Poisson préparé, plateaux de fruits de mer. Lire notre article [click and collect poissonnerie](/blog/click-and-collect-poissonnerie) et voir [la solution pour poissonnerie](/solutions/poissonnerie).
 - **Traiteur.** Plats du jour, plateaux, buffets. Voir [la solution pour traiteur](/solutions/traiteur) et la [création de site internet de traiteur](/blog/creation-site-internet-traiteur). Pour choisir l'outil, lisez notre comparatif du [logiciel de commande pour traiteur](/blog/logiciel-commande-traiteur).
 - **Fromagerie.** Coupes au poids, plateaux, formules raclette. Voir [la solution pour fromagerie](/solutions/fromagerie) et le guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie).

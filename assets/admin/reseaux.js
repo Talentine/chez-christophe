@@ -5,7 +5,7 @@
  *   À valider        les conseils stories du soir, à valider avant 21 h.
  *   Studio           les réels en préparation : à tourner → en montage → prêts → publiés.
  *   Long format      nos vidéos YouTube et les extraits à en tirer.
- *   Tendances        les 10 vidéos de la niche à refaire, choisies chaque lundi (automatique).
+ *   Tendances        les 10 vidéos de la niche à refaire à la manière de Marchéo (sans facecam), choisies chaque lundi.
  *   Connexion        Meta (Instagram + Facebook) et l'extension du PC.
  *
  * Données : fonction serveur public.social_crm (admin), tables social_contenus / social_projets / social_tendances
@@ -22,7 +22,8 @@
     ['tourner', 'À tourner', ['idee', 'script', 'tournage'], 'idee'],
     ['montage', 'En montage', ['montage'], 'montage'],
     ['pret', 'À vérifier', ['pret'], 'pret'],
-    ['publie', 'Programmé / publié', ['programme', 'publie', 'analyse'], null]
+    ['programme', 'Programmé', ['programme'], null],
+    ['publie', 'Publié', ['publie', 'analyse'], null]
   ];
   var TYPES_ACCROCHE = ['Étiquette', 'Conditionnelle', 'Ordre', 'Affirmation choc', 'Question', 'Chiffre', 'Récit', 'Scène', 'Prix', 'Secret', 'Avant/Après', 'Liste'];
   var R = { onglet: 'apercu', racine: null, cache: {}, periode: 'tout' };
@@ -132,9 +133,11 @@
     var res = await Promise.all([
       api('tableau'),
       rest('GET', 'social_contenus?select=id,code,titre,accroche,legende,format,publie_le,lien,couverture,stats,gagnant,parent_id,ig_media_id&statut=in.(publie,analyse)&order=publie_le.desc.nullslast&limit=1000'),
-      api('connexion')
+      api('connexion'),
+      rest('GET', 'social_contenus?select=id,parent_id,statut,ig_media_id,date_prevue,maj&tags=cs.{remix}&parent_id=not.is.null&statut=neq.archive&order=id.desc&limit=1000').catch(function () { return []; })
     ]);
     var t = res[0], cs = res[1] || [], cx = res[2] || {};
+    R.remix = {}; (res[3] || []).forEach(function (x) { (R.remix[x.parent_id] = R.remix[x.parent_id] || []).push(x); });
     pastilleMenu(t.a_valider);
     var maintenant = Date.now(), J = 86400000;
     var publies = cs.filter(function (c) { return c.publie_le; });
@@ -155,7 +158,7 @@
       m.push('<b>' + nb(s.likes) + '</b> J\'aime');
       if (s.commentaires) m.push('<b>' + nb(s.commentaires) + '</b> com.');
       return '<div class="rs-reel" role="button" tabindex="0" data-reel="' + c.id + '">' +
-        '<div class="rs-reel-img">' + (c.couverture ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<span class="rs-rang">' + (i + 1) + '</span></div>' +
+        '<div class="rs-reel-img">' + (c.couverture ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<span class="rs-rang">' + (i + 1) + '</span>' + badgeRemix(c) + '</div>' +
         '<div class="rs-reel-txt"><b>' + esc(c.accroche || c.titre || 'Réel').slice(0, 90) + '</b><div class="rs-reel-m">' + m.join(' · ') + '</div><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div></div>';
     }).join('');
 
@@ -193,6 +196,22 @@
     });
   }
 
+  // Indicateur « déjà remixé » sur les réels qui ont marché (remix = fiche enfant taguée remix, hors archivées)
+  function resumeRemix(c) {
+    var l = (R.remix || {})[c.id] || []; if (!l.length) return null;
+    var pub = l.filter(function (x) { return x.ig_media_id || x.statut === 'publie' || x.statut === 'analyse'; }).length;
+    var prog = l.filter(function (x) { return x.statut === 'programme' && !x.ig_media_id; }).length;
+    var reste = l.length - pub - prog, m = [];
+    if (pub) m.push(pub + ' publié' + (pub > 1 ? 's' : ''));
+    if (prog) m.push(prog + ' programmé' + (prog > 1 ? 's' : ''));
+    if (reste) m.push(reste + ' en préparation');
+    return { n: l.length, pub: pub, texte: 'Déjà remixé ' + (l.length > 1 ? l.length + ' fois' : 'une fois') + ' : ' + m.join(', ') };
+  }
+  function badgeRemix(c) {
+    var r = resumeRemix(c); if (!r) return '';
+    return '<span class="rs-remixe' + (r.pub ? ' ok' : '') + '" title="' + esc(r.texte) + '">↻ Remixé' + (r.n > 1 ? ' ×' + r.n : '') + '</span>';
+  }
+
   // Aperçu d'un de nos réels (vidéo, chiffres, légende) et remix
   function statsLigne(s) {
     s = s || {}; var m = [];
@@ -203,9 +222,9 @@
   }
   function apercuReel(c, rang) {
     var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (rang ? 'N° ' + rang + ' : ' : '') + esc(c.accroche || c.titre || 'Réel').slice(0, 110) + '</h2><div class="rs-note">' + (c.publie_le ? 'publié le ' + dt(c.publie_le) : '') + '</div></div>' +
-      '<div class="rs-outils"><button class="rs-btn or" id="aRemix">Remixer</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      '<div class="rs-outils"><button class="rs-btn or" id="aRemix">' + (resumeRemix(c) ? 'Remixer encore' : 'Remixer') + '</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
       '<div class="rs-apercu"><div class="rs-apercu-video" id="aVideo">' + (c.couverture ? '<img referrerpolicy="no-referrer" src="' + lienSur(c.couverture) + '" alt="" onerror="this.remove()">' : '') + '<div class="rs-note">' + (c.ig_media_id ? 'Chargement de la vidéo…' : 'Vidéo non reliée à Instagram.') + '</div></div>' +
-      '<div><h3>Ses chiffres</h3>' + statsLigne(c.stats) +
+      '<div>' + (resumeRemix(c) ? '<div class="rs-info">' + esc(resumeRemix(c).texte) + '. Les remix sont dans le Studio.</div>' : '') + '<h3>Ses chiffres</h3>' + statsLigne(c.stats) +
       (c.legende ? '<h3>Légende</h3><div class="rs-legende">' + esc(c.legende).replace(/\n/g, '<br>') + '</div>' : '') +
       (c.lien ? '<div class="rs-note" style="margin-top:10px"><a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">Ouvrir sur Instagram</a></div>' : '') + '</div></div>');
     if (c.ig_media_id) meta('media', { ig_media_id: c.ig_media_id }).then(function (r) {
@@ -239,7 +258,7 @@
           script: { remix: { source_id: c.id, source_media_id: c.ig_media_id || null, source_lien: c.lien || null, changements: ch, consigne: v.querySelector('#rConsigne').value.trim() || null } },
           notes: 'Remix demandé depuis la vue d\'ensemble.'
         });
-        toast('Nouvelle version dans le Studio (En montage)'); v.remove(); if (parent) parent.remove();
+        toast('Nouvelle version dans le Studio (En montage)'); v.remove(); if (parent) parent.remove(); if (R.onglet === 'apercu') afficher();
       } catch (e) { b.disabled = false; toast(e.message); }
     };
   }
@@ -280,13 +299,117 @@
   }
 
   // ───────────────────────────── Studio ─────────────────────────────
+  // Code couleur de la colonne « Programmé / publié » :
+  // vert = publié et vérifié (Instagram a rendu l'identifiant du média ET son lien public),
+  // orange = programmé, heure pas encore passée (ou publication en cours chez Meta),
+  // rouge = heure passée sans publication (échec signalé, ou retard au-delà du délai normal).
+  // Bouton « Programmer » des réels à vérifier : prend le premier créneau libre de la grille du jour (heure de Paris),
+  // en tenant compte de tout ce qui est déjà programmé (un réel par créneau, jamais deux enfants du même réel le même jour).
+  var GRILLE = [[10, 15], [12, 30], [16, 15], [18, 30], [21, 0]];
+  // Carrousel : prêt quand ses images sont en ligne (script.carrousel.images), un carrousel par jour à 14 h (choix de Paul).
+  var GRILLE_CARROUSEL = [[14, 0]];
+  function imagesCarrousel(c) { var l = ((c.script || {}).carrousel || {}).images; return Array.isArray(l) ? l.filter(Boolean) : []; }
+  function estCarrousel(c) { return c.format === 'carrousel'; }
+  function apercuCarrousel(c) {
+    var l = imagesCarrousel(c); if (!l.length) return '<div class="rs-note">Les images de ce carrousel ne sont pas encore en ligne.</div>';
+    return '<div class="rs-carrousel-apercu" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px">' + l.map(function (u, i) {
+      return '<figure style="flex:0 0 auto;width:min(70%,300px);margin:0;scroll-snap-align:start"><img referrerpolicy="no-referrer" src="' + lienSur(u) + '" alt="Image ' + (i + 1) + '" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block"><figcaption class="rs-note" style="text-align:center">' + (i + 1) + ' / ' + l.length + '</figcaption></figure>';
+    }).join('') + '</div>';
+  }
+  function videoPrete(c) { if (estCarrousel(c)) return imagesCarrousel(c).length >= 2; return !!c.fichier && String(c.fichier).indexOf('/storage/v1/object/public/social-videos/') >= 0 && (c.publication || {}).etat !== 'attente_fichier'; }
+  // 12 h 30, 18 h 30 et 21 h sont réservés aux réels d'essai du top 100 sur cette période : le bouton n'y met rien
+  var RESERVE_TOP100 = { du: new Date(2026, 11, 14), au: new Date(2027, 0, 13), creneaux: ['12:30', '18:30', '21:0'] };
+  function creneauReserve(d) { return d >= RESERVE_TOP100.du && d < RESERVE_TOP100.au && RESERVE_TOP100.creneaux.indexOf(d.getHours() + ':' + d.getMinutes()) >= 0; }
+  async function prochainCreneau(c) {
+    var car = estCarrousel(c), grille = car ? GRILLE_CARROUSEL : GRILLE;
+    var deja = await rest('GET', 'social_contenus?select=id,date_prevue,parent_id,format&statut=eq.programme&date_prevue=gte.' + encodeURIComponent(new Date().toISOString()) + '&limit=2000');
+    deja = (deja || []).filter(function (x) { return x.id !== c.id && x.date_prevue; });
+    var M = 60000, debut = Date.now() + 30 * M;
+    for (var j = 0; j < 90; j++) {
+      for (var i = 0; i < grille.length; i++) {
+        var d = new Date(); d.setDate(d.getDate() + j); d.setHours(grille[i][0], grille[i][1], 0, 0);
+        if (d.getTime() < debut || creneauReserve(d)) continue;
+        var t = d.getTime(), jour = d.toDateString();
+        var pris = deja.some(function (x) {
+          var u = new Date(x.date_prevue);
+          return Math.abs(u.getTime() - t) < 45 * M || (car && x.format === 'carrousel' && u.toDateString() === jour) || (c.parent_id && x.parent_id === c.parent_id && u.toDateString() === jour);
+        });
+        if (!pris) return d;
+      }
+    }
+    return null;
+  }
+  async function programmerAuto(c) {
+    if (!videoPrete(c)) throw new Error(estCarrousel(c) ? 'Les images du carrousel ne sont pas encore en ligne' : 'La vidéo n\'est pas encore arrivée du PC');
+    if (!(c.legende || '').trim()) throw new Error('Écrivez d\'abord la légende (ouvrez le réel)');
+    var d = await prochainCreneau(c);
+    if (!d) throw new Error('Aucun créneau libre dans les 90 prochains jours');
+    await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'programme', date_prevue: d.toISOString(), publication: {} });
+    return d;
+  }
+  // Bouton « À revoir » : le réel repart en montage avec ce qui ne va pas (même format que le « À refaire » des lots)
+  var POINTS_REVOIR = [['texte', 'Le texte à l\'image'], ['voix', 'La voix'], ['visuel', 'Le visuel']];
+  function aRevoir(c, apres) {
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>À revoir</h2><div class="rs-note">« ' + esc((c.accroche || c.titre || 'Réel').slice(0, 90)) + ' » repart en montage avec vos remarques.</div></div>' +
+      '<div class="rs-outils"><button class="rs-btn ko" id="rvOk">Renvoyer en montage</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+      (estCarrousel(c) ? '<div class="rs-carte">' + apercuCarrousel(c) + '</div>' : '') + (!estCarrousel(c) && videoPrete(c) ? '<div class="rs-carte rs-fiche-video"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') +
+      '<label class="rs-champ">Ce qui ne va pas</label>' + POINTS_REVOIR.map(function (k) { return '<label class="rs-check"><input type="checkbox" data-pt="' + k[0] + '"> ' + k[1] + '</label>'; }).join('') +
+      '<label class="rs-champ">Précisez</label><textarea id="rvTxt" rows="3" placeholder="Ex. : enlever l\'accroche du début, elle est en trop."></textarea>');
+    v.querySelector('#rvTxt').focus();
+    v.querySelector('#rvOk').onclick = async function () {
+      var pts = [].slice.call(v.querySelectorAll('[data-pt]:checked')).map(function (i) { return i.dataset.pt; });
+      var t = v.querySelector('#rvTxt').value.trim();
+      if (!t && !pts.length) { toast('Dites ce qui ne va pas'); return; }
+      var lib = pts.map(function (p) { return (POINTS_REVOIR.find(function (k) { return k[0] === p; }) || [p, p])[1]; });
+      var b = this; b.disabled = true;
+      try {
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'montage', script: Object.assign({}, c.script || {}, { a_refaire: { commentaire: (lib.length ? lib.join(', ') + (t ? ' : ' : '') : '') + t, points: pts, le: new Date().toISOString() } }) });
+        toast('Renvoyé en montage'); v.remove(); if (apres) apres(); afficher();
+      } catch (e) { b.disabled = false; toast(e.message); }
+    };
+  }
+  // Type affiché sur chaque carte et fiche du Studio : carrousel (format ou étiquette « carrousel ») ou réel
+  function typeCarrousel(c) { return estCarrousel(c) || (c.tags || []).indexOf('carrousel') >= 0; }
+  function typeContenu(c) { return typeCarrousel(c) ? 'Carrousel' : c.format === 'story' ? 'Story' : c.format === 'post' ? 'Publication' : 'Réel'; }
+  function etatPub(x) {
+    var p = x.publication || {}, M = 60000;
+    if (x.ig_media_id && x.lien) return ['vert', 'publié · vérifié sur Instagram'];
+    if (x.ig_media_id) return ['orange', 'publié · vérification en attente'];
+    if (p.etat === 'erreur') return ['rouge', 'non publié : ' + (p.erreur || 'échec')];
+    if (x.statut === 'publie' || x.statut === 'analyse') return ['orange', 'marqué publié · non vérifié'];
+    if (!x.date_prevue) return ['orange', 'programmé'];
+    var retard = Date.now() - new Date(x.date_prevue).getTime();
+    if (retard <= 0) return ['orange', 'programmé'];
+    // le passage toutes les 5 min crée le conteneur, Meta traite la vidéo, puis un passage suivant publie
+    var enCours = p.etat === 'conteneur' || p.etat === 'publication';
+    if (retard < (enCours ? 90 : 20) * M) return ['orange', 'publication en cours'];
+    return ['rouge', 'heure passée · pas publié'];
+  }
+  // Colonne « Programmé / publié » : seulement aujourd'hui et la suite, plus tout ce qui est en rouge (pas publié)
+  function aAfficherProgramme(c, l) {
+    var minuit = new Date(); minuit.setHours(0, 0, 0, 0);
+    function garde(x) {
+      if (etatPub(x)[0] === 'rouge') return true;
+      var d = x.publie_le || x.date_prevue;
+      return !d || new Date(d) >= minuit;
+    }
+    return l.length ? l.some(garde) : garde(c);
+  }
+  function etatPack(c, l) {
+    if (!l.length) return etatPub(c);
+    var e = l.map(etatPub), r = e.filter(function (k) { return k[0] === 'rouge'; }).length, v = e.filter(function (k) { return k[0] === 'vert'; }).length;
+    if (r) return ['rouge', r + ' version' + (r > 1 ? 's' : '') + ' pas publiée' + (r > 1 ? 's' : '')];
+    if (v === l.length) return ['vert', 'toutes publiées · vérifiées'];
+    return ['orange', v + ' / ' + l.length + ' publiées · vérifiées'];
+  }
+  var COUL_TAG = { vert: 'ok', orange: 'or', rouge: 'ko' };
   async function vueStudio(z) {
-    var cs = await rest('GET', 'social_contenus?select=*&ig_media_id=is.null&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=500');
+    var cs = await rest('GET', 'social_contenus?select=*&and=(or(ig_media_id.is.null,source.eq.admin),or(tags.is.null,tags.not.cs.{version}))&code=is.null&statut=neq.archive&order=date_prevue.asc.nullslast,maj.desc&limit=1000');
     var J = 86400000;
     cs = cs.filter(function (c) { return !(c.statut === 'publie' || c.statut === 'analyse') || !c.publie_le || Date.now() - new Date(c.publie_le) < 14 * J; });
     function rangPack(c) { var k = c.script || {}; return k.pack ? (k.lot || 9) * 100 + (k.numero || 0) : 0; }
     cs.sort(function (x, y) { var a = rangPack(x), b = rangPack(y); return (a && b) ? a - b : 0; });
-    var versions = await rest('GET', 'social_contenus?select=id,parent_id,statut,date_prevue,ig_media_id,publication,fichier,accroche,legende,script,format,lien&tags=cs.{version}&statut=neq.archive&order=date_prevue.asc.nullslast,id&limit=2000');
+    var versions = await rest('GET', 'social_contenus?select=id,parent_id,titre,statut,date_prevue,publie_le,ig_media_id,publication,fichier,accroche,legende,script,format,lien&tags=cs.{version}&statut=neq.archive&order=date_prevue.asc.nullslast,id&limit=2000');
     cs = cs.filter(function (c) { return (c.tags || []).indexOf('version') < 0; });
     function vDe(c) { return versions.filter(function (x) { return x.parent_id === c.id; }); }
     function tagVersions(c) {
@@ -294,19 +417,87 @@
       var pub = l.filter(function (x) { return x.ig_media_id; }).length, err = l.filter(function (x) { return (x.publication || {}).etat === 'erreur'; }).length;
       return c.statut === 'pret' ? tag(l.length + ' versions à vérifier', 'or') : tag(pub + ' / ' + l.length + ' publiées', pub ? 'ok' : 'bleu') + (err ? tag(err + ' en échec', 'ko') : '');
     }
+    // « Programmé » et « Publié » (demande de Paul, 13/12) : un réel par carte, versions du pack comprises,
+    // rangés par jour ; plus de regroupement par fiche ni par lot dans ces deux colonnes
+    function colonneReels(col) {
+      var parents = {}; cs.forEach(function (c) { parents[c.id] = c; });
+      var publie = function (x) { return !!x.ig_media_id || x.statut === 'publie' || x.statut === 'analyse'; };
+      var l = [];
+      cs.forEach(function (c) {
+        if (vDe(c).length) return; // une fiche à versions : on montre ses versions, pas la fiche
+        if (col[0] === 'programme' ? (c.statut === 'programme' && !publie(c)) : publie(c)) l.push({ c: c, p: null });
+      });
+      versions.forEach(function (x) {
+        if (!parents[x.parent_id]) return;
+        if (col[0] === 'programme' ? (x.statut === 'programme' && !publie(x)) : publie(x)) l.push({ c: x, p: parents[x.parent_id] });
+      });
+      var quand = function (o) { var d = col[0] === 'publie' ? (o.c.publie_le || o.c.date_prevue) : o.c.date_prevue; return d ? new Date(d).getTime() : 9e15; };
+      if (col[0] === 'publie') l = l.filter(function (o) { return Date.now() - quand(o) < 14 * J; });
+      l.sort(function (a, b) { return col[0] === 'publie' ? quand(b) - quand(a) : quand(a) - quand(b); });
+      var nomJour = function (t) { return new Date(t).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); };
+      var jours = [], parJour = {};
+      l.forEach(function (o) {
+        var t = quand(o), k = t >= 9e15 ? 'sans date' : nomJour(t);
+        if (!parJour[k]) { parJour[k] = []; jours.push(k); } parJour[k].push(o);
+      });
+      var ouverts = [nomJour(Date.now()), nomJour(Date.now() + J)];
+      var carte = function (o) {
+        var c = o.c, p = o.p, v = (c.script || {}).version || {}, e = etatPub(c);
+        var titre = p ? p.titre : ((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre));
+        var d = col[0] === 'publie' ? (c.publie_le || c.date_prevue) : c.date_prevue;
+        return '<div class="rs-carte-c rs-etat-' + e[0] + '" data-id="' + (p ? p.id : c.id) + '" title="' + esc(e[1]) + '"><b>' + esc(titre || 'Réel') + '</b><div class="rs-meta">' +
+          (d ? tag(new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), 'bleu') : '') +
+          (p && v.hook ? tag('accroche ' + String(v.hook).replace('H', '') + ', corps ' + v.corps, 'or') : '') +
+          (e[0] !== 'orange' || col[0] === 'publie' ? tag(e[1].length > 40 ? e[1].slice(0, 38) + '…' : e[1], COUL_TAG[e[0]]) : '') +
+          tag(typeContenu(p || c), typeCarrousel(p || c) ? 'or' : 'bleu') + (c.essai || c.format === 'reel_essai' ? tag('essai', 'or') : '') +
+          (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+      };
+      return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + l.length + '</span></h4>' +
+        jours.map(function (k) {
+          return '<details' + (col[0] === 'publie' || ouverts.indexOf(k) >= 0 ? ' open' : '') + ' style="margin:6px 0"><summary style="cursor:pointer;font-weight:700;font-size:13px;color:#F58230;margin:8px 2px 4px">' + esc(k.charAt(0).toUpperCase() + k.slice(1)) + ' · ' + parJour[k].length + ' réel' + (parJour[k].length > 1 ? 's' : '') + '</summary>' + parJour[k].map(carte).join('') + '</details>';
+        }).join('') + (l.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
+    }
     z.innerHTML = '<div class="rs-outils"><button class="rs-btn or" id="sNouveau">+ Nouveau réel</button><span class="rs-note">Glissez une carte d\'une colonne à l\'autre pour la faire avancer.</span></div>' +
       '<div class="rs-kanban rs-kanban-4">' + COLONNES.map(function (col) {
-        var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0; });
+        if (col[0] === 'programme' || col[0] === 'publie') return colonneReels(col);
+        var items = cs.filter(function (c) { return col[2].indexOf(c.statut) >= 0 && (col[0] !== 'publie' || aAfficherProgramme(c, vDe(c))); });
+        // « À vérifier » : fiches du pack rangées par lot (lot 1, 2, 3…), puis par numéro, avec un titre par lot (demande de Paul)
+        if (col[0] === 'pret') items = items.map(function (c, i) { return [c, i]; }).sort(function (x, y) {
+          var a = rangPack(x[0]) || 1e6, b = rangPack(y[0]) || 1e6; return (a - b) || (x[1] - y[1]);
+        }).map(function (x) { return x[0]; });
+        var lotVu = null;
         return '<div class="rs-col-k" data-col="' + col[0] + '"><h4><span>' + col[1] + '</span><span>' + items.length + '</span></h4>' + items.map(function (c) {
-          return '<div class="rs-carte-c" draggable="true" data-id="' + c.id + '"><b>' + esc((c.script || {}).pack ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
-            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + tagVersions(c) +
+          var sp = c.script || {}, titreLot = '';
+          if (col[0] === 'pret') {
+            var lotC = sp.pack ? 'Lot ' + (sp.lot || '?') + (sp.theme_lot ? ' · ' + sp.theme_lot : '') : 'Autres réels';
+            if (lotC !== lotVu) { titreLot = '<div class="rs-lot-titre" style="margin:10px 2px 4px;font-weight:700;font-size:13px;color:#F58230">' + esc(lotC) + '</div>'; lotVu = lotC; }
+          }
+          var e = col[0] === 'publie' ? etatPack(c, vDe(c)) : null;
+          return titreLot + '<div class="rs-carte-c' + (e ? ' rs-etat-' + e[0] : '') + '" draggable="true" data-id="' + c.id + '"' + (e ? ' title="' + esc(e[1]) + '"' : '') + '><b>' + esc((c.script || {}).pack || (c.script || {}).tendance ? c.titre : (c.accroche || c.titre)) + '</b><div class="rs-meta">' +
+            (e ? tag(e[1].length > 48 ? e[1].slice(0, 46) + '…' : e[1], COUL_TAG[e[0]]) : '') +
+            ((c.script || {}).pack ? tag('lot ' + c.script.lot, 'or') + (vDe(c).length ? '' : tag('20 versions', 'bleu')) : '') + (e ? '' : tagVersions(c)) + (col[0] === 'pret' ? '<span class="rs-carte-act"><button class="rs-btn petit ok" data-programmer="' + c.id + '">Programmer</button><button class="rs-btn petit ko" data-revoir="' + c.id + '">À revoir</button></span>' : '') +
             ((c.script || {}).a_refaire && c.statut === 'montage' ? tag('à refaire', 'ko') : '') +
+            ((c.tags || []).indexOf('tendance') >= 0 ? tag('tendance de la semaine', 'or') : '') +
+            tag(typeContenu(c), typeCarrousel(c) ? 'or' : 'bleu') +
             (c.format === 'extrait' ? tag('extrait YouTube', 'bleu') : '') + (c.essai ? tag('essai', 'or') : '') +
             (c.date_prevue ? tag(dt(c.date_prevue, true), 'bleu') : '') +
-            (c.statut === 'programme' && !vDe(c).length ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' ? tag('publication échouée', 'ko') : '') + (c.lien ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
+            (c.statut === 'programme' && !vDe(c).length && !e ? tag('auto Instagram', 'ok') : '') + ((c.publication || {}).etat === 'erreur' && !e ? tag('publication échouée', 'ko') : '') + (c.lien && !(estCarrousel(c) && !c.ig_media_id) ? '<a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir</a>' : '') + '</div></div>';
         }).join('') + (items.length ? '' : '<div class="rs-note" style="padding:8px">Vide</div>') + '</div>';
       }).join('') + '</div>';
     z.querySelector('#sNouveau').onclick = function () { fiche(null); };
+    z.querySelectorAll('[data-revoir]').forEach(function (b) {
+      b.onclick = function (ev) { ev.stopPropagation(); var c = cs.find(function (k) { return String(k.id) === b.dataset.revoir; }); if (c) aRevoir(c); };
+    });
+    z.querySelectorAll('[data-programmer]').forEach(function (b) {
+      b.onclick = async function (ev) {
+        ev.stopPropagation();
+        var c = cs.find(function (k) { return String(k.id) === b.dataset.programmer; }); if (!c) return;
+        // un lot à versions se valide dans sa fiche (on décoche les versions ratées avant de programmer)
+        if (vDe(c).length) { fiche(c, vDe(c)); return; }
+        b.disabled = true;
+        try { var d = await programmerAuto(c); toast('Programmé le ' + dt(d.toISOString(), true)); afficher(); } catch (err) { b.disabled = false; toast(err.message); }
+      };
+    });
     z.querySelectorAll('.rs-carte-c').forEach(function (c) {
       c.onclick = function (e) { if (e.target.closest('a')) return; var k = cs.find(function (k) { return String(k.id) === c.dataset.id; }); fiche(k, vDe(k)); };
       c.ondragstart = function (e) { e.dataTransfer.setData('text/plain', c.dataset.id); };
@@ -340,11 +531,14 @@
     c = c || { titre: '', format: 'reel', statut: 'idee', script: {} };
     var sc = c.script || {};
     var dv = c.date_prevue ? new Date(new Date(c.date_prevue).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
-    var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (nouveau ? 'Nouveau réel' : esc(sc.pack ? c.titre : (c.accroche || c.titre))) + '</h2></div>' +
-      '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+    // réel unique à vérifier : Publier (créneau choisi seul) / À revoir / Supprimer à la place d'Enregistrer
+    var verifier = !nouveau && c.statut === 'pret' && !versions.length;
+    var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (nouveau ? 'Nouveau réel' : esc(sc.pack ? c.titre : (c.accroche || c.titre))) + '</h2>' + (nouveau ? '' : '<div class="rs-meta">' + tag(typeContenu(c), typeCarrousel(c) ? 'or' : 'bleu') + '</div>') + '</div>' +
+      (verifier ? '<div class="rs-outils"><button class="rs-btn ok" id="fPublier">Publier</button><button class="rs-btn or" id="fRevoir">À revoir</button><button class="rs-btn ko" id="fSuppr">Supprimer</button><button class="rs-btn petit" data-fermer>Fermer</button></div></div>'
+        : '<div class="rs-outils"><button class="rs-btn or" id="fSauver">Enregistrer</button>' + (nouveau ? '' : '<button class="rs-btn ko petit" id="fSuppr">Supprimer</button>') + '<button class="rs-btn" data-fermer>Fermer</button></div></div>') +
       '<div class="rs-form2"><div><label class="rs-champ">Format</label><select id="fFormat">' + opts([['reel', 'Réel'], ['reel_essai', 'Réel d\'essai'], ['extrait', 'Extrait de vidéo YouTube'], ['carrousel', 'Carrousel'], ['story', 'Story']], c.format) + '</select></div>' +
-      '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '"></div></div>' +
-      (versions.length ? versionsHtml(c, versions) : '') + (!versions.length && c.fichier && !c.ig_media_id && (c.publication || {}).etat !== 'attente_fichier' ? '<div class="rs-carte rs-fiche-video" style="margin-top:12px"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') + (sc.a_refaire && c.statut === 'montage' ? '<div class="rs-pub-err" style="margin-top:12px">À refaire : ' + esc(sc.a_refaire.commentaire) + '</div>' : '') +
+      '<div><label class="rs-champ">Publication prévue</label><input id="fDate" type="datetime-local" value="' + dv + '">' + (!nouveau && !versions.length && !verifier ? '<button class="rs-btn petit" id="fCreneau" style="margin-top:6px">Prochain créneau libre</button>' : '') + '</div></div>' +
+      (versions.length ? versionsHtml(c, versions) : '') + (estCarrousel(c) && !nouveau ? '<div class="rs-carte" style="margin-top:12px">' + apercuCarrousel(c) + '</div>' : '') + (!versions.length && !estCarrousel(c) && c.fichier && !c.ig_media_id && (c.publication || {}).etat !== 'attente_fichier' ? '<div class="rs-carte rs-fiche-video" style="margin-top:12px"><video controls playsinline preload="metadata" src="' + lienSur(c.fichier) + '#t=0.8"></video></div>' : '') + (sc.a_refaire && c.statut === 'montage' ? '<div class="rs-pub-err" style="margin-top:12px">À refaire : ' + esc(sc.a_refaire.commentaire) + '</div>' : '') +
       (sc.pack ? packHtml(sc) : '') +
       '<div class="rs-script" style="margin-top:12px">' +
         '<div><label class="rs-champ">1. Accroche (les 3 premières secondes)</label><input id="fAccroche" value="' + esc(c.accroche || c.titre || '') + '"><div class="rs-outils" style="margin:6px 0 0"><select id="fType"><option value="">Type d\'accroche…</option>' + opts(TYPES_ACCROCHE, c.type_accroche) + '</select><button class="rs-btn petit" id="fIdees">Idées d\'accroches</button></div></div>' +
@@ -379,7 +573,30 @@
       if (!confirm('Vérifiez d\'abord sur Instagram que le réel n\'a pas été publié. Relancer la publication ?')) return;
       try { await rest('PATCH', 'social_contenus?id=eq.' + c.id, { publication: {} }); toast('Relancée : publication dans les 5 minutes si la date est passée'); v.remove(); afficher(); } catch (e) { toast(e.message); }
     };
-    v.querySelector('#fSauver').onclick = async function () {
+    var frv = v.querySelector('#fRevoir');
+    if (frv) frv.onclick = function () { aRevoir(c, function () { v.remove(); }); };
+    var fc = v.querySelector('#fCreneau');
+    if (fc) fc.onclick = async function () {
+      try {
+        var d = await prochainCreneau(c); if (!d) { toast('Aucun créneau libre'); return; }
+        var z2 = function (n) { return String(n).padStart(2, '0'); };
+        v.querySelector('#fDate').value = d.getFullYear() + '-' + z2(d.getMonth() + 1) + '-' + z2(d.getDate()) + 'T' + z2(d.getHours()) + ':' + z2(d.getMinutes());
+        var a = v.querySelector('#fAuto'); if (a) a.checked = true;
+        toast('Créneau choisi : ' + dt(d.toISOString(), true) + '. Enregistrez pour valider.');
+      } catch (e) { toast(e.message); }
+    };
+    var fp = v.querySelector('#fPublier');
+    if (fp) fp.onclick = async function () {
+      var d = lire(); fp.disabled = true;
+      try {
+        // on garde d'abord les retouches faites dans la fiche (légende, accroche…), puis on programme au prochain créneau libre
+        await rest('PATCH', 'social_contenus?id=eq.' + c.id, d);
+        var quand = await programmerAuto(Object.assign({}, c, d));
+        toast('Programmé le ' + dt(quand.toISOString(), true)); v.remove(); afficher();
+      } catch (e) { fp.disabled = false; toast(e.message); }
+    };
+    var fs = v.querySelector('#fSauver');
+    if (fs) fs.onclick = async function () {
       var d = lire(); if (nouveau) d.statut = 'idee';
       var auto = v.querySelector('#fAuto');
       if (auto && auto.checked) {
@@ -393,16 +610,19 @@
   }
   // Versions montées d'un réel (5 accroches × 4 corps) : Paul les regarde, décoche celles qu'il ne veut pas,
   // puis « Valider et programmer » les répartit (10 réels d'essai par jour au plus, jamais deux versions du même réel le même jour).
-  var CRENEAUX = [[8, 0], [9, 30], [11, 0], [12, 30], [14, 0], [15, 30], [17, 0], [18, 30], [20, 0], [21, 30]];
+  // Pas de plafond maison (Paul, 13/12) : seulement la limite Meta de 100 publications par l'API sur 24 h.
+  // Une seule version d'une même fiche par jour. Grille : un créneau toutes les 8 min de 8 h à 22 h.
+  var MAX_JOUR = 100, PAR_FICHE = 1;
+  var CRENEAUX = []; for (var mm = 8 * 60; mm < 22 * 60; mm += 8) CRENEAUX.push([Math.floor(mm / 60), mm % 60]);
   function nomVersion(x) { var k = (x.script || {}).version || {}; return (k.hook || '?') + ' × ' + (k.corps || '?'); }
   function versionsHtml(c, l) {
     var aVerifier = c.statut === 'pret';
     return '<div class="rs-carte rs-versions" style="margin-top:12px"><h3>' + (aVerifier ? 'À vérifier : ' : '') + l.length + ' versions montées</h3>' +
-      (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai, une par jour, entre 8 h et 22 h.</div>' : '') +
+      (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai dès demain, une par jour, entre 8 h et 22 h.</div>' : '') +
       '<div class="rs-versions-grille">' + l.map(function (x) {
         var p = x.publication || {};
-        var etat = x.ig_media_id ? tag('publiée', 'ok') + (x.lien ? ' <a href="' + lienSur(x.lien) + '" target="_blank" rel="noopener">voir</a>' : '')
-          : p.etat === 'erreur' ? tag('échec', 'ko') : x.statut === 'programme' ? tag(dt(x.date_prevue, true), 'bleu') : '';
+        var ep = etatPub(x), libelle = ep[0] === 'vert' ? 'publiée · vérifiée' : ep[0] === 'rouge' ? (p.etat === 'erreur' ? 'échec' : 'pas publiée') : x.ig_media_id ? 'publiée · à vérifier' : dt(x.date_prevue, true);
+        var etat = x.statut === 'programme' || x.ig_media_id || p.etat === 'erreur' ? '<span title="' + esc(ep[1]) + '">' + tag(libelle, COUL_TAG[ep[0]]) + '</span>' + (x.lien ? ' <a href="' + lienSur(x.lien) + '" target="_blank" rel="noopener">voir</a>' : '') : '';
         return '<div class="rs-version"><video controls preload="metadata" playsinline src="' + lienSur(x.fichier) + (x.fichier ? '#t=0.6' : '') + '"></video>' +
           '<div class="rs-version-pied"><b>' + esc(nomVersion(x)) + '</b>' + (aVerifier ? '<label><input type="checkbox" data-garder="' + x.id + '" checked> garder</label>' : etat) + '</div></div>';
       }).join('') + '</div>' +
@@ -414,14 +634,16 @@
   async function repartir(parentId, n) {
     var deja = await rest('GET', 'social_contenus?select=date_prevue,parent_id&statut=eq.programme&date_prevue=gte.' + encodeURIComponent(new Date().toISOString()));
     var parJour = {}, dejaParent = {};
-    deja.forEach(function (d) { var k = jourDe(d.date_prevue); parJour[k] = (parJour[k] || 0) + 1; if (d.parent_id === parentId) dejaParent[k] = true; });
+    deja.forEach(function (d) { var k = jourDe(d.date_prevue); parJour[k] = (parJour[k] || 0) + 1; if (d.parent_id === parentId) dejaParent[k] = (dejaParent[k] || 0) + 1; });
     var dates = [], j = 1;
     while (dates.length < n && j < 400) {
       var d = new Date(); d.setDate(d.getDate() + j); j++;
       var k = jourDe(d), pris = parJour[k] || 0;
-      if (dejaParent[k] || pris >= CRENEAUX.length) continue;
-      d.setHours(CRENEAUX[pris][0], CRENEAUX[pris][1] + Math.floor(Math.random() * 20), 0, 0);
-      parJour[k] = pris + 1; dejaParent[k] = true; dates.push(d.toISOString());
+      if ((dejaParent[k] || 0) >= PAR_FICHE || pris >= MAX_JOUR) continue;
+      // créneaux étalés sur la journée (pas tous le matin) : on saute d'un pas fixe dans la grille
+      var c = CRENEAUX[(pris * 37) % CRENEAUX.length];
+      d.setHours(c[0], c[1] + Math.floor(Math.random() * 6), 0, 0);
+      parJour[k] = pris + 1; dejaParent[k] = (dejaParent[k] || 0) + 1; dates.push(d.toISOString());
     }
     return dates;
   }
@@ -458,8 +680,9 @@
     var rx = c && c.script && c.script.remix;
     var src = rx ? '<div class="rs-note" style="margin-bottom:8px">Remix ' + (rx.source_lien ? 'de <a href="' + lienSur(rx.source_lien) + '" target="_blank" rel="noopener">ce réel</a>' : '') +
       ' : ' + esc((rx.changements || []).map(function (k) { var d = CHANGEMENTS.find(function (x) { return x[0] === k; }); return d ? d[1].toLowerCase() : k; }).join(', ')) + (rx.consigne ? '. ' + esc(rx.consigne) : '') + '</div>' : '';
-    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src + '<div class="rs-note">Publié' + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
+    if (c && c.ig_media_id) return '<div class="rs-carte rs-pub"><h3>Publication Instagram</h3>' + src + '<div class="rs-note">Publié' + (p.repli ? ' en réel normal (essai refusé par Meta : ' + esc(p.erreur_essai || '') + ')' : '') + (c.lien ? ' : <a href="' + lienSur(c.lien) + '" target="_blank" rel="noopener">voir sur Instagram</a>' : '') + '</div></div>';
     var etat = p.etat === 'erreur' ? '<div class="rs-pub-err">La publication a échoué : ' + esc(p.erreur || '') + (nouveau ? '' : ' <button class="rs-btn petit" id="fRelancer">Relancer</button>') + '</div>'
+      : p.etat === 'repli' ? '<div class="rs-note">L\'essai a été refusé par Meta (' + esc(p.erreur_essai || '') + ') : la vidéo repart en réel normal au prochain passage.</div>'
       : p.etat === 'conteneur' ? '<div class="rs-note">Meta prépare la vidéo, publication dans quelques minutes.</div>'
       : p.etat === 'publication' ? '<div class="rs-note">Publication en cours…</div>' : '';
     var f = c && c.fichier && p.etat !== 'attente_fichier';
@@ -561,33 +784,80 @@
 
   // ───────────────────────────── Tendances de la semaine ─────────────────────────────
   function lundi(d) { d = new Date(d); var j = (d.getDay() + 6) % 7; d.setDate(d.getDate() - j); d.setHours(0, 0, 0, 0); return d; }
+  // Mode de reproduction (stats.mode, rempli par la tâche du lundi) : rien n'est à tourner, pas de facecam.
+  var MODES = { clic: ['En un clic', 'ok', 'Remix d\'un de nos réels (plans de commerce, voix off, sous-titres, carte DÉMO)'],
+    motion: ['Motion design', 'bleu', 'Animation façon réel de Saïd : maquettes de téléphone, chiffres en orange, carte DÉMO'],
+    carrousel: ['En carrousel', 'or', 'Carrousel de photos avec le texte sur les images, sans voix off, dernière image « Écris DÉMO »'] };
+  MODES.photos = MODES.carrousel; // anciennes sélections
+  // Deux sources : les commerçants de la niche (tendances normales) et les comptes qui conseillent les
+  // commerçants (Marvin Ndiaye, Alex Hormozi…), rangés avec source = 'createurs' (demande de Paul, 13/12).
+  var sourceTendances = 'niche';
   async function vueTendances(z) {
-    var ts = await rest('GET', 'social_tendances?select=*&semaine=not.is.null&order=semaine.desc,rang.asc&limit=60');
+    var tous = await rest('GET', 'social_tendances?select=*&semaine=not.is.null&order=semaine.desc,rang.asc&limit=120');
+    function deSource(t) { return t.source === 'createurs' ? 'createurs' : 'niche'; }
+    var aTester = { niche: 0, createurs: 0 }, sems = {};
+    tous.forEach(function (t) { var k = deSource(t); if (!sems[k]) sems[k] = t.semaine; if (t.semaine === sems[k] && t.statut === 'a_tester') aTester[k]++; });
+    var ts = tous.filter(function (t) { return deSource(t) === sourceTendances; });
     var sem = ts.length ? ts[0].semaine : null;
     var liste = ts.filter(function (t) { return t.semaine === sem; });
+    function interet(t) { var i = Number((t.stats || {}).interet); return isNaN(i) ? -1 : i; }
+    liste.sort(function (a, b) { return (interet(b) - interet(a)) || ((a.rang || 99) - (b.rang || 99)); });
     var prochain = new Date(lundi(new Date()).getTime() + 7 * 86400000);
-    z.innerHTML = '<div class="rs-info">Chaque <b>lundi matin</b>, je passe en revue les dernières vidéos des commerçants de bouche les plus suivis et je choisis les <b>10 à refaire</b> pour Marchéo, avec pourquoi elles marchent et comment les refaire. ' +
+    var conseils = sourceTendances === 'createurs';
+    var onglets = '<div class="rs-outils" style="margin:0 0 10px">' + [['niche', 'Tendances de la niche'], ['createurs', 'Comptes conseils aux commerçants']].map(function (o) {
+      return '<button class="rs-btn petit' + (sourceTendances === o[0] ? ' or' : '') + '" data-source="' + o[0] + '">' + o[1] + (aTester[o[0]] ? ' (' + aTester[o[0]] + ')' : '') + '</button>';
+    }).join('') + '</div>';
+    var intro = conseils
+      ? 'Ici, les vidéos qui marchent le mieux chez les comptes qui <b>conseillent les commerçants et les patrons</b> (Marvin Ndiaye, Alex Hormozi, Philippe Etchebest, L\'echommerces…). Ils parlent souvent face caméra : on ne garde que <b>l\'idée</b>, réécrite pour un commerçant de bouche et refaite <b>dans notre style, sans facecam</b>. '
+      : 'Chaque <b>lundi matin</b>, je passe en revue les vidéos qui marchent dans la niche et je garde les <b>10 qu\'on peut refaire à la manière de Marchéo</b> : dans notre style (plans de commerce, sous-titres blanc et orange, carte « Écris DÉMO »), <b>sans facecam</b>, en un clic dans le Studio, en motion design ou en carrousel (sans voix off). Elles sont classées par intérêt pour nous. ';
+    z.innerHTML = onglets + '<div class="rs-info">' + intro +
       (sem ? 'Sélection du ' + new Date(sem).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '. ' : '') + 'Prochaine sélection : lundi ' + prochain.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '.</div>' +
-      (liste.length ? '<div class="rs-tendances">' + liste.map(function (t) {
-        var s = t.stats || {};
-        var etat = t.statut === 'en_test' ? tag('dans le studio', 'bleu') : t.statut === 'abandonne' ? tag('écartée', 'ko') : '';
-        return '<div class="rs-carte rs-tendance' + (t.statut === 'abandonne' ? ' rs-passe' : '') + '"><div class="rs-tendance-tete"><span class="rs-rang">' + esc(t.rang || '') + '</span>' +
+      (liste.length ? '<div class="rs-tendances">' + liste.map(function (t, n) {
+        var s = t.stats || {}, m = MODES[s.mode];
+        var etat = t.statut === 'en_test' ? '<button class="rs-btn petit" data-aller="studio">Dans le Studio, colonne En montage</button>' : t.statut === 'abandonne' ? tag('écartée', 'ko') : '';
+        return '<div class="rs-carte rs-tendance' + (t.statut === 'abandonne' ? ' rs-passe' : '') + '"><div class="rs-tendance-tete"><span class="rs-rang">' + (n + 1) + '</span>' +
           (t.couverture ? '<img src="' + lienSur(t.couverture) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
-          '<div><b>' + esc(t.titre) + '</b><div class="rs-note">@' + esc(String(t.compte || '').replace(/^@/, '')) + (s.likes != null ? ' · ' + nb(s.likes) + ' J\'aime' : '') + (s.coms != null ? ' · ' + nb(s.coms) + ' com.' : '') + (s.surperf ? ' · ' + esc(String(s.surperf).replace('.', ',')) + '× son habitude' : '') + '</div></div></div>' +
+          '<div><b>' + esc(t.titre) + '</b><div class="rs-note">@' + esc(String(t.compte || '').replace(/^@/, '')) + (s.likes != null ? ' · ' + nb(s.likes) + ' J\'aime' : '') + (s.coms != null ? ' · ' + nb(s.coms) + ' com.' : '') + (s.surperf ? ' · ' + esc(String(s.surperf).replace('.', ',')) + '× son habitude' : '') + '</div>' +
+          '<div class="rs-meta" style="margin-top:4px">' + (m ? '<span title="' + esc(m[2]) + '">' + tag(m[0], m[1]) + '</span>' : '') + (s.interet != null ? tag('intérêt ' + s.interet + '/10', s.interet >= 7 ? 'ok' : '') : '') + '</div></div></div>' +
           (t.pourquoi ? '<p><b>Pourquoi ça marche :</b> ' + esc(t.pourquoi) + '</p>' : '') +
-          (t.adaptation ? '<p><b>À refaire chez nous :</b> ' + esc(t.adaptation) + '</p>' : '') +
+          (t.adaptation ? '<p><b>Notre version :</b> ' + esc(t.adaptation) + '</p>' : '') +
+          (s.modele ? '<p><b>Sur le modèle de :</b> ' + esc(s.modele) + '</p>' : '') +
+          (Array.isArray(s.carrousel) && s.carrousel.length ? '<details class="rs-carrousel"><summary>En carrousel (' + s.carrousel.length + ' images, sans voix off)</summary><ol>' + s.carrousel.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol></details>' : '') +
           '<div class="rs-outils" style="margin:8px 0 0">' + (t.lien ? '<a class="rs-btn petit" href="' + lienSur(t.lien) + '" target="_blank" rel="noopener">Voir la vidéo</a>' : '') +
-          (t.statut === 'a_tester' ? '<button class="rs-btn petit or" data-faire="' + t.id + '">On la refait</button><button class="rs-btn petit" data-passer="' + t.id + '">Pas pour nous</button>' : etat) + '</div></div>';
-      }).join('') + '</div>' : '<div class="rs-carte"><div class="rs-vide">La première sélection arrive lundi matin.<br>Pour lire les comptes de la niche, elle a besoin de l\'autorisation statistiques sur le jeton Meta (onglet Connexion).</div></div>');
+          (t.statut === 'a_tester' ? '<button class="rs-btn petit or" data-faire="' + t.id + '">On la refait</button>' + (s.mode !== 'carrousel' && s.mode !== 'photos' ? '<button class="rs-btn petit" data-faire="' + t.id + '" data-carrousel="1">En carrousel</button>' : '') + '<button class="rs-btn petit" data-passer="' + t.id + '">Pas pour nous</button>' : etat) + '</div></div>';
+      }).join('') + '</div>' : '<div class="rs-carte"><div class="rs-vide">' + (conseils ? 'La première sélection des comptes conseils arrive lundi matin.' : 'La première sélection arrive lundi matin.') + '<br>Pour lire les comptes de la niche, elle a besoin de l\'autorisation statistiques sur le jeton Meta (onglet Connexion).</div></div>');
     z.querySelectorAll('[data-faire]').forEach(function (b) {
       b.onclick = async function () {
         var t = liste.find(function (x) { return String(x.id) === b.dataset.faire; });
+        var s = t.stats || {}, mode = b.dataset.carrousel ? 'carrousel' : (s.mode === 'photos' ? 'carrousel' : (MODES[s.mode] ? s.mode : 'clic')), modele = Number(s.modele_id) || null;
+        var car = mode === 'carrousel';
+        var v = panneau('<div class="rs-panneau-tete"><div><h2>' + (car ? 'On la refait en carrousel' : 'On la refait') + '</h2><div class="rs-note">« ' + esc(t.titre || '') + ' » (@' + esc(String(t.compte || '').replace(/^@/, '')) + ', ' + esc(MODES[mode][0].toLowerCase()) + '). Dis-moi comment tu la veux : je pars de ta note pour le montage.</div></div>' +
+          '<div class="rs-outils"><button class="rs-btn or" id="tOk">Envoyer au montage</button><button class="rs-btn" data-fermer>Fermer</button></div></div>' +
+          (t.adaptation ? '<label class="rs-champ">Ce que je proposais</label><div class="rs-legende">' + esc(t.adaptation) + '</div>' : '') +
+          '<label class="rs-champ">Accroche</label><input id="tAcc" value="' + esc(s.accroche || '') + '">' +
+          '<label class="rs-champ">Ta note : comment tu veux qu\'on la refasse, l\'angle à prendre</label><textarea id="tNote" rows="5" placeholder="Ex. : prends l\'angle du boucher qui perd des clients le samedi, finis sur le chiffre, ton plus direct."></textarea>' +
+          '<div class="rs-note" style="margin-top:6px">Ta note passe avant ma proposition pendant le montage. Tu peux laisser vide.</div>');
+        setTimeout(function () { var n = v.querySelector('#tNote'); if (n) n.focus(); }, 50);
+        v.querySelector('#tOk').onclick = async function () {
+        var note = v.querySelector('#tNote').value.trim(), acc = v.querySelector('#tAcc').value.trim() || s.accroche || null;
+        var consigne = (note ? 'Note de Paul (prioritaire) : ' + note + '\n' : '') + (t.source === 'createurs' ? 'Idée d\'un compte conseil (@' : 'Tendance de la semaine (@') + String(t.compte || '').replace(/^@/, '') + ', ' + MODES[mode][0].toLowerCase() + ') : ' + (t.adaptation || t.titre) + (t.lien ? '\nModèle externe : ' + t.lien : '');
+        var bo = this; bo.disabled = true;
         try {
-          var r = await rest('POST', 'social_contenus', { titre: t.titre, format: 'reel', statut: 'idee', notes: 'Tendance de la semaine (@' + (t.compte || '') + ') : ' + (t.adaptation || '') + (t.lien ? '\nModèle : ' + t.lien : ''), script: {} }, 'return=representation');
-          await rest('PATCH', 'social_tendances?id=eq.' + t.id, { statut: 'en_test', contenu_id: r[0].id }); toast('Ajoutée au studio (À tourner)'); afficher();
-        } catch (e) { toast(e.message); }
+          var fiche = { titre: 'Tendance : ' + t.titre, accroche: acc, format: car ? 'carrousel' : 'reel_essai', essai: !car, statut: 'montage', tags: ['tendance', mode], notes: consigne,
+            script: { tendance: { id: t.id, mode: mode, lien: t.lien || null, adaptation: t.adaptation || null, modele_id: modele, note: note || null } } };
+          if (car) fiche.script.carrousel = { diapos: Array.isArray(s.carrousel) ? s.carrousel : [], voix_off: false };
+          if (mode === 'clic' && modele) {
+            fiche.parent_id = modele; fiche.tags = ['remix', 'tendance', mode];
+            fiche.script.remix = { source_id: modele, changements: ['accroche', 'cadrage', 'couleurs'], consigne: consigne };
+          }
+          var r = await rest('POST', 'social_contenus', fiche, 'return=representation');
+          await rest('PATCH', 'social_tendances?id=eq.' + t.id, { statut: 'en_test', contenu_id: r[0].id }); toast('Ajoutée au Studio, colonne En montage'); v.remove(); afficher();
+        } catch (e) { bo.disabled = false; toast(e.message); }
+        };
       };
     });
+    z.querySelectorAll('[data-aller]').forEach(function (b) { b.onclick = function () { aller(b.dataset.aller); }; });
+    z.querySelectorAll('[data-source]').forEach(function (b) { b.onclick = function () { sourceTendances = b.dataset.source; afficher(); }; });
     z.querySelectorAll('[data-passer]').forEach(function (b) { b.onclick = async function () { try { await rest('PATCH', 'social_tendances?id=eq.' + b.dataset.passer, { statut: 'abandonne' }); afficher(); } catch (e) { toast(e.message); } }; });
   }
 

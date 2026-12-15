@@ -3,6 +3,7 @@ title: "Acompte, arrhes ou empreinte bancaire : que choisir ?"
 titre_court: "Acompte, arrhes ou empreinte bancaire"
 description: "Acompte, arrhes ou empreinte bancaire : définitions, différences en cas d'annulation, exemple chiffré et bon choix pour un commerce de bouche ou un restaurant."
 date: 2026-11-27
+modified: 2026-12-15
 rubrique: Comparatif
 emoji: 🧾
 keywords:
@@ -22,14 +23,18 @@ faq:
   - q: "Quelle est la différence entre un acompte, des arrhes et une empreinte bancaire ?"
     r: "L'acompte est un premier paiement sur une commande ferme : ni le client ni le commerçant ne peut se désister librement. Les arrhes sont une somme versée d'avance que le client perd s'il annule, et que le commerçant rend au double si c'est lui qui annule. L'empreinte bancaire n'est pas un paiement : un montant est réservé sur la carte du client, sans débit, et il n'est prélevé que si le client ne vient pas."
   - q: "Quel logiciel choisir pour éviter les commandes non récupérées en click and collect ?"
-    r: "Il faut un outil de commande en ligne qui demande une garantie au moment de la commande, paiement en ligne ou empreinte bancaire, et qui propose des créneaux de retrait précis. Plusieurs logiciels de commande et de réservation le font. Marchéo en fait partie : empreinte bancaire optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, dans les offres à 39 € et 59 € par mois, sans engagement, avec 399 ou 549 € de frais d'installation uniques et 0 % de commission. Pour une commande prise plusieurs semaines à l'avance, un acompte pris en boutique reste plus adapté."
+    r: "Il faut un outil de commande en ligne qui demande une garantie au moment de la commande, paiement en ligne ou empreinte bancaire, et qui propose des créneaux de retrait précis. Plusieurs logiciels de commande et de réservation le font. Marchéo en fait partie : empreinte bancaire optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, dans les offres à 39 € et 59 € par mois, sans engagement, avec 0 % de commission."
   - q: "Faut-il acheter du matériel pour demander une empreinte bancaire ?"
     r: "Non. L'empreinte se prend en ligne, au moment où le client valide sa commande ou sa réservation. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : tout se règle depuis le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous l'encaissez avec votre terminal habituel."
+  - q: "Combien coûte un outil de commande avec empreinte bancaire ?"
+    r: "Avec Marchéo, l'empreinte bancaire est incluse dans les offres Click & Collect + Réservation à 39 € par mois et Click & Collect + Livraison à 59 € par mois, sans engagement, avec des frais d'installation uniques de 399 ou 549 € et 0 % de commission. Les frais bancaires du paiement par carte restent à prévoir."
   - q: "Un client peut-il récupérer son acompte s'il annule sa commande ?"
     r: "En principe non. L'acompte engage définitivement les deux parties, et le commerçant peut le conserver, voire demander le solde si la commande a été préparée. Rien ne vous empêche de le rendre par geste commercial. Si rien n'est précisé par écrit, la somme versée d'avance par un particulier est considérée comme des arrhes, pas comme un acompte."
 ---
 
-Un acompte est un premier paiement sur une commande ferme, des arrhes sont une somme que le client perd s'il annule, et une empreinte bancaire est un montant réservé sur sa carte sans être débité. Pour une commande retirée dans les jours qui viennent, l'empreinte bancaire est la garantie la plus légère pour le client. Pour une commande de fête prise plusieurs semaines à l'avance, l'acompte reste le plus adapté. Marchéo propose l'empreinte bancaire en option, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, dans ses offres à 39 € et 59 € par mois, sans commission.
+Un acompte est un premier paiement sur une commande ferme, des arrhes sont une somme que le client perd s'il annule, et une empreinte bancaire est un montant réservé sur sa carte sans être débité. Pour une commande retirée dans la semaine, l'empreinte bancaire est la garantie la plus légère. Pour une commande de fête prise des semaines à l'avance, l'acompte reste le plus adapté.
+
+Marchéo propose l'empreinte bancaire en option, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, dans ses offres à 39 € et 59 € par mois, sans commission.
 
 Ce comparatif complète notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet), qui explique comment éviter les commandes non récupérées. Il s'adresse aux traiteurs, bouchers, pâtissiers, poissonniers et restaurateurs qui préparent sur commande et ne veulent plus jeter un plateau ou garder une table vide. Pour voir à quoi ressemble une boutique en ligne de [traiteur avec click and collect](/solutions/traiteur), la démonstration est gratuite.
 
@@ -39,7 +44,7 @@ Ce sont trois façons d'obtenir un engagement du client avant de préparer sa co
 
 **L'acompte** est une partie du prix payée à la commande. La vente est ferme : le client doit le solde, le commerçant doit la commande. Aucun des deux ne peut se désister librement.
 
-**Les arrhes** sont aussi une somme versée d'avance, mais chacun garde le droit de renoncer. Le client qui annule perd ses arrhes. Le commerçant qui annule les rend au double. C'est la règle prévue par le Code de la consommation (article L214-1).
+**Les arrhes** sont aussi une somme versée d'avance, mais chacun garde le droit de renoncer. Le client qui annule perd ses arrhes. Le commerçant qui annule les rend au double. C'est la règle prévue par le Code de la consommation (article L214-1, à lire dans le [Code de la consommation sur Légifrance](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000032227360)).
 
 **L'empreinte bancaire** n'est pas un paiement. C'est une pré-autorisation : la banque du client réserve un montant sur sa carte, sans le débiter. Si le client vient, la réserve est libérée. S'il ne vient pas, le commerçant peut prélever tout ou partie du montant annoncé.
 
@@ -99,7 +104,9 @@ Restez souple avec les habitués. Un client fidèle qui prévient d'un empêchem
 
 Marchéo propose deux garanties en ligne : le paiement de la commande par carte, et l'empreinte bancaire pour les clients qui paient au retrait.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. L'empreinte bancaire est optionnelle. Vous choisissez le pourcentage du panier réservé, de 10 à 100 % au choix du commerçant (75 % conseillé), et elle est libérée 24 h après le retrait. Elle est incluse dans les offres Click & Collect + Réservation (39 € par mois) et Click & Collect + Livraison (59 € par mois), sans engagement, avec des frais d'installation uniques de 399 € ou 549 €. Les frais bancaires du paiement par carte restent à prévoir, comme pour tout paiement en ligne.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
+
+L'empreinte bancaire est optionnelle. Vous choisissez le pourcentage du panier réservé, de 10 à 100 % au choix du commerçant (75 % conseillé), et elle est libérée 24 h après le retrait. Elle est incluse dans les offres Click & Collect + Réservation (39 € par mois) et Click & Collect + Livraison (59 € par mois), sans engagement, avec des frais d'installation uniques de 399 € ou 549 €. Les frais bancaires du paiement par carte restent à prévoir, comme pour tout paiement en ligne.
 
 Soyons précis sur les limites. Sur Marchéo, les créneaux s'ouvrent sur les deux semaines à venir. Pour une commande prise plus tôt, l'acompte en boutique reste la bonne pratique. Le fonctionnement complet de l'empreinte, avec ce que dit la loi, est dans notre article sur [l'empreinte bancaire et le no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant).
 

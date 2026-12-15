@@ -226,6 +226,8 @@ window.toAsciiUrl = function(url) {
   //                PAS la page en cas d'échec — on retourne juste null.
   //                Si non fourni (cas boutique publique), on affiche
   //                l'écran "Commerce introuvable".
+  var COLONNES_PUBLIQUES = 'id,created_at,nom_boutique,slug,telephone,adresse,ville,code_postal,latitude,longitude,description,slogan,logo_url,photo_banniere_url,couleur_principale,couleur_accent,photos_boutique,horaires,option_click_collect,option_livraison,zone_livraison_km,frais_livraison,minimum_commande_livraison,empreinte_active,empreinte_seuil,empreinte_frais_noshow,empreinte_delai_annulation_h,bandeau_actif,bandeau_texte,fermeture_exceptionnelle,fermeture_message,instagram,facebook,plan_id,abonnement_actif,abonnement_debut,abonnement_fin,stripe_connect_actif,actif,en_pause,zone_livraison,min_commande_livraison,rayon_livraison_km,adresse_latitude,adresse_longitude,seuil_livraison_gratuite,hero_photo_url,business_type,business_config,favicon_url,empreinte_obligatoire,no_show_pct,cgv_plateforme_acceptees,cgv_plateforme_version,charte_acceptee,offre,media_urls,business_types_secondaires,palette,texte_histoire,rayons_images_custom,cancellation_policy_hours,empreinte_couvert_cents,delai_min_retrait_min,delai_min_livraison_min,delai_min_reservation_min,supprime_at,rayons_config,is_fixture,est_demo_ambassadeur,ambassadeur_prenom,stripe_connect_charges_enabled,stripe_connect_payouts_enabled,stripe_connect_details_submitted,fidelite_active,fidelite_objectif,fidelite_recompense_cents,fidelite_min_commande_cents,recap_hebdo_actif,montant_min_commande,pays,points_retrait_affichage,four_max_par_creneau,four_categories,vente_retrait,vente_livraison,google_place_id,a_compte';
+
   async function initBusiness(explicitSlug) {
     var slug = explicitSlug || resolveSlug();
     var isExplicit = !!explicitSlug;
@@ -233,9 +235,13 @@ window.toAsciiUrl = function(url) {
       // Slug non identifiable : inutile d'interroger l'API, on part directement
       // sur le meme chemin d'erreur qu'une boutique inexistante.
       if (!slug) throw new Error('COMMERCE_NOT_FOUND');
-      var r = await fetch(SB_URL + '/rest/v1/commercants?slug=eq.' + encodeURIComponent(slug) + '&select=*', {
-        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
-      });
+      // Colonnes publiques seulement (les e-mails, numéros Stripe et comptes
+      // ne sont plus lisibles avec la clé publique). Repli sur select=* tant
+      // que la base n'a pas la colonne a_compte.
+      var hdrs = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY };
+      var base = SB_URL + '/rest/v1/commercants?slug=eq.' + encodeURIComponent(slug) + '&select=';
+      var r = await fetch(base + COLONNES_PUBLIQUES, { headers: hdrs });
+      if (!r.ok) r = await fetch(base + '*', { headers: hdrs });
       var rows = await r.json();
       if (!rows.length) throw new Error('COMMERCE_NOT_FOUND');
       var business = rows[0];

@@ -3,6 +3,7 @@ title: "Place de marché ou boutique en ligne pour un commerce de bouche"
 titre_court: "Place de marché ou boutique en ligne"
 description: "Place de marché alimentaire ou boutique en ligne à votre nom ? Coûts, clients, expédition ou retrait : le comparatif honnête pour un commerce de bouche."
 date: 2026-11-14
+modified: 2026-12-13
 rubrique: Comparatif
 emoji: 🧺
 keywords:
@@ -21,16 +22,18 @@ metiers:
   - traiteur
 faq:
   - q: "Pour vendre mes produits alimentaires en ligne, vaut-il mieux une place de marché ou une boutique à mon nom ?"
-    r: "Cela dépend de vos clients. Si vous voulez expédier des colis dans toute la France à des gens qui ne vous connaissent pas, une place de marché ou un constructeur comme Shopify convient mieux. Si vos clients habitent autour de votre commerce, une boutique à votre nom avec retrait et livraison locale coûte moins cher et garde le client chez vous. Marchéo fait partie de ces options : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et avec 0 % de commission, plus 249, 399 ou 549 € de frais d'installation uniques. Beaucoup de commerçants combinent les deux."
+    r: "Cela dépend de vos clients. Si vous voulez expédier des colis dans toute la France à des gens qui ne vous connaissent pas, une place de marché ou un constructeur comme Shopify convient mieux. Si vos clients habitent autour de votre commerce, une boutique à votre nom coûte moins cher et garde le client chez vous. Marchéo en fait partie : 19, 39 ou 59 € par mois, sans engagement, 0 % de commission, plus 249 à 549 € d'installation unique."
   - q: "Marchéo est-il une place de marché ?"
     r: "Non. Marchéo n'est pas une place de marché : il ne regroupe pas plusieurs commerces sur un même site et ne vous apporte pas de clients nouveaux. C'est un logiciel qui crée votre propre boutique en ligne, à votre nom, que vous faites connaître par votre fiche Google, vos réseaux et votre vitrine. Marchéo ne livre pas non plus : il fournit l'outil pour organiser votre propre livraison."
   - q: "Faut-il acheter du matériel pour ouvrir sa boutique en ligne ?"
     r: "Non, pas avec un outil comme Marchéo : aucune tablette, imprimante ou caisse n'est à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Sur une place de marché, vérifiez aussi ce qui est demandé : certaines imposent des emballages ou un mode d'expédition précis."
+  - q: "Combien prend une place de marché alimentaire sur chaque vente ?"
+    r: "Le taux varie selon la place de marché et les services inclus, comme la visibilité, le paiement ou l'expédition. Pour comparer, les plateformes de livraison prennent en général 14 à 30 % par commande. Demandez le taux par écrit et vérifiez s'il s'applique aussi aux frais de port. Une boutique à votre nom comme Marchéo ne prend aucune commission : 19, 39 ou 59 € par mois, sans engagement."
   - q: "Peut-on vendre sur une place de marché et sur sa propre boutique en même temps ?"
     r: "Oui, et c'est souvent la meilleure solution au début. La place de marché sert à se faire connaître loin de chez soi, la boutique à son nom sert aux habitués du quartier. Relisez simplement le contrat de la place de marché : certaines encadrent les écarts de prix ou les messages glissés dans les colis."
 ---
 
-Une place de marché vous apporte des clients qui ne vous connaissent pas, contre une commission sur chaque vente, alors qu'une boutique en ligne à votre nom garde le client chez vous pour un prix fixe. Pour un commerce de bouche qui vend surtout autour de chez lui, la boutique à soi est presque toujours la moins chère : Marchéo, par exemple, coûte 19 à 59 € par mois sans engagement, avec 0 % de commission et sans matériel à acheter. Pour expédier des colis dans toute la France, une place de marché ou Shopify convient mieux.
+Une place de marché apporte des clients qui ne vous connaissent pas, contre une commission sur chaque vente. Une boutique en ligne à votre nom garde le client chez vous, pour un prix fixe. Pour un commerce de bouche qui vend autour de chez lui, la boutique à soi coûte moins cher : Marchéo coûte 19 à 59 € par mois, 0 % de commission, sans engagement. Pour expédier des colis dans toute la France, une place de marché ou Shopify convient mieux.
 
 Cette page complète notre guide pour [créer sa boutique en ligne pour son commerce](/blog/creer-sa-boutique-en-ligne-commerce). Elle compare les deux modèles sur ce qui compte pour un primeur, un fromager, un boucher ou un poissonnier : le coût, la relation client, l'expédition et le temps passé. Les primeurs trouveront le détail des fonctions sur [la solution pour primeur](/solutions/primeur).
 
@@ -95,7 +98,7 @@ Dans ce cas, vos clients vous connaissent déjà. Ils veulent commander leur pan
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes sans créer de compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège contre les commandes non retirées : elle est libérée 24 h après le retrait.
 
-Deux précisions honnêtes. Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil pour que vous organisiez votre propre livraison. Et ce n'est pas une place de marché : il ne vous apporte pas de clients, il vous donne un endroit à vous où vos clients commandent.
+Deux précisions honnêtes. Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil pour que vous organisiez votre propre livraison. Et ce n'est pas une place de marché : il ne vous apporte pas de clients, il vous donne un endroit à vous où vos clients commandent. Pour la faire connaître sans budget, suivez notre guide pour [faire connaître sa boutique en ligne](/blog/faire-connaitre-boutique-en-ligne-commerce) : QR code, fiche Google, comptoir et réseaux, dans l'ordre.
 
 ## Peut-on utiliser les deux en même temps ?
 
@@ -109,7 +112,7 @@ Pour que cela fonctionne, trois règles suffisent :
 
 ## Que vérifier avant de s'inscrire sur une place de marché ?
 
-Avant de signer, demandez par écrit ce que vous paierez réellement et ce que vous garderez. Cinq points comptent :
+Avant de signer, demandez par écrit ce que vous paierez réellement et ce que vous garderez. Les règles générales de la vente en ligne sont sur la fiche [faire du commerce en ligne](https://entreprendre.service-public.gouv.fr/vosdroits/F23455) de Service Public Entreprendre. Cinq points comptent :
 
 - le taux de commission, et s'il s'applique aussi aux frais de port ;
 - le délai au bout duquel l'argent vous est reversé ;

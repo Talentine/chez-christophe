@@ -13,6 +13,9 @@
 //                         body: { commercant_id }
 //                         return: { actif, charges_enabled, payouts_enabled, details_submitted }
 //
+// Accès : réservé au propriétaire de la boutique, à un rôle autorisé sur
+// cette boutique, à un admin ou à un appel serveur (service role).
+//
 // Variables d'environnement requises :
 //   STRIPE_SECRET_KEY
 //   STRIPE_CONNECT_REFRESH_URL   (ex: https://xn--marcho-fva.fr/app?stripe=refresh)
@@ -65,15 +68,35 @@ serve(async (req) => {
 
   try {
     const { action, ...payload } = await req.json();
-    if (action === 'onboarding')     return await actionOnboarding(payload);
-    if (action === 'dashboard-link') return await actionDashboardLink(payload);
-    if (action === 'status')         return await actionStatus(payload);
+    if (action === 'onboarding')     return await actionOnboarding(payload, req);
+    if (action === 'dashboard-link') return await actionDashboardLink(payload, req);
+    if (action === 'status')         return await actionStatus(payload, req);
     return json({ error: 'Unknown action' }, 400);
   } catch (e) {
     console.error('[stripe-connect]', e);
     return json({ error: e.message || String(e) }, 500);
   }
 });
+
+// ── Contrôle d'accès : seul le propriétaire de la boutique, un rôle autorisé
+//    sur cette boutique, un admin ou un appel serveur (service role) passe. ──
+async function verifierAcces(req: Request, commercant_id: string, roles: string[]) {
+  if (!/^[0-9a-f-]{36}$/i.test(String(commercant_id))) return { ok: false, status: 400, error: 'commercant_id invalide' };
+  const h = req.headers.get('Authorization') || '';
+  const jwt = h.startsWith('Bearer ') ? h.slice(7) : '';
+  if (!jwt) return { ok: false, status: 401, error: 'Authentification requise' };
+  if (jwt === Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')) return { ok: true };
+  const { data, error } = await supabase.auth.getUser(jwt);
+  const user = error ? null : data?.user;
+  if (!user) return { ok: false, status: 401, error: 'Session invalide ou expirée' };
+  const { data: proprio } = await supabase.from('commercants').select('id')
+    .eq('id', commercant_id).eq('auth_user_id', user.id).maybeSingle();
+  if (proprio) return { ok: true };
+  const { data: role } = await supabase.from('roles_utilisateurs').select('user_id').eq('user_id', user.id)
+    .or('role.eq.admin,and(commercant_id.eq.' + commercant_id + ',role.in.(' + roles.join(',') + '))')
+    .limit(1).maybeSingle();
+  return role ? { ok: true } : { ok: false, status: 403, error: 'Accès refusé' };
+}
 
 // ── Charger le commerçant depuis Supabase ──────────────────
 async function loadCommercant(commercant_id: string) {
@@ -87,8 +110,10 @@ async function loadCommercant(commercant_id: string) {
 }
 
 // ── ONBOARDING ─────────────────────────────────────────────
-async function actionOnboarding({ commercant_id }: any) {
+async function actionOnboarding({ commercant_id }: any, req: Request) {
   if (!commercant_id) return json({ error: 'commercant_id requis' }, 400);
+  const acces = await verifierAcces(req, commercant_id, ['commercant']);
+  if (!acces.ok) return json({ error: acces.error }, acces.status);
 
   const c = await loadCommercant(commercant_id);
 
@@ -139,8 +164,10 @@ async function actionOnboarding({ commercant_id }: any) {
 }
 
 // ── DASHBOARD LINK ─────────────────────────────────────────
-async function actionDashboardLink({ commercant_id }: any) {
+async function actionDashboardLink({ commercant_id }: any, req: Request) {
   if (!commercant_id) return json({ error: 'commercant_id requis' }, 400);
+  const acces = await verifierAcces(req, commercant_id, ['commercant']);
+  if (!acces.ok) return json({ error: acces.error }, acces.status);
 
   const c = await loadCommercant(commercant_id);
   if (!c.stripe_connect_id) return json({ error: 'Compte Stripe non créé' }, 400);
@@ -150,8 +177,26 @@ async function actionDashboardLink({ commercant_id }: any) {
 }
 
 // ── STATUS ─────────────────────────────────────────────────
-async function actionStatus({ commercant_id }: any) {
+async function actionStatus({ commercant_id }: any, req: Request) {
   if (!commercant_id) return json({ error: 'commercant_id requis' }, 400);
+  const acces = await verifierAcces(req, commercant_id, ['commercant', 'salarie']);
+  if (!acces.ok) {
+    if (acces.status !== 401) return json({ error: acces.error }, acces.status);
+    // Appel sans session (ancienne version du dashboard encore en cache) :
+    // lecture seule des indicateurs déjà publics, sans appel Stripe, sans
+    // écriture en base, sans identifiant de compte.
+    const { data: f } = await supabase.from('commercants')
+      .select('stripe_connect_actif, stripe_connect_charges_enabled, stripe_connect_payouts_enabled, stripe_connect_details_submitted')
+      .eq('id', commercant_id).maybeSingle();
+    if (!f) return json({ error: acces.error }, acces.status);
+    return json({
+      actif: !!f.stripe_connect_actif,
+      charges_enabled: !!f.stripe_connect_charges_enabled,
+      payouts_enabled: !!f.stripe_connect_payouts_enabled,
+      details_submitted: !!f.stripe_connect_details_submitted,
+      requirements: null,
+    });
+  }
 
   const c = await loadCommercant(commercant_id);
   if (!c.stripe_connect_id) {

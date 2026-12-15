@@ -1656,6 +1656,10 @@ async function chargerRayons(commercantId) {
     const rang = (c) => { const i = rayonsCfg.ordre.indexOf(c.slug); return i < 0 ? 999 : i; };
     cats = cats.map((c, i) => ({ c, i })).sort((a, b) => (rang(a.c) - rang(b.c)) || (a.i - b.i)).map(x => x.c);
   }
+  // Plus aucun rayon paniers visible → pas d'onglet « Paniers » qui mènerait à une page vide
+  if (!(b.business_config || {}).formules_rayon && !cats.some((c => ['paniers','plateaux','plateaux-fromage','plats-cuisines-bouch','buffets'].includes(c.slug) || String(c.slug || '').startsWith('paniers-')))) {
+    document.querySelectorAll('.bottom-nav .nav-item[href*="cat=paniers"]').forEach(a => a.style.display = 'none');
+  }
   if (!cats.length) { grid.innerHTML = '<p style="text-align:center;color:var(--texte-doux);grid-column:span 2;">Aucun rayon à afficher.</p>'; return; }
   const cfg = window.__CONFIG__;
   const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -2747,8 +2751,16 @@ function appliquerConfigUI(cfg) {
 
   // Hero info par métier
   const bt = b.business_type || 'primeur';
-  const heroInfo = HEROES_PAR_METIER[bt] || HEROES_PAR_METIER.primeur;
-  const labelMetier = cfg.label || heroInfo.label;
+  // Textes du haut de page : business_config.label_metier / hero_titre / hero_sous_titre
+  // remplacent ceux du métier (ex. une pâtisserie rangée en boulangerie)
+  const bc = b.business_config || {};
+  const heroDefaut = HEROES_PAR_METIER[bt] || HEROES_PAR_METIER.primeur;
+  const heroInfo = {
+    titre: bc.hero_titre || heroDefaut.titre,
+    sousTitre: bc.hero_sous_titre || heroDefaut.sousTitre,
+    label: bc.label_metier || heroDefaut.label,
+  };
+  const labelMetier = bc.label_metier || cfg.label || heroInfo.label;
   const nom = b.nom_boutique || b.nom || 'Boutique';
 
   // Titre du document (onglet navigateur) : celui écrit par le serveur (api/page-boutique.js) fait foi
@@ -2825,10 +2837,12 @@ function appliquerConfigUI(cfg) {
   showIf('statutOuverture', true);
 
   // Labels sections
-  setText('titreRayons',    cfg.labels?.produits    || 'Nos rayons');
-  setText('titreArrivage',  cfg.labels?.arrivage    || 'Nouveautés');
-  setText('titreCoupsCoeur', cfg.labels?.coups_coeur || 'Nos sélections');
-  setText('badgeArrivage',  cfg.labels?.arrivage    || 'Arrivage du jour');
+  // business_config.labels (par boutique) l'emporte sur les libellés du métier
+  const lbl = Object.assign({}, cfg.labels || {}, bc.labels || {});
+  setText('titreRayons',    lbl.produits    || 'Nos rayons');
+  setText('titreArrivage',  lbl.arrivage    || 'Nouveautés');
+  setText('titreCoupsCoeur', lbl.coups_coeur || 'Nos sélections');
+  setText('badgeArrivage',  lbl.arrivage    || 'Arrivage du jour');
 
   // Seuil livraison
   const seuil = b.seuil_livraison_gratuite || b.min_commande_livraison || 25;
@@ -3307,7 +3321,20 @@ if ('serviceWorker' in navigator) {
       var SB_KEY = (typeof SUPABASE_KEY !== 'undefined') ? SUPABASE_KEY : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwdmR6aHp3Zm10bmlvZWR5ZmdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NDYwMTgsImV4cCI6MjA5MjAyMjAxOH0.NnMHas3OCJxfqQW3lUG9LDrklsuO_c9-Xpm41K5q1uc';
 
       // UPSERT par endpoint
-      await fetch(SB_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
+      // Enregistrement via la fonction serveur push_enregistrer (la table n'est
+      // plus modifiable directement). Repli sur l'ancien appel si elle manque.
+      var pushHdrs = { 'Content-Type':'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY };
+      var pushR = await fetch(SB_URL + '/rest/v1/rpc/push_enregistrer', {
+        method: 'POST', headers: pushHdrs,
+        body: JSON.stringify({
+          p_endpoint: subJson.endpoint,
+          p_p256dh: subJson.keys?.p256dh,
+          p_auth: subJson.keys?.auth,
+          p_client_id: session.client_id || null,
+          p_user_agent: navigator.userAgent.slice(0, 200),
+        }),
+      });
+      if (pushR.status === 404) await fetch(SB_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
         method: 'POST',
         headers: {
           'Content-Type':'application/json',

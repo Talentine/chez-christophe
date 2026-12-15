@@ -1,5 +1,10 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/lien-de-commande-instagram-commerce",
+  "/blog/achil-ou-marcheo-primeur",
+  "/blog/fast-food-livraison-a-domicile",
+  "/blog/faire-connaitre-boutique-en-ligne-commerce",
+  "/blog/vente-en-ligne-alimentaire-reglementation",
   "/blog/alternative-wix-commerce-de-bouche",
   "/blog/livraison-galette-des-rois-entreprise",
   "/blog/heustach-ou-marcheo-click-and-collect",

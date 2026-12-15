@@ -5,7 +5,7 @@ description: "Vendre au poids en ligne quand on est boucher, poissonnier ou from
 meta_title: "Vendre au poids en ligne : le guide des métiers de bouche"
 meta_description: "Vendre au poids en ligne : commandes au kilo, aux 100 g ou à la pièce, prix affiché, ajustement à la pesée et paiement. Le guide des métiers de bouche."
 date: 2026-09-21
-modified: 2026-12-10
+modified: 2026-12-13
 rubrique: Guide
 emoji: ⚖️
 keywords:
@@ -67,7 +67,7 @@ Trois modes suffisent à couvrir un catalogue : le prix au kilo avec poids chois
 2. **Le format fixe.** Barquette de 250 g, plateau six personnes, botte de radis, corbeille de fruits. Le poids est intégré au produit, le prix ne bouge pas, le client ne se pose aucune question. À utiliser dès que c'est possible : c'est le mode qui convertit le mieux.
 3. **La pièce à poids variable.** Le poulet fermier, le bar entier, le jambon. Vous vendez une pièce, mais elle pèse entre 1,2 et 1,6 kg. On affiche une fourchette, un prix au kilo, et on ajuste à la pesée.
 
-Une boutique bien réglée mélange les trois. Le réflexe utile est de basculer en format fixe tout ce qui peut l'être. La moitié d'un catalogue de fromagerie ou de traiteur se vend très bien en barquettes et en plateaux. Chaque produit passé en format fixe est une hésitation en moins pour le client.
+Une boutique bien réglée mélange les trois. Le réflexe utile est de basculer en format fixe tout ce qui peut l'être. La moitié d'un catalogue de fromagerie ou de traiteur se vend très bien en barquettes et en plateaux. Chaque produit passé en format fixe est une hésitation en moins pour le client. Quel que soit le mode, le prix au kilo reste affiché : c'est l'une des règles de la [vente en ligne alimentaire et de sa réglementation](/blog/vente-en-ligne-alimentaire-reglementation).
 
 Pour un fromager, notre guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie) détaille quoi mettre en ligne et comment régler les créneaux.
 

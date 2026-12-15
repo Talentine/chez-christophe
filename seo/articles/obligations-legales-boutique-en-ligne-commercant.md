@@ -3,7 +3,7 @@ title: "Ouvrir sa boutique en ligne : les obligations légales du commerçant"
 titre_court: "Obligations légales d'une boutique en ligne"
 description: "Mentions légales, CGV, rétractation, allergènes, médiateur, données clients : ce qu'un commerçant doit prévoir pour vendre en ligne, sans jargon."
 date: 2026-10-28
-modified: 2026-12-12
+modified: 2026-12-13
 rubrique: Guide
 emoji: ⚖️
 keywords:
@@ -90,7 +90,7 @@ L'absence de rétractation ne vous empêche pas d'être plus souple. Beaucoup de
 
 ## Faut-il afficher les allergènes sur une boutique en ligne ?
 
-Oui. Le règlement européen sur l'information des consommateurs impose que les informations obligatoires, dont les 14 allergènes majeurs, soient disponibles avant l'achat quand la vente se fait à distance. Cela vaut aussi pour les produits non emballés vendus en boutique.
+Oui. Le règlement européen sur l'information des consommateurs impose que les informations obligatoires, dont les 14 allergènes majeurs, soient disponibles avant l'achat quand la vente se fait à distance. Cela vaut aussi pour les produits non emballés vendus en boutique. Le détail par métier (origine du bœuf, mentions du poisson, prix au kilo) est dans notre article sur la [réglementation de la vente en ligne alimentaire](/blog/vente-en-ligne-alimentaire-reglementation).
 
 Le plus simple est de les écrire dans la description de chaque produit concerné : « contient : gluten, œufs, lait ». Pour un traiteur ou une pizzeria, c'est souvent la première question des clients. La page [click & collect pour traiteur](/solutions/traiteur) montre comment présenter un catalogue de plats.
 
