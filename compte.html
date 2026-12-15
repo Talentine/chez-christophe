@@ -775,7 +775,20 @@ window.onbActiverNotifs = async function() {
     }
     const session = getSession() || {};
     const subJson = sub.toJSON();
-    await fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
+    // Enregistrement via la fonction serveur push_enregistrer (la table n'est
+    // plus modifiable directement). Repli sur l'ancien appel si elle manque.
+    var pushHdrs = { 'Content-Type':'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY };
+    var pushR = await fetch(SUPABASE_URL + '/rest/v1/rpc/push_enregistrer', {
+      method: 'POST', headers: pushHdrs,
+      body: JSON.stringify({
+        p_endpoint: subJson.endpoint,
+        p_p256dh: subJson.keys?.p256dh,
+        p_auth: subJson.keys?.auth,
+        p_client_id: session.client_id || null,
+        p_user_agent: navigator.userAgent.slice(0, 200),
+      }),
+    });
+    if (pushR.status === 404) await fetch(SUPABASE_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
       method: 'POST',
       headers: {
         'Content-Type':'application/json',

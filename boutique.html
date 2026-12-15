@@ -3321,7 +3321,20 @@ if ('serviceWorker' in navigator) {
       var SB_KEY = (typeof SUPABASE_KEY !== 'undefined') ? SUPABASE_KEY : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwdmR6aHp3Zm10bmlvZWR5ZmdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NDYwMTgsImV4cCI6MjA5MjAyMjAxOH0.NnMHas3OCJxfqQW3lUG9LDrklsuO_c9-Xpm41K5q1uc';
 
       // UPSERT par endpoint
-      await fetch(SB_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
+      // Enregistrement via la fonction serveur push_enregistrer (la table n'est
+      // plus modifiable directement). Repli sur l'ancien appel si elle manque.
+      var pushHdrs = { 'Content-Type':'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY };
+      var pushR = await fetch(SB_URL + '/rest/v1/rpc/push_enregistrer', {
+        method: 'POST', headers: pushHdrs,
+        body: JSON.stringify({
+          p_endpoint: subJson.endpoint,
+          p_p256dh: subJson.keys?.p256dh,
+          p_auth: subJson.keys?.auth,
+          p_client_id: session.client_id || null,
+          p_user_agent: navigator.userAgent.slice(0, 200),
+        }),
+      });
+      if (pushR.status === 404) await fetch(SB_URL + '/rest/v1/push_subscriptions?on_conflict=endpoint', {
         method: 'POST',
         headers: {
           'Content-Type':'application/json',

@@ -38,7 +38,7 @@
       && biz.abonnement_actif !== true
       && biz.is_fixture !== true
       && biz.est_demo_ambassadeur !== true
-      && !!biz.auth_user_id;
+      && (biz.a_compte === true || !!biz.auth_user_id);
   }
 
   function noindex() {
