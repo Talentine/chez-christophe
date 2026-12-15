@@ -580,6 +580,50 @@ function multiPointsActif() {
   return pointsRetrait.length > 0;
 }
 
+// Option « reception_par_point » (opt-in : business_config.reception_par_point = true) : chaque point de retrait
+// devient une carte à l'étape « Mode de réception » (ex. Retrait en boutique / Point de
+// livraison), empilées dans l'ordre des points. Le client choisit d'abord le lieu, puis
+// ne voit que les créneaux de ce lieu. Les autres boutiques ne changent pas.
+let pointChoisi = null;
+function choixPointActif() {
+  return !!(__BIZ__ && __BIZ__.business_config && __BIZ__.business_config.reception_par_point === true && pointsRetrait.length > 1);
+}
+function installerCartesPoints() {
+  if (!choixPointActif()) return;
+  const carteR = document.getElementById('modeRetrait');
+  const grille = carteR && carteR.parentElement;
+  if (!grille || document.querySelector('.mode-card-point')) return;
+  carteR.style.display = 'none';
+  grille.style.gridTemplateColumns = '1fr';
+  grille.classList.add('grille-points');
+  if (!document.getElementById('style-grille-points')) {
+    const st = document.createElement('style');
+    st.id = 'style-grille-points';
+    st.textContent = '.grille-points{grid-template-columns:1fr!important}.grille-points>#modeRetrait{display:none!important}';
+    document.head.appendChild(st);
+  }
+  pointsRetrait.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'mode-card mode-card-point';
+    d.dataset.point = p.id;
+    d.style.textAlign = 'left';
+    d.innerHTML = '<div class="mode-card-titre" style="font-size:15px;font-weight:700;">' + (i === 0 ? '🏪 ' : '📍 ') + escHtml(p.nom) + '</div>'
+      + '<div class="mode-card-prix">' + escHtml([adressePoint(p), p.infos].filter(Boolean).join(' · ') || 'Gratuit') + '</div>';
+    d.onclick = () => choisirPoint(p.id);
+    grille.insertBefore(d, carteR);
+  });
+  choisirPoint(pointsRetrait[0].id);
+}
+function choisirPoint(id) {
+  pointChoisi = id;
+  choisirMode('retrait');
+}
+function majCartesPoints() {
+  document.querySelectorAll('.mode-card-point').forEach(el => {
+    el.classList.toggle('actif', modeCommande === 'retrait' && el.dataset.point === pointChoisi);
+  });
+}
+
 function adressePoint(p) {
   if (!p) return '';
   return [p.adresse, [p.code_postal, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
@@ -616,7 +660,8 @@ async function bootCommerce() {
   appliquerConfigLivraison();
   // Points de retrait multiples
   await chargerPointsRetrait();
-  if (multiPointsActif()) {
+  installerCartesPoints();
+  if (multiPointsActif() && !choixPointActif()) {
     const t = document.querySelector('#modeRetrait .mode-card-titre');
     if (t) t.textContent = pointsRetrait.length > 1 ? 'Retrait sur place' : 'Retrait';
     const ic = document.querySelector('#modeRetrait .mode-card-icon');
@@ -794,6 +839,7 @@ function choisirMode(mode) {
   document.getElementById('modeLivraison').classList.toggle('actif', mode === 'livraison');
   document.getElementById('adresseSection').style.display = mode === 'livraison' ? 'block' : 'none';
   document.getElementById('adresseErreur').classList.remove('visible');
+  if (typeof majCartesPoints === 'function') majCartesPoints();
   renderRecap();
   mettreAJourCTA();
 }
@@ -1040,7 +1086,10 @@ async function chargerCreneaux() {
           : 'Livraison à domicile');
   } else {
     document.getElementById('creneauTitre').textContent = '🕐 Créneau de retrait';
-    if (multiPointsActif()) {
+    const pc = choixPointActif() && pointChoisi ? pointsRetrait.find(p => p.id === pointChoisi) : null;
+    if (pc) {
+      document.getElementById('creneauSub').textContent = pc.nom + (adressePoint(pc) ? ' · ' + adressePoint(pc) : '') + (pc.infos ? ' · ' + pc.infos : '');
+    } else if (multiPointsActif()) {
       document.getElementById('creneauSub').textContent = pointsRetrait.length > 1
         ? 'Choisissez le lieu et l\'horaire qui vous conviennent'
         : 'Retrait — ' + pointsRetrait[0].nom + (adressePoint(pointsRetrait[0]) ? ' · ' + adressePoint(pointsRetrait[0]) : '');
@@ -1064,10 +1113,11 @@ async function chargerCreneaux() {
   // Plusieurs points : on garde plus de créneaux (répartis ensuite par lieu)
   const multi = type === 'retrait' && multiPointsActif();
   // Créneau rattaché à un point désactivé / supprimé → masqué
-  const dataVisibles = multi
+  let dataVisibles = multi
     ? data.filter(c => !c.point_retrait_id || pointsRetrait.some(p => p.id === c.point_retrait_id))
     : data;
-  const limiteAff = multi ? 200 : 12;
+  if (multi && choixPointActif() && pointChoisi) dataVisibles = dataVisibles.filter(c => c.point_retrait_id === pointChoisi);
+  const limiteAff = multi ? ((choixPointActif() && pointChoisi) ? 16 : 200) : 12;
   creneaux = genererCreneauxSemaine(dataVisibles, multi ? 200 : 60);
   // Livraison : on retire les créneaux qui ont atteint leur nombre max de livraisons
   // (le serveur revérifie à la création de la commande, trigger trg_livraison_capacite).
@@ -1218,7 +1268,7 @@ function carteCreneauHtml(c, i, avecLieu) {
 
 function renderCreneaux() {
   const grid = document.getElementById('creneauxGrid');
-  const multi = modeCommande !== 'livraison' && multiPointsActif();
+  const multi = modeCommande !== 'livraison' && multiPointsActif() && !(choixPointActif() && pointChoisi);
 
   if (!multi) {
     grid.style.display = '';

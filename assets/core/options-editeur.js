@@ -35,12 +35,23 @@
         choix: [{ label: 'Confiture de cerises noires', prix: 4.5 }, { label: 'Cerneaux de noix', prix: 3 }, { label: 'Pain aux figues', prix: 4.9 }] } },
       { cle: 'compo', titre: 'Composition du plateau', composition: true },
     ],
+    restaurant: [
+      { cle: 'entree', titre: 'Entrée au choix', groupe: { label: 'Entrée', choix: ['Salade composée', 'Salade de crudités'] } },
+      { cle: 'plat', titre: 'Plat au choix', groupe: { label: 'Plat', choix: ['Plat du jour', 'Grillade du jour et frites'] } },
+      { cle: 'dessert', titre: 'Dessert au choix', groupe: { label: 'Dessert', choix: ['Dessert du jour', 'Fromage blanc'] } },
+      { cle: 'boisson', titre: 'Boisson au choix', groupe: { label: 'Boisson', choix: ['Eau 50 cl', 'Coca-Cola 33 cl', 'Orangina 33 cl'] } },
+      { cle: 'sauce', titre: 'Sauce au choix', groupe: { label: 'Sauce', choix: ['Ketchup', 'Mayonnaise', 'Barbecue'] } },
+      { cle: 'supp', titre: 'Suppléments payants', groupe: { label: 'Suppléments', multiple: true, choix: [{ label: 'Supplément fromage', prix: 1 }] } },
+    ],
     _defaut: [
       { cle: 'choix', titre: 'Un choix à faire', groupe: { label: 'Votre choix', choix: ['Option 1', 'Option 2'] } },
       { cle: 'supp', titre: 'Suppléments payants', groupe: { label: 'Suppléments', multiple: true, choix: [{ label: 'Supplément', prix: 1 }] } },
       { cle: 'compo', titre: 'Composition', composition: true },
     ],
   };
+
+  // Métiers de la restauration : mêmes modèles
+  var ALIAS = { fastfood: 'restaurant', pizzeria: 'restaurant', traiteur: 'restaurant' };
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -106,7 +117,7 @@
     var el = document.getElementById(id), st = etats[id];
     if (!el || !st) return;
     var e = st.etat;
-    var modeles = MODELES[st.metier] || MODELES._defaut;
+    var modeles = MODELES[ALIAS[st.metier] || st.metier] || MODELES._defaut;
     var labelsPris = e.groupes.map(function (g) { return g.label; });
     var vide = !e.groupes.length && !e.compoActive;
 
@@ -172,7 +183,7 @@
       var e = st.etat, gi = +b.dataset.g, ci = +b.dataset.c;
       if (b.dataset.mod) {
         if (b.classList.contains('on')) return;
-        var m = (MODELES[st.metier] || MODELES._defaut).filter(function (x) { return x.cle === b.dataset.mod; })[0];
+        var m = (MODELES[ALIAS[st.metier] || st.metier] || MODELES._defaut).filter(function (x) { return x.cle === b.dataset.mod; })[0];
         if (!m) return;
         if (m.composition) { e.compoActive = true; }
         else e.groupes.push(versEtat({ groupes: [clone(m.groupe)] }).groupes[0]);
