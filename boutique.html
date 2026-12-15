@@ -472,6 +472,10 @@
   .univers-nom { font-size: 24px; font-weight: 700; line-height: 1.1; text-shadow: 0 1px 6px rgba(0,0,0,0.35); }
   .univers-sous { font-size: 13px; opacity: 0.92; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .univers-cta { font-size: 12px; font-weight: 600; margin-top: 6px; opacity: 0.95; }
+  .univers-entete { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .univers-retour { background: none; border: none; padding: 4px 0; font: inherit; font-size: 13px; color: var(--texte-doux); cursor: pointer; }
+  .univers-entete-nom { flex-basis: 100%; order: 2; font-size: 22px; font-weight: 700; color: var(--texte); }
+  .univers-tout { font-size: 13px; font-weight: 600; color: var(--or); cursor: pointer; text-decoration: none; }
 
   .rayon-nom {
     font-size: 14px;
@@ -1691,22 +1695,17 @@ async function chargerRayons(commercantId) {
   const univers = (b.business_config || {}).univers;
   if (Array.isArray(univers) && univers.length) {
     const parSlug = {}; cats.forEach(c => { parSlug[c.slug] = c; });
-    grid.innerHTML = univers.map(u => {
-      const sous = (u.rayons || []).map(sl => parSlug[sl]).filter(Boolean);
-      const resume = u.sous_titre || sous.slice(0, 4).map(c => c.nom).join(' · ') + (sous.length > 4 ? '…' : '');
-      const img = u.image
-        ? '<img src="' + escAttr(u.image) + '" alt="' + escAttr(u.nom) + '" loading="lazy">'
-        : '<div class="univers-emoji">' + (u.emoji || '🌿') + '</div>';
-      return '<div class="univers-card" onclick="voirUnivers(\'' + escAttr(u.slug) + '\')">'
-           + img
-           + '<div class="univers-txt"><div class="univers-nom">' + escAttr(u.nom) + '</div>'
-           + '<div class="univers-sous">' + escAttr(resume) + '</div>'
-           + '<div class="univers-cta">' + sous.length + ' rayon' + (sous.length > 1 ? 's' : '') + ' →</div></div>'
-           + '</div>';
-    }).join('');
+    window.__universAccueil = { univers, parSlug, customImages };
+    afficherUniversAccueil();
     return;
   }
-  grid.innerHTML = cats.map(c => {
+  grid.innerHTML = cats.map(c => rayonTileHtml(c, customImages)).join('');
+}
+
+// Carte d'un rayon (photo + nom), ouvre le catalogue sur ce rayon
+function rayonTileHtml(c, customImages) {
+  const cfg = window.__CONFIG__;
+  const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const emojiFb = c.emoji || (cfg ? cfg.emoji : '🌿');
     const slugAttr = escAttr(c.slug);
     const nomAttr = escAttr(c.nom);
@@ -1724,7 +1723,6 @@ async function chargerRayons(commercantId) {
          + img
          + '<div class="rayon-nom">' + c.nom + '</div>'
          + '</div>';
-  }).join('');
 }
 
 // Fallback pour les images de rayon qui ne se chargent pas
@@ -2481,7 +2479,50 @@ function setNav(el) {
   el.classList.add('active');
 }
 
+// Accueil à univers : les grandes cartes (Primeur, Fromagerie…)
+function afficherUniversAccueil() {
+  const st = window.__universAccueil; if (!st) return;
+  const { univers, parSlug } = st;
+  const grid = document.getElementById('rayonsGrid');
+  const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    grid.innerHTML = univers.map(u => {
+      const sous = (u.rayons || []).map(sl => parSlug[sl]).filter(Boolean);
+      const resume = u.sous_titre || sous.slice(0, 4).map(c => c.nom).join(' · ') + (sous.length > 4 ? '…' : '');
+      const img = u.image
+        ? '<img src="' + escAttr(u.image) + '" alt="' + escAttr(u.nom) + '" loading="lazy">'
+        : '<div class="univers-emoji">' + (u.emoji || '🌿') + '</div>';
+      return '<div class="univers-card" onclick="voirUnivers(\'' + escAttr(u.slug) + '\')">'
+           + img
+           + '<div class="univers-txt"><div class="univers-nom">' + escAttr(u.nom) + '</div>'
+           + '<div class="univers-sous">' + escAttr(resume) + '</div>'
+           + '<div class="univers-cta">' + sous.length + ' rayon' + (sous.length > 1 ? 's' : '') + ' →</div></div>'
+           + '</div>';
+    }).join('');
+}
+
+// Clic sur un univers : ses sous-catégories (rayons) en photos, à la place des grandes cartes
 function voirUnivers(slug) {
+  const st = window.__universAccueil;
+  const u = st && st.univers.find(x => x.slug === slug);
+  if (!u) {
+    const url = `catalogue.html?univers=${encodeURIComponent(slug)}`;
+    window.location.href = (window.CC && window.CC.url) ? window.CC.url(url) : url;
+    return;
+  }
+  const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const sous = (u.rayons || []).map(sl => st.parSlug[sl]).filter(Boolean);
+  const grid = document.getElementById('rayonsGrid');
+  grid.innerHTML = '<div class="univers-entete">'
+      + '<button class="univers-retour" onclick="afficherUniversAccueil()">← Toutes les catégories</button>'
+      + '<div class="univers-entete-nom">' + escAttr(u.nom) + '</div>'
+      + '<a class="univers-tout" onclick="voirToutUnivers(\'' + escAttr(u.slug) + '\')">Tout voir →</a>'
+      + '</div>'
+      + sous.map(c => rayonTileHtml(c, st.customImages)).join('');
+  const sec = document.getElementById('rayons');
+  if (sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function voirToutUnivers(slug) {
   const u = `catalogue.html?univers=${encodeURIComponent(slug)}`;
   window.location.href = (window.CC && window.CC.url) ? window.CC.url(u) : u;
 }
