@@ -3,7 +3,7 @@ title: "Vendre sur Instagram sans site internet : est-ce possible ?"
 titre_court: "Vendre sur Instagram sans site ?"
 description: "Peut-on prendre les commandes de son commerce sur Instagram sans site internet ? Ce qui marche, ce qui coince, et quand ajouter une boutique en ligne."
 date: 2026-11-28
-modified: 2026-12-06
+modified: 2026-12-15
 rubrique: Guide
 emoji: 📸
 keywords:
@@ -89,7 +89,7 @@ Trois moments rendent le passage presque obligatoire :
 
 ## Comment relier Instagram et sa boutique en ligne ?
 
-Le lien se fait en quatre endroits, et aucun ne demande de compétence technique. L'idée est simple : Instagram donne envie, la boutique prend la commande.
+Le lien se fait en quatre endroits, et aucun ne demande de compétence technique. L'idée est simple : Instagram donne envie, la boutique prend la commande. Le pas à pas, réglage par réglage, est dans notre guide [où mettre son lien de commande Instagram](/blog/lien-de-commande-instagram-commerce).
 
 | Endroit | Ce que vous y mettez |
 | --- | --- |

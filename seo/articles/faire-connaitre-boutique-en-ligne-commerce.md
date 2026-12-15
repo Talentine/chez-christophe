@@ -3,6 +3,7 @@ title: "Faire connaître sa boutique en ligne : le guide du commerçant"
 titre_court: "Faire connaître sa boutique en ligne"
 description: "Faire connaître la boutique en ligne de votre commerce : QR code, fiche Google, comptoir, réseaux, coût de chaque support et ordre à suivre la première semaine."
 date: 2026-12-13
+modified: 2026-12-15
 rubrique: Guide
 emoji: 📣
 keywords:
@@ -47,7 +48,7 @@ Commencez par ce qui se voit en magasin, puis ce qui se voit en ligne, puis ce q
 2. **Collez une affiche en vitrine** avec une phrase simple : « Commandez en ligne, retirez sans attendre ».
 3. **Glissez le QR code dans les sacs**, sur un autocollant ou une petite carte.
 4. **Ajoutez le lien sur votre fiche Google**, dans le champ de commande ou, à défaut, dans le site web.
-5. **Mettez le lien dans vos réseaux sociaux** : dans la bio Instagram et en haut de votre page Facebook.
+5. **Mettez le lien dans vos réseaux sociaux** : dans la bio Instagram et en haut de votre page Facebook. Notre guide du [lien de commande Instagram](/blog/lien-de-commande-instagram-commerce) détaille la bio, les stories et les stories à la une.
 6. **Parlez-en à chaque client** pendant quinze jours, au moment de rendre la monnaie.
 7. **Prévenez vos habitués** qui commandent par téléphone : la prochaine fois, ils passent par le lien.
 

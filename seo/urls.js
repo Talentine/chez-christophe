@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/lien-de-commande-instagram-commerce",
   "/blog/achil-ou-marcheo-primeur",
   "/blog/fast-food-livraison-a-domicile",
   "/blog/faire-connaitre-boutique-en-ligne-commerce",
