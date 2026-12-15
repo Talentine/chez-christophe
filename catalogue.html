@@ -942,6 +942,9 @@ function badgeOffreLotCatalogue(p) {
 }
 
 let __CID__ = null;
+let universActif = null;      // univers choisi à l'accueil (business_config.univers)
+let universCatIds = null;     // ids des rayons de cet univers
+let universRang = null;       // position de chaque rayon dans l'univers (tri)
 
 // ── CHARGEMENT ────────────────────────────────────────
 async function init() {
@@ -956,16 +959,27 @@ async function init() {
   // Lire catégorie depuis URL si arrivée depuis accueil
   const params = new URLSearchParams(location.search);
   const catSlug = params.get('cat');
+  // Grand univers (business_config.univers) : seulement ses rayons
+  const univers = (cfg.business.business_config || {}).univers;
+  if (Array.isArray(univers) && univers.length) {
+    const uSlug = params.get('univers');
+    universActif = univers.find(u => u.slug === uSlug)
+      || (catSlug ? univers.find(u => (u.rayons || []).includes(catSlug)) : null)
+      || null;
+  }
 
   await Promise.all([chargerCategories(catSlug), chargerProduits()]);
+  // Les rayons peuvent arriver après les produits : refiltrer avec le rayon / l'univers choisi
+  appliquerFiltres();
   mettreAJourPanier();
 }
 
 async function chargerCategories(catSlugActif) {
   let cats = [];
   const bt = window.__CONFIG__?.business?.business_type || 'primeur';
+  const typesCat = [bt, ...((window.__CONFIG__?.business?.business_types_secondaires) || [])];
   try {
-    cats = await sb('categories', '?business_type=eq.' + bt + '&order=ordre&select=*');
+    cats = await sb('categories', '?business_type=in.(' + typesCat.map(encodeURIComponent).join(',') + ')&order=ordre&select=*');
     if (!cats.length) cats = await sb('categories', '?order=ordre&select=*');
   } catch { cats = await sb('categories', '?order=ordre&select=*'); }
   // Rayons propres à un commerçant : seulement ceux de cette boutique
@@ -995,6 +1009,15 @@ async function chargerCategories(catSlugActif) {
   }
   const scroll = document.getElementById('filtresScroll');
 
+  // Univers choisi : ses rayons seulement, dans l'ordre de l'univers
+  if (universActif) {
+    const ordreU = universActif.rayons || [];
+    cats = cats.filter(c => ordreU.includes(c.slug)).sort((a, b) => ordreU.indexOf(a.slug) - ordreU.indexOf(b.slug));
+    universCatIds = new Set(cats.map(c => c.id));
+    universRang = {}; cats.forEach((c, i) => { universRang[c.id] = i; });
+    document.getElementById('titrePage').textContent = universActif.nom;
+  }
+
   // Restaurants et pizzerias : pas de rayon ni d'onglet Paniers
   if (window.ModesVente && ModesVente.concerne()) {
     cats = cats.filter(c => !(['paniers','plateaux','plateaux-fromage','plats-cuisines-bouch','buffets'].includes(c.slug) || String(c.slug || '').startsWith('paniers-')));
@@ -1008,9 +1031,10 @@ async function chargerCategories(catSlugActif) {
     </button>
   `).join('');
 
+  const nomTous = universActif ? universActif.nom : null;
   scroll.innerHTML = `
     <button class="filtre-btn ${!catSlugActif ? 'actif' : ''}"
-      onclick="filtrerCategorie(null, null, this)">🌿 Tous</button>
+      onclick="filtrerCategorie(null, ${nomTous ? "'" + String(nomTous).replace(/'/g, "\\'") + "'" : 'null'}, this)">🌿 ${universActif ? 'Tout voir' : 'Tous'}</button>
     ${btns}
   `;
 
@@ -1060,7 +1084,8 @@ function appliquerFiltres() {
   const recherche = document.getElementById('searchInput').value.toLowerCase();
 
   produitsFiltres = tousProduits.filter(p => {
-    const matchCat = !categorieActive || p.categorie_id === categorieActive;
+    const matchCat = categorieActive ? p.categorie_id === categorieActive
+      : (!universCatIds || universCatIds.has(p.categorie_id));
     const matchRecherche = !recherche ||
       p.nom.toLowerCase().includes(recherche) ||
       (p.description || '').toLowerCase().includes(recherche);
@@ -1075,6 +1100,11 @@ function appliquerFiltres() {
     const fa = !!(window.Formules && Formules.estMenu(a)), fb = !!(window.Formules && Formules.estMenu(b));
     if (fa && fb) return (a.ordre_affichage ?? 999) - (b.ordre_affichage ?? 999);
     if (fa !== fb) return fa ? -1 : 1;
+    // Univers : produits rangés rayon par rayon
+    if (universRang && !categorieActive) {
+      const ra = universRang[a.categorie_id] ?? 999, rb = universRang[b.categorie_id] ?? 999;
+      if (ra !== rb) return ra - rb;
+    }
     return a.nom.localeCompare(b.nom, 'fr');
   });
 

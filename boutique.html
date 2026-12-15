@@ -450,6 +450,29 @@
 
   .rayon-emoji { font-size: 32px; margin-bottom: 8px; }
 
+  /* UNIVERS (grandes catégories qui regroupent des rayons) */
+  .univers-card {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 168px;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--creme-fonce);
+    transition: transform 0.15s;
+  }
+  .univers-card:active { transform: scale(0.98); }
+  .univers-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .univers-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.62) 100%);
+  }
+  .univers-emoji { font-size: 56px; text-align: center; padding-top: 30px; }
+  .univers-txt { position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 1; color: #fff; }
+  .univers-nom { font-size: 24px; font-weight: 700; line-height: 1.1; text-shadow: 0 1px 6px rgba(0,0,0,0.35); }
+  .univers-sous { font-size: 13px; opacity: 0.92; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .univers-cta { font-size: 12px; font-weight: 600; margin-top: 6px; opacity: 0.95; }
+
   .rayon-nom {
     font-size: 14px;
     font-weight: 500;
@@ -1663,6 +1686,26 @@ async function chargerRayons(commercantId) {
   if (!cats.length) { grid.innerHTML = '<p style="text-align:center;color:var(--texte-doux);grid-column:span 2;">Aucun rayon à afficher.</p>'; return; }
   const cfg = window.__CONFIG__;
   const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  // Grands univers (business_config.univers) : quelques grandes cartes à l'arrivée,
+  // chacune ouvre le catalogue filtré sur ses rayons (sous-catégories)
+  const univers = (b.business_config || {}).univers;
+  if (Array.isArray(univers) && univers.length) {
+    const parSlug = {}; cats.forEach(c => { parSlug[c.slug] = c; });
+    grid.innerHTML = univers.map(u => {
+      const sous = (u.rayons || []).map(sl => parSlug[sl]).filter(Boolean);
+      const resume = u.sous_titre || sous.slice(0, 4).map(c => c.nom).join(' · ') + (sous.length > 4 ? '…' : '');
+      const img = u.image
+        ? '<img src="' + escAttr(u.image) + '" alt="' + escAttr(u.nom) + '" loading="lazy">'
+        : '<div class="univers-emoji">' + (u.emoji || '🌿') + '</div>';
+      return '<div class="univers-card" onclick="voirUnivers(\'' + escAttr(u.slug) + '\')">'
+           + img
+           + '<div class="univers-txt"><div class="univers-nom">' + escAttr(u.nom) + '</div>'
+           + '<div class="univers-sous">' + escAttr(resume) + '</div>'
+           + '<div class="univers-cta">' + sous.length + ' rayon' + (sous.length > 1 ? 's' : '') + ' →</div></div>'
+           + '</div>';
+    }).join('');
+    return;
+  }
   grid.innerHTML = cats.map(c => {
     const emojiFb = c.emoji || (cfg ? cfg.emoji : '🌿');
     const slugAttr = escAttr(c.slug);
@@ -2436,6 +2479,11 @@ function scrollVers(id) {
 function setNav(el) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
+}
+
+function voirUnivers(slug) {
+  const u = `catalogue.html?univers=${encodeURIComponent(slug)}`;
+  window.location.href = (window.CC && window.CC.url) ? window.CC.url(u) : u;
 }
 
 function voirCategorie(slug, nom) {
