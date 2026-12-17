@@ -9013,8 +9013,22 @@ async function chargerGalerie() {
       heroActuelle = dH?.[0]?.hero_photo_url || '';
       logoActuel = dH?.[0]?.logo_url || '';
       ordreGalerie = dH?.[0]?.business_config?.galerie_ordre || [];
+      window.__photosExemple = !!dH?.[0]?.business_config?.photos_exemple;
     } catch(e) {}
     window.__heroActuelle = heroActuelle;
+    // Boutique créée avec des photos d'exemple (inscription sans photos, 17/12/2026) : on le dit clairement.
+    let bandeauEx = document.getElementById('bandeauPhotosExemple');
+    if (window.__photosExemple) {
+      if (!bandeauEx) {
+        bandeauEx = document.createElement('div');
+        bandeauEx.id = 'bandeauPhotosExemple';
+        bandeauEx.style.cssText = 'background:#FBF9F5;border:1px solid #ECE7DD;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:12px;';
+        bandeauEx.innerHTML = "<b>Votre boutique affiche des photos d'exemple.</b> Ce ne sont pas vos photos. Ajoutez les vôtres avec « + Ajouter » : elles remplacent automatiquement les photos d'exemple.";
+        container.parentNode.insertBefore(bandeauEx, container);
+      }
+    } else if (bandeauEx) {
+      bandeauEx.remove();
+    }
 
     // Mettre à jour le bouton logo
     rendreSectionLogo(logoActuel);
@@ -9432,6 +9446,7 @@ async function uploaderGalerie(files) {
   if (!slug) return afficherToast('❌ Slug introuvable');
 
   let ok = 0;
+  let premiereImage = null;
   const echecs = [];
   const liste = Array.from(files);
   for (const [i, file] of liste.entries()) {
@@ -9451,12 +9466,35 @@ async function uploaderGalerie(files) {
         'x-upsert': 'true',
       }, media.body);
       ok++;
+      if (!premiereImage && !file.type.startsWith('video/')) premiereImage = nom;
     } catch(e) {
       console.log('Erreur upload:', file.name, e);
       echecs.push(e.message);
     }
     // Petite pause entre deux fichiers pour ne pas déclencher le 429 de Supabase
     if (i < liste.length - 1) await new Promise(res => setTimeout(res, 400));
+  }
+
+  // Premières vraies photos : elles remplacent les photos d'exemple (accueil + galerie).
+  if (ok > 0 && window.__photosExemple) {
+    try {
+      const commercantId = session.commercant_id;
+      const lecture = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId + '&select=business_config,hero_photo_url', { headers: await mWriteAuth() });
+      const ligne = (await lecture.json())?.[0] || {};
+      const config = Object.assign({}, ligne.business_config || {});
+      delete config.photos_exemple;
+      config.galerie_urls = (config.galerie_urls || []).filter(u => !/\/assets\/metiers\/demo\//.test(u));
+      const maj = { business_config: config };
+      if (premiereImage && (!ligne.hero_photo_url || /\/assets\/metiers\/demo\//.test(ligne.hero_photo_url))) {
+        maj.hero_photo_url = SUPABASE_URL + '/storage/v1/object/public/boutiques-media/' + slug + '/' + premiereImage;
+      }
+      await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId, {
+        method: 'PATCH',
+        headers: await mWriteAuth({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(maj)
+      });
+      window.__photosExemple = false;
+    } catch(e) { console.log('Remplacement photos d\'exemple :', e); }
   }
 
   if (echecs.length) afficherToast('⚠️ ' + ok + ' ajouté' + (ok > 1 ? 's' : '') + ', ' + echecs.length + ' en échec : ' + echecs[0]);

@@ -36,13 +36,13 @@ async function envoyerSms(texte: string) {
 
 const esc = (s: string) => s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]!));
 
-async function envoyerEmail(sujet: string, lignes: [string, string, string?][]) {
+async function envoyerEmail(sujet: string, lignes: [string, string, string?][], intro = "Une nouvelle démo vient d'être créée sur Marchéo. À rappeler vite !") {
   const cle = Deno.env.get("RESEND_API_KEY"), from = Deno.env.get("RESEND_FROM");
   const to = Deno.env.get("RELANCES_EQUIPE_EMAIL") || "marcheo.contact@gmail.com";
   if (!cle || !from) return "e-mail non configuré";
   const corps = lignes.map(([k, v, lien]) =>
     `<tr><td style="padding:4px 12px 4px 0;color:#666">${esc(k)}</td><td style="padding:4px 0"><b>${lien ? `<a href="${esc(lien)}">${esc(v)}</a>` : esc(v)}</b></td></tr>`).join("");
-  const html = `<div style="font:15px/1.5 system-ui"><p>Une nouvelle démo vient d'être créée sur Marchéo. À rappeler vite !</p><table>${corps}</table></div><p style="color:#888;font:12px system-ui">Alerte automatique « nouvelle démo »</p>`;
+  const html = `<div style="font:15px/1.5 system-ui"><p>${esc(intro)}</p><table>${corps}</table></div><p style="color:#888;font:12px system-ui">Alerte automatique « nouvelle démo »</p>`;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
@@ -55,6 +55,7 @@ Deno.serve(async (req) => {
   const [s] = await sql`select decrypted_secret v from vault.decrypted_secrets where name = 'surveillance_secret'`;
   if (!s?.v || req.headers.get("x-surveillance-secret") !== s.v) return json({ ok: false, raison: "non autorisé" }, 401);
   const corps = await req.json().catch(() => ({}));
+  if (corps.demande_id) return await alerteDemandePaul(String(corps.demande_id), corps.essai === true);
   const id = String(corps.commercant_id || "");
   if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ ok: false, raison: "commercant_id manquant" }, 400);
   const essai = corps.essai === true;
@@ -96,3 +97,37 @@ Deno.serve(async (req) => {
   await sql`update public.alertes_demo set resultat = ${rSms + " · " + rMail} where commercant_id = ${id}`;
   return json({ ok: true, envoye: true, sms: rSms, email: rMail });
 });
+
+// « Paul prépare ma démo » (17/12/2026) : un commerçant sans photos sous la main laisse son téléphone
+// à l'étape photos de l'inscription (table public.demandes_demo_paul). Paul est prévenu tout de suite.
+// Plafond : 20 alertes par jour, pour qu'un abus ne coûte pas une pluie de SMS.
+async function alerteDemandePaul(id: string, essai: boolean) {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ ok: false, raison: "demande_id manquant" }, 400);
+  const [d] = await sql`select * from public.demandes_demo_paul where id = ${id}`;
+  if (!d) return json({ ok: false, raison: "demande introuvable" }, 404);
+  if (d.alerte && !essai) return json({ ok: true, envoye: false, raison: "déjà alerté" });
+  const metier = METIERS[d.business_type] || d.business_type || "métier ?";
+  const tel = (d.telephone || "").trim();
+  const sms = `Paul, prépare une démo : ${d.nom_boutique || "boutique ?"} (${metier}${d.ville ? ", " + d.ville : ""}). ` +
+    `Tél : ${tel}.${d.lien ? " Lien : " + d.lien : ""}${d.email ? " E-mail : " + d.email : ""}`;
+  const lienOk = d.lien && /^https?:\/\//i.test(d.lien) ? d.lien : undefined;
+  const lignes: [string, string, string?][] = [
+    ["Boutique", d.nom_boutique || "?"],
+    ["Métier", metier],
+    ["Ville", d.ville || "non donnée"],
+    ["Téléphone", tel, "tel:" + tel.replace(/[^\d+]/g, "")],
+    ["E-mail", d.email || "non donné", d.email ? "mailto:" + d.email : undefined],
+    ["Lien (Google, Insta, site…)", d.lien || "non donné", lienOk],
+    ...(d.message ? [["Message", d.message] as [string, string]] : []),
+  ];
+  const sujet = `🛠 Démo à préparer : ${d.nom_boutique || "boutique ?"} (${metier}${d.ville ? ", " + d.ville : ""}) · ${tel}`;
+  if (essai) return json({ ok: true, essai: true, sms, sujet, lignes });
+  const [{ n }] = await sql`select count(*)::int n from public.demandes_demo_paul where alerte is not null and created_at > now() - interval '1 day'`;
+  if (n >= 20) {
+    await sql`update public.demandes_demo_paul set alerte = 'plafond du jour atteint' where id = ${id}`;
+    return json({ ok: true, envoye: false, raison: "plafond du jour" });
+  }
+  const [rSms, rMail] = await Promise.all([envoyerSms(sms), envoyerEmail(sujet, lignes, "Un commerçant demande que tu prépares sa démo (il n'avait pas ses photos). Rappelle-le vite !")]);
+  await sql`update public.demandes_demo_paul set alerte = ${rSms + " · " + rMail} where id = ${id}`;
+  return json({ ok: true, envoye: true, sms: rSms, email: rMail });
+}
