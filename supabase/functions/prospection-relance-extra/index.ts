@@ -40,7 +40,9 @@ function rediger(p: Any) {
 
 Je vous avais écrit il y a quelques semaines au sujet d'un tarif partenaire pour les adhérents de votre association. Je me permets de revenir vers vous avant la nouvelle année.
 
-Cette année encore, beaucoup de commerçants ont laissé 25 à 30 % de chaque commande aux plateformes. Avec Marchéo, chacun a sa boutique en ligne à son nom, sans commission, dès 19 €/mois. Vos adhérents ont en plus une remise sur l'installation : 149 € au lieu de 249 € pour la Vitrine, et jusqu'à 250 € de remise sur les autres formules.
+Cette année encore, beaucoup de commerçants ont laissé 25 à 30 % de chaque commande aux plateformes. Avec Marchéo, chacun a sa boutique en ligne à son nom, sans commission, dès 19 €/mois.
+
+Vos adhérents ont un tarif partenaire dégressif sur l'installation : plus ils sont nombreux à nous rejoindre, plus la remise est forte, jusqu'à -50 % à partir de 10 commerçants. Et chacun a 2 mois d'abonnement offerts.
 
 Si vous préparez votre programme 2027, je peux vous présenter tout ça en 15 minutes, par téléphone ou en visio. Une réponse d'une ligne me suffit pour caler un moment, ou pour ne plus vous écrire.
 
