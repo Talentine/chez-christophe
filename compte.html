@@ -330,6 +330,20 @@ function saveSession(data) {
   localStorage.setItem('session_client', JSON.stringify(data));
 }
 
+// Retour à la page d'où vient le client (panier) après connexion / création de
+// compte. Le panier enregistre son adresse avant d'envoyer ici.
+function retourApresConnexion() {
+  let url = null;
+  try { url = sessionStorage.getItem('retour_apres_connexion'); sessionStorage.removeItem('retour_apres_connexion'); } catch (e) {}
+  if (!url) return false;
+  try {
+    const u = new URL(url, location.href);
+    if (u.origin !== location.origin) return false;
+    setTimeout(() => { location.href = u.href; }, 700);
+    return true;
+  } catch (e) { return false; }
+}
+
 // ── INIT ──────────────────────────────────────────────
 function init() {
   const session = getSession();
@@ -394,6 +408,7 @@ async function seConnecter() {
       });
 
       afficherToast('✅ Connecté !');
+      if (retourApresConnexion()) return;
       init();
     } else {
       erreur.textContent = '❌ Email ou mot de passe incorrect';
@@ -426,15 +441,67 @@ async function sInscrire() {
   erreur.classList.remove('visible');
 
   try {
-    // Créer le compte Supabase Auth
-    const r = await fetch(SUPABASE_URL + '/auth/v1/signup', {
-      method: 'POST',
-      headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password: mdp, data: { prenom, nom } })
-    });
-    const data = await r.json();
+    // Depuis le 15/12 (confirmation d'e-mail activée), l'inscription classique
+    // n'ouvre plus de session : le client recevait un mail dont le lien le
+    // renvoyait sur Marchéo, pas sur la boutique, et ne pouvait pas commander.
+    // Le compte est donc créé par la fonction compte-email (type 'client') :
+    // connexion immédiate, données liées à l'e-mail fermées tant que l'adresse
+    // n'est pas validée (email_a_valider). Repli sur l'inscription classique si
+    // la fonction est injoignable.
+    let access_token = null, user_id = null, repliClassique = false;
+    let rc = null, dc = {};
+    try {
+      rc = await fetch(SUPABASE_URL + '/functions/v1/compte-email', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'creer', type: 'client', email, password: mdp, prenom, nom })
+      });
+      dc = await rc.json().catch(() => ({}));
+    } catch (e) { rc = null; }
 
-    if (data.access_token || data.id) {
+    if (rc && rc.status === 409) {
+      erreur.textContent = '⚠️ Un compte existe déjà avec cet e-mail. Connectez-vous avec votre mot de passe (ou « Mot de passe oublié »).';
+      erreur.classList.add('visible');
+      toggleInscription(false);
+      const le = document.getElementById('loginEmail'); if (le) le.value = email;
+      const le2 = document.getElementById('loginErreur');
+      if (le2) { le2.textContent = erreur.textContent; le2.classList.add('visible'); }
+      btn.textContent = 'Créer mon compte'; btn.disabled = false;
+      return;
+    }
+    if (rc && rc.ok && dc.ok) {
+      const rt = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: mdp })
+      });
+      const dt = await rt.json().catch(() => ({}));
+      access_token = dt.access_token || null;
+      user_id = dt.user?.id || dc.user_id || null;
+    } else if (rc && rc.status === 400) {
+      erreur.textContent = '❌ ' + (dc.code === 'weak_password'
+        ? 'Mot de passe trop simple ou déjà apparu dans une fuite : choisissez-en un autre.'
+        : (dc.error === 'Email invalide' ? 'Adresse e-mail invalide' : (dc.error || 'Erreur lors de la création')));
+      erreur.classList.add('visible');
+      btn.textContent = 'Créer mon compte'; btn.disabled = false;
+      return;
+    } else {
+      repliClassique = true;
+    }
+
+    let data = {};
+    if (repliClassique) {
+      const r = await fetch(SUPABASE_URL + '/auth/v1/signup', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: mdp, data: { prenom, nom } })
+      });
+      data = await r.json();
+      access_token = data.access_token || null;
+      user_id = data.user?.id || data.id || null;
+    }
+
+    if (access_token || user_id) {
       // Créer le client dans la table clients
       const commercantId = (window.CC && window.CC.cfg() && window.CC.cfg().business.id) || null;
 
@@ -446,14 +513,18 @@ async function sInscrire() {
         });
       }
 
-      // Auto-login si le token est fourni
-      if (data.access_token) {
-        saveSession({ access_token: data.access_token, user_id: data.user?.id, email, prenom, nom, telephone: tel });
+      // Connexion immédiate
+      if (access_token) {
+        saveSession({ access_token, user_id, email, prenom, nom, telephone: tel });
         afficherToast('✅ Compte créé !');
+        if (retourApresConnexion()) return;
         init();
         // Pop-up onboarding (notifs + ajout écran d'accueil)
         setTimeout(ouvrirOnboardingClient, 600);
       } else {
+        // Inscription classique (repli) : le lien du mail ouvre reset-password,
+        // qui renvoie ici grâce à cette adresse.
+        try { localStorage.setItem('retour_validation_email', location.href); } catch (e) {}
         afficherToast('✅ Vérifiez votre email pour confirmer votre compte');
         toggleInscription(false);
       }
