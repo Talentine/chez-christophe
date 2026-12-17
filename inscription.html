@@ -299,6 +299,7 @@
         <div class="metier" data-type="pizzeria" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/pizzeria.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Pizzeria</div><span class="metier-tag">Réservation de table</span></div></div>
         <div class="metier" data-type="restaurant" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/restaurant.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Restaurant</div><span class="metier-tag">Réservation de table</span></div></div>
         <div class="metier" data-type="fastfood" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/fastfood.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Fast-food</div></div></div>
+        <div class="metier" data-type="autre" role="button" tabindex="0"><img class="metier-ph" src="/assets/metiers/tuiles/autre.webp" alt="" loading="lazy" width="480" height="360"><span class="metier-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="metier-txt"><div class="metier-nom">Autre métier</div><span class="metier-tag">Sans catalogue</span></div></div>
       </div>
       <div class="actions">
         <button class="btn btn-primary" onclick="etape(2)" id="btnNext1" disabled>Continuer</button>
@@ -313,6 +314,11 @@
       <div class="field">
         <label>Nom de la boutique *</label>
         <input id="iNom" oninput="slugAuto()">
+      </div>
+
+      <div class="field" id="champMetierLibre" style="display:none;">
+        <label>Votre métier</label>
+        <input id="iMetierLibre" maxlength="40" placeholder="Ex. caviste, torréfacteur, chocolatier">
       </div>
 
       <div class="field">
@@ -869,6 +875,8 @@ document.getElementById('metiersList').addEventListener('click', e => {
   m.classList.add('actif');
   state.type = m.dataset.type;
   document.getElementById('btnNext1').disabled = false;
+  // « Autre métier » : boutique créée sans catalogue, on demande le métier en clair à l'étape 2
+  document.getElementById('champMetierLibre').style.display = state.type === 'autre' ? '' : 'none';
   // Pré-remplit l'UI horaires avec les défauts du métier (l'utilisateur peut ensuite ajuster)
   try { appliquerHorairesDefautsMetier(state.type); } catch (_) {}
   // Choix fait par la personne (pas le pré-remplissage depuis un lien) : on passe directement à l'étape suivante
@@ -908,6 +916,7 @@ function etape(n) {
   if (n === 3) {
     // Validation boutique avant d'aller aux photos
     state.nom = document.getElementById('iNom').value.trim();
+    state.metierLibre = state.type === 'autre' ? (document.getElementById('iMetierLibre').value || '').trim().slice(0, 40) : '';
     state.slug = slugify(document.getElementById('iSlug').value);
     state.ville = document.getElementById('iVille').value.trim();
     state.tel = document.getElementById('iTel').value.trim();
@@ -936,7 +945,7 @@ function etape(n) {
   if (n === 4) {
     // Recap avant création du compte
     document.getElementById('recap').innerHTML =
-      `<div class="recap-label">Métier</div><div>${state.type}</div>` +
+      `<div class="recap-label">Métier</div><div>${state.type === 'autre' ? ((state.metierLibre || 'Autre métier').replace(/[<>&"]/g, '') + ' (sans catalogue)') : state.type}</div>` +
       `<div class="recap-label" style="margin-top:8px;">Boutique</div><div>${state.nom}</div>` +
       `<div class="recap-label" style="margin-top:8px;">Site</div><div style="font-family:monospace;">marchéo.fr/${state.slug}</div>` +
       `<div class="recap-label" style="margin-top:8px;">Email</div><div>${(document.getElementById('iEmail').value || '').trim().replace(/[<>&"]/g, '')} <a href="#" onclick="etape(2);return false;" style="color:inherit;text-decoration:underline;font-size:13px;">Modifier</a></div>`;
@@ -1255,6 +1264,7 @@ function sauverEtatPending() {
     slug: state.slug,
     nom: state.nom,
     type: state.type,
+    metierLibre: state.metierLibre || '',
     ville: state.ville,
     adresse: state.adresse,
     tel: state.tel,
@@ -1637,7 +1647,7 @@ async function creerBoutique() {
           email: state.email,
           actif: true,
           offre: state.offre || 'clickcollect',
-          business_config: { offre: state.offre || 'clickcollect' },
+          business_config: Object.assign({ offre: state.offre || 'clickcollect' }, state.type === 'autre' && state.metierLibre ? { label_metier: state.metierLibre } : {}),
           cgv_plateforme_acceptees: true,
           cgv_plateforme_version: '2026-04',
           cgv_plateforme_acceptees_at: new Date().toISOString(),
@@ -2019,6 +2029,7 @@ async function reprendreInscriptionDepuisCallback() {
   state.slug = pending.slug;
   state.nom = pending.nom;
   state.type = pending.type;
+  state.metierLibre = pending.metierLibre || '';
   state.ville = pending.ville;
   state.adresse = pending.adresse;
   state.tel = pending.tel;
@@ -2086,7 +2097,7 @@ async function reprendreInscriptionDepuisCallback() {
         email: state.email,
         actif: true,
         offre: state.offre || 'clickcollect',
-        business_config: { offre: state.offre || 'clickcollect' },
+        business_config: Object.assign({ offre: state.offre || 'clickcollect' }, state.type === 'autre' && state.metierLibre ? { label_metier: state.metierLibre } : {}),
         cgv_plateforme_acceptees: true,
         cgv_plateforme_version: '2026-04',
         cgv_plateforme_acceptees_at: new Date().toISOString(),

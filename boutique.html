@@ -1670,7 +1670,8 @@ async function chargerRayons(commercantId) {
   if (custom.error) custom = [];
 
   // Fallback : rien trouvé → on charge tous les globaux pour ne pas avoir un site vide
-  if (globaux.length === 0 && custom.length === 0) {
+  // (sauf « Autre métier » : boutique volontairement sans catalogue, seulement ses propres rayons)
+  if (globaux.length === 0 && custom.length === 0 && bt !== 'autre') {
     const fallback = await supabase('categories', '?commercant_id=is.null&order=ordre&select=*');
     if (Array.isArray(fallback)) globaux = fallback;
   }
@@ -2740,6 +2741,7 @@ const HEROES_PAR_METIER = {
   restaurant:   { titre: 'Notre<br>carte', sousTitre: 'Cuisine maison, produits frais & de saison.', label: 'Restaurant' },
   fastfood:     { titre: 'Burgers<br>& spécialités', sousTitre: 'Préparé minute, à emporter ou livraison rapide.', label: 'Fast-food' },
   fleuriste:    { titre: 'Bouquets<br>& plantes', sousTitre: 'Fleurs fraîches, compositions sur mesure.', label: 'Fleuriste' },
+  autre:        { titre: 'Nos<br>produits', sousTitre: 'Commandez en ligne, retrait en boutique ou livraison.', label: 'Commerce' },
 };
 
 // ── APPLIQUER CONFIG DEPUIS __CONFIG__ ────────────────────────────
@@ -3240,13 +3242,13 @@ if ('serviceWorker' in navigator) {
     primeur: 'Primeur', epicerie: 'Épicerie fine', boucherie: 'Boucher Artisanal', boulangerie: 'Boulanger Artisan',
     poissonnerie: 'Poissonnier', traiteur: 'Traiteur', fromagerie: 'Fromagerie Artisanale',
     pizzeria: 'Pizzeria', restaurant: 'Restaurant', fastfood: 'Fast-food',
-    fleuriste: 'Fleuriste Artisanal'
+    fleuriste: 'Fleuriste Artisanal', autre: 'Commerce'
   };
   var METIER_TYPES_SCHEMA = {
     primeur: 'GroceryStore', epicerie: 'GroceryStore', boucherie: 'Store', boulangerie: 'Bakery',
     poissonnerie: 'Store', traiteur: 'Restaurant', fromagerie: 'Store',
     pizzeria: 'Restaurant', restaurant: 'Restaurant', fastfood: 'FastFoodRestaurant',
-    fleuriste: 'Florist'
+    fleuriste: 'Florist', autre: 'Store'
   };
 
   function setMeta(name, content, attr) {
