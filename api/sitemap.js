@@ -30,7 +30,6 @@ const PAGES_STATIQUES = [
   })),
   { loc: '/blog',                priority: '0.7', changefreq: 'weekly'  },
   { loc: '/faq',                 priority: '0.6', changefreq: 'monthly' },
-  { loc: '/ambassadeur',         priority: '0.5', changefreq: 'monthly' },
   { loc: '/notre-histoire',      priority: '0.4', changefreq: 'yearly'  },
   { loc: '/cgv',                 priority: '0.3', changefreq: 'yearly'  },
   { loc: '/confidentialite',     priority: '0.3', changefreq: 'yearly'  },

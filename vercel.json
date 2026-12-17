@@ -10,6 +10,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/(ambassadeur|ambassadeur\\.html|ambassadeur/conditions|ambassadeur-conditions\\.html)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
