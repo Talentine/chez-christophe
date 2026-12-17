@@ -33,6 +33,7 @@ const METIERS = {
   restaurant:   { label: 'Restaurant',    nom: 'restaurant',     schema: 'Restaurant' },
   pizzeria:     { label: 'Pizzeria',      nom: 'pizzeria',       schema: 'Restaurant' },
   fastfood:     { label: 'Restauration rapide', nom: 'restauration rapide', schema: 'FastFoodRestaurant' },
+  autre:        { label: 'Commerce',      nom: 'commerce',       schema: 'Store' },
 };
 const JOURS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
 const JOURS_EN = { lundi:'Monday', mardi:'Tuesday', mercredi:'Wednesday', jeudi:'Thursday', vendredi:'Friday', samedi:'Saturday', dimanche:'Sunday' };
