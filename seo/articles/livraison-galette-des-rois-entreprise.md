@@ -5,6 +5,7 @@ meta_title: "Livraison galette des rois entreprise : guide boulanger"
 description: "Boulanger, organisez la livraison de galettes des rois en entreprise : offre, quantités par personne, minimum, délai, tournée du matin, facture et prix."
 meta_description: "Livraison de galette des rois en entreprise : offre, nombre de galettes par personne, minimum, délai de commande, tournée du matin et facture. Sans commission."
 date: 2026-12-12
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🚚
 keywords:
@@ -129,7 +130,8 @@ Allez voir les entreprises avant Noël, car elles décident tôt. La galette de 
 - déposez une carte avec votre offre et un QR code à l'accueil des bureaux, cabinets, agences et écoles de votre zone ;
 - parlez-en aux clients qui viennent déjà chercher des viennoiseries pour leurs réunions ;
 - ajoutez « Galettes livrées aux entreprises » sur votre vitrine et votre fiche Google ;
-- envoyez un e-mail aux entreprises livrées l'an dernier.
+- envoyez un e-mail aux entreprises livrées l'an dernier ;
+- proposez-leur aussi la [livraison de petit déjeuner en entreprise](/blog/livraison-petit-dejeuner-entreprise-boulangerie), toute l'année.
 
 Gardez le retrait en boutique pour les petites quantités : sous votre minimum, l'entreprise passe prendre ses galettes sur un créneau. Si vous livrez déjà du pain ou des viennoiseries, la galette s'ajoute à votre [livraison à domicile en boulangerie](/blog/boulangerie-livraison-a-domicile) sans tournée supplémentaire.
 

@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/livraison-petit-dejeuner-entreprise-boulangerie",
   "/blog/alternative-systeme-io-commerce-de-bouche",
   "/blog/lien-de-commande-instagram-commerce",
   "/blog/achil-ou-marcheo-primeur",

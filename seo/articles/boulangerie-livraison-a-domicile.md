@@ -5,7 +5,7 @@ description: "Boulangerie et livraison à domicile : quoi livrer, tournée du ma
 meta_title: "Boulangerie livraison à domicile : le guide du boulanger"
 meta_description: "Lancer la livraison à domicile dans votre boulangerie : pain du matin, viennoiseries, gâteaux, zone, créneaux et frais. Sans plateforme et sans commission."
 date: 2026-11-24
-modified: 2026-12-12
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🥖
 keywords:
@@ -54,6 +54,8 @@ Livrez d'abord ce qui se commande à l'avance et forme un panier suffisant. Le p
 | Pain pour restaurants et cafés | Commande récurrente | Prévoir le même créneau chaque jour |
 | Gâteaux et entremets | Panier élevé, commandé plusieurs jours avant | Transport à plat et au froid |
 | Bûches et galettes de saison | Forte demande sur quelques jours | Stock limité par créneau |
+
+Pour les bureaux, les formules, les quantités par personne et la tournée avant 9 h sont détaillées dans notre guide de la [livraison de petit déjeuner en entreprise](/blog/livraison-petit-dejeuner-entreprise-boulangerie).
 
 Gardez les produits qui voyagent mal pour la boutique ou le [click and collect](/blog/click-and-collect-commercant-guide-complet). Une offre courte et lisible évite les appels pour savoir ce qui reste.
 
