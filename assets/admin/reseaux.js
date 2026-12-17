@@ -693,7 +693,9 @@
   }
   function packHtml(sc) {
     var cs = sc.corps || {};
-    return '<div class="rs-carte rs-pack" style="margin-top:12px"><h3>Pack : 5 accroches × 4 corps = 20 versions</h3>' +
+    var nh = (sc.hooks || []).length, nc = ['A', 'B', 'C', 'D'].filter(function (k) { return cs[k]; }).length;
+    return '<div class="rs-carte rs-pack" style="margin-top:12px"><h3>Pack : ' + nh + ' accroche' + (nh > 1 ? 's' : '') + ' × ' + nc + ' corps = ' + (nh * nc) + ' version' + (nh * nc > 1 ? 's' : '') + '</h3>' +
+      (sc.funnel ? '<div class="rs-meta">' + tag(String(sc.funnel).toUpperCase() + (sc.angle ? ' · ' + sc.angle : ''), 'bleu') + (sc.origine ? tag(sc.origine, 'or') : '') + '</div>' : '') +
       '<div class="rs-note">Lot ' + esc(sc.lot) + ' (' + esc(sc.theme_lot || '') + '). Accroche face caméra (5 s), corps en voix off (20 à 25 s), appel face caméra (5 s). Toutes les accroches se raccordent à tous les corps.</div>' +
       '<h4>Accroches, face caméra</h4>' + (sc.hooks || []).map(function (h) {
         return '<div class="rs-ligne-l"><b>' + esc(h.n) + '</b><span>« ' + esc(h.texte) + ' »</span><span class="rs-note">' + esc(h.accessoire || '') + '</span></div>';
@@ -701,7 +703,10 @@
       '<h4>Corps, en voix off</h4>' + ['A', 'B', 'C', 'D'].filter(function (k) { return cs[k]; }).map(function (k) {
         return '<div class="rs-ligne-l"><b>' + k + '</b><span><b>' + esc(cs[k].type) + '.</b> ' + esc(cs[k].texte) + '</span></div>';
       }).join('') +
-      '<h4>Appel, face caméra</h4><div class="rs-note">« ' + esc(sc.cta || '') + ' »</div></div>';
+      // phrase qui dit qui est Paul et ce qu'on vend (après le corps), puis l'appel : affichées telles qu'elles seront dites
+      (sc.pont ? '<h4>Qui je suis et ce que je vends (après le corps)</h4><div class="rs-ligne-l"><span>« ' + esc(sc.pont) + ' »</span></div>' : '') +
+      '<h4>Appel</h4><div class="rs-note">« ' + esc(sc.appel || sc.cta || '') + ' »</div>' +
+      (sc.bandeau ? '<div class="rs-note">Bandeau pendant l\'accroche : « ' + esc(sc.bandeau) + ' »</div>' : '') + '</div>';
   }
   async function accroches(choisir) {
     var b = R.cache.biblio || (R.cache.biblio = await rest('GET', 'social_bibliotheque?select=*&type=eq.accroche&order=id'));
