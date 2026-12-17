@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/admin/crm-prospection.css?v=crm7">
 <link rel="stylesheet" href="/assets/admin/crm-assistant.css?v=crm7">
 <link rel="stylesheet" href="/assets/admin/reseaux.css?v=rs7">
+<link rel="stylesheet" href="/assets/admin/equipe-ia.css?v=ia1">
 <style>
   :root {
     /* Marchéo brand v2 — admin foncé */
@@ -744,6 +745,9 @@
     </div>
     <a class="nav-link" href="#crm" onclick="allerPage('crm');return false;" id="nav-crm">
       <span class="nav-link-icon crm-nav-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="11" rx="1.5"/></svg></span> CRM <span class="nav-pastille" id="navPastilleCrm" hidden></span>
+    </a>
+    <a class="nav-link" href="#equipe" onclick="allerPage('equipe');return false;" id="nav-equipe">
+      <span class="nav-link-icon">🤖</span> Équipe IA <span class="nav-pastille" id="navPastilleEquipe" hidden></span>
     </a>
     <a class="nav-link" href="#reseaux" onclick="allerPage('reseaux');return false;" id="nav-reseaux">
       <span class="nav-link-icon">📱</span> Réseaux sociaux <span class="nav-pastille" id="navPastilleReseaux" hidden></span>
@@ -1583,6 +1587,7 @@
     <!-- PAGE CRM (rendue par /assets/admin/crm-*.js) -->
     <div class="page" id="page-crm"></div>
     <div class="page" id="page-reseaux"></div>
+    <div class="page" id="page-equipe"></div>
 
   </div>
 </div>
@@ -1760,6 +1765,7 @@ function allerPage(id) {
   if (id === 'revenus') chargerRevenus();
   if (id === 'crm') window.crmOuvrirPage && window.crmOuvrirPage();
   if (id === 'reseaux') window.reseauxOuvrirPage && window.reseauxOuvrirPage();
+  if (id === 'equipe') window.equipeOuvrirPage && window.equipeOuvrirPage();
 
   // Fermer le drawer mobile après navigation
   fermerSidebar();
@@ -4928,6 +4934,7 @@ document.getElementById('adminMdp')?.addEventListener('keydown', e => { if (e.ke
 <script src="/assets/admin/crm-assistant.js?v=crm7"></script>
 <script src="/assets/admin/crm-prospection.js?v=crm7"></script>
 <script src="/assets/admin/reseaux.js?v=rs11"></script>
+<script src="/assets/admin/equipe-ia.js?v=ia1"></script>
 
 </body>
 </html>
