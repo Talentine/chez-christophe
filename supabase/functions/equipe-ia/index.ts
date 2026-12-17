@@ -726,6 +726,10 @@ async function valider(id: number, decision: string) {
 
 // Après l'accord de Paul sur une idée Studio, l'agent Marketing écrit le script complet tout de suite.
 async function lancerRedaction(projetId: number, ficheId: number, reveil = true) {
+  // Coupé par défaut (Paul, 17/12 : les scripts sont écrits par Claude dans le projet, pas par l'API).
+  // Pour réactiver : ia_etat reglages.redaction_auto = true.
+  const { data: reg } = await sb.from("ia_etat").select("valeur").eq("cle", "reglages").maybeSingle();
+  if (reg?.valeur?.redaction_auto !== true) return;
   const { data: f } = await sb.from("social_contenus").select("id, titre, format, accroche, script, statut").eq("id", ficheId).maybeSingle();
   if (!f || f.statut !== "idee") return;
   const titre = `Rédiger le script de la fiche ${ficheId}`;
