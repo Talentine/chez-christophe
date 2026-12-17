@@ -157,6 +157,35 @@ function definitionsOutils(agent: Any, tache: Any, agentsIa: Any[]) {
         required: ["type", "titre", "details"],
       },
     },
+    ecrire_script_studio: {
+      name: "ecrire_script_studio",
+      description: "Enregistre le script complet d'une fiche du Studio créée par l'Équipe IA (après accord de Paul) et la range dans la bonne colonne : " +
+        "« À tourner » si Paul doit se filmer ou enregistrer sa voix, « En montage » si la vidéo ou le carrousel peut être fabriqué sans lui.",
+      input_schema: {
+        type: "object",
+        properties: {
+          fiche_id: { type: "integer" },
+          funnel: { type: "string", enum: ["TOFU", "MOFU", "BOFU"] },
+          hooks: { type: "array", items: { type: "string" }, description: "5 accroches différentes, en vraies phrases, la meilleure en premier" },
+          corps: {
+            type: "object",
+            description: "3 parties A, B, C : chacune { type (ex. Problème, Exemple, Déroulé, Preuve, Sécurité), texte }",
+            properties: {
+              A: { type: "object", properties: { type: { type: "string" }, texte: { type: "string" } }, required: ["type", "texte"] },
+              B: { type: "object", properties: { type: { type: "string" }, texte: { type: "string" } }, required: ["type", "texte"] },
+              C: { type: "object", properties: { type: { type: "string" }, texte: { type: "string" } }, required: ["type", "texte"] },
+            },
+            required: ["A", "B", "C"],
+          },
+          appel: { type: "string", description: "Fin de la vidéo : identité de Paul + appel à l'action" },
+          cta_partage: { type: "string", description: "Phrase « Envoie cette vidéo à ton [métier] »" },
+          legende: { type: "string", description: "Légende Instagram complète" },
+          plans: { type: "string", description: "Ce qu'on voit à l'écran, étape par étape (captures, plans, textes)" },
+          pret_a_monter: { type: "boolean", description: "true seulement si rien ne demande la voix ni le visage de Paul (texte à l'écran, captures, images, carrousel)" },
+        },
+        required: ["fiche_id", "funnel", "hooks", "corps", "appel", "legende", "plans", "pret_a_monter"],
+      },
+    },
     rendre_resultat: {
       name: "rendre_resultat",
       description: "Rend le résultat final de ta tâche (texte complet, en Markdown simple). Après cet outil, ta tâche est terminée.",
@@ -164,6 +193,7 @@ function definitionsOutils(agent: Any, tache: Any, agentsIa: Any[]) {
     },
   };
   const liste: Any[] = [];
+  if (tache.genre === "redaction") return [defs.lire_donnees, defs.ecrire_script_studio, defs.rendre_resultat];
   for (const o of agent.outils as string[]) {
     if (o === "recherche_web") continue;
     if (simple && ["deleguer", "demander", "proposer_action", "question_paul"].includes(o)) continue;
@@ -337,6 +367,30 @@ async function executerOutil(b: Any, agent: Any, t: Any, projet: Any, ctx: Any, 
       await message(t.projet_id, t.id, agent.code, "paul", "validation", String(x.titre || ""), { validation_id: v.id, type: x.type, details: x.details || {} });
       return `Proposition #${v.id} enregistrée. Paul décidera dans l'onglet Validations. Continue ton travail sans l'attendre.`;
     }
+    case "ecrire_script_studio": {
+      const id = Number(x.fiche_id);
+      const { data: f } = await sb.from("social_contenus").select("id, statut, source, script, tags, titre, format").eq("id", id).maybeSingle();
+      if (!f || f.source !== "equipe_ia") return "Refusé : fiche introuvable ou pas créée par l'Équipe IA.";
+      if (!["idee", "script"].includes(f.statut)) return `Refusé : la fiche est déjà en « ${f.statut} ».`;
+      const hooks = (Array.isArray(x.hooks) ? x.hooks : []).map((h: Any) => String(h || "").trim()).filter(Boolean).slice(0, 5);
+      const c = x.corps || {};
+      if (hooks.length < 3 || !c.A?.texte || !c.B?.texte || !c.C?.texte || !String(x.appel || "").trim() || !String(x.legende || "").trim()) {
+        return "Refusé : il faut au moins 3 accroches, les 3 parties du corps, l'appel et la légende.";
+      }
+      const funnel = ["TOFU", "MOFU", "BOFU"].includes(x.funnel) ? x.funnel : "TOFU";
+      const statut = x.pret_a_monter === true ? "montage" : "script";
+      const script = {
+        ...(f.script || {}),
+        hooks: hooks.map((h: string, i: number) => ({ n: `H${i + 1}`, texte: h })),
+        corps: { A: { type: String(c.A.type || "Partie A"), texte: String(c.A.texte) }, B: { type: String(c.B.type || "Partie B"), texte: String(c.B.texte) }, C: { type: String(c.C.type || "Partie C"), texte: String(c.C.texte) } },
+        appel: String(x.appel).trim(), cta: String(x.appel).trim(), cta_partage: String(x.cta_partage || "").trim() || undefined,
+        plans: String(x.plans || "").trim(), funnel, charte: true, equipe_ia: { tache: t.id, redige_le: new Date().toISOString(), pret_a_monter: statut === "montage" },
+      };
+      const tags = Array.from(new Set([...(f.tags || []), "equipe-ia", funnel.toLowerCase()]));
+      const { error } = await sb.from("social_contenus").update({ script, accroche: hooks[0], legende: String(x.legende).trim(), statut, tags }).eq("id", id);
+      if (error) return `Erreur : ${error.message}`;
+      return `Fiche ${id} enregistrée, colonne « ${statut === "montage" ? "En montage" : "À tourner"} ». Termine avec rendre_resultat (2 phrases).`;
+    }
     case "rendre_resultat": {
       const res = String(x.resultat || "").trim();
       if (!res) return "Refusé : résultat vide.";
@@ -395,6 +449,12 @@ async function finirTache(t: Any, agent: Any, projet: Any, res: string, ctx: Any
     await message(t.projet_id, t.id, "directeur", "paul", "chat", res, { livrable: true });
   } else {
     await message(t.projet_id, t.id, agent.code, t.demandeur, t.genre === "question" ? "reponse" : t.genre === "verification" ? "verification" : "resultat", res);
+    if (!t.parent_id && projet.livrable) {
+      // Tâche ajoutée après coup (ex. rédaction d'une fiche validée) : le projet redevient « terminé » quand plus rien ne tourne.
+      const { count } = await sb.from("ia_taches").select("id", { count: "exact", head: true }).eq("projet_id", t.projet_id)
+        .in("statut", ["attente", "prete", "en_cours", "attente_sous_taches", "bloquee"]);
+      if (!count) await sb.from("ia_projets").update({ statut: "termine", maj: new Date().toISOString() }).eq("id", t.projet_id);
+    }
   }
   return "fini";
 }
@@ -566,10 +626,19 @@ async function traiter() {
   if (!verrou) return { ok: true, bilan: "un passage est déjà en cours" };
   const journal: string[] = [];
   try {
+    // Idées Studio acceptées dont le script n'est pas encore lancé (rattrapage) : la rédaction démarre.
+    const { data: acceptees } = await sb.from("ia_validations").select("projet_id, resultat").eq("type", "studio_idee").eq("statut", "executee")
+      .gte("decide_le", new Date(Date.now() - 7 * 864e5).toISOString());
+    for (const v of acceptees || []) {
+      const fiche = Number(String(v.resultat || "").match(/Fiche (\d+)/)?.[1]);
+      if (fiche) await lancerRedaction(v.projet_id, fiche, false);
+    }
     const ctx = await contexteCommun();
     const { data: actifs } = await sb.from("ia_projets").select("id").eq("statut", "en_cours");
     for (const p of actifs || []) await sb.rpc("ia_debloquer", { p_projet: p.id });
-    while (Date.now() - debut < FENETRE_MS) {
+    let stop = false;
+    // Plusieurs tâches avancent en même temps (souvent de projets différents) : un projet long ne bloque plus les autres.
+    const ouvrier = async () => { while (!stop && Date.now() - debut < FENETRE_MS) {
       const { data: prises, error } = await sb.rpc("ia_prendre_tache");
       if (error) throw new Error(error.message);
       const t = prises?.[0];
@@ -578,7 +647,7 @@ async function traiter() {
       try {
         const issue = await travaillerTache(plein, ctx, debut);
         journal.push(`#${t.id} ${t.agent} : ${issue}`);
-        if (issue === "plafond atteint") break;
+        if (issue === "plafond atteint") { stop = true; break; }
       } catch (e) {
         const err = String(e).slice(0, 500);
         const echec = (plein.essais || 1) >= (ctx.reglages.essais_max ?? 3);
@@ -591,7 +660,9 @@ async function traiter() {
         }
         journal.push(`#${t.id} ${t.agent} : erreur ${err.slice(0, 120)}`);
       }
-    }
+    } };
+    const n = Math.max(1, Math.min(4, Number(ctx.reglages.taches_paralleles ?? 3)));
+    await Promise.all(Array.from({ length: n }, (_, i) => new Promise((r) => setTimeout(r, i * 400)).then(ouvrier)));
   } finally {
     await sb.rpc("ia_verrou", { p_prendre: false });
   }
@@ -644,9 +715,49 @@ async function valider(id: number, decision: string) {
   await sb.from("ia_validations").update({ statut: decision, decide_le: new Date().toISOString() }).eq("id", id);
   let res: Any = { ok: true, statut: decision };
   if (decision === "acceptee") res = (await sb.rpc("ia_executer", { p_id: id })).data;
+  if (decision === "acceptee" && v.type === "studio_idee") {
+    const fiche = Number(String(res?.resultat || "").match(/Fiche (\d+)/)?.[1]);
+    if (fiche) await lancerRedaction(v.projet_id, fiche);
+  }
   await message(v.projet_id, v.tache_id, "paul", v.agent, "validation",
     decision === "acceptee" ? `Accepté : ${v.titre}${res?.resultat ? ` (${res.resultat})` : ""}` : `Refusé : ${v.titre}`, { validation_id: id, decision });
   return res;
+}
+
+// Après l'accord de Paul sur une idée Studio, l'agent Marketing écrit le script complet tout de suite.
+async function lancerRedaction(projetId: number, ficheId: number, reveil = true) {
+  const { data: f } = await sb.from("social_contenus").select("id, titre, format, accroche, script, statut").eq("id", ficheId).maybeSingle();
+  if (!f || f.statut !== "idee") return;
+  const titre = `Rédiger le script de la fiche ${ficheId}`;
+  const { data: deja } = await sb.from("ia_taches").select("id").eq("titre", titre).limit(1);
+  if (deja?.length) return;
+  const { data: modele } = await sb.from("social_contenus").select("script, legende").contains("tags", ["orion"]).eq("statut", "script").order("id", { ascending: false }).limit(1).maybeSingle();
+  const exemple = modele ? JSON.stringify({ script: modele.script?.v1 ? { ...modele.script, v1: undefined } : modele.script, legende: modele.legende }) : "(aucun)";
+  const consigne = `Paul a accepté cette idée et veut la retrouver prête dans le Studio, sans rien avoir à faire.
+Fiche ${ficheId} (${f.format}) : « ${f.titre} »
+Accroche proposée : ${f.accroche || "(aucune)"}
+Notes : ${f.script?.notes || "(aucune)"}
+
+Écris le script complet au format des fiches du Studio, puis enregistre-le avec ecrire_script_studio (fiche_id ${ficheId}) et termine avec rendre_resultat en deux phrases.
+Règles de Paul :
+- Vraies phrases claires, faciles à dire à voix haute. Pas d'em-dash. Un seul métier par fiche, rester dans la niche des commerçants de bouche.
+- La vidéo doit faire comprendre clairement qui est Paul et ce que fait Marchéo, même si elle ne vend pas.
+- Format qui marche (modèle orion.loyalty) : un métier, un exemple concret avec deux prénoms et un écart chiffré annoncé par « Prenons un exemple », des étapes numérotées, l'écran de Marchéo montré à chaque étape.
+- 5 accroches différentes (méthode Hormozi), la meilleure en premier. Corps en 3 parties A, B, C.
+- Appel : TOFU = « Moi c'est Paul, fils de primeur. Je crée le site internet des commerçants de bouche. » + abonne-toi ; MOFU et BOFU = même identité + « Écris DÉMO en commentaire ». Ajoute cta_partage : « Envoie cette vidéo à ton [métier]. »
+- N'invente aucun chiffre présenté comme une statistique réelle : un exemple chiffré doit être présenté comme un exemple.
+- pret_a_monter = true seulement si rien ne demande la voix ou le visage de Paul (carrousel, texte à l'écran avec captures et images). Si les notes prévoient la voix off ou la face cam de Paul, pret_a_monter = false.
+
+Exemple d'une fiche déjà écrite (pour la forme, pas pour le fond) :
+${coupe(exemple, 6000)}`;
+  await sb.from("ia_taches").insert({ projet_id: projetId, agent: "marketing", demandeur: "paul", genre: "mission", titre, consigne, statut: "prete" });
+  // Les outils de cette tâche sont fixés ici (rédaction seule, sans délégation).
+  const { data: t } = await sb.from("ia_taches").select("id").eq("titre", titre).order("id", { ascending: false }).limit(1).single();
+  const ctx = await contexteCommun();
+  const agent = ctx.agents.find((a: Any) => a.code === "marketing");
+  if (t && agent) await sb.from("ia_taches").update({ contexte: { systeme: systeme(agent, ctx), outils: definitionsOutils(agent, { genre: "redaction" }, ctx.agents.filter((a: Any) => a.genre === "ia")) } }).eq("id", t.id);
+  await sb.from("ia_projets").update({ statut: "en_cours", maj: new Date().toISOString() }).eq("id", projetId).neq("statut", "arrete");
+  if (reveil) await sb.rpc("ia_appel");
 }
 
 async function arreter(projetId: number) {
@@ -701,6 +812,7 @@ Deno.serve(async (req) => {
       case "valider": return json(await valider(Number(corps.validation_id), String(corps.decision)));
       case "arreter": return json(await arreter(Number(corps.projet_id)));
       case "budget": return json(await ajouterBudget(Number(corps.projet_id)));
+      case "rediger": await lancerRedaction(Number(corps.projet_id), Number(corps.fiche_id)); return json({ ok: true });
     }
     return json({ ok: false, raison: "action inconnue" }, 400);
   } catch (e) {
