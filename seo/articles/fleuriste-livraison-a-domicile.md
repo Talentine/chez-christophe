@@ -5,7 +5,7 @@ description: "Fleuriste et livraison à domicile : zone, créneaux, frais, carte
 meta_title: "Fleuriste livraison à domicile : le guide pratique"
 meta_description: "Lancer la livraison à domicile chez un fleuriste de quartier : zone, créneaux, frais, message de la carte, deuil et fêtes. Sans réseau, sans commission."
 date: 2026-11-07
-modified: 2026-12-03
+modified: 2026-12-17
 rubrique: Métier
 emoji: 💐
 keywords:
@@ -44,6 +44,21 @@ Les demandes reviennent toujours aux mêmes moments :
 - **Les entreprises** du quartier, pour un accueil, un départ ou un événement.
 
 Livrer vous-même vous fait aussi connaître auprès de ceux qui reçoivent le bouquet. Une carte avec le nom de la boutique, c'est un futur client.
+
+Sur le terrain, la commande en ligne et la livraison ajoutent en général **de 5 à 15 % de chiffre d'affaires** à un commerce de proximité. C'est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une boutique de fleurs qui fait 20 000 € par mois, cela représente entre 1 000 et 3 000 € de ventes en plus chaque mois.
+
+<div class="encart exemple" markdown="1">
+
+<div markdown="1">
+
+**Voir ce que ça donnerait pour votre boutique de fleurs**
+
+Choisissez « Fleuriste » et tapez le nom de votre boutique : l'aperçu de votre site s'affiche en 30 secondes, avec un catalogue de bouquets, de compositions et de plantes déjà rempli. Vous le parcourez comme un client, avec vos créneaux de livraison. C'est gratuit et sans carte bancaire.
+
+[Voir l'aperçu de ma boutique de fleuriste](/inscription?metier=fleuriste)
+
+</div>
+</div>
 
 ## Faut-il passer par un réseau de transmission florale ?
 
@@ -127,7 +142,9 @@ Marchéo ne livre pas et n'a pas de coursiers. Il vous donne l'outil pour organi
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
-Le client commande en 30 secondes, sans créer de compte. Les commandes arrivent sur votre téléphone, sans matériel à acheter. La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et avec 0 % de commission, plus 549 € de frais d'installation uniques. Le retrait en boutique reste disponible pour ceux qui préfèrent passer. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), peut être bloquée sur la carte du client sans être débitée, puis libérée 24 heures après.
+Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de quartier : bouquets par budget, message de la carte, créneaux, catalogue fleuriste déjà rempli.
+
+Le client commande en 30 secondes, sans créer de compte. Les commandes arrivent sur votre téléphone, sans matériel à acheter. Le retrait en boutique reste disponible pour ceux qui préfèrent passer. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), peut être bloquée sur la carte du client sans être débitée, puis libérée 24 heures après.
 
 | Ce qu'il vous faut | Ce qu'il ne vous faut pas |
 | --- | --- |
@@ -135,6 +152,14 @@ Le client commande en 30 secondes, sans créer de compte. Les commandes arrivent
 | Une zone et des créneaux définis | Un développeur ou une agence |
 | Un véhicule pour la tournée | Une plateforme qui prend une commission |
 | Vos photos de bouquets | Un abonnement avec engagement |
+
+| Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
+| --- | --- | --- | --- |
+| Vitrine | 19 € | 249 € | Site de présentation, sans commande en ligne |
+| Click & Collect | 39 € | 399 € | Commandes en ligne et retrait sur créneaux |
+| Click & Collect + Livraison | 59 € | 549 € | Tout le click & collect, plus la livraison dans votre zone |
+
+Les trois offres sont **sans engagement et sans commission** : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d'abonnement est offert sur les offres à 39 et 59 €. Les frais d'installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d'une heure en visio et l'accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu'au moment de mettre la boutique en ligne.
 
 ## Par où commencer cette semaine ?
 

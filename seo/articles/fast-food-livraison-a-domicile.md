@@ -3,6 +3,7 @@ title: "Livraison fast food à domicile : livrer vous-même vos clients"
 titre_court: "La livraison à domicile en fast-food"
 description: "Livraison fast food à domicile : zone, créneaux du soir, frais, frites et sauces, paiement à la remise, et livrer vos clients vous-même sans commission."
 date: 2026-12-14
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🍔
 keywords:
@@ -39,6 +40,23 @@ Livrer vous-même vous permet de garder la marge que prend la plateforme et le c
 - **Les clients qui cherchent « fast food livraison sans Uber Eats »** : la demande existe, il faut qu'ils vous trouvent.
 
 Beaucoup de fast-foods gardent une plateforme pour être découverts et livrent leurs habitués en direct. Le calcul complet est dans notre article sur la [commission des plateformes de livraison](/blog/commission-plateforme-de-livraison-calcul).
+
+Sur le terrain, la commande en ligne et la livraison ajoutent en général **de 5 à 15 % de chiffre d'affaires** à un commerce de proximité. C'est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour un fast-food qui fait 30 000 € par mois, cela représente entre 1 500 et 4 500 € de ventes en plus chaque mois.
+
+<div class="encart exemple" markdown="1">
+
+![Boutique en ligne de démonstration d'un fast-food créée avec Marchéo, vue sur téléphone](/assets/blog/fast-food-livraison-a-domicile/boutique-en-ligne-fast-food-demo.webp)
+
+<div markdown="1">
+
+**Voir ce que ça donnerait pour votre fast-food**
+
+La Cantine est un fast-food de démonstration monté avec Marchéo : burgers, menus avec options et sauces, commande à emporter et livraison sur créneaux. Vous pouvez le parcourir comme un client, de la carte jusqu'au panier.
+
+[Voir le fast-food de démonstration](/la-cantine) · [Créer la démo de mon fast-food](/inscription?metier=fastfood)
+
+</div>
+</div>
 
 ## Qui livre pour un fast-food ?
 
@@ -108,6 +126,8 @@ Pour livrer vos clients, il vous faut un livreur, des emballages adaptés et un 
 
 Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'organiser votre propre livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
+Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : menus et options, créneaux, commande à emporter et livraison.
+
 Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
 
 | Formule | Prix par mois | Installation unique | Ce qu'elle couvre |
@@ -116,7 +136,7 @@ Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votr
 | Click & Collect + Réservation | 39 € | 399 € | Commande à emporter et réservation de table |
 | Click & Collect + Livraison | 59 € | 549 € | Commande à emporter et livraison à domicile |
 
-Toutes les formules sont sans engagement et à 0 % de commission.
+Les trois offres sont **sans engagement et sans commission** : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d'abonnement est offert sur les offres à 39 et 59 €. Les frais d'installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d'une heure en visio et l'accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu'au moment de mettre la boutique en ligne.
 
 ## Par où commencer ?
 

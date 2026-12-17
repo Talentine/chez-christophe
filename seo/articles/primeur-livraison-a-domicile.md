@@ -5,7 +5,7 @@ description: "Primeur et livraison à domicile : paniers de légumes, zone, cré
 meta_title: "Primeur livraison à domicile : le guide des paniers livrés"
 meta_description: "Lancer la livraison à domicile chez un primeur : paniers de légumes, zone, créneaux, prix au poids et frais. Sans plateforme, sans commission, sans matériel."
 date: 2026-11-15
-modified: 2026-12-06
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🥕
 keywords:
@@ -41,6 +41,23 @@ La livraison vous apporte les clients qui aiment vos produits mais ne peuvent pa
 - **Les personnes âgées**, fidèles à leur primeur mais qui se déplacent moins.
 - **Les familles**, qui veulent les légumes de la semaine sans passer après le travail.
 - **Les actifs en télétravail**, disponibles en fin de matinée pour recevoir leur panier.
+
+Sur le terrain, la commande en ligne et la livraison ajoutent en général **de 5 à 15 % de chiffre d'affaires** à un commerce de bouche. C'est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour un primeur qui fait 30 000 € par mois, cela représente entre 1 500 et 4 500 € de ventes en plus chaque mois.
+
+<div class="encart exemple" markdown="1">
+
+![Boutique en ligne de démonstration Chez Christophe, primeur, créée avec Marchéo, vue sur téléphone](/assets/blog/primeur-livraison-a-domicile/boutique-en-ligne-primeur-chez-christophe.webp)
+
+<div markdown="1">
+
+**Voir ce que ça donnerait pour votre commerce de fruits et légumes**
+
+Chez Christophe est une boutique de primeur de démonstration montée avec Marchéo : fruits et légumes du jour, vente au kilo, paniers, deux points de retrait et livraison à domicile. Vous pouvez la parcourir comme un client, du catalogue jusqu'au panier.
+
+[Voir la boutique de démonstration Chez Christophe](/chez-christophe) · [Créer la démo de mon commerce](/inscription?metier=primeur)
+
+</div>
+</div>
 
 ## Panier de légumes livré à domicile : quelle formule proposer ?
 
@@ -133,7 +150,17 @@ Il faut un outil qui prend la commande en ligne, gère les paniers à prix fixe 
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
+Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au kilo, paniers à prix fixe, créneaux, catalogue primeur déjà rempli.
+
 Vous mettez en ligne vos paniers à prix fixe et vos produits au kilo, puis vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+
+| Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
+| --- | --- | --- | --- |
+| Vitrine | 19 € | 249 € | Site de présentation, sans commande en ligne |
+| Click & Collect | 39 € | 399 € | Commandes en ligne et retrait sur créneaux |
+| Click & Collect + Livraison | 59 € | 549 € | Tout le click & collect, plus la livraison dans votre zone |
+
+Les trois offres sont **sans engagement et sans commission** : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d'abonnement est offert sur les offres à 39 et 59 €. Les frais d'installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d'une heure en visio et l'accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu'au moment de mettre la boutique en ligne.
 
 ## Par où commencer ?
 
