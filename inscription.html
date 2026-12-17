@@ -188,6 +188,22 @@
   .tips-list li{font-size:13.5px;color:#5A6478;}
   .recap{background:#FBF9F5;border:1px solid #ECE7DD;}
 
+
+  /* Pas de photos sous la main (17/12/2026) */
+  .sans-photos{margin-top:22px;padding-top:18px;border-top:1px solid #ECE7DD;}
+  .sans-photos-titre{font-size:14px;font-weight:700;color:#0A1428;margin-bottom:10px;}
+  .sans-photos-choix{display:grid;gap:10px;}
+  .sans-photos-btn{display:block;text-align:left;width:100%;background:#FBF9F5;border:1px solid #ECE7DD;border-radius:14px;padding:12px 14px;font-family:inherit;cursor:pointer;color:#0A1428;}
+  .sans-photos-btn:hover{border-color:#0F2C52;}
+  .sans-photos-btn strong{display:block;font-size:14px;margin-bottom:3px;}
+  .sans-photos-btn span{display:block;font-size:12.5px;line-height:1.5;color:#5A6478;}
+  .demande-paul{margin-top:12px;display:grid;gap:6px;}
+  .demande-paul[hidden],.demande-paul-ok[hidden]{display:none;}
+  .demande-paul-label{font-size:12.5px;font-weight:600;color:#0A1428;margin-top:4px;}
+  .demande-paul-label span{font-weight:400;color:#7B8494;}
+  .demande-paul .btn{margin-top:6px;}
+  .demande-paul-ok{margin-top:12px;background:rgba(45,110,23,0.08);border:1px solid rgba(45,110,23,0.3);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#0A1428;}
+  .photos-exemple-note{background:#FBF9F5;border:1px solid #ECE7DD;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:#0A1428;}
   /* tuiles métier en photo */
   .metiers{gap:10px;}
   .metier{position:relative;display:block;padding:0;min-height:0;aspect-ratio:4/3;border:0;border-radius:18px;overflow:hidden;background:#EDE8DE;box-shadow:none;}
@@ -454,6 +470,34 @@
         <button class="btn btn-secondary" onclick="etape(2)">Retour</button>
         <button class="btn btn-primary" id="btnNext3" onclick="validerPhotos()">Continuer</button>
       </div>
+
+      <!-- Pas de photos sous la main : 2 solutions (décision de Paul, 17/12/2026) -->
+      <div class="sans-photos" id="sansPhotos">
+        <div class="sans-photos-titre">Pas vos photos sous la main ?</div>
+        <div class="sans-photos-choix">
+          <button type="button" class="sans-photos-btn" onclick="continuerPhotosExemple()">
+            <strong>Continuer avec des photos d'exemple</strong>
+            <span>Votre démo se crée avec des photos d'exemple de votre métier. Ce ne sont pas vos photos : vous les remplacez par les vôtres quand vous voulez, depuis votre espace (Réglages → Photos).</span>
+          </button>
+          <button type="button" class="sans-photos-btn" onclick="ouvrirDemandePaul()">
+            <strong>Paul prépare ma démo pour moi</strong>
+            <span>Laissez votre numéro : Paul vous rappelle et monte votre démo avec vos vraies photos. C'est gratuit.</span>
+          </button>
+        </div>
+        <div class="demande-paul" id="demandePaul" hidden>
+          <label class="demande-paul-label" for="dpTel">Votre téléphone</label>
+          <input id="dpTel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+          <label class="demande-paul-label" for="dpLien">Où voir votre boutique ? <span>(facultatif)</span></label>
+          <input id="dpLien" type="text" placeholder="Lien Google Maps, Instagram, Facebook ou site">
+          <div class="err" id="errDemandePaul"></div>
+          <button type="button" class="btn btn-primary" id="btnDemandePaul" onclick="envoyerDemandePaul()">Envoyer à Paul</button>
+        </div>
+        <div class="demande-paul-ok" id="demandePaulOk" hidden>
+          <strong>C'est envoyé.</strong> Paul vous rappelle très vite pour préparer votre démo avec vos vraies photos.
+          En attendant, vous pouvez déjà créer votre démo avec des photos d'exemple.
+          <button type="button" class="btn btn-secondary" style="margin-top:10px;" onclick="continuerPhotosExemple()">Créer ma démo avec des photos d'exemple</button>
+        </div>
+      </div>
     </div>
 
     <!-- ÉTAPE 4 — COMPTE -->
@@ -527,6 +571,7 @@
           <div><strong>Vous seul pouvez la voir pour l'instant.</strong>
           Personne d'autre n'y a accès : ni vos clients, ni Google. Elle devient publique le jour où vous choisissez de la mettre en ligne.</div>
         </div>
+        <div class="photos-exemple-note" data-note-exemple hidden style="text-align:left;margin-top:12px;">Votre boutique est créée avec des <b>photos d'exemple</b> de votre métier : ce ne sont pas vos photos. Remplacez-les par les vôtres quand vous voulez, depuis votre espace (Réglages → Photos). Vos clients préfèrent toujours vos vraies photos.</div>
         <div class="recap" style="text-align:left;margin-top:12px;">
           <div class="recap-label">Adresse de votre site (privée pour l'instant)</div>
           <div id="successUrl" style="font-family:monospace;font-size:14px;"></div>
@@ -547,6 +592,7 @@
           Votre boutique est prête. Nous venons d'envoyer un e-mail à<br>
           <strong id="validerEmailDisplay" style="color:#2D6E17;"></strong>
         </div>
+        <div class="photos-exemple-note" data-note-exemple hidden style="text-align:left;margin-top:14px;">Votre boutique est créée avec des <b>photos d'exemple</b> de votre métier : ce ne sont pas vos photos. Remplacez-les par les vôtres quand vous voulez, depuis votre espace (Réglages → Photos). Vos clients préfèrent toujours vos vraies photos.</div>
         <div style="margin:20px 0;padding:14px 16px;background:rgba(15,44,82,0.08);border:1px solid rgba(15,44,82,0.3);border-radius:12px;text-align:left;font-size:13.5px;line-height:1.55;color:rgba(10,20,40,0.85);">
           <ol style="margin:0 0 0 18px;padding:0;">
             <li style="margin-bottom:6px;">Ouvrez votre boîte mail (regardez aussi dans les <strong>spams</strong>).</li>
@@ -913,6 +959,7 @@ document.getElementById('iSlug').addEventListener('input', () => {
 // ── Navigation étapes
 function etape(n) {
   if (n === 2 && !state.type) return;
+  if (n === 5) afficherNoteExemple();
   if (n === 3) {
     // Validation boutique avant d'aller aux photos
     state.nom = document.getElementById('iNom').value.trim();
@@ -1048,15 +1095,90 @@ function toggleTips() {
   arrow.textContent = open ? '▲' : '▼';
 }
 
+// ── Pas de photos sous la main (décision de Paul, 17/12/2026) ──
+// 1) Photos d'exemple du métier : la démo se crée quand même, le commerçant met ses vraies photos ensuite
+//    depuis son espace (le premier envoi remplace automatiquement les photos d'exemple).
+// 2) « Paul prépare ma démo » : téléphone + lien laissés dans demandes_demo_paul → SMS + e-mail à Paul.
+function photosExempleUrls(type) {
+  const connus = ['boucherie','boulangerie','fromagerie','primeur','traiteur','poissonnerie','epicerie','fleuriste','pizzeria','restaurant','fastfood','autre'];
+  const t = connus.includes(type) ? type : 'autre';
+  const base = location.origin + '/assets/metiers/demo/' + t;
+  return [base + '-1.webp', base + '-2.webp'];
+}
+function configPhotosExemple() {
+  if (!state.photosExemple) return {};
+  return { photos_exemple: true, galerie_urls: [photosExempleUrls(state.type)[1]] };
+}
+function heroPhotosExemple() {
+  return state.photosExemple ? { hero_photo_url: photosExempleUrls(state.type)[0] } : {};
+}
+function afficherNoteExemple() {
+  document.querySelectorAll('[data-note-exemple]').forEach(el => { el.hidden = !state.photosExemple; });
+}
+function continuerPhotosExemple() {
+  state.photosExemple = true;
+  document.getElementById('errMedia').style.display = 'none';
+  try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track('inscription_photos_exemple', {}); } catch (e) {}
+  etape(4);
+}
+function ouvrirDemandePaul() {
+  const bloc = document.getElementById('demandePaul');
+  bloc.hidden = false;
+  const tel = document.getElementById('dpTel');
+  if (!tel.value) tel.value = (document.getElementById('iTel') || {}).value || state.tel || '';
+  tel.focus();
+}
+async function envoyerDemandePaul() {
+  const err = document.getElementById('errDemandePaul');
+  const btn = document.getElementById('btnDemandePaul');
+  const tel = (document.getElementById('dpTel').value || '').trim();
+  const lien = (document.getElementById('dpLien').value || '').trim().slice(0, 500) || null;
+  err.style.display = 'none';
+  if (tel.replace(/[^\d]/g, '').length < 9) {
+    err.textContent = 'Indiquez un numéro de téléphone pour que Paul puisse vous rappeler.';
+    err.style.display = 'block';
+    return;
+  }
+  const val = id => { const el = document.getElementById(id); return el ? (el.value || '').trim() || null : null; };
+  const email = val('iEmail');
+  btn.disabled = true; btn.textContent = 'Envoi…';
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/demandes_demo_paul', {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({
+        telephone: tel.slice(0, 30),
+        email: email ? email.toLowerCase().slice(0, 200) : null,
+        nom_boutique: (val('iNom') || state.nom || '').slice(0, 120) || null,
+        business_type: state.type || null,
+        ville: (val('iVille') || state.ville || '').slice(0, 120) || null,
+        lien: lien,
+      }),
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    state.tel = state.tel || tel;
+    try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track('inscription_demande_paul', { etape: 'step3', formulaire: true }); } catch (e) {}
+    suivreConversion('lead', 'Lead');
+    document.getElementById('demandePaul').hidden = true;
+    document.getElementById('demandePaulOk').hidden = false;
+  } catch (e) {
+    err.textContent = "L'envoi n'a pas marché. Réessayez, ou écrivez à Paul sur Instagram (@marcheo.fr).";
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Envoyer à Paul';
+  }
+}
+
 function validerPhotos() {
   const filled = mediaFiles.filter(Boolean).length;
   const err = document.getElementById('errMedia');
   if (filled < 2) {
-    err.textContent = 'Ajoutez au moins 2 photos pour continuer.';
+    err.textContent = "Ajoutez au moins 2 photos pour continuer, ou choisissez une des solutions juste en dessous si vous ne les avez pas sous la main.";
     err.style.display = 'block';
     return;
   }
   err.style.display = 'none';
+  state.photosExemple = false;
   etape(4);
 }
 
@@ -1647,7 +1769,8 @@ async function creerBoutique() {
           email: state.email,
           actif: true,
           offre: state.offre || 'clickcollect',
-          business_config: Object.assign({ offre: state.offre || 'clickcollect' }, state.type === 'autre' && state.metierLibre ? { label_metier: state.metierLibre } : {}),
+          business_config: Object.assign({ offre: state.offre || 'clickcollect' }, state.type === 'autre' && state.metierLibre ? { label_metier: state.metierLibre } : {}, configPhotosExemple()),
+          ...heroPhotosExemple(),
           cgv_plateforme_acceptees: true,
           cgv_plateforme_version: '2026-04',
           cgv_plateforme_acceptees_at: new Date().toISOString(),
@@ -1925,6 +2048,7 @@ function afficherEtapeValidation() {
   if (el) el.textContent = state.email;
   document.querySelectorAll('.step').forEach(s => s.classList.remove('actif'));
   document.getElementById('stepValider').classList.add('actif');
+  afficherNoteExemple();
   for (let i = 1; i <= 4; i++) document.querySelector('.bar' + i)?.classList.add('actif');
   const sl = document.getElementById('stepLabel'); if (sl) { sl.textContent = 'Étape 4 sur 4'; sl.style.display = ''; }
   window.scrollTo(0, 0);
@@ -2097,7 +2221,8 @@ async function reprendreInscriptionDepuisCallback() {
         email: state.email,
         actif: true,
         offre: state.offre || 'clickcollect',
-        business_config: Object.assign({ offre: state.offre || 'clickcollect' }, state.type === 'autre' && state.metierLibre ? { label_metier: state.metierLibre } : {}),
+        business_config: Object.assign({ offre: state.offre || 'clickcollect' }, state.type === 'autre' && state.metierLibre ? { label_metier: state.metierLibre } : {}, configPhotosExemple()),
+          ...heroPhotosExemple(),
         cgv_plateforme_acceptees: true,
         cgv_plateforme_version: '2026-04',
         cgv_plateforme_acceptees_at: new Date().toISOString(),
