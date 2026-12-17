@@ -529,6 +529,8 @@ let stripeSecret = null;
 let stripePaymentMethodId = null;
 let stripeCardComplete = false;
 let __FIDELITE_REMISE_CENTS__ = 0; // remise fidélité appliquée à la dernière commande
+// Commande passée alors que la carte a été refusée (aucune empreinte) : écran et SMS adaptés.
+let __SANS_GARANTIE__ = false;
 
 async function sb(table, params='', method='GET', body=null) {
   const opts = {
@@ -1443,7 +1445,9 @@ async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing, pa
   const { paymentIntent, error } = await stripe.confirmCardPayment(data.client_secret, {
     payment_method: paymentMethodId || { card: stripeCard, billing_details: billing }
   });
-  if (error) return { ok: false, error: error.message, source: error.type === 'card_error' ? 'carte' : 'serveur' };
+  // 'carte' = refus de la banque, de Stripe ou du 3D Secure (la commande pourra passer sans garantie).
+  if (error) return { ok: false, error: error.message,
+    source: (error.type === 'card_error' || error.code === 'payment_intent_authentication_failure') ? 'carte' : 'serveur' };
   if (paymentIntent.status !== 'requires_capture') {
     return { ok: false, error: 'Empreinte non autorisée (statut ' + paymentIntent.status + ')', source: 'carte' };
   }
@@ -1678,10 +1682,15 @@ async function confirmerCommande() {
         const fin = await fetch(SUPABASE_URL + '/functions/v1/stripe-empreinte', {
           method: 'POST',
           headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'finalize', commande_id: commandeId, client_error: res.ok ? null : (res.error || null) })
+          // Carte refusée par la banque ou Stripe : la commande passe quand même, sans garantie (choix de Paul, 17/12).
+          body: JSON.stringify({ action: 'finalize', commande_id: commandeId, client_error: res.ok ? null : (res.error || null),
+            sans_garantie_si_refus: !res.ok && res.source === 'carte' })
         }).then(r => r.json()).catch(() => null);
 
-        if (!res.ok || !fin || fin.statut !== 'nouvelle') {
+        if (fin && fin.statut === 'nouvelle' && fin.sans_garantie) {
+          __SANS_GARANTIE__ = true;
+          signalerErreur('paiement', 'Carte refusée, commande passée sans garantie : ' + (res.error || 'refus'), 'refus');
+        } else if (!res.ok || !fin || fin.statut !== 'nouvelle') {
           // Carte refusée : la commande annulée prévient déjà Paul (trigger zz_alerte_commande_ratee).
           // Serveur ou Stripe injoignable : alerte immédiate.
           signalerErreur('paiement', (res.ok ? 'finalisation : ' + (fin ? fin.statut : 'pas de réponse') : (res.error || 'refus')),
@@ -1764,7 +1773,9 @@ async function confirmerCommande() {
   // SMS
   const tel = document.getElementById('telephone').value.trim();
   if (tel) {
-    const cMsg = modeCommande === 'livraison'
+    const cMsg = __SANS_GARANTIE__
+      ? `Bonjour ${prenom} ! Votre commande ${numero} est bien transmise à la boutique. Votre carte n'a pas pu être enregistrée en garantie : la boutique vous appellera pour confirmer. À bientôt !`
+      : modeCommande === 'livraison'
       ? `Bonjour ${prenom} ! Commande ${numero} confirmée. Livraison : ${creneau.jour} ${creneau.date} entre ${creneau.debut} et ${creneau.fin}. À bientôt !`
       : (() => {
           const lieu = lieuCreneau(creneau);
@@ -1782,6 +1793,12 @@ async function confirmerCommande() {
 
   // Afficher confirmation
   allerEtape(5);
+  if (__SANS_GARANTIE__) {
+    const t = document.querySelector('#step5 .succes-titre');
+    const st = document.querySelector('#step5 .succes-sub');
+    if (t) t.textContent = 'Commande transmise !';
+    if (st) st.innerHTML = 'Votre carte n\'a pas pu être enregistrée en garantie, mais votre commande est bien transmise à la boutique.<br><strong>La boutique vous appellera pour la confirmer.</strong>';
+  }
   document.getElementById('succesNumero').textContent = numero;
   document.getElementById('succesRetrait').textContent = creneau.jour + ' ' + creneau.date + ' · ' + creneau.debut + ' – ' + creneau.fin;
 

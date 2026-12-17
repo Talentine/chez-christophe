@@ -2634,6 +2634,8 @@ function renderEmpreinteBadge(c) {
     released: { bg:'#eaf7ee', col:'#2d6a3e', icon:'✅', txt:'Empreinte libérée' },
     captured: { bg:'#fdf0ef', col:'#9a2d24', icon:'💳', txt:'Empreinte débitée ' + eur },
     failed:   { bg:'#f3f3f3', col:'#666',    icon:'⚠️', txt:'Empreinte échec' },
+    // 17/12 : carte refusée par la banque ou Stripe, la commande est passée quand même (choix de Paul)
+    sans_garantie: { bg:'#fff1e6', col:'#9a4a00', icon:'📞', txt:'SANS empreinte : carte refusée. Appelez le client pour confirmer la commande' },
   };
   const m = map[c.empreinte_status] || map.failed;
   return '<div style="margin:8px 0;padding:8px 12px;background:' + m.bg + ';color:' + m.col + ';border-radius:10px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:8px;">'
