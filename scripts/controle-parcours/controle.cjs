@@ -47,6 +47,8 @@ async function controlerBoutique(navigateur, slug, index) {
     try { localStorage.setItem('marcheo_ne_pas_suivre', '1'); localStorage.setItem('marcheo_controle', '1'); } catch (e) {}
   });
   const page = await ctx.newPage();
+  // Aperçu Vercel protégé : lien de partage ouvert d'abord (pose le cookie d'accès).
+  if (process.env.PREAMBULE_URL) await page.goto(process.env.PREAMBULE_URL, { waitUntil: 'domcontentloaded' }).catch(() => {});
   const erreursJs = [];
   page.on('pageerror', (e) => erreursJs.push(String(e.message).slice(0, 200)));
   page.on('dialog', (d) => d.accept().catch(() => {}));
