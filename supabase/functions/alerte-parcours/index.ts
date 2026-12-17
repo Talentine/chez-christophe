@@ -35,6 +35,7 @@ const ETAPES: Record<string, string> = {
   carte_incomplete: 'saisie de la carte', carte_verification: 'vérification de la carte',
   commande_creation: 'enregistrement de la commande', commande: 'validation de la commande',
   paiement: 'paiement (empreinte)', script: 'bug dans la page',
+  paiement_sans_garantie: 'carte refusée, commande passée sans garantie',
 };
 const etapeLisible = (e: string) => ETAPES[e] || e;
 
@@ -76,7 +77,10 @@ async function erreurClient(erreurId: string) {
   const quoi = e.gravite === 'client'
     ? `plusieurs clients bloqués à l'étape « ${etapeLisible(e.etape)} » (${n} fois en 30 min, sans doute un bug)`
     : `un client a eu une erreur à l'étape « ${etapeLisible(e.etape)} »`;
-  const sms = `Marchéo URGENT ${heureParis()} : chez ${e.nom_boutique || e.slug_boutique}, ${quoi}. Message vu : « ${String(e.message || '').slice(0, 140)} ». Commande peut-être perdue : regarde vite.`;
+  const sms = e.etape === 'paiement_sans_garantie'
+    // Choix de Paul (17/12) : la commande passe sans empreinte quand la carte est refusée.
+    ? `Marchéo IMPORTANT ${heureParis()} : chez ${e.nom_boutique || e.slug_boutique}, ${String(e.message || '').slice(0, 220)} La boutique doit appeler le client pour confirmer.`
+    : `Marchéo URGENT ${heureParis()} : chez ${e.nom_boutique || e.slug_boutique}, ${quoi}. Message vu : « ${String(e.message || '').slice(0, 140)} ». Commande peut-être perdue : regarde vite.`;
   const mail = [
     `Boutique : ${e.nom_boutique || '?'} (${e.slug_boutique || '?'}) · tél. boutique ${e.telephone || '?'}`,
     `Étape : ${etapeLisible(e.etape)} (${e.etape}) · gravité : ${e.gravite}`,
@@ -86,10 +90,14 @@ async function erreurClient(erreurId: string) {
     `Erreurs sur cette boutique ces 30 dernières minutes : ${n}`,
     `Heure : ${heureParis(new Date(e.created_at))}`,
     '',
-    'Les erreurs suivantes de cette boutique pendant 30 min sont enregistrées sans nouveau SMS (table erreurs_parcours).',
+    e.etape === 'paiement_sans_garantie'
+      ? 'Rien n\'a été prélevé ni bloqué sur la carte. La commande est dans l\'appli du commerçant avec la mention « SANS empreinte : appelez le client ». Chaque commande de ce type est signalée (5 SMS max par heure et par boutique).'
+      : 'Les erreurs suivantes de cette boutique pendant 30 min sont enregistrées sans nouveau SMS (table erreurs_parcours).',
   ].join('\n');
   const r1 = await envoyerSms(sms);
-  const r2 = await envoyerEmail(`URGENT : erreur de commande chez ${e.nom_boutique || e.slug_boutique}`, mail);
+  const r2 = await envoyerEmail(e.etape === 'paiement_sans_garantie'
+    ? `Commande sans garantie chez ${e.nom_boutique || e.slug_boutique} : la boutique doit appeler le client`
+    : `URGENT : erreur de commande chez ${e.nom_boutique || e.slug_boutique}`, mail);
   await sql`update public.erreurs_parcours set alerte = ${`${r1} · ${r2}`} where id = ${erreurId}`;
   return json({ ok: true, sms: r1, email: r2 });
 }
@@ -167,7 +175,8 @@ async function veille(essai: boolean) {
 
   const [cmd] = await sql`
     select count(*) filter (where c.statut <> 'annulee')::int ok,
-           count(*) filter (where c.statut = 'annulee' and c.empreinte_status = 'failed')::int ratees
+           count(*) filter (where c.statut = 'annulee' and c.empreinte_status = 'failed')::int ratees,
+           count(*) filter (where c.empreinte_status = 'sans_garantie')::int sans_garantie
       from public.commandes c join public.commercants m on m.id = c.commercant_id
      where m.abonnement_actif and c.created_at > now() - interval '24 hours'`;
   const [err] = await sql`
@@ -179,7 +188,7 @@ async function veille(essai: boolean) {
     `Robot client : ${robot ? `${robot.ok ? 'parcours OK' : 'ÉCHEC'} (${heureParis(new Date(robot.created_at))})` : 'pas de résultat'}`,
     ...(robot?.details?.boutiques || []).map((b: any) => `  • ${b.slug} : ${b.ok ? 'OK jusqu\'au champ carte' : `bloqué à « ${etapeLisible(b.etape_ko)} »`}`),
     `Stripe :\n${comptes.map((c) => '  • ' + c).join('\n') || '  • aucune boutique payante'}`,
-    `Dernières 24 h (boutiques payantes) : ${cmd.ok} commande(s) passée(s), ${cmd.ratees} ratée(s) au paiement, ${err.n} erreur(s) vue(s) par des clients.`,
+    `Dernières 24 h (boutiques payantes) : ${cmd.ok} commande(s) passée(s) dont ${cmd.sans_garantie} sans garantie (carte refusée), ${cmd.ratees} ratée(s) au paiement, ${err.n} erreur(s) vue(s) par des clients.`,
   ].join('\n');
 
   if (essai) return json({ ok: true, essai: true, problemes, resume });
