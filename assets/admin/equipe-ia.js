@@ -164,7 +164,7 @@
       if (p.statut === 'attente_paul' && p.blocage) html += '<div class="ia-bloc">' + esc(p.blocage) + '</div>';
       html += '</div>';
     }
-    html += '<div class="ia-saisie"><textarea id="iaTexte" rows="2" placeholder="' + (p ? 'Répondre ou demander une suite au Directeur…' : 'Écris ta demande au Directeur IA…') + '"></textarea><button class="rs-btn or" id="iaEnvoyer">Envoyer</button></div>';
+    html += '<div class="ia-saisie"><textarea id="iaTexte" rows="2" placeholder="' + (p ? 'Répondre ou demander une suite au Directeur…' : 'Écris ta demande au Directeur IA…') + '"></textarea>' + boutonMicro() + '<button class="rs-btn or" id="iaEnvoyer">Envoyer</button></div>';
     html += '</div></div>';
     var ancien = document.getElementById('iaTexte'); var brouillon = ancien ? ancien.value : '';
     c.innerHTML = html;
@@ -172,6 +172,7 @@
     var ta = document.getElementById('iaTexte'); ta.value = brouillon;
     c.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { etat.projet = b.dataset.p ? Number(b.dataset.p) : null; afficher(); }; });
     document.getElementById('iaEnvoyer').onclick = envoyer;
+    var bm = document.getElementById('iaMicro'); if (bm) bm.onclick = basculerMicro;
     ta.onkeydown = function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) envoyer(); };
     c.querySelectorAll('[data-act]').forEach(function (b) {
       b.onclick = async function () {
@@ -183,7 +184,73 @@
     });
   }
 
+  // ───────── Dictée vocale (17/12) ─────────
+  // Reconnaissance vocale du navigateur (Chrome, Edge) : gratuite, aucun appel à l'API Claude.
+  // Le texte dicté s'écrit dans la zone de saisie ; Paul relit puis clique Envoyer.
+  var Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var micro = { reco: null, actif: false, base: '', final: '', provisoire: '' };
+  function boutonMicro() {
+    if (!Reco) return '<button class="rs-btn ia-micro" id="iaMicro" disabled title="Dictée vocale indisponible dans ce navigateur : utilise Chrome ou Edge">🎤</button>';
+    return '<button class="rs-btn ia-micro' + (micro.actif ? ' actif' : '') + '" id="iaMicro" title="' + (micro.actif ? 'Arrêter la dictée' : 'Parler au Directeur IA (dictée en français)') + '">' + (micro.actif ? '■ Stop' : '🎤') + '</button>';
+  }
+  function majMicro() {
+    var b = document.getElementById('iaMicro'); if (!b) return;
+    b.classList.toggle('actif', micro.actif);
+    b.textContent = micro.actif ? '■ Stop' : '🎤';
+    b.title = micro.actif ? 'Arrêter la dictée' : 'Parler au Directeur IA (dictée en français)';
+    var ta = document.getElementById('iaTexte');
+    if (ta) ta.placeholder = micro.actif ? 'Je t\'écoute… parle normalement, puis clique sur Stop.' : (etat.projet ? 'Répondre ou demander une suite au Directeur…' : 'Écris ta demande au Directeur IA…');
+  }
+  function ecrireDictee(provisoire) {
+    var ta = document.getElementById('iaTexte'); if (!ta) return;
+    var dicte = (micro.final + (provisoire ? ' ' + provisoire : '')).replace(/\s+/g, ' ').trim();
+    ta.value = micro.base + (micro.base && dicte ? ' ' : '') + dicte;
+    ta.scrollTop = ta.scrollHeight;
+  }
+  function arreterMicro() {
+    micro.actif = false;
+    if (micro.reco) { try { micro.reco.stop(); } catch (e) {} }
+    majMicro();
+  }
+  function basculerMicro() {
+    if (micro.actif) { arreterMicro(); return; }
+    var ta = document.getElementById('iaTexte');
+    micro.base = ta ? ta.value.trim() : ''; micro.final = ''; micro.provisoire = '';
+    var r = new Reco();
+    r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    r.onresult = function (ev) {
+      if (r !== micro.reco) return;
+      var provisoire = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var t = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) micro.final += ' ' + t; else provisoire += t;
+      }
+      micro.provisoire = provisoire;
+      ecrireDictee(provisoire);
+    };
+    r.onerror = function (ev) {
+      if (r !== micro.reco) return;
+      if (ev.error === 'no-speech' || ev.error === 'aborted') return; // silence : on relance dans onend
+      arreterMicro();
+      toast(ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'Micro refusé : autorise le micro pour ce site (icône à gauche de l\'adresse).' :
+        ev.error === 'audio-capture' ? 'Aucun micro détecté.' : ev.error === 'network' ? 'Dictée impossible : pas de connexion.' : 'Dictée arrêtée (' + ev.error + ').');
+    };
+    r.onend = function () {
+      if (r !== micro.reco) return;
+      ecrireDictee(micro.provisoire); micro.provisoire = ''; // garder la fin de phrase si le navigateur coupe avant de la valider
+      if (micro.actif) { // Chrome coupe après un silence : on reprend tant que Paul n'a pas cliqué Stop
+        micro.base = (document.getElementById('iaTexte') || { value: '' }).value.trim(); micro.final = '';
+        try { r.start(); } catch (e) { arreterMicro(); }
+      }
+    };
+    micro.reco = r; micro.actif = true;
+    try { r.start(); } catch (e) { arreterMicro(); toast('Dictée impossible : ' + e.message); return; }
+    majMicro();
+    if (ta) ta.focus();
+  }
+
   async function envoyer() {
+    if (micro.actif) arreterMicro();
     var ta = document.getElementById('iaTexte'); var texte = (ta.value || '').trim();
     if (!texte || etat.envoi) return;
     etat.envoi = true; var b = document.getElementById('iaEnvoyer'); b.disabled = true; b.textContent = 'Envoi…';
@@ -344,6 +411,7 @@
       var page = racine();
       if (!page || !page.classList.contains('actif')) { clearInterval(etat.minuterie); return; }
       var ta = document.getElementById('iaTexte');
+      if (micro.actif) return; // ne pas couper une dictée en cours
       if (document.hidden || (ta && document.activeElement === ta && ta.value)) return; // ne pas gêner la saisie
       if (['chat', 'validations'].indexOf(etat.onglet) >= 0) afficher(); // les onglets à volets dépliables ne se rafraîchissent pas seuls
     }, 10000);
