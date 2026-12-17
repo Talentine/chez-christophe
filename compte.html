@@ -100,6 +100,7 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/assets/core/erreurs-parcours.js?v=1"></script>
 <script src="/assets/core/init.js?v=secu1215"></script>
 <script src="/assets/core/vitrine-mode.js?v=1" defer></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
@@ -326,6 +327,10 @@ function getSession() {
   return JSON.parse(localStorage.getItem('session_client') || 'null');
 }
 
+function signalerErreur(etape, message, gravite) {
+  try { if (window.MarcheoErreurs) window.MarcheoErreurs.signaler(etape, message, gravite); } catch (e) {}
+}
+
 function saveSession(data) {
   localStorage.setItem('session_client', JSON.stringify(data));
 }
@@ -411,10 +416,13 @@ async function seConnecter() {
       if (retourApresConnexion()) return;
       init();
     } else {
+      // Mauvais identifiants = saisie du client (alerte seulement si ça se répète) ; erreur serveur = alerte.
+      signalerErreur('connexion', 'HTTP ' + r.status + ' ' + String(data.error_code || data.error || data.msg || '').slice(0, 80), r.status >= 500 ? 'systeme' : 'client');
       erreur.textContent = '❌ Email ou mot de passe incorrect';
       erreur.classList.add('visible');
     }
   } catch(e) {
+    signalerErreur('connexion', 'Exception : ' + ((e && e.message) || e), 'systeme');
     erreur.textContent = '❌ Erreur de connexion';
     erreur.classList.add('visible');
   }
@@ -460,6 +468,7 @@ async function sInscrire() {
     } catch (e) { rc = null; }
 
     if (rc && rc.status === 409) {
+      signalerErreur('inscription', 'Compte déjà existant', 'client');
       erreur.textContent = '⚠️ Un compte existe déjà avec cet e-mail. Connectez-vous avec votre mot de passe (ou « Mot de passe oublié »).';
       erreur.classList.add('visible');
       toggleInscription(false);
@@ -479,6 +488,7 @@ async function sInscrire() {
       access_token = dt.access_token || null;
       user_id = dt.user?.id || dc.user_id || null;
     } else if (rc && rc.status === 400) {
+      signalerErreur('inscription', 'compte-email 400 : ' + (dc.code || '') + ' ' + String(dc.error || '').slice(0, 120), dc.code === 'creation' ? 'systeme' : 'client');
       erreur.textContent = '❌ ' + (dc.code === 'weak_password'
         ? 'Mot de passe trop simple ou déjà apparu dans une fuite : choisissez-en un autre.'
         : (dc.error === 'Email invalide' ? 'Adresse e-mail invalide' : (dc.error || 'Erreur lors de la création')));
@@ -487,6 +497,7 @@ async function sInscrire() {
       return;
     } else {
       repliClassique = true;
+      signalerErreur('inscription', 'compte-email injoignable (' + (rc ? 'HTTP ' + rc.status : 'réseau') + '), repli sur l\'inscription classique', 'systeme');
     }
 
     let data = {};
@@ -524,15 +535,18 @@ async function sInscrire() {
       } else {
         // Inscription classique (repli) : le lien du mail ouvre reset-password,
         // qui renvoie ici grâce à cette adresse.
+        signalerErreur('inscription', 'Compte créé sans connexion immédiate (' + (repliClassique ? 'repli classique' : 'jeton refusé') + ')', 'systeme');
         try { localStorage.setItem('retour_validation_email', location.href); } catch (e) {}
         afficherToast('✅ Vérifiez votre email pour confirmer votre compte');
         toggleInscription(false);
       }
     } else {
+      signalerErreur('inscription', 'Échec : ' + String(data.msg || data.message || data.error_code || 'sans message').slice(0, 150), 'systeme');
       erreur.textContent = '❌ ' + (data.msg || data.message || 'Erreur lors de la création');
       erreur.classList.add('visible');
     }
   } catch(e) {
+    signalerErreur('inscription', 'Exception : ' + ((e && e.message) || e), 'systeme');
     erreur.textContent = '❌ Erreur : ' + e.message;
     erreur.classList.add('visible');
   }

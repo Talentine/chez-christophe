@@ -130,6 +130,7 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/assets/core/erreurs-parcours.js?v=1"></script>
 <script src="/assets/core/init.js?v=secu1215"></script>
 <script src="/assets/core/modes-vente.js?v=1"></script>
 <script src="/assets/core/formules.js?v=3"></script>
@@ -961,7 +962,9 @@ async function etapeSuivante() {
       if (confirm('Vous devez être connecté pour commander.\n\nAller sur la page de connexion ?')) {
         // Après connexion ou création du compte, compte.html revient ici.
         try { sessionStorage.setItem('retour_apres_connexion', location.href); } catch (e) {}
-        window.location.href = (window.CC && window.CC.url) ? window.CC.url('compte.html') : 'compte.html';
+        // Clic avant la fin du chargement de la boutique : CC.url n'existe pas encore et le lien
+        // relatif « compte.html » menait sur /<slug>/compte.html (page introuvable).
+        window.location.href = (window.CC && window.CC.url) ? window.CC.url('compte.html') : urlCompteSecours();
       }
       return;
     }
@@ -1321,6 +1324,23 @@ function selectionnerCreneau(i) {
   mettreAJourCTA();
 }
 
+// Page compte de la boutique, même si init.js n'a pas encore fini de charger.
+function urlCompteSecours() {
+  let slug = null;
+  try {
+    slug = (window.__CONFIG__ && window.__CONFIG__.slug) || new URLSearchParams(location.search).get('slug');
+    if (!slug) {
+      const seg = location.pathname.split('/').filter(Boolean)[0];
+      if (seg && seg.indexOf('.') < 0 && seg !== 'panier') slug = seg;
+    }
+  } catch (e) {}
+  return '/compte.html' + (slug ? '?slug=' + encodeURIComponent(slug) : '');
+}
+
+function signalerErreur(etape, message, gravite) {
+  try { if (window.MarcheoErreurs) window.MarcheoErreurs.signaler(etape, message, gravite); } catch (e) {}
+}
+
 // ── COORDONNÉES ───────────────────────────────────────
 function preRemplirCoordonnees() {
   const session = getSession();
@@ -1403,6 +1423,7 @@ async function initialiserStripe() {
     });
   } catch(e) {
     document.getElementById('stripeLoading').textContent = '⚠️ Formulaire non disponible';
+    signalerErreur('carte_chargement', 'Champ carte non chargé : ' + ((e && e.message) || e), 'systeme');
   }
 }
 
@@ -1415,16 +1436,16 @@ async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing, pa
     headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'create', commande_id, montant_cents, email: billing.email, nom: billing.name })
   });
-  const data = await r.json();
-  if (data.error || !data.client_secret) return { ok: false, error: data.error || 'Empreinte indisponible' };
+  const data = await r.json().catch(() => ({ error: 'Réponse illisible du serveur (HTTP ' + r.status + ')' }));
+  if (data.error || !data.client_secret) return { ok: false, error: data.error || 'Empreinte indisponible', source: 'serveur' };
 
   // 2) Stripe.js : confirme la carte → l'auth passe en 'requires_capture'
   const { paymentIntent, error } = await stripe.confirmCardPayment(data.client_secret, {
     payment_method: paymentMethodId || { card: stripeCard, billing_details: billing }
   });
-  if (error) return { ok: false, error: error.message };
+  if (error) return { ok: false, error: error.message, source: error.type === 'card_error' ? 'carte' : 'serveur' };
   if (paymentIntent.status !== 'requires_capture') {
-    return { ok: false, error: 'Empreinte non autorisée (statut ' + paymentIntent.status + ')' };
+    return { ok: false, error: 'Empreinte non autorisée (statut ' + paymentIntent.status + ')', source: 'carte' };
   }
   return { ok: true, payment_intent_id: paymentIntent.id };
 }
@@ -1548,11 +1569,13 @@ async function confirmerCommande() {
     if (empreinteRequise) {
       const reactiver = () => { btn.disabled = false; if (btnTxtEl) btnTxtEl.textContent = 'Confirmer la commande →'; };
       if (!stripe || !stripeCard) {
+        signalerErreur('carte_chargement', 'Formulaire carte absent au moment de confirmer', 'systeme');
         afficherErreurCarte('Le formulaire de carte ne s\'est pas chargé. Rechargez la page.');
         reactiver();
         return;
       }
       if (!stripeCardComplete) {
+        signalerErreur('carte_incomplete', 'Carte incomplète au moment de confirmer', 'client');
         afficherErreurCarte('Complétez votre carte : numéro, date d\'expiration et code à 3 chiffres.');
         stripeCard.focus();
         reactiver();
@@ -1563,6 +1586,9 @@ async function confirmerCommande() {
         billing_details: { name: prenom + ' ' + nom, email },
       });
       if (pm.error || !pm.paymentMethod) {
+        const typeErr = pm.error && pm.error.type;
+        signalerErreur('carte_verification', ((pm.error && (pm.error.code || pm.error.type)) || 'sans_code') + ' : ' + ((pm.error && pm.error.message) || 'pas de moyen de paiement'),
+          (typeErr === 'card_error' || typeErr === 'validation_error') ? 'client' : 'systeme');
         afficherErreurCarte(pm.error?.message || 'Carte invalide, vérifiez les informations saisies.');
         reactiver();
         return;
@@ -1627,6 +1653,7 @@ async function confirmerCommande() {
         afficherToastPanier('🚚 Ce créneau de livraison vient d\'être complété. Choisissez un autre créneau.', 'remove');
         await chargerCreneaux();
       } else {
+        signalerErreur('commande_creation', msg || 'checkout_create_order sans commande_id', 'systeme');
         afficherToastPanier(msg ? '⚠️ ' + msg : '⚠️ La commande n\'a pas pu être enregistrée, réessayez.', 'remove');
       }
       btn.disabled = false;
@@ -1655,6 +1682,10 @@ async function confirmerCommande() {
         }).then(r => r.json()).catch(() => null);
 
         if (!res.ok || !fin || fin.statut !== 'nouvelle') {
+          // Carte refusée : la commande annulée prévient déjà Paul (trigger zz_alerte_commande_ratee).
+          // Serveur ou Stripe injoignable : alerte immédiate.
+          signalerErreur('paiement', (res.ok ? 'finalisation : ' + (fin ? fin.statut : 'pas de réponse') : (res.error || 'refus')),
+            (!fin || (!res.ok && res.source === 'serveur')) ? 'systeme' : 'refus');
           afficherErreurCarte((res.error || 'Carte refusée par votre banque.') + ' Vous pouvez réessayer ou utiliser une autre carte.');
           btn.disabled = false;
           document.getElementById('btnTxt').textContent = 'Confirmer la commande →';
@@ -1687,7 +1718,30 @@ async function confirmerCommande() {
       } catch (e) { console.log('fidélité', e); }
     }
 
-  } catch(e) { console.log('Erreur commande:', e); }
+  } catch(e) {
+    console.log('Erreur commande:', e);
+    // Avant le 17/12 : une erreur ici (réseau coupé, réponse illisible…) affichait quand même
+    // « Commande confirmée », vidait le panier et envoyait le SMS de confirmation au client,
+    // alors que la commande n'existait pas ou que l'empreinte n'était pas prise.
+    let commandeValide = !!commandeId && !empreinteRequise;
+    if (commandeId && empreinteRequise) {
+      // L'empreinte a pu être acceptée juste avant l'erreur : le serveur donne le vrai statut
+      // (et annule la commande si l'empreinte n'est pas prise).
+      const fin = await fetch(SUPABASE_URL + '/functions/v1/stripe-empreinte', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'finalize', commande_id: commandeId, client_error: 'exception: ' + ((e && e.message) || e) })
+      }).then(r => r.json()).catch(() => null);
+      commandeValide = !!fin && fin.statut === 'nouvelle';
+    }
+    signalerErreur('commande', ((e && e.message) || String(e)) + (commandeId ? ' (commande ' + numero + (commandeValide ? ' sauvée' : ' non aboutie') + ')' : ' (aucune commande créée)'), 'systeme');
+    if (!commandeValide) {
+      afficherToastPanier('⚠️ La commande n\'a pas pu aboutir (connexion interrompue ?). Réessayez dans un instant.', 'remove');
+      if (btn) btn.disabled = false;
+      if (btnTxtEl) btnTxtEl.textContent = 'Confirmer la commande →';
+      return;
+    }
+  }
 
   // EMAIL de confirmation
   if (commandeId && email) {
