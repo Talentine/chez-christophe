@@ -73,6 +73,21 @@ async function sendViaResend(to: string, subject: string, html: string) {
   return data;
 }
 
+// Seules nos pages de réinitialisation sont acceptées comme adresse de retour.
+const HOTES = ['marcheo.fr', 'www.marcheo.fr', 'xn--marcho-fva.fr', 'www.xn--marcho-fva.fr'];
+function adresseRetour(v: unknown): string {
+  try {
+    const u = new URL(String(v || ''));
+    const hoteOk = HOTES.includes(u.hostname) || /-paulpromerieult-6491s-projects\.vercel\.app$/.test(u.hostname);
+    if (u.protocol === 'https:' && hoteOk && u.pathname === '/reset-password.html') return u.origin + u.pathname;
+  } catch (_) { /* adresse invalide : valeur par défaut */ }
+  return 'https://marcheo.fr/reset-password.html';
+}
+async function permis(cle: string, max: number): Promise<boolean> {
+  const { data, error } = await admin.rpc('limite_frequence', { p_cle: cle, p_max: max, p_secondes: 3600 });
+  return error ? true : data !== false;
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
@@ -81,8 +96,13 @@ Deno.serve(async (req) => {
   try { payload = await req.json(); } catch { return json({ ok: true }); }
 
   const email = String(payload.email || '').trim().toLowerCase();
-  const redirectTo = String(payload.redirectTo || 'https://marcheo.fr/reset-password.html');
+  const redirectTo = adresseRetour(payload.redirectTo);
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: true });
+
+  // Limite de fréquence : 3 demandes par heure et par e-mail, 20 par heure et par adresse IP.
+  // Réponse toujours neutre, comme pour un e-mail inconnu.
+  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'inconnue';
+  if (!(await permis('reset:' + email, 3)) || !(await permis('reset-ip:' + ip, 20))) return json({ ok: true });
 
   try {
     // 1) Génère le lien de recovery côté Supabase (admin API)
