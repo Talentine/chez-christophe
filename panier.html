@@ -959,6 +959,8 @@ async function etapeSuivante() {
     const estDemo = !!(__BIZ__ && __BIZ__.abonnement_actif !== true);
     if (!estDemo && !getSession()) {
       if (confirm('Vous devez être connecté pour commander.\n\nAller sur la page de connexion ?')) {
+        // Après connexion ou création du compte, compte.html revient ici.
+        try { sessionStorage.setItem('retour_apres_connexion', location.href); } catch (e) {}
         window.location.href = (window.CC && window.CC.url) ? window.CC.url('compte.html') : 'compte.html';
       }
       return;

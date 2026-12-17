@@ -151,6 +151,12 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
     customer: customer.id,
     capture_method: 'manual',
     automatic_payment_methods: { enabled: true },
+    // 17/12 (Paul, Pantalacci) : toujours demander la validation 3D Secure à la banque du client
+    // (code ou appli bancaire). Un paiement authentifié par sa banque est bien moins souvent bloqué
+    // par l'anti-fraude de Stripe (Radar gratuit : blocage automatique au-dessus du score 75), et
+    // la responsabilité en cas de fraude passe à la banque. Paul : « le code 3D Secure, mais ne
+    // refuse pas si la cliente veut payer ». Stripe.js (confirmCardPayment) affiche la fenêtre 3DS.
+    payment_method_options: { card: { request_three_d_secure: 'any' } },
     metadata: { commande_id: String(commande_id) },
     description: `Empreinte commande ${commande_id}`,
   };

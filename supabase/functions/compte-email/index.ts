@@ -1,6 +1,6 @@
 // ============================================================
 // Edge Function: compte-email
-// Création de compte commerçant / ambassadeur / salarié sans attendre
+// Création de compte commerçant / ambassadeur / salarié / client sans attendre
 // la confirmation d'e-mail (la confirmation Supabase est exigée pour
 // les inscriptions publiques depuis le 15/12/2026), puis validation
 // de l'adresse par un lien envoyé à la fin de l'inscription.
@@ -9,7 +9,10 @@
 // l'adresse n'est pas validée : il ne donne alors accès à aucune donnée
 // client rattachée à cet e-mail (politiques RLS « client par e-mail »).
 //
-// POST { action: 'creer', email, password, type }
+// POST { action: 'creer', email, password, type, prenom?, nom? }
+//   type 'client' : client d'une boutique (compte.html), connecté tout de suite
+//   pour pouvoir commander ; ses données par e-mail restent fermées tant que
+//   l'adresse n'est pas validée (email_a_valider).
 //   → 200 { ok, user_id } | 409 { existe: true } | 400 { error }
 // POST { action: 'envoyer_validation', redirectTo }   (Authorization: jeton de l'utilisateur)
 //   → 200 { ok, envoye }
@@ -107,12 +110,17 @@ Deno.serve(async (req) => {
     if (action === 'creer') {
       const email = String(p.email || '').trim().toLowerCase();
       const password = String(p.password || '');
-      const type = ['commercant', 'ambassadeur', 'salarie'].includes(p.type) ? p.type : 'commercant';
+      const type = ['commercant', 'ambassadeur', 'salarie', 'client'].includes(p.type) ? p.type : 'commercant';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) return json({ error: 'Email invalide' }, 400);
       if (password.length < 6 || password.length > 200) return json({ error: 'Mot de passe trop court' }, 400);
+      // Client d'une boutique : prénom/nom gardés comme à l'inscription classique.
+      const user_metadata = type === 'client'
+        ? { prenom: String(p.prenom || '').slice(0, 100), nom: String(p.nom || '').slice(0, 100) }
+        : undefined;
       const { data, error } = await admin.auth.admin.createUser({
         email, password, email_confirm: true,
         app_metadata: { email_a_valider: true, origine: type },
+        ...(user_metadata ? { user_metadata } : {}),
       });
       if (error) {
         if (/already|registered|exists/i.test(error.message)) return json({ existe: true }, 409);
