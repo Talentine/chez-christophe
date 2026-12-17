@@ -694,7 +694,8 @@
   function packHtml(sc) {
     var cs = sc.corps || {};
     var nh = (sc.hooks || []).length, nc = ['A', 'B', 'C', 'D'].filter(function (k) { return cs[k]; }).length;
-    return '<div class="rs-carte rs-pack" style="margin-top:12px"><h3>Pack : ' + nh + ' accroche' + (nh > 1 ? 's' : '') + ' × ' + nc + ' corps = ' + (nh * nc) + ' version' + (nh * nc > 1 ? 's' : '') + '</h3>' +
+    var na = Array.isArray(sc.appels) && sc.appels.length ? sc.appels.length : 1, nv = nh * nc * na;
+    return '<div class="rs-carte rs-pack" style="margin-top:12px"><h3>Pack : ' + nh + ' accroche' + (nh > 1 ? 's' : '') + ' × ' + nc + ' corps' + (na > 1 ? ' × ' + na + ' appels' : '') + ' = ' + nv + ' version' + (nv > 1 ? 's' : '') + '</h3>' +
       (sc.funnel ? '<div class="rs-meta">' + tag(String(sc.funnel).toUpperCase() + (sc.angle ? ' · ' + sc.angle : ''), 'bleu') + (sc.origine ? tag(sc.origine, 'or') : '') + '</div>' : '') +
       '<div class="rs-note">Lot ' + esc(sc.lot) + ' (' + esc(sc.theme_lot || '') + '). Accroche face caméra (5 s), corps en voix off (20 à 25 s), appel face caméra (5 s). Toutes les accroches se raccordent à tous les corps.</div>' +
       '<h4>Accroches, face caméra</h4>' + (sc.hooks || []).map(function (h) {
@@ -705,7 +706,9 @@
       }).join('') +
       // phrase qui dit qui est Paul et ce qu'on vend (après le corps), puis l'appel : affichées telles qu'elles seront dites
       (sc.pont ? '<h4>Qui je suis et ce que je vends (après le corps)</h4><div class="rs-ligne-l"><span>« ' + esc(sc.pont) + ' »</span></div>' : '') +
-      '<h4>Appel</h4><div class="rs-note">« ' + esc(sc.appel || sc.cta || '') + ' »</div>' +
+      (Array.isArray(sc.appels) && sc.appels.length
+        ? '<h4>Appels (' + sc.appels.length + ')</h4>' + sc.appels.map(function (a, i) { return '<div class="rs-ligne-l"><b>' + (i + 1) + '</b><span>« ' + esc(a) + ' »</span></div>'; }).join('')
+        : '<h4>Appel</h4><div class="rs-note">« ' + esc(sc.appel || sc.cta || '') + ' »</div>') +
       (sc.bandeau ? '<div class="rs-note">Bandeau pendant l\'accroche : « ' + esc(sc.bandeau) + ' »</div>' : '') + '</div>';
   }
   async function accroches(choisir) {
