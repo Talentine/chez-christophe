@@ -38,6 +38,9 @@
 .ia-bloc { align-self: stretch; border: 1px solid var(--ia-or); border-radius: 10px; padding: 8px 10px; font-size: 13px; color: var(--a-ink); }
 .ia-saisie { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--a-line); align-items: flex-end; }
 .ia-saisie textarea { flex: 1; min-height: 44px; }
+.ia-micro { min-width: 44px; font-size: 16px; }
+.ia-micro.actif { background: var(--ia-ko); border-color: var(--ia-ko); color: #fff; font-size: 13px; animation: ia-pulse 1.2s infinite ease-in-out; }
+.ia-micro[disabled] { opacity: .4; cursor: not-allowed; }
 
 .ia-pastille { display: inline-block; padding: 2px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--a-v08); color: var(--a-ink-2); vertical-align: middle; }
 .ia-pastille.bleu { color: var(--ia-bleu); } .ia-pastille.ok { color: var(--ia-ok); } .ia-pastille.or { color: var(--ia-or); } .ia-pastille.ko { color: var(--ia-ko); }
