@@ -5,7 +5,7 @@ description: "Traiteur de Noël en livraison à domicile : carte courte, zone, f
 meta_title: "Traiteur Noël livraison à domicile : le guide du pro"
 meta_description: "Traiteur, proposez la livraison à domicile à Noël : carte, zone, frais, tournées du 24 et du 31, froid et absences, sans plateforme et sans commission."
 date: 2026-11-02
-modified: 2026-11-24
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🎄
 keywords:
@@ -37,6 +37,21 @@ Ce guide s'adresse aux traiteurs indépendants et complète notre [guide complet
 La livraison vous ouvre les clients qui ne se déplacent pas le jour du réveillon. Ce sont les hôtes qui ne quittent pas leur cuisine, les personnes âgées, les familles installées loin de votre boutique. Pour vous, elle évite aussi une file devant le laboratoire le 24 au matin.
 
 La condition est de garder la main. Vos plats sont fragiles et préparés à la commande. Vous ne pouvez pas promettre une heure précise à 40 foyers dispersés sur 20 kilomètres. Une livraison de fêtes réussie se décide donc avant les premières commandes, pas le 23 au soir.
+
+Sur le terrain, la commande en ligne et la livraison ajoutent en général **de 5 à 15 % de chiffre d'affaires** à un commerce de bouche. C'est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour un traiteur qui fait 20 000 € par mois, cela représente entre 1 000 et 3 000 € de ventes en plus chaque mois.
+
+<div class="encart exemple" markdown="1">
+
+<div markdown="1">
+
+**Voir ce que ça donnerait pour votre carte de Noël**
+
+Choisissez « Traiteur » et tapez le nom de votre maison : l'aperçu de votre site s'affiche en 30 secondes, avec un catalogue traiteur déjà rempli et des créneaux de livraison. Vous le parcourez comme un client, de la carte jusqu'au panier. C'est gratuit et sans carte bancaire.
+
+[Voir l'aperçu de ma boutique de traiteur](/inscription?metier=traiteur)
+
+</div>
+</div>
 
 ## Quelle carte de Noël proposer en livraison ?
 
@@ -120,6 +135,16 @@ Le bon outil dépend du nombre de commandes que vous attendez. Au-delà d'une di
 | Marchéo | Boutique, zone, créneaux, minimum, frais, paiement, tournée | Ne livre pas à votre place |
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue traiteur arrive déjà rempli et les commandes tombent sur votre téléphone. Si vous n'avez pas encore de site, commencez par notre guide de la [création d'un site internet de traiteur](/blog/creation-site-internet-traiteur).
+
+Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : plateaux, menus de fêtes, créneaux, catalogue traiteur déjà rempli.
+
+| Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
+| --- | --- | --- | --- |
+| Vitrine | 19 € | 249 € | Site de présentation, sans commande en ligne |
+| Click & Collect | 39 € | 399 € | Commandes en ligne et retrait sur créneaux |
+| Click & Collect + Livraison | 59 € | 549 € | Tout le click & collect, plus la livraison dans votre zone |
+
+Les trois offres sont **sans engagement et sans commission** : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d'abonnement est offert sur les offres à 39 et 59 €. Les frais d'installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d'une heure en visio et l'accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu'au moment de mettre la boutique en ligne.
 
 ## Par où commencer cette semaine ?
 
