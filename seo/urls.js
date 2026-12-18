@@ -1,6 +1,7 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
   "/blog/constituer-fichier-client-commerce",
+  "/blog/rushpilot-ou-marcheo-boucherie",
   "/blog/livraison-petit-dejeuner-entreprise-boulangerie",
   "/blog/mon-petit-drive-ou-marcheo",
   "/blog/alternative-systeme-io-commerce-de-bouche",

@@ -3,7 +3,7 @@ title: "Click and collect boucherie : prendre les commandes de viande en ligne"
 titre_court: "Click and collect pour boucherie"
 description: "Click and collect boucherie : colis, découpes, vente au kilo, créneaux et fêtes. Comment un boucher de quartier s'organise sans matériel ni commission."
 date: 2026-10-28
-modified: 2026-12-10
+modified: 2026-12-18
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -52,7 +52,7 @@ Comment choisir entre eux :
 
 - **Vous prenez peu de commandes en ligne.** À 0,25 € HT la commande, Heustach coûte 10 € HT pour 40 commandes payées en ligne dans le mois. Il faut environ 156 commandes pour atteindre 39 €.
 - **Vous voulez relier la boutique à votre logiciel de caisse.** Regardez un outil avec connecteur, comme Mon Petit Drive, et demandez si votre caisse est dans sa liste.
-- **Vous voulez imprimer une étiquette par commande.** RushPilot vend son imprimante avec l'abonnement.
+- **Vous voulez imprimer une étiquette par commande.** RushPilot vend son imprimante avec l'abonnement. Notre comparatif [RushPilot ou Marchéo pour une boucherie](/blog/rushpilot-ou-marcheo-boucherie) détaille les deux budgets sur un an.
 - **Vous vendez surtout au poids, avec des colis et des fêtes.** Marchéo est fait pour cela, sans rien installer au comptoir.
 
 ## Pourquoi proposer le click and collect dans sa boucherie ?
