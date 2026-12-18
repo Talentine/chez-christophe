@@ -3,7 +3,7 @@ title: "Carte de fidélité digitale : laquelle pour un commerce de bouche ?"
 titre_court: "Carte de fidélité digitale pour commerce de bouche"
 description: "Carte de fidélité digitale pour boulangerie, boucherie ou primeur : les 4 familles de solutions, leur coût, le calcul d'une récompense et les règles à suivre."
 date: 2026-12-05
-modified: 2026-12-06
+modified: 2026-12-18
 rubrique: Comparatif
 emoji: 🎟️
 keywords:
@@ -110,6 +110,8 @@ Si vos commandes en ligne sont rares et que tout se joue au comptoir, une applic
 Une carte de fidélité digitale crée un fichier de clients, et ce fichier obéit au RGPD. Vous devez dire au client à quoi servent ses coordonnées et ne garder que ce qui est utile.
 
 Le point le plus souvent oublié concerne la publicité. L'inscription à la carte ne vous autorise pas à envoyer des promotions. La CNIL rappelle que [la prospection commerciale par courrier électronique](https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique) auprès de particuliers demande en principe leur accord préalable, et que chaque message doit offrir un moyen simple de se désinscrire. Une case à cocher, non cochée d'avance, suffit.
+
+Pour les données à garder, le registre et la durée de conservation, voyez notre guide pour [constituer un fichier client](/blog/constituer-fichier-client-commerce) dans le respect du RGPD.
 
 ## Comment faire connaître votre carte de fidélité ?
 

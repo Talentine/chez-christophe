@@ -5,7 +5,7 @@ description: "Créer sa boutique en ligne sans caisse, sans tablette, sans termi
 meta_title: "Créer sa boutique en ligne : 7 étapes, prix, sans matériel"
 meta_description: "Créer sa boutique en ligne en 7 étapes, sans caisse ni tablette à acheter. Prix vérifiés : Shopify 27 €, Wix 30 €, Marchéo 39 € par mois, 0 % de commission."
 date: 2026-10-20
-modified: 2026-12-15
+modified: 2026-12-18
 rubrique: Guide complet
 emoji: 🛍️
 keywords:
@@ -166,7 +166,7 @@ Une boutique en ligne se fait connaître d'abord par vos clients actuels, ensuit
 
 - **Le comptoir et la vitrine.** Un QR code bien visible, avec une phrase simple : « Commandez en ligne, retirez sans attendre. »
 - **Votre fiche Google.** Ajoutez le lien de commande sur votre fiche d'établissement. Notre guide de la [fiche Google Business](/blog/fiche-google-business-commerce-bouche) montre les réglages utiles.
-- **La fidélité.** Une fois les premières commandes passées, une [carte de fidélité digitale](/blog/carte-de-fidelite-digitale-commerce-de-bouche) donne à vos habitués une raison de commander à nouveau.
+- **La fidélité.** Une fois les premières commandes passées, une [carte de fidélité digitale](/blog/carte-de-fidelite-digitale-commerce-de-bouche) donne à vos habitués une raison de commander à nouveau. Chaque commande enrichit aussi votre fichier : notre guide pour [constituer un fichier client](/blog/constituer-fichier-client-commerce) rappelle les règles du RGPD.
 - **Vos réseaux sociaux.** Le lien en bio sur Instagram et Facebook, et une publication à chaque nouveauté.
 - **Un message à vos clients.** Un SMS pour une précommande de fêtes ou un arrivage fait souvent plus qu'une publicité. Pensez aux [précommandes de Noël](/blog/precommandes-fetes-noel-commerce-bouche), qui se préparent dès maintenant.
 
