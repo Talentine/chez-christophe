@@ -607,6 +607,20 @@
   .todo-noms a, .todo-noms button { background:var(--a-v06); border:1px solid var(--a-line); color:var(--a-blanc); border-radius:50px; padding:4px 10px; font:600 11.5px 'Manrope',system-ui,sans-serif; text-decoration:none; cursor:pointer; }
   .todo-noms a:hover, .todo-noms button:hover { background:var(--a-v13); }
 
+  /* Réels qui ont marché */
+  .reel-top { display:flex; gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--a-line); color:inherit; text-decoration:none; }
+  .reel-top:first-child { border-top:0; padding-top:2px; }
+  a.reel-top:hover .reel-top-t { text-decoration:underline; }
+  .reel-top-rang { flex-shrink:0; width:18px; font-weight:800; font-size:13px; color:var(--a-ink-3); text-align:center; font-variant-numeric:tabular-nums; }
+  .reel-top-img { flex-shrink:0; width:40px; height:71px; border-radius:7px; background:var(--a-surface-2); object-fit:cover; }
+  .reel-top-c { min-width:0; flex:1; }
+  .reel-top-t { font-size:13px; font-weight:700; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .reel-top-d { font-size:11.5px; color:var(--a-ink-3); margin-top:3px; }
+  .reel-top-v { flex-shrink:0; text-align:right; }
+  .reel-top-v b { display:block; font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .reel-top-v span { font-size:11px; color:var(--a-ink-3); }
+  .reel-top-x { display:inline-block; margin-top:3px; background:rgba(var(--c-vertp),.16); color:rgb(var(--c-vertp)); border-radius:50px; padding:1px 7px; font-size:10.5px; font-weight:700; }
+
   /* Graphique en barres (une seule série) */
   .gb { display:flex; align-items:flex-end; gap:2px; height:150px; padding-top:18px; border-bottom:1px solid var(--a-l16); }
   .gb-col { flex:1; min-width:0; height:100%; display:flex; align-items:flex-end; justify-content:center; position:relative; }
@@ -834,6 +848,19 @@
           <div id="demosSemaine"></div>
           <div class="mrr-titre" style="margin-top:20px;">De la démo à la mise en ligne</div>
           <div id="entonnoirDemo"></div>
+        </div>
+      </div>
+
+      <!-- RÉELS QUI ONT MARCHÉ (stats Instagram relevées 4 fois par jour) -->
+      <div class="mrr-section" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">
+        <div class="mrr-card">
+          <div class="mrr-titre">Nos réels qui ont marché hier <small id="reelsHierSub">Chargement…</small></div>
+          <div id="reelsHier"></div>
+        </div>
+        <div class="mrr-card">
+          <div class="mrr-titre">Nos réels qui ont marché ces 7 derniers jours <small id="reels7jSub">Chargement…</small></div>
+          <div id="reels7j"></div>
+          <a class="crm-lien-vue" href="#reseaux" onclick="allerPage('reseaux');return false;">Ouvrir le Studio réseaux →</a>
         </div>
       </div>
 
@@ -1970,6 +1997,7 @@ async function chargerDashboard() {
 
   marquerMaj();
   try { await afficherPilotage(reels, cmds); } catch (e) { console.warn('pilotage', e); }
+  try { await afficherMeilleursReels(); } catch (e) { console.warn('meilleurs réels', e); }
 }
 
 // ── COMMERÇANTS ───────────────────────────────────────
@@ -4810,6 +4838,59 @@ function afficherTendance(visitesListe, debut, cible) {
     ? 'Moyenne : ' + (total / n).toFixed(1).replace('.', ',') + (parHeure ? ' par heure' : ' par jour') + ' · survolez une barre pour le détail'
     : 'Aucune visite sur la période';
   document.getElementById(cible).innerHTML = barresHtml(points, { aria: 'Visites ' + (parHeure ? 'par heure' : 'par jour'), pasLabel: parHeure ? 3 : (n === 7 ? 1 : 5) });
+}
+
+// ── Vue d'ensemble : nos réels qui ont marché (hier, 7 derniers jours complets), classés par vues Instagram.
+// Les chiffres viennent de la synchro Meta (cron marcheo_meta_synchro, 4 fois par jour) : lecture seule, rien n'est modifié.
+// Titre affiché = l'accroche (ce que la personne a vu), sinon le titre nettoyé ; la fiche (n°, accroche, corps) passe en sous-titre.
+function titreReel(c) {
+  let t = String(c.titre || '').replace(/^Réel programmé \d{1,2}\/\d{1,2} \d{1,2}:\d{2} : /, '').replace(/^Remix : /, '').trim();
+  if (/^Publication Instagram$/i.test(t)) t = '';
+  const a = String(c.accroche || '').trim();
+  const court = v => v.length > 110 ? v.slice(0, 107) + '…' : v;
+  const principal = a || t || String(c.legende || '').split('\n')[0].trim() || 'Réel sans titre';
+  return { t: court(principal), fiche: a && t && t !== a ? court(t) : '' };
+}
+async function afficherMeilleursReels() {
+  const J = 86400000;
+  const auj = new Date(); auj.setHours(0, 0, 0, 0);
+  const hier = new Date(auj.getTime() - J), debut7 = new Date(auj.getTime() - 7 * J);
+  const r = await sb('social_contenus', '?select=id,titre,accroche,legende,format,publie_le,lien,couverture,stats,stats_maj'
+    + '&format=in.(reel,reel_essai)&publie_le=gte.' + encodeURIComponent(debut7.toISOString())
+    + '&publie_le=lt.' + encodeURIComponent(auj.toISOString()) + '&order=publie_le.desc&limit=500');
+  const vues = c => Number(c.stats && c.stats.vues);
+  const tous = (Array.isArray(r) ? r : []).filter(c => Number.isFinite(vues(c)));
+  const tri = (a, b) => vues(b) - vues(a) || (Number(b.stats.likes) || 0) - (Number(a.stats.likes) || 0);
+  const mediane = l => { const v = l.map(vues).sort((a, b) => a - b); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : 0; };
+  const nb = n => Number(n || 0).toLocaleString('fr-FR');
+  const med7 = mediane(tous);
+  const carte = (c, i, avecJour) => {
+    const s = c.stats || {}, d = new Date(c.publie_le);
+    const quand = (avecJour ? d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' : '')
+      + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + (c.format === 'reel_essai' ? ' · essai' : '');
+    const detail = [nb(s.likes) + ' ❤', (Number(s.partages) || 0) + (Number(s.enregistrements) || 0) ? nb((Number(s.partages) || 0) + (Number(s.enregistrements) || 0)) + ' partages et enreg.' : '', s.duree_moy_s ? String(s.duree_moy_s).replace('.', ',') + ' s vues en moyenne' : ''].filter(Boolean).join(' · ');
+    const x = med7 > 0 ? vues(c) / med7 : 0;
+    const img = urlSure(c.couverture);
+    const lien = /^https:\/\/(www\.)?instagram\.com\//.test(String(c.lien || '')) ? escHtml(c.lien) : '';
+    return (lien ? '<a class="reel-top" href="' + lien + '" target="_blank" rel="noopener" title="Voir sur Instagram">' : '<div class="reel-top">')
+      + '<div class="reel-top-rang">' + (i + 1) + '</div>'
+      + (img ? '<img class="reel-top-img" src="' + img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' : '<div class="reel-top-img"></div>')
+      + '<div class="reel-top-c"><div class="reel-top-t">' + escHtml(titreReel(c).t) + '</div>' + (titreReel(c).fiche ? '<div class="reel-top-d">' + escHtml(titreReel(c).fiche) + '</div>' : '') + '<div class="reel-top-d">' + escHtml(quand) + (detail ? ' · ' + escHtml(detail) : '') + '</div></div>'
+      + '<div class="reel-top-v"><b>' + nb(vues(c)) + '</b><span>vues</span>' + (x >= 1.5 ? '<div><span class="reel-top-x">× ' + x.toFixed(1).replace('.', ',') + ' la médiane</span></div>' : '') + '</div>'
+      + (lien ? '</a>' : '</div>');
+  };
+  const duHier = tous.filter(c => new Date(c.publie_le) >= hier).sort(tri);
+  const fmtJ = d => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  const maj = tous.reduce((m, c) => c.stats_maj && c.stats_maj > m ? c.stats_maj : m, '');
+  const majTxt = maj ? ' · chiffres du ' + new Date(maj).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  document.getElementById('reelsHierSub').textContent = hier.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+    + ' · ' + duHier.length + ' réel' + (duHier.length > 1 ? 's' : '') + ' publié' + (duHier.length > 1 ? 's' : '') + (duHier.length ? ' · médiane ' + nb(Math.round(mediane(duHier))) + ' vues' : '') + majTxt;
+  document.getElementById('reelsHier').innerHTML = duHier.length ? duHier.slice(0, 5).map((c, i) => carte(c, i, false)).join('')
+    : '<div style="padding:8px 0;font-size:13px;color:var(--a-ink-3);">Aucun réel publié hier (ou chiffres pas encore relevés).</div>';
+  tous.sort(tri);
+  document.getElementById('reels7jSub').textContent = 'Du ' + fmtJ(debut7) + ' au ' + fmtJ(hier) + ' · ' + tous.length + ' réels · médiane ' + nb(Math.round(med7)) + ' vues';
+  document.getElementById('reels7j').innerHTML = tous.length ? tous.slice(0, 5).map((c, i) => carte(c, i, true)).join('')
+    : '<div style="padding:8px 0;font-size:13px;color:var(--a-ink-3);">Aucun réel avec des chiffres sur la période.</div>';
 }
 
 // ── Vue d'ensemble : à faire, démos par semaine, entonnoir
