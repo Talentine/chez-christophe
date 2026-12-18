@@ -39,7 +39,7 @@
   var LIBELLES_SOURCE = { leads: 'inscriptions', audits: 'audits terrain', commandes: 'commandes', evenements: 'visites des boutiques', prospects: 'prospection' };
 
   var etat = {
-    vue: 'aujourdhui', sousVue: null,
+    vue: 'ensemble', sousVue: null,
     filtre: 'toutes', tri: 'score', recherche: '',
     limite: PAS_FICHES, colonnes: {},
     chaine: null, construit: false, prospectionMontee: false, renduPrevu: false
