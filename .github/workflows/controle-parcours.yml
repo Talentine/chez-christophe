@@ -13,9 +13,13 @@ on:
     # l'autre suffit.
     - cron: '17 5 * * *'  # 6 h 17 à Paris en hiver
     - cron: '7 6 * * *'   # 7 h 07 à Paris en hiver (8 h 07 en été)
-    - cron: '10 9 18 12 *'  # TEMPORAIRE 18/12 : vérifie que GitHub lance bien les passages programmés (à retirer)
   deployment_status:       # après chaque mise en ligne du site (projet Vercel « marcheo »)
-  workflow_dispatch:
+  workflow_dispatch:        # lancement à la main, ou par Supabase (cron) si le programmateur de GitHub saute
+    inputs:
+      declencheur:
+        description: 'Nom du passage (matin, manuel…)'
+        required: false
+        default: 'manuel'
   push:
     branches: ['claude/**']
     paths:
@@ -58,7 +62,7 @@ jobs:
       - name: Faire le parcours d'un client
         env:
           NODE_PATH: /tmp/pw/node_modules
-          DECLENCHEUR: ${{ github.event_name == 'schedule' && 'matin' || (github.event_name == 'deployment_status' && 'mise_en_ligne' || github.event_name) }}
+          DECLENCHEUR: ${{ github.event_name == 'schedule' && 'matin' || (github.event_name == 'deployment_status' && 'mise_en_ligne' || (github.event_name == 'workflow_dispatch' && inputs.declencheur || github.event_name)) }}
         run: node scripts/controle-parcours/controle.cjs
 
       - name: Envoyer le résultat (alerte SMS si ça casse)
