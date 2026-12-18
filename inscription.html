@@ -307,21 +307,12 @@
 
     <!-- ÉTAPE 2 — BOUTIQUE -->
     <div class="step" id="step2">
-      <div class="step-title">Votre boutique</div>
+      <div class="step-title">Votre boutique / étal de marché</div>
       <div class="step-sub">Ces infos s'afficheront sur votre site vitrine.</div>
 
       <div class="field">
-        <label>Nom de la boutique *</label>
-        <input id="iNom" oninput="slugAuto()">
-      </div>
-
-      <div class="field">
-        <label>Adresse de votre site *</label>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <input id="iSlug" style="font-family:monospace;flex:1;">
-          <span style="color:rgba(10,20,40,0.4);font-size:13px;">.marchéo.fr</span>
-        </div>
-        <div class="hint">Lettres minuscules, chiffres et tirets uniquement.</div>
+        <label>Nom de l'entreprise *</label>
+        <input id="iNom" autocomplete="organization">
       </div>
 
       <div class="field">
@@ -893,14 +884,20 @@ function slugify(s) {
   return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
 }
-function slugAuto() {
-  const slugEl = document.getElementById('iSlug');
-  if (slugEl.dataset.touched === '1') return;
-  slugEl.value = slugify(document.getElementById('iNom').value);
+// L'adresse du site n'est plus demandée (Paul 18/12) : elle est tirée du nom de l'entreprise.
+// Si elle est déjà prise par une autre boutique, on en cherche une libre (ville, puis -2, -3…).
+async function slugLibre(base) {
+  const v = slugify(state.ville);
+  const essais = [base];
+  if (v && !base.endsWith(v)) essais.push((base + '-' + v).slice(0, 60));
+  for (let i = 2; i <= 30; i++) essais.push(base.slice(0, 56) + '-' + i);
+  const liste = essais.map(e => '"' + e + '"').join(',');
+  const pris = await fetchSolide(SUPABASE_URL + '/rest/v1/commercants?slug=in.(' + encodeURIComponent(liste) + ')&supprime_at=is.null&select=slug', {
+    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
+  }).then(r => r.json()).catch(() => []);
+  const occupes = new Set((Array.isArray(pris) ? pris : []).map(x => x.slug));
+  return essais.find(e => !occupes.has(e)) || (base.slice(0, 50) + '-' + Date.now().toString(36));
 }
-document.getElementById('iSlug').addEventListener('input', () => {
-  document.getElementById('iSlug').dataset.touched = '1';
-});
 
 // ── Navigation étapes
 function etape(n) {
@@ -908,17 +905,15 @@ function etape(n) {
   if (n === 3) {
     // Validation boutique avant d'aller aux photos
     state.nom = document.getElementById('iNom').value.trim();
-    state.slug = slugify(document.getElementById('iSlug').value);
+    state.slug = slugify(document.getElementById('iNom').value) || 'boutique';
     state.ville = document.getElementById('iVille').value.trim();
     state.tel = document.getElementById('iTel').value.trim();
     state.adresse = document.getElementById('iAdresse').value.trim();
     const errS2 = document.getElementById('errStep2');
-    if (!state.nom || !state.slug) {
-      errS2.textContent = !state.nom
-        ? 'Indiquez le nom de votre boutique pour continuer.'
-        : 'Choisissez l\'adresse de votre site : lettres, chiffres et tirets uniquement.';
+    if (!state.nom) {
+      errS2.textContent = 'Indiquez le nom de votre entreprise pour continuer.';
       errS2.style.display = 'block';
-      document.getElementById(!state.nom ? 'iNom' : 'iSlug').focus();
+      document.getElementById('iNom').focus();
       return;
     }
     // Email demandé dès l'étape 2 : on peut recontacter la personne même si elle s'arrête aux photos
@@ -937,8 +932,7 @@ function etape(n) {
     // Recap avant création du compte
     document.getElementById('recap').innerHTML =
       `<div class="recap-label">Métier</div><div>${state.type}</div>` +
-      `<div class="recap-label" style="margin-top:8px;">Boutique</div><div>${state.nom}</div>` +
-      `<div class="recap-label" style="margin-top:8px;">Site</div><div style="font-family:monospace;">marchéo.fr/${state.slug}</div>` +
+      `<div class="recap-label" style="margin-top:8px;">Entreprise</div><div>${state.nom.replace(/[<>&"]/g, '')}</div>` +
       `<div class="recap-label" style="margin-top:8px;">Email</div><div>${(document.getElementById('iEmail').value || '').trim().replace(/[<>&"]/g, '')} <a href="#" onclick="etape(2);return false;" style="color:inherit;text-decoration:underline;font-size:13px;">Modifier</a></div>`;
     // Le champ email reste vide : on ne propose jamais l'email d'une session ouverte sur l'appareil
     majBlocMotDePasse();
@@ -1415,14 +1409,18 @@ async function creerBoutique() {
     // 1. Vérif slug libre (ignore les boutiques soft-deleted pour libérer leurs slugs).
     //    Une boutique du même nom créée il y a quelques minutes peut être la nôtre
     //    (essai précédent coupé par le réseau) : on tranche après la connexion.
-    const exist = await fetchSolide(SUPABASE_URL + '/rest/v1/commercants?slug=eq.' + encodeURIComponent(state.slug) + '&supprime_at=is.null&select=id,created_at', {
+    let exist = await fetchSolide(SUPABASE_URL + '/rest/v1/commercants?slug=eq.' + encodeURIComponent(state.slug) + '&supprime_at=is.null&select=id,created_at', {
       headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
     }).then(r => r.json());
-    const dejaLa = Array.isArray(exist) ? (exist[0] || null) : null;
-    const MSG_SLUG_PRIS = 'L\'URL de site « ' + state.slug + ' » est déjà prise. Revenez à l\'étape « boutique » et modifiez le champ « Adresse de votre site ».';
+    let dejaLa = Array.isArray(exist) ? (exist[0] || null) : null;
+    const MSG_SLUG_PRIS = 'Un autre commerce vient de prendre ce nom de site. Appuyez à nouveau sur le bouton, nous en choisissons un autre.';
     const estRecente = !!dejaLa && (Date.now() - new Date(dejaLa.created_at).getTime() < 30 * 60 * 1000);
     if (state.commercantId && state.commercantSlug !== state.slug) state.commercantId = null; // l'adresse a été changée entre deux essais
-    if (dejaLa && dejaLa.id !== state.commercantId && !estRecente) throw new Error(MSG_SLUG_PRIS);
+    if (dejaLa && dejaLa.id !== state.commercantId && !estRecente) {
+      // Nom déjà pris par une autre boutique : on choisit une adresse libre, sans rien demander.
+      state.slug = await slugLibre(state.slug);
+      dejaLa = null;
+    }
 
     // 2. Connexion au compte. Ordre : (a) déjà connecté lors d'un essai précédent,
     //    (b) session du dashboard encore ouverte, (c) email + mot de passe d'un compte
@@ -1579,10 +1577,15 @@ async function creerBoutique() {
       const aMoi = await fetchSolide(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + encodeURIComponent(dejaLa.id) + '&auth_user_id=eq.' + encodeURIComponent(userId) + '&select=id', {
         headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + accessToken }
       }).then(r => r.json()).catch(() => []);
-      if (!Array.isArray(aMoi) || !aMoi.length) throw new Error(MSG_SLUG_PRIS);
-      state.commercantId = dejaLa.id;
-      state.commercantSlug = state.slug;
-      reprise = true;
+      if (Array.isArray(aMoi) && aMoi.length) {
+        state.commercantId = dejaLa.id;
+        state.commercantSlug = state.slug;
+        reprise = true;
+      } else {
+        // Boutique récente d'un autre commerçant au même nom : adresse libre automatique.
+        state.slug = await slugLibre(state.slug);
+        dejaLa = null;
+      }
     }
 
     const authHeader = state.accessToken
