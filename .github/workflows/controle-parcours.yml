@@ -26,15 +26,16 @@ permissions:
   contents: read
   id-token: write
 
-concurrency:
-  group: controle-parcours
-  cancel-in-progress: false
-
 jobs:
   parcours:
     if: >-
       github.event_name != 'deployment_status' ||
       (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – marcheo')
+    # Au niveau du job (pas du workflow) : les événements ignorés (déploiements d'aperçu, statuts
+    # « en cours ») ne prennent plus la file et ne peuvent plus annuler un vrai passage en attente.
+    concurrency:
+      group: controle-parcours
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
