@@ -44,7 +44,10 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 - [Marchéo pour fast-foods et food-trucks](https://marchéo.fr/solutions/fastfood) : Commandes en ligne sans commission, menu du jour, clients prévenus par SMS et push de votre emplacement.
 
 ## Guides et articles
+- [Constituer un fichier client pour son commerce : guide et règles RGPD](https://marchéo.fr/blog/constituer-fichier-client-commerce) : Comment constituer un fichier client quand on tient un commerce de bouche : quelles données garder, accord du client pour les SMS, registre RGPD, outil sans commission.
+- [RushPilot ou Marchéo : quel logiciel pour une boucherie ?](https://marchéo.fr/blog/rushpilot-ou-marcheo-boucherie) : RushPilot ou Marchéo pour une boucherie ou une fromagerie : prix, matériel, préparation et limites. Comparatif honnête, tarifs vérifiés le 18/12/2026.
 - [Livraison petit déjeuner entreprise : le guide du boulanger](https://marchéo.fr/blog/livraison-petit-dejeuner-entreprise-boulangerie) : Boulanger, lancez la livraison de petits déjeuners en entreprise : formules par personne, minimum, commande la veille, tournée avant 9 h, facture et outil sans commission.
+- [Mon Petit Drive ou Marchéo : quel logiciel pour un commerce de bouche ?](https://marchéo.fr/blog/mon-petit-drive-ou-marcheo) : Mon Petit Drive ou Marchéo : accompagnement sur devis ou abonnement affiché, fonctions, matériel et limites. Comparatif honnête, faits vérifiés le 17/12/2026.
 - [Alternative à Systeme.io pour un commerce de bouche : que choisir ?](https://marchéo.fr/blog/alternative-systeme-io-commerce-de-bouche) : Systeme.io convient-il à une boulangerie ou un boucher qui veut vendre en ligne ? Ce qu'il fait bien, ce qui manque pour le retrait et l'alternative locale.
 - [Lien de commande Instagram : où le mettre pour faire commander](https://marchéo.fr/blog/lien-de-commande-instagram-commerce) : Lien en bio, autocollant de story, stories à la une : où placer le lien de commande Instagram de votre commerce pour que vos abonnés commandent vraiment.
 - [Achil ou Marchéo pour un primeur : quel logiciel choisir ?](https://marchéo.fr/blog/achil-ou-marcheo-primeur) : Achil ou Marchéo pour un primeur : formule gratuite ou abonnement fixe, frais de paiement, vente au kilo, empreinte bancaire. Comparatif honnête du 14/12/2026.
@@ -155,7 +158,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 ## Contact
 - Email : marcheo.contact@gmail.com
 - Pays : France
-- Dernière mise à jour : 2026-12-17
+- Dernière mise à jour : 2026-12-18
 
 
 ---
@@ -627,6 +630,316 @@ R : Comptez ce que vous produisez réellement en 15 minutes et n'en ouvrez que l
 Q : Marchéo livre-t-il les commandes ?
 R : Non. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison, avec vos moyens. Vous fixez votre zone, vos créneaux, votre minimum de commande et vos frais, et la tournée est organisée par créneau. Aucune commission.
 
+# Constituer un fichier client pour son commerce : guide et règles RGPD
+
+Comment constituer un fichier client quand on tient un commerce de bouche : quelles données garder, accord du client pour les SMS, registre RGPD, outil sans commission.
+
+Pour constituer un fichier client, un commerce de bouche note à chaque commande le nom, le téléphone et l&rsquo;adresse e-mail du client, avec son accord écrit s&rsquo;il veut recevoir des offres. Le plus simple est de faire remplir ce fichier par la commande en ligne. Il faut ensuite respecter trois règles du RGPD : informer, limiter les données, tenir un registre.
+Ce guide complète notre guide pour créer la boutique en ligne de son commerce, car c&rsquo;est souvent la boutique en ligne qui fait naître le fichier. Au comptoir, vous connaissez vos habitués de vue, rarement leur numéro. Le jour où vous recevez des huîtres ou un arrivage de mont d&rsquo;or, vous ne pouvez prévenir personne.
+Pourquoi constituer un fichier client quand on est commerçant ?
+Un fichier client sert à prévenir vos habitués au bon moment et à les faire revenir. Sans fichier, chaque annonce dépend de la vitrine et du bouche-à-oreille.
+Pour un fromager, un primeur, un traiteur ou un poissonnier, les usages sont concrets :
+
+annoncer les précommandes de fêtes, la galette ou les plateaux du week-end ;
+prévenir d&rsquo;un arrivage ou d&rsquo;un produit de saison ;
+relancer un client qui ne commande plus depuis un mois ;
+retrouver une commande passée, une allergie ou une préférence de découpe.
+
+Le fichier vous appartient. Sur une plateforme de livraison, les coordonnées restent en général chez la plateforme, qui prend de 14 à 30 % de commission. Avec votre propre outil de commande, chaque client qui commande rejoint votre fichier.
+Quelles données mettre dans un fichier client ?
+Gardez seulement ce qui sert vraiment. La CNIL demande de vérifier que chaque information est utile à l&rsquo;objectif poursuivi.
+
+
+
+Donnée
+Utile pour
+À garder ?
+
+
+
+
+Nom et prénom
+Préparer la commande, saluer le client
+Oui
+
+
+Téléphone
+Prévenir que la commande est prête
+Oui
+
+
+Adresse e-mail
+Confirmation, newsletter si accord
+Oui
+
+
+Adresse postale
+Livraison à domicile
+Seulement si vous livrez
+
+
+Historique des commandes
+Retrouver les habitudes
+Oui
+
+
+Accord pour les SMS et e-mails
+Prouver le consentement
+Oui, avec la date
+
+
+Date de naissance, situation familiale
+Rien de nécessaire
+Non
+
+
+
+Une allergie mentionnée par le client est une donnée de santé, plus sensible. Notez-la seulement dans la commande concernée, quand le client l&rsquo;indique lui-même.
+Comment constituer un fichier client sans y passer ses soirées ?
+Laissez la commande remplir le fichier à votre place. Recopier des numéros notés sur des bons, le soir, ne tient pas plus de quelques semaines.
+Trois façons de faire existent :
+
+Le cahier ou le tableur. Gratuit. Vous demandez le numéro au comptoir et vous le recopiez. Tout est manuel, et l&rsquo;accord du client est difficile à prouver.
+La caisse avec un module client. Le fichier se remplit au passage en caisse, si vous pensez à demander les coordonnées à chaque vente.
+La commande en ligne. Le client tape lui-même ses coordonnées et coche, s&rsquo;il le veut, l&rsquo;accord pour recevoir vos offres. Le fichier se construit sans effort de votre part.
+
+La troisième voie a un autre avantage : le QR code posé sur le comptoir amène vos clients du magasin vers la commande en ligne. Notre guide sur le QR code de commande en ligne explique comment l&rsquo;afficher.
+Faut-il l&rsquo;accord du client pour lui envoyer des SMS ?
+Oui, en principe : un particulier doit avoir accepté de recevoir de la publicité par SMS ou par e-mail avant le premier message. La CNIL interdit la case cochée d&rsquo;avance. L&rsquo;accord doit être libre, précis et donné en connaissance de cause.
+Une exception existe pour les clients qui ont déjà acheté chez vous. Vous pouvez leur écrire pour des produits analogues, s&rsquo;ils ont pu refuser au moment de la collecte. Elle ne s&rsquo;applique pas à une personne qui n&rsquo;a jamais acheté. Les règles complètes sont sur la page de la CNIL sur la prospection par SMS et e-mail.
+Deux types de messages sont à distinguer :
+
+les messages liés à la commande (confirmation, « votre commande est prête ») : ils servent le service, pas besoin d&rsquo;accord publicitaire ;
+les messages promotionnels (offre, arrivage, précommande) : accord nécessaire, et chaque message doit permettre de se désinscrire, par exemple en répondant STOP.
+
+Pour rédiger les premiers, voyez nos modèles de SMS « commande prête ».
+Quelles règles RGPD respecter avec un fichier client ?
+Pas de déclaration à faire, mais trois obligations simples. La CNIL rappelle qu&rsquo;il n&rsquo;y a plus de déclaration pour un fichier de clients depuis le RGPD.
+
+Informer au moment de la collecte. Dites qui garde les données, à quoi elles servent, combien de temps, et comment le client peut les faire corriger ou supprimer. La liste des mentions est sur service-public.gouv.fr.
+Tenir un registre des traitements. Une petite entreprise qui gère des clients de façon régulière doit le tenir. Une page suffit : le fichier, son but, les données, la durée, qui y a accès. La CNIL en propose un modèle.
+Fixer une durée de conservation. Ne gardez pas indéfiniment un client qui ne vient plus. Pour la prospection, le référentiel de la CNIL sur la gestion commerciale retient trois ans après le dernier contact du client.
+
+Enfin, protégez l&rsquo;accès : un tableur partagé sans mot de passe sur l&rsquo;ordinateur du magasin n&rsquo;est pas un fichier protégé.
+Quel outil pour tenir son fichier client ?
+Choisissez un outil qui enregistre l&rsquo;accord du client et vous permet d&rsquo;écrire à ceux qui l&rsquo;ont donné, et à eux seuls.
+
+
+
+Outil
+Coût
+Limite
+
+
+
+
+Cahier ou tableur
+Gratuit
+Saisie manuelle, accord difficile à prouver
+
+
+Caisse avec module client
+Inclus ou en option selon la caisse
+Dépend de la saisie au passage en caisse
+
+
+Plateforme de livraison
+En général 14 à 30 % de commission
+Les coordonnées restent sur la plateforme
+
+
+Logiciel de commande à abonnement fixe
+Montant mensuel connu, sans commission
+Le fichier se remplit avec les commandes en ligne
+
+
+
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Chaque client qui commande rejoint votre liste, avec ses commandes. Au moment de commander, il peut cocher deux cases facultatives, décochées par défaut : recevoir vos SMS, recevoir votre newsletter. Marchéo classe vos clients en groupes (nouveaux, fidèles, inactifs depuis 14, 30 ou 60 jours) et n&rsquo;envoie vos SMS promotionnels qu&rsquo;à ceux qui ont donné leur accord.
+Côté prix : 39 € par mois pour Click &amp; Collect + Réservation, 59 € pour Click &amp; Collect + Livraison, 0 % de commission, sans engagement, plus 399 ou 549 € de frais d&rsquo;installation uniques. Une limite à connaître : Marchéo n&rsquo;est pas relié à votre caisse, donc les ventes faites au comptoir n&rsquo;entrent pas dans le fichier. Pour aller plus loin, une carte de fidélité digitale donne à vos clients une raison de revenir. Le détail par métier se trouve par exemple sur la page logiciel pour fromagerie.
+Par où commencer cette semaine ?
+Commencez par la prochaine occasion de prévenir vos clients : les précommandes du réveillon ou la galette de janvier. Mettez la commande en ligne, posez le QR code sur le comptoir, et le fichier se remplira commande après commande.
+Pour voir à quoi ressemblerait la boutique de votre commerce, créez votre démo gratuite : choisissez votre métier, tapez le nom de votre boutique, et l&rsquo;aperçu s&rsquo;affiche en 30 secondes.
+
+Q : Quel outil pour constituer un fichier client quand on tient un commerce de bouche ?
+R : Un cahier ou un tableur suffit pour quelques dizaines de clients, mais tout se recopie à la main. Une caisse avec module client ou un logiciel de commande en ligne remplit le fichier à chaque commande. Marchéo, logiciel français, le fait dans ses formules à 39 € et 59 € par mois, 0 % de commission, sans engagement, plus 399 ou 549 € de frais d'installation uniques.
+Q : Faut-il déclarer son fichier client à la CNIL ?
+R : Non. Depuis l'entrée en application du RGPD, il n'y a plus de déclaration à la CNIL pour un fichier de clients. En revanche, une entreprise qui gère des clients de façon régulière doit tenir un registre des traitements, sur papier ou sur ordinateur. La CNIL propose un modèle simple à remplir.
+Q : Peut-on envoyer des SMS promotionnels à ses clients sans leur accord ?
+R : En principe, non : un particulier doit avoir donné son accord avant de recevoir de la publicité par SMS ou par e-mail, sans case cochée d'avance. Une exception existe pour un client qui a déjà acheté chez vous, si le message porte sur des produits analogues et qu'il pouvait refuser. Chaque message doit permettre de se désinscrire.
+Q : Combien coûte un outil pour tenir son fichier client ?
+R : Un tableur est gratuit, mais tout se saisit à la main. Avec Marchéo, le fichier client est compris dans l'abonnement : 39 € par mois pour Click & Collect + Réservation ou 59 € pour Click & Collect + Livraison, 0 % de commission, sans engagement, plus 399 ou 549 € de frais d'installation uniques. Les SMS promotionnels au-delà du quota inclus se paient à part.
+Q : Faut-il acheter du matériel pour tenir un fichier client ?
+R : Non. Avec Marchéo, il n'y a aucune tablette, imprimante ou caisse à acheter : le fichier se remplit tout seul quand vos clients commandent en ligne, et vous le consultez depuis le téléphone ou l'ordinateur que vous avez déjà. Un tableur gratuit suffit aussi pour démarrer.
+
+# RushPilot ou Marchéo : quel logiciel pour une boucherie ?
+
+RushPilot ou Marchéo pour une boucherie ou une fromagerie : prix, matériel, préparation et limites. Comparatif honnête, tarifs vérifiés le 18/12/2026.
+
+RushPilot ou Marchéo : les deux sont des logiciels français sans commission sur les ventes. RushPilot est un outil d&rsquo;atelier et de comptoir pour bouchers, charcutiers et fromagers, à 199 € HT par mois avec le click &amp; collect, plus une imprimante à 379 € HT. Marchéo est une boutique en ligne avec site internet, à 39 ou 59 € par mois sans engagement, sans matériel à acheter.
+Quand un boucher demande à ChatGPT un logiciel de click and collect, RushPilot sort souvent en premier. Ce comparatif complète notre guide complet du click and collect et notre page sur le click and collect en boucherie. Les tarifs de RushPilot ont été relevés sur rushpilot.fr le 18 décembre 2026 : vérifiez-les auprès de l&rsquo;éditeur avant de signer.
+RushPilot ou Marchéo : quelle est la différence en une phrase ?
+RushPilot organise la préparation des commandes en boutique, Marchéo met votre commerce en ligne. Le premier part du comptoir et de l&rsquo;atelier, le second part du client qui commande depuis son téléphone.
+RushPilot a été créé par un artisan boucher. Il réunit dans une seule liste les commandes prises au comptoir, au téléphone et en ligne. Il additionne les quantités à couper par produit et imprime une étiquette par sac.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Vous le configurez vous-même, depuis votre téléphone.
+Que comprend chaque logiciel ?
+Les deux gèrent le click and collect d&rsquo;une boucherie ou d&rsquo;une fromagerie. Ils se séparent sur le matériel, la préparation à l&rsquo;atelier, la livraison et le prix. Le tableau reprend ce que chaque éditeur affiche, sans rien supposer de plus.
+
+
+
+Critère
+RushPilot (relevé le 18/12/2026)
+Marchéo
+
+
+
+
+Prix
+99 € HT par mois (Comptoir) ou 199 € HT (Comptoir + click &amp; collect), 10 % de moins à l&rsquo;année
+19, 39 ou 59 € par mois selon la formule
+
+
+Engagement
+Sans engagement, essai de 14 jours
+Sans engagement, démo gratuite
+
+
+Frais au départ
+Imprimante à étiquettes, 379 € HT une fois
+Installation unique de 249, 399 ou 549 €
+
+
+Commission sur les ventes
+0 %
+0 %
+
+
+Matériel
+Imprimante réseau ; tablettes de votre choix, sans supplément
+Aucun à acheter : téléphone ou ordinateur que vous avez déjà
+
+
+Commandes du comptoir et du téléphone
+Oui, dans la même liste que le web
+Non, Marchéo reçoit les commandes en ligne
+
+
+Préparation
+Total à couper par produit, étiquette par sac
+Liste des commandes par créneau
+
+
+Vente au poids
+Oui, paiement au retrait après pesée
+Oui, prix au kilo
+
+
+Garantie contre les commandes oubliées
+Non affichée
+Empreinte bancaire optionnelle, libérée 24 h après le retrait
+
+
+Livraison à domicile
+Non affichée
+Oui : zone, créneaux, minimum et frais fixés par vous (formule à 59 €)
+
+
+Réservation de table
+Non
+Oui, dans la formule à 39 €
+
+
+SMS et newsletter
+SMS dès 0,08 € HT, 10 000 e-mails par mois
+SMS aux clients qui l&rsquo;ont accepté
+
+
+
+Aucun des deux ne fournit de livreurs. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il donne l&rsquo;outil pour organiser votre propre livraison.
+Combien coûte RushPilot par rapport à Marchéo ?
+RushPilot coûte 2 767 € HT la première année avec le click &amp; collect payé au mois, imprimante comprise. Marchéo coûte 867 € la première année en Click &amp; Collect + Réservation, installation comprise.
+Il s&rsquo;agit d&rsquo;un exemple calculé avec les prix affichés par chaque éditeur le 18 décembre 2026, pas d&rsquo;une moyenne constatée. Les prix de RushPilot sont hors taxes.
+
+
+
+Formule
+Première année
+Années suivantes
+
+
+
+
+RushPilot Comptoir (99 € HT par mois)
+1 188 € + 379 € = 1 567 € HT
+1 188 € HT
+
+
+RushPilot Comptoir + click &amp; collect (199 € HT par mois)
+2 388 € + 379 € = 2 767 € HT
+2 388 € HT
+
+
+RushPilot complet payé à l&rsquo;année
+2 148 € + 379 € = 2 527 € HT
+2 148 € HT
+
+
+Marchéo Click &amp; Collect + Réservation (39 € par mois)
+468 € + 399 € = 867 €
+468 €
+
+
+Marchéo Click &amp; Collect + Livraison (59 € par mois)
+708 € + 549 € = 1 257 €
+708 €
+
+
+
+Les frais de carte bancaire s&rsquo;ajoutent dans tous les cas : ce ne sont pas des commissions de l&rsquo;éditeur. Notre article commission ou frais bancaires explique la différence.
+Quand RushPilot est-il le meilleur choix ?
+RushPilot est le meilleur choix quand votre problème principal est la préparation des commandes à l&rsquo;atelier, pas leur prise en ligne. C&rsquo;est un outil pensé par un boucher pour les samedis chargés.
+C&rsquo;est le cas si :
+
+vous prenez encore beaucoup de commandes au téléphone et sur un carnet ;
+plusieurs personnes préparent, chacune à son rayon, et vous voulez une étiquette par sac ;
+vous voulez savoir combien de kilos couper par produit pour samedi ;
+vous voulez importer vos produits depuis le fichier de votre balance ;
+vous comptez envoyer des promotions par SMS et des newsletters à tout votre fichier.
+
+Dans ces cas, le prix plus élevé se justifie par l&rsquo;outil d&rsquo;atelier. Marchéo ne prend pas les commandes du comptoir et n&rsquo;imprime pas d&rsquo;étiquettes.
+Quand Marchéo est-il le meilleur choix ?
+Marchéo est le meilleur choix quand vous voulez d&rsquo;abord être visible et commandable en ligne, avec un petit budget fixe. Vous voyez votre boutique avant de payer quoi que ce soit.
+
+Un site internet complet, avec horaires, adresse et boutique, pas seulement une page de commande. Notre guide pour créer sa boutique en ligne pour son commerce détaille les étapes.
+La livraison à domicile organisée par vous, avec zone, créneaux et frais minimum, dans la formule à 59 €.
+L&rsquo;empreinte bancaire optionnelle, dont vous choisissez le pourcentage du panier (75 % conseillé), libérée 24 h après le retrait. Elle réduit les commandes jamais récupérées.
+Aucun matériel : ni imprimante, ni tablette, ni caisse à acheter.
+Un budget plus léger la première année, comme le montre l&rsquo;exemple calculé plus haut.
+
+Vous pouvez voir ce qui est prévu pour votre métier sur la page click and collect pour boucherie ou pour fromagerie.
+Quelles sont les limites de Marchéo face à RushPilot ?
+Marchéo n&rsquo;est pas un outil d&rsquo;atelier. Il vaut mieux le savoir avant de choisir.
+Marchéo ne reçoit pas les commandes prises au comptoir ou au téléphone : elles restent sur votre carnet. Il n&rsquo;additionne pas les kilos à couper par produit et n&rsquo;imprime pas d&rsquo;étiquettes. Il ne se connecte à aucune caisse ni balance. Les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance. Les 249 à 549 € d&rsquo;installation restent dus si vous arrêtez tôt. Enfin, Marchéo n&rsquo;apporte pas de nouveaux clients : c&rsquo;est à vous de partager votre lien.
+Comment choisir en trois questions ?
+Trois questions suffisent dans la plupart des cas. Répondez avec vos propres chiffres.
+
+Où perdez-vous du temps : à l&rsquo;atelier ou au téléphone ? À l&rsquo;atelier, avec des sacs à préparer : RushPilot. Au téléphone, avec des clients qui voudraient commander le soir : Marchéo.
+Voulez-vous livrer ? RushPilot n&rsquo;affiche pas de livraison à domicile. Marchéo la propose dans sa formule à 59 €.
+Quel budget sur un an ? Posez les 2 767 € HT de RushPilot à côté des 867 € de Marchéo, et regardez ce que chaque euro vous fait gagner.
+
+France Num, le service public d&rsquo;aide au numérique des petites entreprises, donne la même méthode dans sa fiche sur le click and collect pour les commerçants : partir du besoin, puis comparer les coûts sur un an. Pour la vente au kilo, lisez aussi notre article sur la vente au poids en ligne.
+Par où commencer ?
+Le plus simple est de tester les deux avec vos produits. RushPilot propose 14 jours d&rsquo;essai sans carte bancaire. Chez Marchéo, créez la démo gratuite en choisissant votre métier : votre boutique s&rsquo;affiche en 30 secondes, avec un catalogue déjà rempli. Passez une commande test depuis votre téléphone, puis comparez le coût sur un an.
+
+Q : RushPilot ou Marchéo : lequel choisir pour une boucherie ?
+R : RushPilot convient à la boucherie qui veut centraliser les commandes du comptoir, du téléphone et du web, avec une étiquette imprimée par sac : 199 € HT par mois avec le click & collect, plus 379 € HT d'imprimante. Marchéo convient à celle qui veut une boutique en ligne et un site sans matériel : 39 ou 59 € par mois, sans engagement, 0 % de commission, plus 399 ou 549 € d'installation.
+Q : Combien coûtent RushPilot et Marchéo sur un an ?
+R : Au 18 décembre 2026, RushPilot affiche 199 € HT par mois pour la formule avec click & collect, soit 2 388 € HT par an au mois, plus 379 € HT d'imprimante la première année. Marchéo coûte 468 € par an en Click & Collect + Réservation (39 € par mois), plus 399 € d'installation la première année. Aucun des deux ne prend de commission sur les ventes.
+Q : Quel est le meilleur logiciel de commande pour une boucherie qui débute en ligne ?
+R : Pour débuter, cherchez un outil qui vend au kilo, limite le nombre de commandes par créneau et protège contre les commandes non récupérées. RushPilot est très complet pour l'atelier et le comptoir, pour 99 à 199 € HT par mois. Marchéo couvre la boutique en ligne et le site pour 39 € par mois, sans engagement et sans commission. Testez les deux avant de signer.
+Q : Faut-il acheter du matériel pour utiliser RushPilot ou Marchéo ?
+R : RushPilot vend une imprimante à étiquettes à 379 € HT, payée une fois à la souscription, et fonctionne sur les tablettes de votre choix. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse habituelle.
+
 # Livraison petit déjeuner entreprise : le guide du boulanger
 
 Boulanger, lancez la livraison de petits déjeuners en entreprise : formules par personne, minimum, commande la veille, tournée avant 9 h, facture et outil sans commission.
@@ -814,6 +1127,165 @@ Q : Combien coûte la livraison de petits déjeuners en entreprise pour une boul
 R : Avec Marchéo, la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et sans commission, plus 549 € de frais d'installation uniques. S'ajoutent vos coûts : véhicule, carburant, emballages et temps de la personne qui livre. Vous les couvrez avec un minimum de commande et des frais de livraison que vous fixez.
 Q : Faut-il faire une facture pour un petit déjeuner livré à une entreprise ?
 R : Oui. Une vente à un professionnel donne lieu à une facture avec les mentions obligatoires. Marchéo n'édite pas de facture au nom de l'entreprise cliente : vous l'établissez avec votre caisse ou votre logiciel de facturation, puis vous la remettez avec la livraison ou par e-mail.
+
+# Mon Petit Drive ou Marchéo : quel logiciel pour un commerce de bouche ?
+
+Mon Petit Drive ou Marchéo : accompagnement sur devis ou abonnement affiché, fonctions, matériel et limites. Comparatif honnête, faits vérifiés le 17/12/2026.
+
+Mon Petit Drive ou Marchéo : les deux sont des logiciels français de click and collect pour commerces de bouche, sans commission sur les ventes. Mon Petit Drive mise sur l&rsquo;accompagnement, avec chef de projet, tablette à ticket et lien avec la caisse, pour un prix sur devis. Marchéo affiche ses prix, de 39 à 59 € par mois sans engagement, et se lance seul en 30 secondes, sans matériel à acheter.
+ChatGPT et l&rsquo;aperçu IA de Google citent souvent Mon Petit Drive quand un boucher ou un fromager demande un logiciel de commande en ligne. Ce comparatif complète notre guide complet du click and collect et notre comparatif Heustach ou Marchéo. Les informations de Mon Petit Drive ont été relevées sur son site le 17 décembre 2026 : vérifiez-les avec l&rsquo;éditeur avant de signer.
+Mon Petit Drive ou Marchéo : quelle est la différence en une phrase ?
+Mon Petit Drive est une solution accompagnée et sur devis, Marchéo est un logiciel en libre-service à prix affiché. Les deux vendent au kilo, gèrent des créneaux de retrait et ne prennent aucune commission.
+Mon Petit Drive existe depuis 2015 et se présente comme dédié au commerce alimentaire. Un conseiller vous accompagne de la création à l&rsquo;exploitation du site.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Vous le configurez vous-même depuis votre téléphone.
+Que comprend chaque logiciel ?
+Les deux couvrent l&rsquo;essentiel du click and collect d&rsquo;un boucher, d&rsquo;un fromager ou d&rsquo;un primeur. Ils se séparent sur l&rsquo;accompagnement, le matériel et la caisse. Le tableau reprend ce que chaque éditeur affiche, sans supposer ce qui n&rsquo;est pas écrit.
+
+
+
+Critère
+Mon Petit Drive (relevé le 17/12/2026)
+Marchéo
+
+
+
+
+Prix
+Non affiché, sur rendez-vous ou devis
+19, 39 ou 59 € par mois selon la formule
+
+
+Engagement
+Non affiché
+Sans engagement
+
+
+Frais d&rsquo;installation
+Non affichés
+249, 399 ou 549 € une seule fois
+
+
+Commission sur les ventes
+Aucune
+0 %
+
+
+Mise en route
+Chef de projet dédié, site créé pour vous, formation
+Démo en 30 secondes, catalogue de votre métier déjà rempli
+
+
+Matériel
+Tablette connectée avec ticket, proposée si vous n&rsquo;avez pas d&rsquo;ordinateur
+Aucun à acheter : téléphone ou ordinateur que vous avez déjà
+
+
+Lien avec la caisse
+Connecteurs de caisse proposés
+Aucun : Marchéo n&rsquo;est pas une caisse
+
+
+Vente au poids
+Oui, au kilo, à la tranche, à la part
+Oui, prix au kilo
+
+
+Créneaux de retrait
+Oui, nombre de commandes limité par créneau, plusieurs points de retrait
+Oui, maximum de commandes par créneau, plusieurs points de retrait possibles
+
+
+Paiement
+Module de la banque de votre choix, acompte, empreinte, titres-restaurant
+Paiement en ligne ou au retrait, empreinte bancaire de 10 à 100 % du panier
+
+
+Livraison
+Module par zone, ou lien avec un transporteur
+Zone, créneaux, minimum et frais fixés par vous (formule à 59 €)
+
+
+Réservation de table
+Non affichée
+Oui, dans la formule à 39 €
+
+
+
+Aucun des deux ne fournit de livreurs. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il donne l&rsquo;outil pour organiser votre propre livraison.
+Combien coûte Mon Petit Drive par rapport à Marchéo ?
+On ne peut pas comparer les prix sans devis : Mon Petit Drive ne publie pas ses tarifs. Marchéo coûte 468 € par an en Click &amp; Collect, plus 399 € d&rsquo;installation la première année.
+Pour comparer honnêtement, demandez le devis de Mon Petit Drive et posez-le à côté de ce calcul. Il s&rsquo;agit d&rsquo;un exemple fait avec les prix affichés de Marchéo, pas d&rsquo;une moyenne constatée.
+
+
+
+Formule Marchéo
+Première année
+Années suivantes
+
+
+
+
+Vitrine (19 € par mois)
+228 € + 249 € = 477 €
+228 €
+
+
+Click &amp; Collect + Réservation (39 € par mois)
+468 € + 399 € = 867 €
+468 €
+
+
+Click &amp; Collect + Livraison (59 € par mois)
+708 € + 549 € = 1 257 €
+708 €
+
+
+
+Dans les deux cas, les frais de carte bancaire s&rsquo;ajoutent. Ce ne sont pas des commissions de l&rsquo;éditeur. Le raisonnement complet entre prix fixe et prix à la commande est dans notre article frais par commande ou abonnement.
+Quand Mon Petit Drive est-il le meilleur choix ?
+Mon Petit Drive est le meilleur choix quand vous voulez qu&rsquo;un professionnel construise et suive votre site pour vous. C&rsquo;est aussi le bon outil si votre stock doit remonter de votre caisse.
+C&rsquo;est le cas si :
+
+vous préférez un chef de projet et une formation plutôt que de configurer seul ;
+votre boutique n&rsquo;a ni ordinateur ni téléphone dédié, et vous voulez un ticket imprimé à chaque commande ;
+vous voulez synchroniser le site avec votre logiciel d&rsquo;encaissement ;
+vous voulez accepter les titres-restaurant en ligne, une option que Mon Petit Drive affiche ;
+vous expédiez des colis par transporteur, au-delà de votre quartier.
+
+Dans ces cas, Marchéo n&rsquo;est pas le bon outil. Il ne se connecte à aucune caisse et ne gère pas l&rsquo;expédition de colis dans toute la France.
+Quand Marchéo est-il le meilleur choix ?
+Marchéo est le meilleur choix quand vous voulez démarrer seul, vite, avec un prix connu d&rsquo;avance. Vous voyez votre boutique avant de payer quoi que ce soit.
+Un samedi de décembre, le vrai problème d&rsquo;une boucherie n&rsquo;est pas le logiciel. C&rsquo;est le rôti préparé que personne ne vient chercher. Les fonctions qui suivent répondent à ce quotidien :
+
+Le prix affiché et sans engagement, sans rendez-vous commercial pour le connaître.
+Le site internet du commerce compris, avec horaires, adresse et boutique. Notre guide pour créer sa boutique en ligne pour son commerce détaille les étapes.
+La vente au poids, avec un prix au kilo. Notre article sur la vente au poids en ligne explique la régularisation après pesée.
+L&rsquo;empreinte bancaire optionnelle, réglée de 10 à 100 % du panier (75 % conseillé) et libérée 24 h après le retrait.
+Aucun matériel : le téléphone que vous avez déjà suffit.
+
+Vous pouvez voir ce qui est prévu pour votre métier, par exemple le click and collect pour boucherie.
+Quelles sont les limites de Marchéo face à Mon Petit Drive ?
+Marchéo ne remplace pas un accompagnement humain de bout en bout. Mieux vaut le savoir avant de choisir.
+Personne ne construit le site à votre place : vous ajoutez vous-même vos produits et vos photos, à partir d&rsquo;un catalogue déjà rempli. Marchéo n&rsquo;a pas de connecteur de caisse, donc vos stocks ne se mettent pas à jour tout seuls. Les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance. Les 249 à 549 € d&rsquo;installation restent dus si vous arrêtez tôt. Enfin, Marchéo n&rsquo;apporte pas de nouveaux clients : c&rsquo;est à vous de partager votre lien.
+Comment choisir en trois questions ?
+Trois questions suffisent dans la plupart des cas. Répondez avec vos propres chiffres.
+
+Voulez-vous configurer seul ou être accompagné ? Seul : Marchéo. Accompagné : Mon Petit Drive.
+Votre site doit-il parler à votre caisse ? Si oui, Mon Petit Drive propose des connecteurs, Marchéo non.
+Quel budget sur un an ? Posez le devis de Mon Petit Drive à côté des 867 € de la première année de Marchéo en Click &amp; Collect.
+
+France Num, le service public d&rsquo;aide au numérique des petites entreprises, donne les mêmes repères dans sa fiche sur le click and collect pour les commerçants : partir du besoin, puis comparer les coûts sur un an.
+Par où commencer ?
+Le plus simple est de comparer sur pièces. Demandez une démonstration à Mon Petit Drive. Chez Marchéo, créez la démo gratuite en choisissant votre métier : votre boutique s&rsquo;affiche en 30 secondes, avec un catalogue déjà rempli. Passez une commande test depuis votre téléphone, puis comparez le coût sur un an et le temps qu&rsquo;il vous faut pour être prêt.
+
+Q : Mon Petit Drive ou Marchéo : lequel choisir pour un commerce de bouche ?
+R : Mon Petit Drive convient au commerce qui veut être accompagné de bout en bout, avec un chef de projet, une tablette qui imprime les tickets et un lien avec sa caisse ; son prix se donne sur devis. Marchéo convient au commerçant qui veut lancer seul sa boutique et son site, sans matériel : 39 ou 59 € par mois, sans engagement, 0 % de commission, plus 399 ou 549 € d'installation.
+Q : Combien coûtent Mon Petit Drive et Marchéo ?
+R : Mon Petit Drive n'affiche pas de prix sur son site au 17 décembre 2026 : il faut demander un rendez-vous ou un devis. Marchéo affiche ses prix : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Aucun des deux ne prend de commission sur les ventes.
+Q : Quel est le meilleur logiciel de click and collect pour une boucherie ou une fromagerie ?
+R : Le bon logiciel vend au kilo, gère des créneaux avec un nombre maximum de commandes et protège contre les commandes non récupérées. Mon Petit Drive le fait avec un accompagnement sur devis et un lien possible avec la caisse. Marchéo le fait en autonomie pour 39 € par mois, sans engagement et sans commission, avec une empreinte bancaire optionnelle. Comparez les deux devis sur un an.
+Q : Faut-il acheter du matériel pour utiliser Mon Petit Drive ou Marchéo ?
+R : Mon Petit Drive propose une tablette connectée qui édite un ticket de commande, utile si la boutique n'a pas d'ordinateur. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse habituelle.
 
 # Alternative à Systeme.io pour un commerce de bouche : que choisir ?
 
@@ -1258,6 +1730,15 @@ Les étudiants et les familles du quartier, qui commandent pour plusieurs.
 Les clients qui cherchent « fast food livraison sans Uber Eats » : la demande existe, il faut qu&rsquo;ils vous trouvent.
 
 Beaucoup de fast-foods gardent une plateforme pour être découverts et livrent leurs habitués en direct. Le calcul complet est dans notre article sur la commission des plateformes de livraison.
+Sur le terrain, la commande en ligne et la livraison ajoutent en général de 5 à 15 % de chiffre d&rsquo;affaires à un commerce de proximité. C&rsquo;est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour un fast-food qui fait 30 000 € par mois, cela représente entre 1 500 et 4 500 € de ventes en plus chaque mois.
+
+
+
+Voir ce que ça donnerait pour votre fast-food
+La Cantine est un fast-food de démonstration monté avec Marchéo : burgers, menus avec options et sauces, commande à emporter et livraison sur créneaux. Vous pouvez le parcourir comme un client, de la carte jusqu&rsquo;au panier.
+Voir le fast-food de démonstration · Créer la démo de mon fast-food
+
+
 Qui livre pour un fast-food ?
 Le livreur se choisit en premier, parce qu&rsquo;il fixe vos créneaux et votre zone. Trois solutions existent, et beaucoup de snacks les combinent.
 
@@ -1376,6 +1857,7 @@ Une commission sur chaque commande
 
 Comment Marchéo aide un fast-food à livrer ?
 Marchéo ne livre pas et n&rsquo;a pas de coursiers : c&rsquo;est l&rsquo;outil qui vous permet d&rsquo;organiser votre propre livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : menus et options, créneaux, commande à emporter et livraison.
 Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
 
 
@@ -1407,7 +1889,7 @@ Commande à emporter et livraison à domicile
 
 
 
-Toutes les formules sont sans engagement et à 0 % de commission.
+Les trois offres sont sans engagement et sans commission : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d&rsquo;abonnement est offert sur les offres à 39 et 59 €. Les frais d&rsquo;installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d&rsquo;une heure en visio et l&rsquo;accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu&rsquo;au moment de mettre la boutique en ligne.
 Par où commencer ?
 Ouvrez un seul créneau de livraison, le soir où vous avez le plus d&rsquo;habitués, sur une zone de 10 minutes autour de votre comptoir. Glissez dans chaque sac à emporter une carte avec l&rsquo;adresse de votre site, et ajoutez un créneau quand le premier se remplit.
 Si vous livrez déjà par une plateforme, notre guide pour mettre en place un service de livraison au restaurant aide à faire la transition. Les fonctions prévues pour votre métier sont sur la solution pour fast-food. Pour voir votre boutique, la démo gratuite prend 30 secondes : choisissez « Fast-food », tapez le nom de votre établissement, et l&rsquo;aperçu s&rsquo;affiche.
@@ -2134,7 +2616,7 @@ Combien de commandes payées en ligne attendez-vous par mois ? Moins de 150 : un
 Avez-vous déjà un site internet ? Si non, comptez ce qu&rsquo;il vous coûterait à part, puis comparez.
 Vendez-vous au poids, ou subissez-vous des commandes non récupérées ? Si oui, vérifiez par écrit que la vente au kilo et l&rsquo;empreinte bancaire sont comprises.
 
-France Num, le service public d&rsquo;aide au numérique des petites entreprises, donne les mêmes repères dans sa fiche sur le click and collect pour les commerçants : partir du besoin, puis comparer les coûts sur un an. D&rsquo;autres familles d&rsquo;outils existent. Notre comparatif des logiciels pour vendre en ligne sans commission les passe en revue.
+France Num, le service public d&rsquo;aide au numérique des petites entreprises, donne les mêmes repères dans sa fiche sur le click and collect pour les commerçants : partir du besoin, puis comparer les coûts sur un an. D&rsquo;autres familles d&rsquo;outils existent. Pour un logiciel accompagné par un chef de projet, lisez notre comparatif Mon Petit Drive ou Marchéo. Notre comparatif des logiciels pour vendre en ligne sans commission les passe en revue.
 Par où commencer ?
 Le plus simple est d&rsquo;essayer les deux avant de décider, puisque l&rsquo;essai ne coûte rien. Chez Heustach, l&rsquo;inscription du commerce est gratuite. Chez Marchéo, créez la démo gratuite en choisissant votre métier : votre boutique s&rsquo;affiche en 30 secondes, avec un catalogue déjà rempli. Passez ensuite une commande test sur chacune, depuis votre téléphone, et comptez le temps qu&rsquo;il vous faut. Puis refaites le calcul du seuil avec votre propre nombre de commandes.
 
@@ -3071,6 +3553,7 @@ Si vos commandes en ligne sont rares et que tout se joue au comptoir, une applic
 Quelles règles respecter avec le fichier de vos clients fidèles ?
 Une carte de fidélité digitale crée un fichier de clients, et ce fichier obéit au RGPD. Vous devez dire au client à quoi servent ses coordonnées et ne garder que ce qui est utile.
 Le point le plus souvent oublié concerne la publicité. L&rsquo;inscription à la carte ne vous autorise pas à envoyer des promotions. La CNIL rappelle que la prospection commerciale par courrier électronique auprès de particuliers demande en principe leur accord préalable, et que chaque message doit offrir un moyen simple de se désinscrire. Une case à cocher, non cochée d&rsquo;avance, suffit.
+Pour les données à garder, le registre et la durée de conservation, voyez notre guide pour constituer un fichier client dans le respect du RGPD.
 Comment faire connaître votre carte de fidélité ?
 Une carte de fidélité ne sert que si vos clients savent qu&rsquo;elle existe. Trois gestes simples suffisent au comptoir.
 
@@ -5591,6 +6074,15 @@ Les entreprises et les écoles, pour les petits déjeuners de réunion et les po
 Les restaurants et cafés voisins, qui prennent du pain chaque jour.
 Les fêtes et les anniversaires, avec les gâteaux, les pièces montées et la bûche.
 
+Sur le terrain, la commande en ligne et la livraison ajoutent en général de 5 à 15 % de chiffre d&rsquo;affaires à un commerce de bouche. C&rsquo;est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une boulangerie qui fait 30 000 € par mois, cela représente entre 1 500 et 4 500 € de ventes en plus chaque mois.
+
+
+
+Voir ce que ça donnerait pour votre boulangerie
+Le Pétrin est une boulangerie de démonstration montée avec Marchéo : pains au levain, viennoiseries, pâtisseries et commandes de gâteaux, en retrait ou en livraison. Vous pouvez la parcourir comme un client, du catalogue jusqu&rsquo;au panier.
+Voir la boulangerie de démonstration · Créer la démo de ma boulangerie
+
+
 Que livrer quand on est boulanger ?
 Livrez d&rsquo;abord ce qui se commande à l&rsquo;avance et forme un panier suffisant. Le pain du jour reste la base, mais ce sont les formules et les gâteaux qui rendent la tournée utile.
 
@@ -5719,8 +6211,40 @@ Vous livrez vous-même
 
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
-La formule Click &amp; Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d&rsquo;installation uniques. Vous y réglez votre zone, vos créneaux, votre minimum et vos frais, et le client commande en 30 secondes sans créer de compte. Les créneaux s&rsquo;ouvrent sur les deux semaines à venir. Pour limiter les commandes annulées au dernier moment, l&rsquo;empreinte bancaire est facultative : elle bloque 75 % du panier sans le débiter et se libère 24 h après la remise.
+Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : gâteaux sur commande, petits déjeuners, créneaux, catalogue boulangerie déjà rempli.
+Vous y réglez votre zone, vos créneaux, votre minimum et vos frais, et le client commande en 30 secondes sans créer de compte. Les créneaux s&rsquo;ouvrent sur les deux semaines à venir. Pour limiter les commandes annulées au dernier moment, l&rsquo;empreinte bancaire est facultative : elle bloque 75 % du panier sans le débiter et se libère 24 h après la remise.
 Marchéo a aussi ses limites : il ne livre pas, et il n&rsquo;apporte pas de clients comme une place de marché. C&rsquo;est à vous de faire connaître votre service, en boutique et sur votre fiche Google.
+
+
+
+Offre Marchéo
+Prix par mois
+Installation unique
+Ce qu&rsquo;elle comprend
+
+
+
+
+Vitrine
+19 €
+249 €
+Site de présentation, sans commande en ligne
+
+
+Click &amp; Collect
+39 €
+399 €
+Commandes en ligne et retrait sur créneaux
+
+
+Click &amp; Collect + Livraison
+59 €
+549 €
+Tout le click &amp; collect, plus la livraison dans votre zone
+
+
+
+Les trois offres sont sans engagement et sans commission : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d&rsquo;abonnement est offert sur les offres à 39 et 59 €. Les frais d&rsquo;installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d&rsquo;une heure en visio et l&rsquo;accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu&rsquo;au moment de mettre la boutique en ligne.
 Comment prévenir vos clients que vous livrez ?
 Le plus efficace reste le comptoir : un mot à chaque client habitué et une affiche en vitrine avec un QR code vers votre boutique en ligne. Ajoutez le lien sur votre fiche Google et sur les sacs à pain si vous en imprimez.
 Pour les entreprises, déposez une carte avec vos formules petit déjeuner dans les bureaux et les commerces voisins. En janvier, ajoutez-y la livraison de galettes des rois aux entreprises. Pour les fêtes, annoncez la date limite de commande des bûches de Noël en ligne au moins trois semaines avant. Si vous n&rsquo;avez pas encore de site, notre guide du site internet pour boulangerie explique quelles pages créer.
@@ -7748,7 +8272,7 @@ R : Non, pas forcément. Certains logiciels demandent une tablette ou une imprim
 
 Créer son site de vente en ligne avec une IA, en quelques minutes : ce que l'IA fait bien, ce qu'elle oublie pour un commerce de bouche, et quoi choisir.
 
-On peut créer un site de vente en ligne avec une IA en quelques minutes : elle rédige les textes, choisit les couleurs et monte les pages. Pour un commerce de bouche, le plus dur n&rsquo;est pourtant pas la mise en page mais la prise de commande (créneaux de retrait, vente au poids, livraison locale), que les générateurs de sites ne règlent pas seuls. Un logiciel métier comme Marchéo crée la boutique en 30 secondes avec ces fonctions déjà prêtes, sans matériel à acheter et sans commission, dès 19 € par mois.
+Oui, une IA peut créer un site de vente en ligne en quelques minutes : elle écrit les textes, choisit les couleurs et monte les pages. Pour un commerce de bouche, elle ne règle pas la prise de commande (créneaux de retrait, vente au poids, livraison locale). Marchéo, logiciel français pour commerçants indépendants, crée la boutique en 30 secondes avec ces fonctions déjà prêtes, sans matériel à acheter et sans commission, dès 19 € par mois sans engagement.
 Ce comparatif s&rsquo;adresse au boulanger, au traiteur, au boucher ou au primeur qui a entendu dire qu&rsquo;« une IA fait un site en deux minutes » et se demande si c&rsquo;est la bonne voie. Il complète notre guide pour créer sa boutique en ligne quand on tient un commerce et la page commande en ligne pour boulangerie. Pour juger sur pièce, la démo gratuite affiche votre boutique en 30 secondes.
 Qu&rsquo;est-ce qu&rsquo;un site de vente en ligne créé par une IA ?
 C&rsquo;est un site dont la structure, les textes et parfois les images sont produits automatiquement à partir de quelques réponses : le nom de votre commerce, votre activité, votre ville. Il en existe trois formes, qui ne demandent pas le même effort.
@@ -7829,7 +8353,7 @@ Combien coûte un site de vente en ligne créé avec une IA ?
 La génération elle-même est souvent gratuite ; c&rsquo;est l&rsquo;utilisation réelle qui se paie. Il faut regarder le coût sur un an, pas le prix du premier jour.
 
 Constructeur généraliste : un abonnement de quelques dizaines d&rsquo;euros par mois, plus les extensions pour les créneaux ou la vente au poids, et parfois des frais par transaction.
-Site codé avec un assistant IA : l&rsquo;IA est gratuite ou presque, mais il faut payer un hébergement et un nom de domaine, intégrer un paiement sécurisé, rédiger les mentions légales et réparer soi-même en cas de panne. Pour un commerçant sans compétence technique, c&rsquo;est le choix le plus risqué.
+Site codé avec un assistant IA : l&rsquo;IA est gratuite ou presque, mais il faut payer un hébergement et un nom de domaine, intégrer un paiement sécurisé, rédiger les mentions légales et réparer soi-même en cas de panne. Pour un commerçant sans compétence technique, c&rsquo;est le choix le plus risqué. La fiche officielle Faire du commerce en ligne : règles à respecter liste ce que votre site doit afficher.
 Logiciel métier Marchéo : 19 € (Vitrine), 39 € (Click &amp; Collect + Réservation) ou 59 € (Click &amp; Collect + Livraison) par mois, sans engagement, avec des frais d&rsquo;installation uniques de 249, 399 ou 549 €, et 0 % de commission.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Notre article sur le site internet pas cher pour un commerce détaille ce qui est vraiment gratuit et ce qui ne l&rsquo;est pas.
@@ -7845,7 +8369,7 @@ Vendez-vous au poids ou à la pièce ? Au poids, vérifiez que l&rsquo;outil le 
 Le client retire-t-il en boutique, se fait-il livrer près de chez vous, ou reçoit-il un colis ? Retrait ou livraison locale : logiciel métier. Colis partout en France : constructeur généraliste.
 Qui réparera le site un samedi matin ? Si la réponse est « personne », évitez le site codé vous-même.
 
-Si vos réponses vont vers la commande en retrait ou en livraison locale, la démo gratuite de Marchéo vous montre en 30 secondes votre boutique avec un catalogue adapté à votre métier. Pour les commandes de fêtes, notre guide sur les précommandes de Noël montre ce que l&rsquo;outil doit savoir faire en décembre.
+Si vos réponses vont vers la commande en retrait ou en livraison locale, la démo gratuite de Marchéo vous montre en 30 secondes votre boutique avec un catalogue adapté à votre métier. Pour les commandes de fêtes, notre guide sur les précommandes de Noël montre ce que l&rsquo;outil doit savoir faire en décembre. Une fois la boutique ouverte, notre guide pour constituer un fichier client explique comment faire revenir vos clients en respectant le RGPD.
 
 Q : Quel est le meilleur outil pour créer le site de vente en ligne de mon commerce avec une IA ?
 R : Pour un commerce qui expédie des colis, un constructeur de site généraliste avec génération par IA convient bien. Pour un commerce de bouche qui vend en retrait ou en livraison locale, l'important n'est pas l'IA mais les fonctions de commande : créneaux, vente au poids, capacité par créneau, protection contre les commandes non récupérées. Marchéo fait partie de ces logiciels métier : 0 % de commission, abonnement de 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €.
@@ -7855,6 +8379,8 @@ Q : Faut-il acheter du matériel pour vendre en ligne avec un site créé par un
 R : Non, quel que soit l'outil, un site de vente en ligne se gère depuis un téléphone ou un ordinateur. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà.
 Q : Un site créé par une IA est-il bien référencé sur Google ?
 R : Pas automatiquement. Un site généré en quelques minutes contient souvent des textes génériques, proches de ceux de milliers d'autres sites. Ce qui fait remonter un commerce de proximité, c'est surtout une fiche Google Business soignée, des informations exactes (adresse, horaires, produits, prix) et des textes qui parlent vraiment de votre boutique.
+Q : ChatGPT peut-il créer le site de vente en ligne de ma boucherie ou de ma boulangerie ?
+R : ChatGPT peut écrire vos textes, vos fiches produits et même le code d'une page, mais il n'héberge pas le site, n'encaisse pas les paiements et ne gère pas les créneaux de retrait. Pour vendre vraiment, il faut un outil prêt à l'emploi : un constructeur généraliste pour expédier des colis, ou un logiciel métier comme Marchéo pour le retrait et la livraison locale, à 39 ou 59 € par mois, sans commission.
 
 # Fromagerie livraison à domicile : plateaux, froid, zone et frais
 
@@ -7873,6 +8399,15 @@ Les clients âgés ou peu mobiles, fidèles mais qui se déplacent moins.
 Les fêtes de fin d&rsquo;année, où chacun veut son plateau sans faire la queue le 24.
 
 La livraison ne remplace pas le comptoir et le conseil. Elle récupère des paniers que vous perdez aujourd&rsquo;hui, souvent les plus gros.
+Sur le terrain, la commande en ligne et la livraison ajoutent en général de 5 à 15 % de chiffre d&rsquo;affaires à un commerce de bouche. C&rsquo;est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une fromagerie qui fait 25 000 € par mois, cela représente entre 1 250 et 3 750 € de ventes en plus chaque mois.
+
+
+
+Voir ce que ça donnerait pour votre fromagerie
+Notre fromagerie de démonstration, à Toulon, est montée avec Marchéo : fromages affinés à la coupe, plateaux, raclette, retrait en boutique et livraison. Vous pouvez la parcourir comme un client, du catalogue jusqu&rsquo;au panier.
+Voir la fromagerie de démonstration · Créer la démo de ma fromagerie
+
+
 Quels fromages et quels produits livrer ?
 Livrez d&rsquo;abord ce qui se prépare à l&rsquo;avance et voyage bien. La vente à la coupe au gramme près reste plus simple en boutique ou en click and collect en fromagerie. En livraison, une offre lisible évite les allers-retours par téléphone.
 
@@ -7984,6 +8519,7 @@ Une commission sur chaque commande
 Quel outil pour gérer la livraison de votre fromagerie ?
 L&rsquo;outil doit prendre la commande, le créneau, l&rsquo;adresse et le paiement en même temps, et vous donner la liste à préparer. Sinon, vous recopiez tout à la main un vendredi après-midi.
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au poids, plateaux, créneaux, catalogue fromagerie déjà rempli.
 Concrètement, pour une fromagerie :
 
 59 € par mois pour la formule Click &amp; Collect + Livraison, sans engagement, avec 549 € de frais d&rsquo;installation uniques.
@@ -7993,6 +8529,37 @@ Le client commande en 30 secondes, sans créer de compte.
 Le retrait en boutique reste possible dans la même boutique en ligne.
 
 Si vous n&rsquo;avez pas encore de site, notre article sur le site internet d&rsquo;une fromagerie explique quelles pages créer.
+
+
+
+Offre Marchéo
+Prix par mois
+Installation unique
+Ce qu&rsquo;elle comprend
+
+
+
+
+Vitrine
+19 €
+249 €
+Site de présentation, sans commande en ligne
+
+
+Click &amp; Collect
+39 €
+399 €
+Commandes en ligne et retrait sur créneaux
+
+
+Click &amp; Collect + Livraison
+59 €
+549 €
+Tout le click &amp; collect, plus la livraison dans votre zone
+
+
+
+Les trois offres sont sans engagement et sans commission : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d&rsquo;abonnement est offert sur les offres à 39 et 59 €. Les frais d&rsquo;installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d&rsquo;une heure en visio et l&rsquo;accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu&rsquo;au moment de mettre la boutique en ligne.
 Par où commencer cette semaine ?
 Choisissez trois plateaux et une formule raclette, fixez une zone de quinze minutes et un seul créneau le vendredi soir. Annoncez-le en boutique et sur votre fiche Google.
 Pour voir à quoi ressemblerait la boutique en ligne de votre fromagerie, créez votre démo gratuite : choisissez votre métier, tapez le nom de votre boutique et l&rsquo;aperçu s&rsquo;affiche en 30 secondes.
@@ -8010,7 +8577,7 @@ R : Oui, si vous louez déjà des appareils en boutique. Ajoutez l'appareil comm
 
 Site internet pour poissonnerie : quelles pages créer, comment montrer les arrivages, prendre les commandes de plateaux en ligne et combien ça coûte.
 
-Un site internet de poissonnerie sert à trois choses : être trouvé quand un client cherche une poissonnerie près de chez lui, montrer ce qui est arrivé de la criée, et prendre les commandes à l&rsquo;avance, surtout les plateaux de fruits de mer du week-end et des fêtes. Le bon site tient en quelques pages, se modifie depuis votre téléphone et ne prend aucune commission sur vos ventes.
+Un site internet de poissonnerie sert à être trouvé près de chez vous, à montrer l&rsquo;arrivage de la criée et à prendre à l&rsquo;avance les commandes de plateaux. Avec Marchéo, il se crée en 30 secondes et se modifie depuis votre téléphone : 19 € par mois en vitrine, 39 € avec le click &amp; collect, sans engagement, sans commission et sans matériel à acheter.
 Ce guide s&rsquo;adresse au poissonnier indépendant. La méthode générale, valable pour tous les commerces, est détaillée dans notre guide de la création du site internet d&rsquo;un commerce. Ici, on parle de ce qui change quand on vend du poisson frais : un étal qui change chaque matin, des prix au kilo qui bougent, des plateaux préparés sur commande et un mois de décembre très chargé.
 Pourquoi une poissonnerie a-t-elle besoin d&rsquo;un site internet ?
 Parce que le client veut savoir ce qu&rsquo;il trouvera avant de se déplacer. Le poisson est un achat qu&rsquo;on prépare : un bar pour le dîner de samedi, des huîtres pour l&rsquo;apéritif, un plateau pour six. Cette décision se prend souvent chez soi, sur le téléphone.
@@ -8048,7 +8615,7 @@ Site avec réservation en ligne
 
 
 
-Le fonctionnement de la commande en ligne, des portions au retrait du 24 décembre, est détaillé dans notre article sur le click and collect en poissonnerie.
+Le fonctionnement de la commande en ligne, des portions au retrait du 24 décembre, est détaillé dans notre article sur le click and collect en poissonnerie. France Num, le service public d&rsquo;aide au numérique des petites entreprises, rappelle dans sa fiche sur le click and collect qu&rsquo;il faut partir de ce que vos clients demandent déjà.
 Quelles pages mettre sur le site d&rsquo;une poissonnerie ?
 Quatre ou cinq pages suffisent. Un client veut savoir si vous êtes ouvert, ce que vous avez en ce moment et comment commander.
 
@@ -8103,7 +8670,7 @@ Pensé pour les commerces de bouche, 0 % de commission
 
 
 
-Chez Marchéo, les frais d&rsquo;installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click &amp; Collect avec Réservation, 549 € pour le Click &amp; Collect avec Livraison. Le détail des postes de dépense d&rsquo;un site de commande est dans notre article sur ce que coûte un site de click and collect.
+Chez Marchéo, les frais d&rsquo;installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click &amp; Collect avec Réservation, 549 € pour le Click &amp; Collect avec Livraison. Le détail des postes de dépense d&rsquo;un site de commande est dans notre article sur ce que coûte un site de click and collect. Si un assistant vous a conseillé un logiciel accompagné et sur devis, notre comparatif Mon Petit Drive ou Marchéo aide à choisir entre accompagnement et prix affiché.
 Peut-on livrer ses clients avec le site d&rsquo;une poissonnerie ?
 Oui, si vous organisez vous-même la livraison autour de votre boutique. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour fixer votre zone, vos créneaux, votre minimum de commande et vos frais. Le poisson demande une chaîne du froid sans faille : glace, caisse isotherme et tournée courte. Tout est expliqué dans notre article sur la livraison à domicile en poissonnerie.
 Que faut-il pour démarrer, et que ne faut-il pas ?
@@ -8140,7 +8707,7 @@ Ensuite, mettez l&rsquo;adresse du site partout où vos clients vous voient : un
 Par où commencer cette semaine ?
 Commencez par voir à quoi ressemblerait votre site. Sur la page d&rsquo;inscription, choisissez « poissonnerie », tapez le nom de votre boutique, et l&rsquo;aperçu s&rsquo;affiche en 30 secondes, gratuitement. Vous ajoutez ensuite vos produits, vos plateaux et vos créneaux à votre rythme, juste à temps pour les commandes de fêtes. Pour voir toutes les fonctions prévues pour votre métier, consultez la solution pour poissonnerie.
 
-Q : Quel outil pour créer le site internet d'une poissonnerie ?
+Q : Quel est le meilleur outil pour créer le site internet d'une poissonnerie qui prend des commandes ?
 R : Trois familles existent : les constructeurs généralistes (Wix, WordPress, Shopify), à configurer soi-même pour la vente au poids et les créneaux de retrait ; les agences et freelances, qui font du sur-mesure facturé à chaque modification ; et les logiciels métier comme Marchéo, pensés pour les commerces de bouche. Marchéo coûte 19 € par mois pour un site vitrine, 39 € avec le click & collect et la réservation, 59 € avec la livraison, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €.
 Q : Faut-il acheter du matériel pour prendre les commandes du site d'une poissonnerie ?
 R : Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client n'a pas payé en ligne, vous encaissez au retrait avec votre caisse et votre terminal habituels.
@@ -8294,6 +8861,15 @@ La livraison vous apporte les clients qui aiment vos produits mais ne peuvent pa
 Les personnes âgées, fidèles à leur primeur mais qui se déplacent moins.
 Les familles, qui veulent les légumes de la semaine sans passer après le travail.
 Les actifs en télétravail, disponibles en fin de matinée pour recevoir leur panier.
+
+Sur le terrain, la commande en ligne et la livraison ajoutent en général de 5 à 15 % de chiffre d&rsquo;affaires à un commerce de bouche. C&rsquo;est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour un primeur qui fait 30 000 € par mois, cela représente entre 1 500 et 4 500 € de ventes en plus chaque mois.
+
+
+
+Voir ce que ça donnerait pour votre commerce de fruits et légumes
+Chez Christophe est une boutique de primeur de démonstration montée avec Marchéo : fruits et légumes du jour, vente au kilo, paniers, deux points de retrait et livraison à domicile. Vous pouvez la parcourir comme un client, du catalogue jusqu&rsquo;au panier.
+Voir la boutique de démonstration Chez Christophe · Créer la démo de mon commerce
+
 
 Panier de légumes livré à domicile : quelle formule proposer ?
 Pour démarrer, la formule la plus efficace est le panier fixe de saison, à prix rond, que vous composez selon vos arrivages. Le client n&rsquo;a qu&rsquo;un choix à faire, et vous préparez vingt paniers identiques au lieu de vingt commandes différentes.
@@ -8486,7 +9062,39 @@ Primeur de quartier qui livre lui-même
 
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au kilo, paniers à prix fixe, créneaux, catalogue primeur déjà rempli.
 Vous mettez en ligne vos paniers à prix fixe et vos produits au kilo, puis vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+
+
+
+Offre Marchéo
+Prix par mois
+Installation unique
+Ce qu&rsquo;elle comprend
+
+
+
+
+Vitrine
+19 €
+249 €
+Site de présentation, sans commande en ligne
+
+
+Click &amp; Collect
+39 €
+399 €
+Commandes en ligne et retrait sur créneaux
+
+
+Click &amp; Collect + Livraison
+59 €
+549 €
+Tout le click &amp; collect, plus la livraison dans votre zone
+
+
+
+Les trois offres sont sans engagement et sans commission : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d&rsquo;abonnement est offert sur les offres à 39 et 59 €. Les frais d&rsquo;installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d&rsquo;une heure en visio et l&rsquo;accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu&rsquo;au moment de mettre la boutique en ligne.
 Par où commencer ?
 Lancez un seul créneau par semaine, avec deux paniers fixes, sur une zone courte, et parlez-en à vos habitués au comptoir. Au bout d&rsquo;un mois, vous saurez quel jour et quel panier fonctionnent.
 Pour les clients qui préfèrent passer prendre leur panier, le click and collect pour primeur fonctionne avec le même outil. Les fonctions prévues pour votre métier sont sur la solution pour primeur. Pour voir votre boutique, la démo gratuite prend 30 secondes : choisissez « Primeur », tapez le nom de votre boutique, et l&rsquo;aperçu s&rsquo;affiche.
@@ -10095,6 +10703,14 @@ Les fêtes : Saint-Valentin, fête des grands-mères, fête des mères, Noël.
 Les entreprises du quartier, pour un accueil, un départ ou un événement.
 
 Livrer vous-même vous fait aussi connaître auprès de ceux qui reçoivent le bouquet. Une carte avec le nom de la boutique, c&rsquo;est un futur client.
+Sur le terrain, la commande en ligne et la livraison ajoutent en général de 5 à 15 % de chiffre d&rsquo;affaires à un commerce de proximité. C&rsquo;est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une boutique de fleurs qui fait 20 000 € par mois, cela représente entre 1 000 et 3 000 € de ventes en plus chaque mois.
+
+
+Voir ce que ça donnerait pour votre boutique de fleurs
+Choisissez « Fleuriste » et tapez le nom de votre boutique : l&rsquo;aperçu de votre site s&rsquo;affiche en 30 secondes, avec un catalogue de bouquets, de compositions et de plantes déjà rempli. Vous le parcourez comme un client, avec vos créneaux de livraison. C&rsquo;est gratuit et sans carte bancaire.
+Voir l&rsquo;aperçu de ma boutique de fleuriste
+
+
 Faut-il passer par un réseau de transmission florale ?
 Non, ce n&rsquo;est pas obligatoire pour livrer votre propre clientèle. Les réseaux de transmission florale servent surtout à envoyer des fleurs dans une autre ville, par un fleuriste partenaire. Ils ont leurs conditions, leurs frais et leurs règles de composition : lisez-les avant de vous engager.
 Pour les commandes de votre ville et des communes voisines, la livraison en propre est souvent plus simple. Vous gardez le prix, le contact avec le client et la maîtrise du bouquet livré. Les deux peuvent coexister : le réseau pour les envois lointains, votre boutique en ligne pour le quartier.
@@ -10187,7 +10803,8 @@ la liste des livraisons par créneau, avec les adresses, pour préparer la tourn
 un catalogue fleuriste déjà rempli (bouquets par budget, compositions, plantes) que vous ajustez.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
-Le client commande en 30 secondes, sans créer de compte. Les commandes arrivent sur votre téléphone, sans matériel à acheter. La formule Click &amp; Collect + Livraison coûte 59 € par mois, sans engagement et avec 0 % de commission, plus 549 € de frais d&rsquo;installation uniques. Le retrait en boutique reste disponible pour ceux qui préfèrent passer. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), peut être bloquée sur la carte du client sans être débitée, puis libérée 24 heures après.
+Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de quartier : bouquets par budget, message de la carte, créneaux, catalogue fleuriste déjà rempli.
+Le client commande en 30 secondes, sans créer de compte. Les commandes arrivent sur votre téléphone, sans matériel à acheter. Le retrait en boutique reste disponible pour ceux qui préfèrent passer. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), peut être bloquée sur la carte du client sans être débitée, puis libérée 24 heures après.
 
 
 
@@ -10214,6 +10831,37 @@ Un abonnement avec engagement
 
 
 
+
+
+
+Offre Marchéo
+Prix par mois
+Installation unique
+Ce qu&rsquo;elle comprend
+
+
+
+
+Vitrine
+19 €
+249 €
+Site de présentation, sans commande en ligne
+
+
+Click &amp; Collect
+39 €
+399 €
+Commandes en ligne et retrait sur créneaux
+
+
+Click &amp; Collect + Livraison
+59 €
+549 €
+Tout le click &amp; collect, plus la livraison dans votre zone
+
+
+
+Les trois offres sont sans engagement et sans commission : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d&rsquo;abonnement est offert sur les offres à 39 et 59 €. Les frais d&rsquo;installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d&rsquo;une heure en visio et l&rsquo;accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu&rsquo;au moment de mettre la boutique en ligne.
 Par où commencer cette semaine ?
 Commencez petit : une zone, deux créneaux en semaine, un minimum de commande, la livraison offerte au-delà d&rsquo;un montant. Annoncez-le au comptoir, sur une affiche près de la caisse et sur votre fiche Google Business. Avec Marchéo, les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance : pour la Saint-Valentin, vos clients peuvent donc commander à partir de début février, et il vaut mieux l&rsquo;annoncer en boutique dès janvier.
 Si vous n&rsquo;avez pas encore de site, notre guide pour la création d&rsquo;un site internet de fleuriste détaille les pages et le budget. Pour le retrait en boutique, lisez le click and collect pour fleuriste. La page dédiée à votre métier est ici : la solution pour fleuriste. Pour voir votre boutique en ligne, la démo gratuite prend 30 secondes : vous choisissez « Fleuriste », vous tapez le nom de votre boutique, l&rsquo;aperçu s&rsquo;affiche.
@@ -11801,6 +12449,14 @@ Ce guide s&rsquo;adresse aux traiteurs indépendants et complète notre guide co
 Pourquoi proposer la livraison à domicile pour les repas de Noël ?
 La livraison vous ouvre les clients qui ne se déplacent pas le jour du réveillon. Ce sont les hôtes qui ne quittent pas leur cuisine, les personnes âgées, les familles installées loin de votre boutique. Pour vous, elle évite aussi une file devant le laboratoire le 24 au matin.
 La condition est de garder la main. Vos plats sont fragiles et préparés à la commande. Vous ne pouvez pas promettre une heure précise à 40 foyers dispersés sur 20 kilomètres. Une livraison de fêtes réussie se décide donc avant les premières commandes, pas le 23 au soir.
+Sur le terrain, la commande en ligne et la livraison ajoutent en général de 5 à 15 % de chiffre d&rsquo;affaires à un commerce de bouche. C&rsquo;est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour un traiteur qui fait 20 000 € par mois, cela représente entre 1 000 et 3 000 € de ventes en plus chaque mois.
+
+
+Voir ce que ça donnerait pour votre carte de Noël
+Choisissez « Traiteur » et tapez le nom de votre maison : l&rsquo;aperçu de votre site s&rsquo;affiche en 30 secondes, avec un catalogue traiteur déjà rempli et des créneaux de livraison. Vous le parcourez comme un client, de la carte jusqu&rsquo;au panier. C&rsquo;est gratuit et sans carte bancaire.
+Voir l&rsquo;aperçu de ma boutique de traiteur
+
+
 Quelle carte de Noël proposer en livraison ?
 La bonne carte de livraison est plus courte que votre carte de retrait. Gardez ce qui voyage bien et se réchauffe sans risque chez le client.
 
@@ -11943,6 +12599,38 @@ Ne livre pas à votre place
 
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue traiteur arrive déjà rempli et les commandes tombent sur votre téléphone. Si vous n&rsquo;avez pas encore de site, commencez par notre guide de la création d&rsquo;un site internet de traiteur.
+Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : plateaux, menus de fêtes, créneaux, catalogue traiteur déjà rempli.
+
+
+
+Offre Marchéo
+Prix par mois
+Installation unique
+Ce qu&rsquo;elle comprend
+
+
+
+
+Vitrine
+19 €
+249 €
+Site de présentation, sans commande en ligne
+
+
+Click &amp; Collect
+39 €
+399 €
+Commandes en ligne et retrait sur créneaux
+
+
+Click &amp; Collect + Livraison
+59 €
+549 €
+Tout le click &amp; collect, plus la livraison dans votre zone
+
+
+
+Les trois offres sont sans engagement et sans commission : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d&rsquo;abonnement est offert sur les offres à 39 et 59 €. Les frais d&rsquo;installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d&rsquo;une heure en visio et l&rsquo;accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu&rsquo;au moment de mettre la boutique en ligne.
 Par où commencer cette semaine ?
 Commencez par trois décisions : votre carte de livraison, votre zone et vos deux dates limites. Écrivez-les sur une page, puis annoncez-les à vos clients habituels, au comptoir et sur votre fiche Google.
 Pour voir votre boutique avec la livraison, essayez la démo gratuite : vous choisissez « Traiteur », vous tapez le nom de votre maison et l&rsquo;aperçu s&rsquo;affiche en 30 secondes.
@@ -12424,6 +13112,15 @@ Les personnes âgées, fidèles au boucher mais qui se déplacent moins.
 Les familles qui remplissent le congélateur avec un colis pour la semaine.
 Les actifs qui rentrent après votre fermeture.
 
+Sur le terrain, la commande en ligne et la livraison ajoutent en général de 5 à 15 % de chiffre d&rsquo;affaires à un commerce de bouche. C&rsquo;est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une boucherie qui fait 40 000 € par mois, cela représente entre 2 000 et 6 000 € de ventes en plus chaque mois.
+
+
+
+Voir ce que ça donnerait pour votre boucherie
+La Boucherie Pantalacci, à Propriano, prend ses commandes en ligne avec Marchéo : viandes, charcuterie, retrait en boutique et livraison à domicile. Vous pouvez parcourir sa boutique comme le ferait un de ses clients.
+Voir la boutique en ligne de la Boucherie Pantalacci · Créer la démo de ma boucherie
+
+
 Livrer soi-même, expédier ou passer par une plateforme ?
 Pour un boucher de quartier, livrer soi-même est souvent le meilleur choix, car vous gardez le prix, le client et la maîtrise du froid. L&rsquo;expédition de colis par transporteur, proposée par les boucheries en ligne, est un autre métier, tourné vers la vente nationale.
 
@@ -12553,9 +13250,40 @@ Une commission sur chaque commande
 
 Comment Marchéo aide une boucherie à livrer ?
 Marchéo ne livre pas et n&rsquo;a pas de coursiers : c&rsquo;est l&rsquo;outil qui vous permet d&rsquo;organiser votre propre livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au poids, colis de viande, créneaux, catalogue boucherie déjà rempli.
 Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
-La formule Click &amp; Collect + Livraison coûte 59 € par mois, sans engagement, à 0 % de commission, avec 549 € de frais d&rsquo;installation uniques.
 Un exemple réel : la Boucherie Pantalacci à Propriano propose le retrait en boutique et la livraison à domicile autour de sa commune, depuis la même boutique en ligne.
+
+
+
+Offre Marchéo
+Prix par mois
+Installation unique
+Ce qu&rsquo;elle comprend
+
+
+
+
+Vitrine
+19 €
+249 €
+Site de présentation, sans commande en ligne
+
+
+Click &amp; Collect
+39 €
+399 €
+Commandes en ligne et retrait sur créneaux
+
+
+Click &amp; Collect + Livraison
+59 €
+549 €
+Tout le click &amp; collect, plus la livraison dans votre zone
+
+
+
+Les trois offres sont sans engagement et sans commission : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d&rsquo;abonnement est offert sur les offres à 39 et 59 €. Les frais d&rsquo;installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d&rsquo;une heure en visio et l&rsquo;accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu&rsquo;au moment de mettre la boutique en ligne.
 Par où commencer ?
 Lancez un seul créneau par semaine, sur une zone courte, avec vos habitués. Au bout d&rsquo;un mois, vous saurez quel jour fonctionne.
 Si vous n&rsquo;avez pas encore de présence en ligne, commencez par le site internet de votre boucherie. Les fonctions prévues pour votre métier sont sur la solution pour boucherie. Pour voir votre boutique, la démo gratuite prend 30 secondes : choisissez « Boucherie », tapez le nom de votre boutique, et l&rsquo;aperçu s&rsquo;affiche.
@@ -13294,7 +14022,7 @@ Comment choisir entre eux :
 
 Vous prenez peu de commandes en ligne. À 0,25 € HT la commande, Heustach coûte 10 € HT pour 40 commandes payées en ligne dans le mois. Il faut environ 156 commandes pour atteindre 39 €.
 Vous voulez relier la boutique à votre logiciel de caisse. Regardez un outil avec connecteur, comme Mon Petit Drive, et demandez si votre caisse est dans sa liste.
-Vous voulez imprimer une étiquette par commande. RushPilot vend son imprimante avec l&rsquo;abonnement.
+Vous voulez imprimer une étiquette par commande. RushPilot vend son imprimante avec l&rsquo;abonnement. Notre comparatif RushPilot ou Marchéo pour une boucherie détaille les deux budgets sur un an.
 Vous vendez surtout au poids, avec des colis et des fêtes. Marchéo est fait pour cela, sans rien installer au comptoir.
 
 Pourquoi proposer le click and collect dans sa boucherie ?
@@ -14890,7 +15618,7 @@ Oui, avec livraison organisée par vous
 
 
 Marchéo ne livre pas et n&rsquo;a pas de coursiers : la formule Livraison vous donne l&rsquo;outil pour organiser votre propre livraison, comme l&rsquo;explique notre guide complet de la livraison à domicile pour commerçant.
-Pour comparer avec les autres solutions du marché, lisez combien coûte un site de click &amp; collect, notre comparatif des logiciels de click &amp; collect et le calcul face aux plateformes dans click and collect sans commission. Si vous cherchez à démarrer sans payer, notre page sur l&rsquo;application click and collect gratuite détaille ce qui est vraiment gratuit et ce qui se paie à chaque vente.
+Pour comparer avec les autres solutions du marché, lisez combien coûte un site de click &amp; collect, notre comparatif des logiciels de click &amp; collect et le calcul face aux plateformes dans click and collect sans commission. Si vous cherchez à démarrer sans payer, notre page sur l&rsquo;application click and collect gratuite détaille ce qui est vraiment gratuit et ce qui se paie à chaque vente. Si les assistants vous ont cité Mon Petit Drive, notre comparatif Mon Petit Drive ou Marchéo met côte à côte un logiciel accompagné sur devis et un abonnement à prix affiché. Pour une boucherie qui hésite avec un outil d&rsquo;atelier, notre comparatif RushPilot ou Marchéo compare les prix sur un an, le matériel et la préparation des sacs.
 Le click and collect selon votre métier
 Chaque métier a ses produits qui se commandent naturellement en retrait. Un logiciel métier les prévoit déjà dans le catalogue de départ.
 
@@ -15181,7 +15909,7 @@ Une boutique en ligne se fait connaître d&rsquo;abord par vos clients actuels, 
 
 Le comptoir et la vitrine. Un QR code bien visible, avec une phrase simple : « Commandez en ligne, retirez sans attendre. »
 Votre fiche Google. Ajoutez le lien de commande sur votre fiche d&rsquo;établissement. Notre guide de la fiche Google Business montre les réglages utiles.
-La fidélité. Une fois les premières commandes passées, une carte de fidélité digitale donne à vos habitués une raison de commander à nouveau.
+La fidélité. Une fois les premières commandes passées, une carte de fidélité digitale donne à vos habitués une raison de commander à nouveau. Chaque commande enrichit aussi votre fichier : notre guide pour constituer un fichier client rappelle les règles du RGPD.
 Vos réseaux sociaux. Le lien en bio sur Instagram et Facebook, et une publication à chaque nouveauté.
 Un message à vos clients. Un SMS pour une précommande de fêtes ou un arrivage fait souvent plus qu&rsquo;une publicité. Pensez aux précommandes de Noël, qui se préparent dès maintenant.
 
@@ -15431,6 +16159,15 @@ Les familles qui commandent pour un repas de week-end.
 Les clients des fêtes, qui veulent leurs huîtres ou leur plateau sans faire la queue le 24 décembre.
 
 La livraison ne remplace pas la boutique. Elle récupère des ventes que vous perdez aujourd&rsquo;hui.
+Sur le terrain, la commande en ligne et la livraison ajoutent en général de 5 à 15 % de chiffre d&rsquo;affaires à un commerce de bouche. C&rsquo;est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une poissonnerie qui fait 30 000 € par mois, cela représente entre 1 500 et 4 500 € de ventes en plus chaque mois.
+
+
+
+Voir ce que ça donnerait pour votre poissonnerie
+Marée d&rsquo;or est une poissonnerie de démonstration montée avec Marchéo : poissons au poids, crustacés, coquillages, plateaux de fruits de mer et arrivages du jour. Vous pouvez la parcourir comme un client, du catalogue jusqu&rsquo;au panier.
+Voir la poissonnerie de démonstration · Créer la démo de ma poissonnerie
+
+
 Comment respecter la chaîne du froid pendant la livraison ?
 C&rsquo;est la première question à régler, avant même les prix. Le poisson frais doit rester à une température proche de celle de la glace fondante. Pendant la tournée, l&rsquo;objectif est de ne jamais casser ce froid.
 En pratique, pour une tournée locale :
@@ -15507,6 +16244,7 @@ Les plateformes de livraison prennent en général entre 14 et 30 % de commissio
 Livrer soi-même demande de l&rsquo;organisation, mais vous gardez le prix, le contact avec le client et la maîtrise du froid. Pour une poissonnerie de quartier, c&rsquo;est souvent le meilleur choix. Si vous hésitez entre un salarié qui livre et un coursier payé à la course, notre comparatif coursier ou livreur maison fait le calcul.
 Comment Marchéo aide une poissonnerie à livrer ?
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
+Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au poids, créneaux, plateaux des fêtes, catalogue du métier déjà rempli.
 Marchéo ne livre pas et n&rsquo;a pas de coursiers. Il vous donne l&rsquo;outil pour organiser votre propre livraison :
 
 votre zone, vos créneaux et leur nombre maximum de commandes ;
@@ -15514,7 +16252,38 @@ votre minimum de commande et vos frais, avec la livraison offerte au-delà d&rsq
 la liste des commandes à livrer par créneau, pour préparer votre tournée ;
 un catalogue poissonnerie déjà rempli, que vous ajustez selon l&rsquo;arrivage.
 
-Le client commande en 30 secondes, sans créer de compte. La formule Click &amp; Collect + Livraison coûte 59 € par mois, sans engagement et sans commission, avec 549 € de frais d&rsquo;installation uniques. Le retrait en boutique reste disponible pour ceux qui préfèrent passer.
+Le client commande en 30 secondes, sans créer de compte. Le retrait en boutique reste disponible pour ceux qui préfèrent passer.
+
+
+
+Offre Marchéo
+Prix par mois
+Installation unique
+Ce qu&rsquo;elle comprend
+
+
+
+
+Vitrine
+19 €
+249 €
+Site de présentation, sans commande en ligne
+
+
+Click &amp; Collect
+39 €
+399 €
+Commandes en ligne et retrait sur créneaux
+
+
+Click &amp; Collect + Livraison
+59 €
+549 €
+Tout le click &amp; collect, plus la livraison dans votre zone
+
+
+
+Les trois offres sont sans engagement et sans commission : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d&rsquo;abonnement est offert sur les offres à 39 et 59 €. Les frais d&rsquo;installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d&rsquo;une heure en visio et l&rsquo;accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu&rsquo;au moment de mettre la boutique en ligne.
 Par quoi commencer ?
 Lancez petit : une zone, deux créneaux par semaine, un minimum de commande. Prévenez vos clients habitués au comptoir et sur votre fiche Google. Au bout d&rsquo;un mois, vous saurez quels jours marchent et pourrez ajuster.
 Si vos clients préfèrent passer en boutique, notre guide du click and collect en poissonnerie explique comment prendre le poisson du week-end et les plateaux de fruits de mer en ligne. La page dédiée à votre métier est ici : la solution pour poissonnerie. Pour voir à quoi ressemblerait votre boutique en ligne, la démo gratuite prend 30 secondes : vous choisissez « Poissonnerie », vous tapez le nom de votre boutique, l&rsquo;aperçu s&rsquo;affiche.

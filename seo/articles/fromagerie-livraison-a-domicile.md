@@ -5,6 +5,7 @@ description: "Fromagerie et livraison à domicile : quoi livrer, plateaux et rac
 meta_title: "Fromagerie livraison à domicile : le guide du fromager"
 meta_description: "Lancer la livraison à domicile dans votre fromagerie : plateaux, raclettes, froid, zone, créneaux, frais et Noël. Sans plateforme et sans commission."
 date: 2026-11-17
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🧀
 keywords:
@@ -43,6 +44,23 @@ Quelques profils reviennent souvent :
 - **Les fêtes de fin d'année**, où chacun veut son plateau sans faire la queue le 24.
 
 La livraison ne remplace pas le comptoir et le conseil. Elle récupère des paniers que vous perdez aujourd'hui, souvent les plus gros.
+
+Sur le terrain, la commande en ligne et la livraison ajoutent en général **de 5 à 15 % de chiffre d'affaires** à un commerce de bouche. C'est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une fromagerie qui fait 25 000 € par mois, cela représente entre 1 250 et 3 750 € de ventes en plus chaque mois.
+
+<div class="encart exemple" markdown="1">
+
+![Boutique en ligne de démonstration d'une fromagerie créée avec Marchéo, vue sur téléphone](/assets/blog/fromagerie-livraison-a-domicile/boutique-en-ligne-fromagerie-demo.webp)
+
+<div markdown="1">
+
+**Voir ce que ça donnerait pour votre fromagerie**
+
+Notre fromagerie de démonstration, à Toulon, est montée avec Marchéo : fromages affinés à la coupe, plateaux, raclette, retrait en boutique et livraison. Vous pouvez la parcourir comme un client, du catalogue jusqu'au panier.
+
+[Voir la fromagerie de démonstration](/fromagerie-conquerant) · [Créer la démo de ma fromagerie](/inscription?metier=fromagerie)
+
+</div>
+</div>
 
 ## Quels fromages et quels produits livrer ?
 
@@ -120,6 +138,8 @@ L'outil doit prendre la commande, le créneau, l'adresse et le paiement en même
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
+Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au poids, plateaux, créneaux, catalogue fromagerie déjà rempli.
+
 Concrètement, pour une fromagerie :
 
 - **59 € par mois** pour la formule Click & Collect + Livraison, sans engagement, avec 549 € de frais d'installation uniques.
@@ -129,6 +149,14 @@ Concrètement, pour une fromagerie :
 - **Le retrait en boutique** reste possible dans la même boutique en ligne.
 
 Si vous n'avez pas encore de site, notre article sur le [site internet d'une fromagerie](/blog/site-internet-fromagerie) explique quelles pages créer.
+
+| Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
+| --- | --- | --- | --- |
+| Vitrine | 19 € | 249 € | Site de présentation, sans commande en ligne |
+| Click & Collect | 39 € | 399 € | Commandes en ligne et retrait sur créneaux |
+| Click & Collect + Livraison | 59 € | 549 € | Tout le click & collect, plus la livraison dans votre zone |
+
+Les trois offres sont **sans engagement et sans commission** : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d'abonnement est offert sur les offres à 39 et 59 €. Les frais d'installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d'une heure en visio et l'accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu'au moment de mettre la boutique en ligne.
 
 ## Par où commencer cette semaine ?
 

@@ -100,6 +100,7 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/assets/core/erreurs-parcours.js?v=1"></script>
 <script src="/assets/core/init.js?v=secu1215"></script>
 <script src="/assets/core/vitrine-mode.js?v=1" defer></script>
 <script src="/assets/core/analytics.js?v=brandv2" defer></script>
@@ -326,8 +327,26 @@ function getSession() {
   return JSON.parse(localStorage.getItem('session_client') || 'null');
 }
 
+function signalerErreur(etape, message, gravite) {
+  try { if (window.MarcheoErreurs) window.MarcheoErreurs.signaler(etape, message, gravite); } catch (e) {}
+}
+
 function saveSession(data) {
   localStorage.setItem('session_client', JSON.stringify(data));
+}
+
+// Retour à la page d'où vient le client (panier) après connexion / création de
+// compte. Le panier enregistre son adresse avant d'envoyer ici.
+function retourApresConnexion() {
+  let url = null;
+  try { url = sessionStorage.getItem('retour_apres_connexion'); sessionStorage.removeItem('retour_apres_connexion'); } catch (e) {}
+  if (!url) return false;
+  try {
+    const u = new URL(url, location.href);
+    if (u.origin !== location.origin) return false;
+    setTimeout(() => { location.href = u.href; }, 700);
+    return true;
+  } catch (e) { return false; }
 }
 
 // ── INIT ──────────────────────────────────────────────
@@ -394,12 +413,16 @@ async function seConnecter() {
       });
 
       afficherToast('✅ Connecté !');
+      if (retourApresConnexion()) return;
       init();
     } else {
+      // Mauvais identifiants = saisie du client (alerte seulement si ça se répète) ; erreur serveur = alerte.
+      signalerErreur('connexion', 'HTTP ' + r.status + ' ' + String(data.error_code || data.error || data.msg || '').slice(0, 80), r.status >= 500 ? 'systeme' : 'client');
       erreur.textContent = '❌ Email ou mot de passe incorrect';
       erreur.classList.add('visible');
     }
   } catch(e) {
+    signalerErreur('connexion', 'Exception : ' + ((e && e.message) || e), 'systeme');
     erreur.textContent = '❌ Erreur de connexion';
     erreur.classList.add('visible');
   }
@@ -426,15 +449,70 @@ async function sInscrire() {
   erreur.classList.remove('visible');
 
   try {
-    // Créer le compte Supabase Auth
-    const r = await fetch(SUPABASE_URL + '/auth/v1/signup', {
-      method: 'POST',
-      headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password: mdp, data: { prenom, nom } })
-    });
-    const data = await r.json();
+    // Depuis le 15/12 (confirmation d'e-mail activée), l'inscription classique
+    // n'ouvre plus de session : le client recevait un mail dont le lien le
+    // renvoyait sur Marchéo, pas sur la boutique, et ne pouvait pas commander.
+    // Le compte est donc créé par la fonction compte-email (type 'client') :
+    // connexion immédiate, données liées à l'e-mail fermées tant que l'adresse
+    // n'est pas validée (email_a_valider). Repli sur l'inscription classique si
+    // la fonction est injoignable.
+    let access_token = null, user_id = null, repliClassique = false;
+    let rc = null, dc = {};
+    try {
+      rc = await fetch(SUPABASE_URL + '/functions/v1/compte-email', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'creer', type: 'client', email, password: mdp, prenom, nom })
+      });
+      dc = await rc.json().catch(() => ({}));
+    } catch (e) { rc = null; }
 
-    if (data.access_token || data.id) {
+    if (rc && rc.status === 409) {
+      signalerErreur('inscription', 'Compte déjà existant', 'client');
+      erreur.textContent = '⚠️ Un compte existe déjà avec cet e-mail. Connectez-vous avec votre mot de passe (ou « Mot de passe oublié »).';
+      erreur.classList.add('visible');
+      toggleInscription(false);
+      const le = document.getElementById('loginEmail'); if (le) le.value = email;
+      const le2 = document.getElementById('loginErreur');
+      if (le2) { le2.textContent = erreur.textContent; le2.classList.add('visible'); }
+      btn.textContent = 'Créer mon compte'; btn.disabled = false;
+      return;
+    }
+    if (rc && rc.ok && dc.ok) {
+      const rt = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: mdp })
+      });
+      const dt = await rt.json().catch(() => ({}));
+      access_token = dt.access_token || null;
+      user_id = dt.user?.id || dc.user_id || null;
+    } else if (rc && rc.status === 400) {
+      signalerErreur('inscription', 'compte-email 400 : ' + (dc.code || '') + ' ' + String(dc.error || '').slice(0, 120), dc.code === 'creation' ? 'systeme' : 'client');
+      erreur.textContent = '❌ ' + (dc.code === 'weak_password'
+        ? 'Mot de passe trop simple ou déjà apparu dans une fuite : choisissez-en un autre.'
+        : (dc.error === 'Email invalide' ? 'Adresse e-mail invalide' : (dc.error || 'Erreur lors de la création')));
+      erreur.classList.add('visible');
+      btn.textContent = 'Créer mon compte'; btn.disabled = false;
+      return;
+    } else {
+      repliClassique = true;
+      signalerErreur('inscription', 'compte-email injoignable (' + (rc ? 'HTTP ' + rc.status : 'réseau') + '), repli sur l\'inscription classique', 'systeme');
+    }
+
+    let data = {};
+    if (repliClassique) {
+      const r = await fetch(SUPABASE_URL + '/auth/v1/signup', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: mdp, data: { prenom, nom } })
+      });
+      data = await r.json();
+      access_token = data.access_token || null;
+      user_id = data.user?.id || data.id || null;
+    }
+
+    if (access_token || user_id) {
       // Créer le client dans la table clients
       const commercantId = (window.CC && window.CC.cfg() && window.CC.cfg().business.id) || null;
 
@@ -446,22 +524,29 @@ async function sInscrire() {
         });
       }
 
-      // Auto-login si le token est fourni
-      if (data.access_token) {
-        saveSession({ access_token: data.access_token, user_id: data.user?.id, email, prenom, nom, telephone: tel });
+      // Connexion immédiate
+      if (access_token) {
+        saveSession({ access_token, user_id, email, prenom, nom, telephone: tel });
         afficherToast('✅ Compte créé !');
+        if (retourApresConnexion()) return;
         init();
         // Pop-up onboarding (notifs + ajout écran d'accueil)
         setTimeout(ouvrirOnboardingClient, 600);
       } else {
+        // Inscription classique (repli) : le lien du mail ouvre reset-password,
+        // qui renvoie ici grâce à cette adresse.
+        signalerErreur('inscription', 'Compte créé sans connexion immédiate (' + (repliClassique ? 'repli classique' : 'jeton refusé') + ')', 'systeme');
+        try { localStorage.setItem('retour_validation_email', location.href); } catch (e) {}
         afficherToast('✅ Vérifiez votre email pour confirmer votre compte');
         toggleInscription(false);
       }
     } else {
+      signalerErreur('inscription', 'Échec : ' + String(data.msg || data.message || data.error_code || 'sans message').slice(0, 150), 'systeme');
       erreur.textContent = '❌ ' + (data.msg || data.message || 'Erreur lors de la création');
       erreur.classList.add('visible');
     }
   } catch(e) {
+    signalerErreur('inscription', 'Exception : ' + ((e && e.message) || e), 'systeme');
     erreur.textContent = '❌ Erreur : ' + e.message;
     erreur.classList.add('visible');
   }
@@ -504,19 +589,33 @@ async function chargerMesCommandes() {
 
   try {
     const authToken = session.access_token || SUPABASE_KEY;
-    const clients = await fetch(SUPABASE_URL + '/rest/v1/clients?email=eq.' + encodeURIComponent(session.email) + '&select=id', {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + authToken }
-    }).then(r => r.json());
-    const clientId = clients?.[0]?.id;
-    if (!clientId) { container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>Aucune commande</p></div>'; return; }
-
     // SCOPE par boutique : ne montrer QUE les commandes du commerçant courant
     const commercantId = (window.CC && window.CC.cfg() && window.CC.cfg().business?.id) || null;
     const filtreCommercant = commercantId ? '&commercant_id=eq.' + commercantId : '';
 
-    const commandes = await fetch(SUPABASE_URL + '/rest/v1/commandes?client_id=eq.' + clientId + filtreCommercant + '&order=created_at.desc&limit=20&select=*,commande_lignes(nom_produit,quantite,unite,prix_unitaire,total_ligne)', {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + authToken }
-    }).then(r => r.json());
+    // 17/12 (choix de Paul) : la fonction mes_commandes montre aussi aux NOUVEAUX clients (e-mail pas
+    // encore validé) les commandes passées depuis la création de leur compte. Les anciennes commandes
+    // liées à leur e-mail restent cachées tant qu'il n'est pas validé. Repli : ancienne lecture directe.
+    let commandes = null;
+    if (session.access_token) {
+      commandes = await fetch(SUPABASE_URL + '/rest/v1/rpc/mes_commandes', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_commercant_id: commercantId })
+      }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!Array.isArray(commandes)) commandes = null;
+    }
+    if (!commandes) {
+      const clients = await fetch(SUPABASE_URL + '/rest/v1/clients?email=eq.' + encodeURIComponent(session.email) + filtreCommercant + '&select=id', {
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + authToken }
+      }).then(r => r.json());
+      const clientId = clients?.[0]?.id;
+      if (!clientId) { container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>Aucune commande</p></div>'; return; }
+
+      commandes = await fetch(SUPABASE_URL + '/rest/v1/commandes?client_id=eq.' + clientId + filtreCommercant + '&order=created_at.desc&limit=20&select=*,commande_lignes(nom_produit,quantite,unite,prix_unitaire,total_ligne)', {
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + authToken }
+      }).then(r => r.json());
+    }
 
     if (!commandes || commandes.length === 0) {
       container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>Aucune commande pour le moment</p><p style="font-size:13px;margin-top:6px;color:var(--texte-doux)">Vos commandes apparaîtront ici</p></div>';

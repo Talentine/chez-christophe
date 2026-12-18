@@ -1471,6 +1471,7 @@
             <option value="pizzeria">🍕 Pizzeria</option>
             <option value="restaurant">🍴 Restaurant</option>
             <option value="fastfood">🍔 Fast-food</option>
+            <option value="autre">🏪 Autre métier (sans catalogue)</option>
           </select>
           <div style="font-size:11px;color:var(--texte-doux);margin-top:6px;">Définit l'ADN principal de votre boutique : design, libellés, fonctionnalités.</div>
         </div>
@@ -2633,6 +2634,8 @@ function renderEmpreinteBadge(c) {
     released: { bg:'#eaf7ee', col:'#2d6a3e', icon:'✅', txt:'Empreinte libérée' },
     captured: { bg:'#fdf0ef', col:'#9a2d24', icon:'💳', txt:'Empreinte débitée ' + eur },
     failed:   { bg:'#f3f3f3', col:'#666',    icon:'⚠️', txt:'Empreinte échec' },
+    // 17/12 : carte refusée par la banque ou Stripe, la commande est passée quand même (choix de Paul)
+    sans_garantie: { bg:'#fff1e6', col:'#9a4a00', icon:'📞', txt:'SANS empreinte : carte refusée. Appelez le client pour confirmer la commande' },
   };
   const m = map[c.empreinte_status] || map.failed;
   return '<div style="margin:8px 0;padding:8px 12px;background:' + m.bg + ';color:' + m.col + ';border-radius:10px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:8px;">'
@@ -3185,7 +3188,7 @@ window.acheterPackSms = async function(packKey) {
   try {
     const r = await fetch(SUPABASE_URL + '/functions/v1/sms-pack-purchase', {
       method: 'POST',
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + ((await getValidToken().catch(() => null)) || SUPABASE_KEY), 'Content-Type': 'application/json' },
       body: JSON.stringify({ commercant_id: commercantId, pack_key: packKey, return_url: window.toAsciiUrl(location.origin + '/app-commercant.html') }),
     });
     const data = await r.json();
@@ -5516,7 +5519,7 @@ function seDeconnecterCommercant() {
 // SÉLECTEUR DE BOUTIQUE (multi-comptes pour un même email)
 // ====================================================================
 function afficherSelecteurBoutique(roles, sessionBase) {
-  const emojis = { primeur:'🌿', epicerie:'🫒', boucherie:'🥩', boulangerie:'🥖', poissonnerie:'🐟', traiteur:'🍽️', fromagerie:'🧀', fleuriste:'💐', restaurant:'🍽️', pizzeria:'🍕', fastfood:'🍔' };
+  const emojis = { primeur:'🌿', epicerie:'🫒', boucherie:'🥩', boulangerie:'🥖', poissonnerie:'🐟', traiteur:'🍽️', fromagerie:'🧀', fleuriste:'💐', restaurant:'🍽️', pizzeria:'🍕', fastfood:'🍔', autre:'🏪' };
   const html = `
     <div id="selecteurBoutiqueOverlay" style="position:fixed;inset:0;background:#1a2e26;z-index:99999;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;display:flex;align-items:flex-start;justify-content:center;">
       <div style="background:#243d32;border-radius:24px;padding:28px 22px;width:100%;max-width:420px;border:1px solid rgba(255,255,255,0.1);margin:auto 0;">
@@ -9012,8 +9015,22 @@ async function chargerGalerie() {
       heroActuelle = dH?.[0]?.hero_photo_url || '';
       logoActuel = dH?.[0]?.logo_url || '';
       ordreGalerie = dH?.[0]?.business_config?.galerie_ordre || [];
+      window.__photosExemple = !!dH?.[0]?.business_config?.photos_exemple;
     } catch(e) {}
     window.__heroActuelle = heroActuelle;
+    // Boutique créée avec des photos d'exemple (inscription sans photos, 17/12/2026) : on le dit clairement.
+    let bandeauEx = document.getElementById('bandeauPhotosExemple');
+    if (window.__photosExemple) {
+      if (!bandeauEx) {
+        bandeauEx = document.createElement('div');
+        bandeauEx.id = 'bandeauPhotosExemple';
+        bandeauEx.style.cssText = 'background:#FBF9F5;border:1px solid #ECE7DD;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:12px;';
+        bandeauEx.innerHTML = "<b>Votre boutique affiche des photos d'exemple.</b> Ce ne sont pas vos photos. Ajoutez les vôtres avec « + Ajouter » : elles remplacent automatiquement les photos d'exemple.";
+        container.parentNode.insertBefore(bandeauEx, container);
+      }
+    } else if (bandeauEx) {
+      bandeauEx.remove();
+    }
 
     // Mettre à jour le bouton logo
     rendreSectionLogo(logoActuel);
@@ -9431,6 +9448,7 @@ async function uploaderGalerie(files) {
   if (!slug) return afficherToast('❌ Slug introuvable');
 
   let ok = 0;
+  let premiereImage = null;
   const echecs = [];
   const liste = Array.from(files);
   for (const [i, file] of liste.entries()) {
@@ -9450,12 +9468,35 @@ async function uploaderGalerie(files) {
         'x-upsert': 'true',
       }, media.body);
       ok++;
+      if (!premiereImage && !file.type.startsWith('video/')) premiereImage = nom;
     } catch(e) {
       console.log('Erreur upload:', file.name, e);
       echecs.push(e.message);
     }
     // Petite pause entre deux fichiers pour ne pas déclencher le 429 de Supabase
     if (i < liste.length - 1) await new Promise(res => setTimeout(res, 400));
+  }
+
+  // Premières vraies photos : elles remplacent les photos d'exemple (accueil + galerie).
+  if (ok > 0 && window.__photosExemple) {
+    try {
+      const commercantId = session.commercant_id;
+      const lecture = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId + '&select=business_config,hero_photo_url', { headers: await mWriteAuth() });
+      const ligne = (await lecture.json())?.[0] || {};
+      const config = Object.assign({}, ligne.business_config || {});
+      delete config.photos_exemple;
+      config.galerie_urls = (config.galerie_urls || []).filter(u => !/\/assets\/metiers\/demo\//.test(u));
+      const maj = { business_config: config };
+      if (premiereImage && (!ligne.hero_photo_url || /\/assets\/metiers\/demo\//.test(ligne.hero_photo_url))) {
+        maj.hero_photo_url = SUPABASE_URL + '/storage/v1/object/public/boutiques-media/' + slug + '/' + premiereImage;
+      }
+      await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + commercantId, {
+        method: 'PATCH',
+        headers: await mWriteAuth({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(maj)
+      });
+      window.__photosExemple = false;
+    } catch(e) { console.log('Remplacement photos d\'exemple :', e); }
   }
 
   if (echecs.length) afficherToast('⚠️ ' + ok + ' ajouté' + (ok > 1 ? 's' : '') + ', ' + echecs.length + ' en échec : ' + echecs[0]);

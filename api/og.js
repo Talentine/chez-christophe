@@ -19,6 +19,7 @@ const METIERS = {
   restaurant:   { emoji: '🍽️', label: 'Restaurant' },
   pizzeria:     { emoji: '🍕', label: 'Pizzeria' },
   fastfood:     { emoji: '🍔', label: 'Fast-food' },
+  autre:        { emoji: '🏪', label: 'Commerce' },
 };
 
 function escapeXml(s) {

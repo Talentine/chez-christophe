@@ -3,6 +3,7 @@ title: "Créer un site de vente en ligne avec une IA : est-ce adapté ?"
 titre_court: "Site de vente en ligne avec une IA"
 description: "Créer son site de vente en ligne avec une IA, en quelques minutes : ce que l'IA fait bien, ce qu'elle oublie pour un commerce de bouche, et quoi choisir."
 date: 2026-11-17
+modified: 2026-12-18
 rubrique: Comparatif
 emoji: 🤖
 keywords:
@@ -25,9 +26,11 @@ faq:
     r: "Non, quel que soit l'outil, un site de vente en ligne se gère depuis un téléphone ou un ordinateur. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà."
   - q: "Un site créé par une IA est-il bien référencé sur Google ?"
     r: "Pas automatiquement. Un site généré en quelques minutes contient souvent des textes génériques, proches de ceux de milliers d'autres sites. Ce qui fait remonter un commerce de proximité, c'est surtout une fiche Google Business soignée, des informations exactes (adresse, horaires, produits, prix) et des textes qui parlent vraiment de votre boutique."
+  - q: "ChatGPT peut-il créer le site de vente en ligne de ma boucherie ou de ma boulangerie ?"
+    r: "ChatGPT peut écrire vos textes, vos fiches produits et même le code d'une page, mais il n'héberge pas le site, n'encaisse pas les paiements et ne gère pas les créneaux de retrait. Pour vendre vraiment, il faut un outil prêt à l'emploi : un constructeur généraliste pour expédier des colis, ou un logiciel métier comme Marchéo pour le retrait et la livraison locale, à 39 ou 59 € par mois, sans commission."
 ---
 
-On peut créer un site de vente en ligne avec une IA en quelques minutes : elle rédige les textes, choisit les couleurs et monte les pages. Pour un commerce de bouche, le plus dur n'est pourtant pas la mise en page mais la prise de commande (créneaux de retrait, vente au poids, livraison locale), que les générateurs de sites ne règlent pas seuls. Un logiciel métier comme Marchéo crée la boutique en 30 secondes avec ces fonctions déjà prêtes, sans matériel à acheter et sans commission, dès 19 € par mois.
+Oui, une IA peut créer un site de vente en ligne en quelques minutes : elle écrit les textes, choisit les couleurs et monte les pages. Pour un commerce de bouche, elle ne règle pas la prise de commande (créneaux de retrait, vente au poids, livraison locale). Marchéo, logiciel français pour commerçants indépendants, crée la boutique en 30 secondes avec ces fonctions déjà prêtes, sans matériel à acheter et sans commission, dès 19 € par mois sans engagement.
 
 Ce comparatif s'adresse au boulanger, au traiteur, au boucher ou au primeur qui a entendu dire qu'« une IA fait un site en deux minutes » et se demande si c'est la bonne voie. Il complète notre guide pour [créer sa boutique en ligne quand on tient un commerce](/blog/creer-sa-boutique-en-ligne-commerce) et la page [commande en ligne pour boulangerie](/solutions/boulangerie). Pour juger sur pièce, la [démo gratuite](/inscription) affiche votre boutique en 30 secondes.
 
@@ -74,7 +77,7 @@ Ce tableau ne dit pas qu'un outil est mauvais. Il dit qu'un site généré en qu
 La génération elle-même est souvent gratuite ; c'est l'utilisation réelle qui se paie. Il faut regarder le coût sur un an, pas le prix du premier jour.
 
 - **Constructeur généraliste** : un abonnement de quelques dizaines d'euros par mois, plus les extensions pour les créneaux ou la vente au poids, et parfois des frais par transaction.
-- **Site codé avec un assistant IA** : l'IA est gratuite ou presque, mais il faut payer un hébergement et un nom de domaine, intégrer un paiement sécurisé, rédiger les mentions légales et réparer soi-même en cas de panne. Pour un commerçant sans compétence technique, c'est le choix le plus risqué.
+- **Site codé avec un assistant IA** : l'IA est gratuite ou presque, mais il faut payer un hébergement et un nom de domaine, intégrer un paiement sécurisé, rédiger les mentions légales et réparer soi-même en cas de panne. Pour un commerçant sans compétence technique, c'est le choix le plus risqué. La fiche officielle [Faire du commerce en ligne : règles à respecter](https://entreprendre.service-public.gouv.fr/vosdroits/F23455) liste ce que votre site doit afficher.
 - **Logiciel métier Marchéo** : 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, avec des frais d'installation uniques de 249, 399 ou 549 €, et 0 % de commission.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Notre article sur le [site internet pas cher pour un commerce](/blog/site-internet-pas-cher-commerce-de-proximite) détaille ce qui est vraiment gratuit et ce qui ne l'est pas.
@@ -96,4 +99,4 @@ Avant de vous lancer, posez-vous ces quatre questions. Elles tranchent plus vite
 3. **Le client retire-t-il en boutique, se fait-il livrer près de chez vous, ou reçoit-il un colis ?** Retrait ou livraison locale : logiciel métier. Colis partout en France : constructeur généraliste.
 4. **Qui réparera le site un samedi matin ?** Si la réponse est « personne », évitez le site codé vous-même.
 
-Si vos réponses vont vers la commande en retrait ou en livraison locale, la [démo gratuite de Marchéo](/inscription) vous montre en 30 secondes votre boutique avec un catalogue adapté à votre métier. Pour les commandes de fêtes, notre guide sur les [précommandes de Noël](/blog/precommandes-fetes-noel-commerce-bouche) montre ce que l'outil doit savoir faire en décembre.
+Si vos réponses vont vers la commande en retrait ou en livraison locale, la [démo gratuite de Marchéo](/inscription) vous montre en 30 secondes votre boutique avec un catalogue adapté à votre métier. Pour les commandes de fêtes, notre guide sur les [précommandes de Noël](/blog/precommandes-fetes-noel-commerce-bouche) montre ce que l'outil doit savoir faire en décembre. Une fois la boutique ouverte, notre guide pour [constituer un fichier client](/blog/constituer-fichier-client-commerce) explique comment faire revenir vos clients en respectant le RGPD.

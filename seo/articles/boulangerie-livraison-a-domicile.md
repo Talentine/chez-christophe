@@ -43,6 +43,23 @@ Quelques profils reviennent souvent :
 - **Les restaurants et cafés voisins**, qui prennent du pain chaque jour.
 - **Les fêtes et les anniversaires**, avec les gâteaux, les pièces montées et la bûche.
 
+Sur le terrain, la commande en ligne et la livraison ajoutent en général **de 5 à 15 % de chiffre d'affaires** à un commerce de bouche. C'est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une boulangerie qui fait 30 000 € par mois, cela représente entre 1 500 et 4 500 € de ventes en plus chaque mois.
+
+<div class="encart exemple" markdown="1">
+
+![Boutique en ligne de démonstration d'une boulangerie créée avec Marchéo, vue sur téléphone](/assets/blog/boulangerie-livraison-a-domicile/boutique-en-ligne-boulangerie-demo.webp)
+
+<div markdown="1">
+
+**Voir ce que ça donnerait pour votre boulangerie**
+
+Le Pétrin est une boulangerie de démonstration montée avec Marchéo : pains au levain, viennoiseries, pâtisseries et commandes de gâteaux, en retrait ou en livraison. Vous pouvez la parcourir comme un client, du catalogue jusqu'au panier.
+
+[Voir la boulangerie de démonstration](/le-petrin) · [Créer la démo de ma boulangerie](/inscription?metier=boulangerie)
+
+</div>
+</div>
+
 ## Que livrer quand on est boulanger ?
 
 Livrez d'abord ce qui se commande à l'avance et forme un panier suffisant. Le pain du jour reste la base, mais ce sont les formules et les gâteaux qui rendent la tournée utile.
@@ -121,9 +138,19 @@ L'outil doit recevoir les commandes par écrit, avec l'adresse, le créneau et l
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
-La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d'installation uniques. Vous y réglez votre zone, vos créneaux, votre minimum et vos frais, et le client commande en 30 secondes sans créer de compte. Les créneaux s'ouvrent sur les deux semaines à venir. Pour limiter les commandes annulées au dernier moment, l'empreinte bancaire est facultative : elle bloque 75 % du panier sans le débiter et se libère 24 h après la remise.
+Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : gâteaux sur commande, petits déjeuners, créneaux, catalogue boulangerie déjà rempli.
+
+Vous y réglez votre zone, vos créneaux, votre minimum et vos frais, et le client commande en 30 secondes sans créer de compte. Les créneaux s'ouvrent sur les deux semaines à venir. Pour limiter les commandes annulées au dernier moment, l'empreinte bancaire est facultative : elle bloque 75 % du panier sans le débiter et se libère 24 h après la remise.
 
 Marchéo a aussi ses limites : il ne livre pas, et il n'apporte pas de clients comme une place de marché. C'est à vous de faire connaître votre service, en boutique et sur votre fiche Google.
+
+| Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
+| --- | --- | --- | --- |
+| Vitrine | 19 € | 249 € | Site de présentation, sans commande en ligne |
+| Click & Collect | 39 € | 399 € | Commandes en ligne et retrait sur créneaux |
+| Click & Collect + Livraison | 59 € | 549 € | Tout le click & collect, plus la livraison dans votre zone |
+
+Les trois offres sont **sans engagement et sans commission** : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d'abonnement est offert sur les offres à 39 et 59 €. Les frais d'installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d'une heure en visio et l'accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu'au moment de mettre la boutique en ligne.
 
 ## Comment prévenir vos clients que vous livrez ?
 

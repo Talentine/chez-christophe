@@ -15,6 +15,7 @@
   var esc = UI.esc, ic = UI.ic, pur = CRM.pur;
 
   var VUES = [
+    { id: 'ensemble', libelle: 'Vue d\'ensemble' },
     { id: 'aujourdhui', libelle: 'Aujourd\'hui' },
     { id: 'pipeline', libelle: 'Pipeline' },
     { id: 'fiches', libelle: 'Fiches' },
@@ -38,7 +39,7 @@
   var LIBELLES_SOURCE = { leads: 'inscriptions', audits: 'audits terrain', commandes: 'commandes', evenements: 'visites des boutiques', prospects: 'prospection' };
 
   var etat = {
-    vue: 'aujourdhui', sousVue: null,
+    vue: 'ensemble', sousVue: null,
     filtre: 'toutes', tri: 'score', recherche: '',
     limite: PAS_FICHES, colonnes: {},
     chaine: null, construit: false, prospectionMontee: false, renduPrevu: false
@@ -451,6 +452,24 @@
     }
   }
 
+  // ───────────────────────────── Vue d'ensemble : nos réels qui ont marché ─────────────────────────────
+
+  /* Cartes « réels qui ont marché hier / ces 7 derniers jours », dessinées par afficherMeilleursReels (admin.html),
+     les mêmes que sur la page Vue d'ensemble. Montées une fois : les recalculs du cœur ne les redessinent pas. */
+  function rendreEnsemble(zone) {
+    if (zone.querySelector('#crmEnsemble')) return;
+    zone.innerHTML = '<div id="crmEnsemble"></div>';
+    var el = document.getElementById('crmEnsemble');
+    if (typeof window.afficherMeilleursReels !== 'function') {
+      el.innerHTML = htmlVide('alerte', 'Les réels n\'ont pas pu s\'afficher', 'Actualisez la page.');
+      return;
+    }
+    Promise.resolve().then(function () { return window.afficherMeilleursReels(el); }).catch(function (e) {
+      console.error('CRM : réels qui ont marché', e);
+      el.innerHTML = htmlVide('alerte', 'Les chiffres des réels sont indisponibles', 'Actualisez la page dans un instant.');
+    });
+  }
+
   // ───────────────────────────── Rendu d'ensemble ─────────────────────────────
 
   function foyerDansVue(zone) {
@@ -469,6 +488,7 @@
     var zone = zoneVue();
     if (!zone) return;
     zone.setAttribute('data-vue', etat.vue);
+    if (etat.vue === 'ensemble') { rendreEnsemble(zone); return; }
     if (!CRM.etat.charge) { zone.innerHTML = htmlSquelette(); return; }
     if (etat.vue === 'prospection') { rendreProspection(zone); return; }
     // Redessiner ne doit ni faire sauter le défilement horizontal du pipeline ni perdre la ligne en cours au clavier.

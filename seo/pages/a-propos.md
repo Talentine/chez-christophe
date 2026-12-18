@@ -81,7 +81,7 @@ Pour comparer en détail, lisez [Shopify, Wix ou logiciel métier pour un commer
 | Click & Collect + Réservation | 399 € | 39 € par mois | Commandes et paiement en ligne, réservation de table, empreinte bancaire, base clients, SMS, comptes salariés |
 | Click & Collect + Livraison | 549 € | 59 € par mois | Tout ce qui précède plus la livraison locale, SMS supplémentaires, assistance prioritaire |
 
-Sans engagement, résiliable à tout moment, 0 % de commission. Paiements sécurisés par Stripe.
+Sans engagement, résiliable à tout moment, 0 % de commission. Le 1<sup>er</sup> mois d'abonnement est offert sur les offres Click & Collect et Livraison. Paiements sécurisés par Stripe.
 
 ## Les métiers couverts
 

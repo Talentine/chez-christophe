@@ -10,6 +10,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/(ambassadeur|ambassadeur\\.html|ambassadeur/conditions|ambassadeur-conditions\\.html)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -213,6 +218,23 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), geolocation=(), microphone=(self), browsing-topics=()"
+        }
+      ]
+    },
+    {
+      "source": "/(admin|admin\\.html|app|app-commercant\\.html|compte|compte\\.html|ambassadeur-dashboard\\.html|ambassadeur/dashboard|reset-password\\.html|[^/]+/compte)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss://epvdzhzwfmtnioedyfgm.supabase.co; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://www.youtube.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
         }
       ]
     },

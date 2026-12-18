@@ -1,0 +1,85 @@
+# Contrôle automatique du parcours client des boutiques payantes (Pantalacci, Givry).
+# Un vrai navigateur fait le chemin d'un client sur iPhone : boutique → panier → création de compte
+# → retour au panier → créneau → coordonnées → champ carte. Il ne passe jamais de commande.
+# Le résultat part à la fonction Supabase alerte-parcours (jeton OIDC GitHub, aucun secret stocké ici),
+# qui supprime le compte de test et envoie un SMS à Paul si une boutique ne passe plus.
+# Gratuit (dépôt public), aucun crédit IA.
+name: Contrôle du parcours client
+
+on:
+  schedule:
+    # Le déclenchement programmé de GitHub n'est pas garanti (le 18/12, le passage de 6 h 07 UTC n'a
+    # jamais été lancé). Deux passages avant la veille de 6 h 45 UTC (veille-parcours) : si l'un saute,
+    # l'autre suffit.
+    - cron: '17 5 * * *'  # 6 h 17 à Paris en hiver
+    - cron: '7 6 * * *'   # 7 h 07 à Paris en hiver (8 h 07 en été)
+  deployment_status:       # après chaque mise en ligne du site (projet Vercel « marcheo »)
+  workflow_dispatch:        # lancement à la main, ou par Supabase (cron) si le programmateur de GitHub saute
+    inputs:
+      declencheur:
+        description: 'Nom du passage (matin, manuel…)'
+        required: false
+        default: 'manuel'
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'scripts/controle-parcours/**'
+      - '.github/workflows/controle-parcours.yml'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  parcours:
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – marcheo')
+    # Au niveau du job (pas du workflow) : les événements ignorés (déploiements d'aperçu, statuts
+    # « en cours ») ne prennent plus la file et ne peuvent plus annuler un vrai passage en attente.
+    concurrency:
+      group: controle-parcours
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer le navigateur
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Laisser le site se mettre en ligne
+        if: github.event_name == 'deployment_status'
+        run: sleep 45
+
+      - name: Faire le parcours d'un client
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          DECLENCHEUR: ${{ github.event_name == 'schedule' && 'matin' || (github.event_name == 'deployment_status' && 'mise_en_ligne' || (github.event_name == 'workflow_dispatch' && inputs.declencheur || github.event_name)) }}
+        run: node scripts/controle-parcours/controle.cjs
+
+      - name: Envoyer le résultat (alerte SMS si ça casse)
+        if: always()
+        run: |
+          [ -s resultat.json ] || echo '{"type":"resultat_controle","ok":false,"boutiques":[],"erreur":"le robot a planté avant la fin (voir le journal GitHub)"}' > resultat.json
+          JETON=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=marcheo-controle-parcours" | jq -r .value)
+          curl -sS --fail-with-body --retry 3 --retry-delay 10 -X POST \
+            "https://epvdzhzwfmtnioedyfgm.supabase.co/functions/v1/alerte-parcours" \
+            -H "Content-Type: application/json" -H "x-github-oidc: $JETON" --data @resultat.json
+          echo
+          jq -e '.ok == true' resultat.json >/dev/null || { echo "Parcours client en échec (alerte envoyée)"; exit 1; }
+
+      - name: Captures d'écran de l'échec
+        if: always() && hashFiles('captures/*.png') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-echec
+          path: captures/
+          retention-days: 7

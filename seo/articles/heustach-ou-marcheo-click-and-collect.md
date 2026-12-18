@@ -3,6 +3,7 @@ title: "Heustach ou Marchéo : quel logiciel de click and collect choisir ?"
 titre_court: "Heustach ou Marchéo : lequel choisir ?"
 description: "Heustach ou Marchéo : tarif à la commande ou abonnement fixe, fonctions, limites et seuil de rentabilité. Comparatif honnête, prix vérifiés le 11/12/2026."
 date: 2026-12-11
+modified: 2026-12-17
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -126,7 +127,7 @@ Trois questions suffisent dans la plupart des cas. Répondez-y avec vos chiffres
 2. **Avez-vous déjà un site internet ?** Si non, comptez ce qu'il vous coûterait à part, puis comparez.
 3. **Vendez-vous au poids, ou subissez-vous des commandes non récupérées ?** Si oui, vérifiez par écrit que la vente au kilo et l'empreinte bancaire sont comprises.
 
-France Num, le service public d'aide au numérique des petites entreprises, donne les mêmes repères dans sa fiche sur le [click and collect pour les commerçants](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/click-and-collect) : partir du besoin, puis comparer les coûts sur un an. D'autres familles d'outils existent. Notre comparatif des [logiciels pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission) les passe en revue.
+France Num, le service public d'aide au numérique des petites entreprises, donne les mêmes repères dans sa fiche sur le [click and collect pour les commerçants](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/click-and-collect) : partir du besoin, puis comparer les coûts sur un an. D'autres familles d'outils existent. Pour un logiciel accompagné par un chef de projet, lisez notre comparatif [Mon Petit Drive ou Marchéo](/blog/mon-petit-drive-ou-marcheo). Notre comparatif des [logiciels pour vendre en ligne sans commission](/blog/logiciel-vendre-en-ligne-sans-commission) les passe en revue.
 
 ## Par où commencer ?
 

@@ -5,7 +5,7 @@ description: "Boucherie et livraison à domicile : zone, créneaux, froid, colis
 meta_title: "Boucherie livraison à domicile : le guide du boucher"
 meta_description: "Lancer la livraison à domicile dans votre boucherie : froid, zone, créneaux, colis, poids réel et frais. Sans plateforme, sans commission, sans matériel."
 date: 2026-10-31
-modified: 2026-12-07
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -43,6 +43,23 @@ La livraison vous apporte les ventes des clients qui ne peuvent plus passer en b
 - **Les personnes âgées**, fidèles au boucher mais qui se déplacent moins.
 - **Les familles** qui remplissent le congélateur avec un colis pour la semaine.
 - **Les actifs** qui rentrent après votre fermeture.
+
+Sur le terrain, la commande en ligne et la livraison ajoutent en général **de 5 à 15 % de chiffre d'affaires** à un commerce de bouche. C'est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une boucherie qui fait 40 000 € par mois, cela représente entre 2 000 et 6 000 € de ventes en plus chaque mois.
+
+<div class="encart exemple" markdown="1">
+
+![Boutique en ligne de la Boucherie Pantalacci à Propriano, créée avec Marchéo, vue sur téléphone](/assets/blog/boucherie-livraison-a-domicile/boutique-en-ligne-boucherie-pantalacci.webp)
+
+<div markdown="1">
+
+**Voir ce que ça donnerait pour votre boucherie**
+
+La Boucherie Pantalacci, à Propriano, prend ses commandes en ligne avec Marchéo : viandes, charcuterie, retrait en boutique et livraison à domicile. Vous pouvez parcourir sa boutique comme le ferait un de ses clients.
+
+[Voir la boutique en ligne de la Boucherie Pantalacci](/boucherie-pantalacci) · [Créer la démo de ma boucherie](/inscription?metier=boucherie)
+
+</div>
+</div>
 
 ## Livrer soi-même, expédier ou passer par une plateforme ?
 
@@ -126,11 +143,19 @@ Pour livrer vos clients, il vous faut de quoi transporter la viande au froid et 
 
 Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'organiser votre propre livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
+Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au poids, colis de viande, créneaux, catalogue boucherie déjà rempli.
+
 Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
 
-La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, à 0 % de commission, avec 549 € de frais d'installation uniques.
-
 Un exemple réel : la [Boucherie Pantalacci à Propriano](/blog/boucherie-pantalacci-propriano-commande-en-ligne) propose le retrait en boutique et la livraison à domicile autour de sa commune, depuis la même boutique en ligne.
+
+| Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
+| --- | --- | --- | --- |
+| Vitrine | 19 € | 249 € | Site de présentation, sans commande en ligne |
+| Click & Collect | 39 € | 399 € | Commandes en ligne et retrait sur créneaux |
+| Click & Collect + Livraison | 59 € | 549 € | Tout le click & collect, plus la livraison dans votre zone |
+
+Les trois offres sont **sans engagement et sans commission** : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d'abonnement est offert sur les offres à 39 et 59 €. Les frais d'installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d'une heure en visio et l'accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu'au moment de mettre la boutique en ligne.
 
 ## Par où commencer ?
 

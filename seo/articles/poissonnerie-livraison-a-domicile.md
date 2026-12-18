@@ -5,7 +5,7 @@ description: "Poissonnerie et livraison à domicile : zone, créneaux, glace et 
 meta_title: "Poissonnerie livraison à domicile : le guide pratique"
 meta_description: "Lancer la livraison à domicile dans votre poissonnerie : chaîne du froid, zone, créneaux, frais, poids variable et paiement. Sans plateforme ni commission."
 date: 2026-10-18
-modified: 2026-11-22
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🐟
 keywords:
@@ -45,6 +45,23 @@ Vos clients ne sont pas toujours libres aux heures d'ouverture. Le marché du ma
 - **Les clients des fêtes**, qui veulent leurs huîtres ou leur plateau sans faire la queue le 24 décembre.
 
 La livraison ne remplace pas la boutique. Elle récupère des ventes que vous perdez aujourd'hui.
+
+Sur le terrain, la commande en ligne et la livraison ajoutent en général **de 5 à 15 % de chiffre d'affaires** à un commerce de bouche. C'est un ordre de grandeur constaté, pas une promesse : il dépend de votre zone, de vos créneaux et de la façon dont vous en parlez à vos clients. Pour une poissonnerie qui fait 30 000 € par mois, cela représente entre 1 500 et 4 500 € de ventes en plus chaque mois.
+
+<div class="encart exemple" markdown="1">
+
+![Boutique en ligne de démonstration d'une poissonnerie créée avec Marchéo, vue sur téléphone](/assets/blog/poissonnerie-livraison-a-domicile/boutique-en-ligne-poissonnerie-maree-d-or.webp)
+
+<div markdown="1">
+
+**Voir ce que ça donnerait pour votre poissonnerie**
+
+Marée d'or est une poissonnerie de démonstration montée avec Marchéo : poissons au poids, crustacés, coquillages, plateaux de fruits de mer et arrivages du jour. Vous pouvez la parcourir comme un client, du catalogue jusqu'au panier.
+
+[Voir la poissonnerie de démonstration](/maree-d-or) · [Créer la démo de ma poissonnerie](/inscription?metier=poissonnerie)
+
+</div>
+</div>
 
 ## Comment respecter la chaîne du froid pendant la livraison ?
 
@@ -116,6 +133,8 @@ Livrer soi-même demande de l'organisation, mais vous gardez le prix, le contact
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
+Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au poids, créneaux, plateaux des fêtes, catalogue du métier déjà rempli.
+
 Marchéo ne livre pas et n'a pas de coursiers. Il vous donne l'outil pour organiser votre propre livraison :
 
 - votre zone, vos créneaux et leur nombre maximum de commandes ;
@@ -123,7 +142,15 @@ Marchéo ne livre pas et n'a pas de coursiers. Il vous donne l'outil pour organi
 - la liste des commandes à livrer par créneau, pour préparer votre tournée ;
 - un catalogue poissonnerie déjà rempli, que vous ajustez selon l'arrivage.
 
-Le client commande en 30 secondes, sans créer de compte. La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et sans commission, avec 549 € de frais d'installation uniques. Le retrait en boutique reste disponible pour ceux qui préfèrent passer.
+Le client commande en 30 secondes, sans créer de compte. Le retrait en boutique reste disponible pour ceux qui préfèrent passer.
+
+| Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
+| --- | --- | --- | --- |
+| Vitrine | 19 € | 249 € | Site de présentation, sans commande en ligne |
+| Click & Collect | 39 € | 399 € | Commandes en ligne et retrait sur créneaux |
+| Click & Collect + Livraison | 59 € | 549 € | Tout le click & collect, plus la livraison dans votre zone |
+
+Les trois offres sont **sans engagement et sans commission** : vous gardez 100 % de chaque commande, quel que soit le nombre de ventes. Le premier mois d'abonnement est offert sur les offres à 39 et 59 €. Les frais d'installation couvrent le paramétrage de votre boutique, la mise en place de vos produits et de vos photos, une formation d'une heure en visio et l'accompagnement pendant les 30 premiers jours. La démo, elle, est gratuite : vous ne payez qu'au moment de mettre la boutique en ligne.
 
 ## Par quoi commencer ?
 

@@ -147,8 +147,14 @@
     var ig = (cx.detail || {}).instagram || {};
 
     // 1. Ce qui a marché
-    var base = R.periode === '30' ? p30 : cs;
-    var top = base.filter(function (c) { return !c.parent_id; }).sort(function (a, b) { return poids(b) - poids(a); }).slice(0, 12);
+    // Hier = jour calendaire d'hier ; 7 jours = glissant. Sur ces courtes périodes, les remix comptent comme des publications à part entière.
+    var minuit = new Date(); minuit.setHours(0, 0, 0, 0);
+    var court = R.periode === 'hier' || R.periode === '7';
+    var base = R.periode === '30' ? p30
+      : R.periode === '7' ? publies.filter(function (c) { return maintenant - new Date(c.publie_le) < 7 * J; })
+      : R.periode === 'hier' ? publies.filter(function (c) { var d = new Date(c.publie_le); return d < minuit && d >= new Date(minuit.getTime() - J); })
+      : cs;
+    var top = base.filter(function (c) { return court || !c.parent_id; }).sort(function (a, b) { return poids(b) - poids(a); }).slice(0, 12);
     var cartes = top.map(function (c, i) {
       var s = c.stats || {};
       var m = [];
@@ -173,7 +179,7 @@
     z.innerHTML =
       (t.a_valider ? '<div class="rs-info"><b>' + t.a_valider + ' conseil' + (t.a_valider > 1 ? 's' : '') + ' story à valider</b> avant 21 h. <button class="rs-btn petit or" data-aller="valider">Valider</button></div>' : '') +
       '<section class="rs-section"><div class="rs-section-tete"><h2>Nos réels qui ont marché</h2><div class="rs-choix">' +
-        '<button data-p="tout" class="' + (R.periode === 'tout' ? 'actif' : '') + '">Depuis le début</button><button data-p="30" class="' + (R.periode === '30' ? 'actif' : '') + '">30 derniers jours</button></div></div>' +
+        [['tout', 'Depuis le début'], ['30', '30 derniers jours'], ['7', '7 derniers jours'], ['hier', 'Hier']].map(function (o) { return '<button data-p="' + o[0] + '" class="' + (R.periode === o[0] ? 'actif' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
         (sansVues ? '<div class="rs-info">Les <b>vues, partages et enregistrements</b> de tous nos réels arriveront dès que l\'autorisation statistiques sera ajoutée au jeton Meta (onglet Connexion). En attendant, le classement se fait sur les J\'aime et les commentaires.</div>' : '') +
         (cartes ? '<div class="rs-reels">' + cartes + '</div>' : '<div class="rs-vide">Pas encore de réel publié sur cette période.</div>') + '</section>' +
       '<section class="rs-section"><div class="rs-section-tete"><h2>Nos performances, 30 derniers jours</h2></div><div class="rs-grille">' +
@@ -693,7 +699,10 @@
   }
   function packHtml(sc) {
     var cs = sc.corps || {};
-    return '<div class="rs-carte rs-pack" style="margin-top:12px"><h3>Pack : 5 accroches × 4 corps = 20 versions</h3>' +
+    var nh = (sc.hooks || []).length, nc = ['A', 'B', 'C', 'D'].filter(function (k) { return cs[k]; }).length;
+    var na = Array.isArray(sc.appels) && sc.appels.length ? sc.appels.length : 1, nv = nh * nc * na;
+    return '<div class="rs-carte rs-pack" style="margin-top:12px"><h3>Pack : ' + nh + ' accroche' + (nh > 1 ? 's' : '') + ' × ' + nc + ' corps' + (na > 1 ? ' × ' + na + ' appels' : '') + ' = ' + nv + ' version' + (nv > 1 ? 's' : '') + '</h3>' +
+      (sc.funnel ? '<div class="rs-meta">' + tag(String(sc.funnel).toUpperCase() + (sc.angle ? ' · ' + sc.angle : ''), 'bleu') + (sc.origine ? tag(sc.origine, 'or') : '') + '</div>' : '') +
       '<div class="rs-note">Lot ' + esc(sc.lot) + ' (' + esc(sc.theme_lot || '') + '). Accroche face caméra (5 s), corps en voix off (20 à 25 s), appel face caméra (5 s). Toutes les accroches se raccordent à tous les corps.</div>' +
       '<h4>Accroches, face caméra</h4>' + (sc.hooks || []).map(function (h) {
         return '<div class="rs-ligne-l"><b>' + esc(h.n) + '</b><span>« ' + esc(h.texte) + ' »</span><span class="rs-note">' + esc(h.accessoire || '') + '</span></div>';
@@ -701,7 +710,12 @@
       '<h4>Corps, en voix off</h4>' + ['A', 'B', 'C', 'D'].filter(function (k) { return cs[k]; }).map(function (k) {
         return '<div class="rs-ligne-l"><b>' + k + '</b><span><b>' + esc(cs[k].type) + '.</b> ' + esc(cs[k].texte) + '</span></div>';
       }).join('') +
-      '<h4>Appel, face caméra</h4><div class="rs-note">« ' + esc(sc.cta || '') + ' »</div></div>';
+      // phrase qui dit qui est Paul et ce qu'on vend (après le corps), puis l'appel : affichées telles qu'elles seront dites
+      (sc.pont ? '<h4>Qui je suis et ce que je vends (après le corps)</h4><div class="rs-ligne-l"><span>« ' + esc(sc.pont) + ' »</span></div>' : '') +
+      (Array.isArray(sc.appels) && sc.appels.length
+        ? '<h4>Appels (' + sc.appels.length + ')</h4>' + sc.appels.map(function (a, i) { return '<div class="rs-ligne-l"><b>' + (i + 1) + '</b><span>« ' + esc(a) + ' »</span></div>'; }).join('')
+        : '<h4>Appel</h4><div class="rs-note">« ' + esc(sc.appel || sc.cta || '') + ' »</div>') +
+      (sc.bandeau ? '<div class="rs-note">Bandeau pendant l\'accroche : « ' + esc(sc.bandeau) + ' »</div>' : '') + '</div>';
   }
   async function accroches(choisir) {
     var b = R.cache.biblio || (R.cache.biblio = await rest('GET', 'social_bibliotheque?select=*&type=eq.accroche&order=id'));

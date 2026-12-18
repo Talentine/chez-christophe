@@ -7,8 +7,9 @@
 //                    body: { commande_id, montant_cents, email, nom }
 //                    return: { client_secret, payment_intent_id, customer_id }
 //   - 'finalize'   → bascule le statut de la commande après confirmation carte
-//                    body: { commande_id }
-//                    return: { ok, statut }
+//                    body: { commande_id, client_error?, sans_garantie_si_refus? }
+//                    return: { ok, statut, sans_garantie? }
+//                    (carte refusée + sans_garantie_si_refus → commande gardée SANS empreinte)
 //   - 'capture'    → débite l'empreinte (no-show, litige) et clot la commande
 //                    body: { commande_id }
 //                    return: { ok }
@@ -151,6 +152,12 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
     customer: customer.id,
     capture_method: 'manual',
     automatic_payment_methods: { enabled: true },
+    // 17/12 (Paul, Pantalacci) : toujours demander la validation 3D Secure à la banque du client
+    // (code ou appli bancaire). Un paiement authentifié par sa banque est bien moins souvent bloqué
+    // par l'anti-fraude de Stripe (Radar gratuit : blocage automatique au-dessus du score 75), et
+    // la responsabilité en cas de fraude passe à la banque. Paul : « le code 3D Secure, mais ne
+    // refuse pas si la cliente veut payer ». Stripe.js (confirmCardPayment) affiche la fenêtre 3DS.
+    payment_method_options: { card: { request_three_d_secure: 'any' } },
     metadata: { commande_id: String(commande_id) },
     description: `Empreinte commande ${commande_id}`,
   };
@@ -182,7 +189,10 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
 // Appelé par le panier après la confirmation de la carte côté navigateur.
 // Bascule le statut de la commande d'après le VRAI statut du PaymentIntent
 // (le PATCH commandes en anon est bloqué par RLS owner-only).
-async function actionFinalize({ commande_id, client_error }: any) {
+// Refus de carte « corrigeable » par le client (faute de frappe) : on le laisse réessayer.
+const ERREURS_SAISIE = ['incorrect_cvc', 'invalid_cvc', 'incorrect_number', 'invalid_number', 'invalid_expiry_month', 'invalid_expiry_year', 'incomplete_number', 'incomplete_cvc', 'incomplete_expiry'];
+
+async function actionFinalize({ commande_id, client_error, sans_garantie_si_refus }: any) {
   if (!commande_id) return json({ error: 'Missing commande_id' }, 400);
   // Message d'erreur affiché au client par Stripe.js (texte libre, borné)
   const msgClient = typeof client_error === 'string' ? client_error.slice(0, 500) : null;
@@ -219,6 +229,51 @@ async function actionFinalize({ commande_id, client_error }: any) {
       empreinte_status: 'pending',
     }).eq('id', commande_id);
     return json({ ok: true, statut: 'nouvelle' });
+  }
+
+  // 17/12 (choix de Paul : « La laisser passer, sans garantie ») : quand la banque ou Stripe refuse
+  // la carte malgré le 3D Secure, la commande passe quand même, SANS empreinte. Le commerçant la voit
+  // marquée « sans empreinte, appelez le client pour confirmer », le client est prévenu à l'écran et
+  // par SMS, Paul reçoit une alerte (erreurs_parcours → alerte-parcours). Les fautes de frappe
+  // (CVC, numéro) restent des erreurs : le client corrige et réessaie.
+  const lpe0: any = pi.last_payment_error || null;
+  const refusCarte = !!lpe0 && (lpe0.type === 'card_error' || lpe0.code === 'payment_intent_authentication_failure')
+    && !ERREURS_SAISIE.includes(String(lpe0.code || ''));
+  if (sans_garantie_si_refus === true && refusCarte && ['requires_payment_method', 'canceled'].includes(pi.status)) {
+    if (pi.status !== 'canceled') { try { await stripe.paymentIntents.cancel(pi.id); } catch (_) { /* déjà annulé */ } }
+    const { data: info } = await supabase.from('commandes')
+      .select('commercant_id, total_ttc, date_retrait, note_interne').eq('id', commande_id).single();
+    let bloqueStripe = lpe0.decline_code === 'fraudulent';
+    try {
+      const chargeId = typeof pi.latest_charge === 'string' ? pi.latest_charge : (pi.latest_charge as any)?.id;
+      if (chargeId) bloqueStripe = bloqueStripe || (await stripe.charges.retrieve(chargeId)).outcome?.type === 'blocked';
+    } catch (_) { /* détail seulement */ }
+    const raison = bloqueStripe ? 'bloquée par l\'anti-fraude Stripe'
+      : (lpe0.code === 'payment_intent_authentication_failure' ? 'code 3D Secure non validé' : 'refusée par la banque');
+    const note = `⚠️ Carte ${raison} : commande SANS empreinte. Appelez le client pour confirmer.`;
+    await supabase.from('commandes').update({
+      statut: 'nouvelle',
+      empreinte_status: 'sans_garantie',
+      note_interne: info?.note_interne ? `${note} · ${info.note_interne}` : note,
+    }).eq('id', commande_id);
+    await logEchec('empreinte_sans_garantie', {
+      commande_id, numero: cmd.numero, payment_intent: pi.id, pi_status: pi.status, message_client: msgClient,
+      stripe_code: lpe0.code ?? null, stripe_decline_code: lpe0.decline_code ?? null, stripe_message: lpe0.message ?? null,
+    });
+    // Alerte à Paul (SMS + mail) par la même voie que les erreurs vues par les clients.
+    try {
+      const retrait = info?.date_retrait
+        ? new Date(info.date_retrait).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+        : '?';
+      await supabase.from('erreurs_parcours').insert({
+        commercant_id: info?.commercant_id ?? null,
+        etape: 'paiement_sans_garantie',
+        gravite: 'systeme',
+        message: `Commande ${cmd.numero} (${Number(info?.total_ttc || 0).toFixed(2).replace('.', ',')} €, retrait ${retrait}) passée sans garantie : carte ${raison} (${lpe0.decline_code || lpe0.code}).`.slice(0, 300),
+        page: 'stripe-empreinte/finalize',
+      });
+    } catch (_) { /* l'alerte ne doit jamais bloquer la commande */ }
+    return json({ ok: true, statut: 'nouvelle', sans_garantie: true });
   }
 
   // Tout autre statut = empreinte non autorisée → on annule la commande

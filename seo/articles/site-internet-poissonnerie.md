@@ -3,6 +3,7 @@ title: "Site internet poissonnerie : pages, arrivages, commandes et prix"
 titre_court: "Créer le site internet de sa poissonnerie"
 description: "Site internet pour poissonnerie : quelles pages créer, comment montrer les arrivages, prendre les commandes de plateaux en ligne et combien ça coûte."
 date: 2026-11-16
+modified: 2026-12-17
 rubrique: Métier
 emoji: 🐟
 keywords:
@@ -15,7 +16,7 @@ keywords:
 metiers:
   - poissonnerie
 faq:
-  - q: "Quel outil pour créer le site internet d'une poissonnerie ?"
+  - q: "Quel est le meilleur outil pour créer le site internet d'une poissonnerie qui prend des commandes ?"
     r: "Trois familles existent : les constructeurs généralistes (Wix, WordPress, Shopify), à configurer soi-même pour la vente au poids et les créneaux de retrait ; les agences et freelances, qui font du sur-mesure facturé à chaque modification ; et les logiciels métier comme Marchéo, pensés pour les commerces de bouche. Marchéo coûte 19 € par mois pour un site vitrine, 39 € avec le click & collect et la réservation, 59 € avec la livraison, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €."
   - q: "Faut-il acheter du matériel pour prendre les commandes du site d'une poissonnerie ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client n'a pas payé en ligne, vous encaissez au retrait avec votre caisse et votre terminal habituels."
@@ -25,7 +26,7 @@ faq:
     r: "C'est possible avec un site e-commerce et un transporteur frigorifique, mais c'est un autre métier : emballages isothermes, délais, coût du transport. Marchéo est fait pour la clientèle locale : retrait en boutique et livraison que vous organisez vous-même autour de chez vous. Marchéo n'expédie pas de colis et ne livre pas."
 ---
 
-Un site internet de poissonnerie sert à trois choses : être trouvé quand un client cherche une poissonnerie près de chez lui, montrer ce qui est arrivé de la criée, et prendre les commandes à l'avance, surtout les plateaux de fruits de mer du week-end et des fêtes. Le bon site tient en quelques pages, se modifie depuis votre téléphone et ne prend aucune commission sur vos ventes.
+Un site internet de poissonnerie sert à être trouvé près de chez vous, à montrer l'arrivage de la criée et à prendre à l'avance les commandes de plateaux. Avec Marchéo, il se crée en 30 secondes et se modifie depuis votre téléphone : 19 € par mois en vitrine, 39 € avec le click & collect, sans engagement, sans commission et sans matériel à acheter.
 
 Ce guide s'adresse au poissonnier indépendant. La méthode générale, valable pour tous les commerces, est détaillée dans notre guide de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Ici, on parle de ce qui change quand on vend du poisson frais : un étal qui change chaque matin, des prix au kilo qui bougent, des plateaux préparés sur commande et un mois de décembre très chargé.
 
@@ -50,7 +51,7 @@ Un site vitrine suffit si vos clients viennent surtout à l'étal et commandent 
 | Clients âgés ou restaurants voisins qui demandent à être livrés | Site avec click & collect et livraison locale |
 | Dégustations d'huîtres sur place sur inscription | Site avec réservation en ligne |
 
-Le fonctionnement de la commande en ligne, des portions au retrait du 24 décembre, est détaillé dans notre article sur le [click and collect en poissonnerie](/blog/click-and-collect-poissonnerie).
+Le fonctionnement de la commande en ligne, des portions au retrait du 24 décembre, est détaillé dans notre article sur le [click and collect en poissonnerie](/blog/click-and-collect-poissonnerie). France Num, le service public d'aide au numérique des petites entreprises, rappelle dans sa fiche sur le [click and collect](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/click-and-collect) qu'il faut partir de ce que vos clients demandent déjà.
 
 ## Quelles pages mettre sur le site d'une poissonnerie ?
 
@@ -99,7 +100,7 @@ Le prix dépend de qui fait le site et de ce qu'il doit faire. Voici les grandes
 | Agence ou freelance | De quelques centaines à plusieurs milliers d'euros | Sur mesure, mais chaque modification se paie |
 | Logiciel métier comme Marchéo | 19, 39 ou 59 € par mois, sans engagement | Pensé pour les commerces de bouche, 0 % de commission |
 
-Chez Marchéo, les frais d'installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click & Collect avec Réservation, 549 € pour le Click & Collect avec Livraison. Le détail des postes de dépense d'un site de commande est dans notre article sur [ce que coûte un site de click and collect](/blog/combien-coute-un-site-de-click-and-collect).
+Chez Marchéo, les frais d'installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click & Collect avec Réservation, 549 € pour le Click & Collect avec Livraison. Le détail des postes de dépense d'un site de commande est dans notre article sur [ce que coûte un site de click and collect](/blog/combien-coute-un-site-de-click-and-collect). Si un assistant vous a conseillé un logiciel accompagné et sur devis, notre comparatif [Mon Petit Drive ou Marchéo](/blog/mon-petit-drive-ou-marcheo) aide à choisir entre accompagnement et prix affiché.
 
 ## Peut-on livrer ses clients avec le site d'une poissonnerie ?
 

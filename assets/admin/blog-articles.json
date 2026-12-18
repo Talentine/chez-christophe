@@ -1,9 +1,27 @@
 [
  {
+  "slug": "constituer-fichier-client-commerce",
+  "titre": "Constituer un fichier client",
+  "date": "2026-12-18",
+  "rubrique": "Guide"
+ },
+ {
+  "slug": "rushpilot-ou-marcheo-boucherie",
+  "titre": "RushPilot ou Marchéo : lequel choisir ?",
+  "date": "2026-12-18",
+  "rubrique": "Comparatif"
+ },
+ {
   "slug": "livraison-petit-dejeuner-entreprise-boulangerie",
   "titre": "Livrer des petits déjeuners aux entreprises",
   "date": "2026-12-17",
   "rubrique": "Métier"
+ },
+ {
+  "slug": "mon-petit-drive-ou-marcheo",
+  "titre": "Mon Petit Drive ou Marchéo : lequel choisir ?",
+  "date": "2026-12-17",
+  "rubrique": "Comparatif"
  },
  {
   "slug": "alternative-systeme-io-commerce-de-bouche",

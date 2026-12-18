@@ -17,7 +17,7 @@
   // Seul le commerçant connecté sur SA démo (hors boutiques Marchéo is_fixture) peut passer une commande test.
 
   var NOMS = { primeur: 'primeur', epicerie: 'épicerie', boucherie: 'boucherie', boulangerie: 'boulangerie', poissonnerie: 'poissonnerie',
-    fromagerie: 'fromagerie', traiteur: 'traiteur', fleuriste: 'fleuriste', pizzeria: 'pizzeria', restaurant: 'restaurant', fastfood: 'fast-food' };
+    fromagerie: 'fromagerie', traiteur: 'traiteur', fleuriste: 'fleuriste', pizzeria: 'pizzeria', restaurant: 'restaurant', fastfood: 'fast-food', autre: 'commerce' };
   var demarre = false;
 
   function lienInscription(bt) { return '/inscription?metier=' + encodeURIComponent(bt || ''); }
