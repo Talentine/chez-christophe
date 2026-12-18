@@ -113,7 +113,7 @@
 .rs-section { margin-bottom: 22px; }
 .rs-section-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .rs-section-tete h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--a-ink); }
-.rs-choix { display: inline-flex; background: var(--a-v05); border-radius: 10px; padding: 3px; }
+.rs-choix { display: inline-flex; flex-wrap: wrap; max-width: 100%; background: var(--a-v05); border-radius: 10px; padding: 3px; }
 .rs-choix button { border: 0; background: none; color: var(--a-ink-2); font: 600 12px inherit; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
 .rs-choix button.actif { background: var(--a-surface); color: var(--a-ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
 /* Nos réels qui ont marché */

@@ -147,8 +147,14 @@
     var ig = (cx.detail || {}).instagram || {};
 
     // 1. Ce qui a marché
-    var base = R.periode === '30' ? p30 : cs;
-    var top = base.filter(function (c) { return !c.parent_id; }).sort(function (a, b) { return poids(b) - poids(a); }).slice(0, 12);
+    // Hier = jour calendaire d'hier ; 7 jours = glissant. Sur ces courtes périodes, les remix comptent comme des publications à part entière.
+    var minuit = new Date(); minuit.setHours(0, 0, 0, 0);
+    var court = R.periode === 'hier' || R.periode === '7';
+    var base = R.periode === '30' ? p30
+      : R.periode === '7' ? publies.filter(function (c) { return maintenant - new Date(c.publie_le) < 7 * J; })
+      : R.periode === 'hier' ? publies.filter(function (c) { var d = new Date(c.publie_le); return d < minuit && d >= new Date(minuit.getTime() - J); })
+      : cs;
+    var top = base.filter(function (c) { return court || !c.parent_id; }).sort(function (a, b) { return poids(b) - poids(a); }).slice(0, 12);
     var cartes = top.map(function (c, i) {
       var s = c.stats || {};
       var m = [];
@@ -173,7 +179,7 @@
     z.innerHTML =
       (t.a_valider ? '<div class="rs-info"><b>' + t.a_valider + ' conseil' + (t.a_valider > 1 ? 's' : '') + ' story à valider</b> avant 21 h. <button class="rs-btn petit or" data-aller="valider">Valider</button></div>' : '') +
       '<section class="rs-section"><div class="rs-section-tete"><h2>Nos réels qui ont marché</h2><div class="rs-choix">' +
-        '<button data-p="tout" class="' + (R.periode === 'tout' ? 'actif' : '') + '">Depuis le début</button><button data-p="30" class="' + (R.periode === '30' ? 'actif' : '') + '">30 derniers jours</button></div></div>' +
+        [['tout', 'Depuis le début'], ['30', '30 derniers jours'], ['7', '7 derniers jours'], ['hier', 'Hier']].map(function (o) { return '<button data-p="' + o[0] + '" class="' + (R.periode === o[0] ? 'actif' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
         (sansVues ? '<div class="rs-info">Les <b>vues, partages et enregistrements</b> de tous nos réels arriveront dès que l\'autorisation statistiques sera ajoutée au jeton Meta (onglet Connexion). En attendant, le classement se fait sur les J\'aime et les commentaires.</div>' : '') +
         (cartes ? '<div class="rs-reels">' + cartes + '</div>' : '<div class="rs-vide">Pas encore de réel publié sur cette période.</div>') + '</section>' +
       '<section class="rs-section"><div class="rs-section-tete"><h2>Nos performances, 30 derniers jours</h2></div><div class="rs-grille">' +
