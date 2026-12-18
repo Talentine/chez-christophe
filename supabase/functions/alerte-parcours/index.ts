@@ -5,6 +5,7 @@
 //       { type: 'erreur_client', erreur_id }  ← trigger zz_alerte_erreur_parcours (un client a vu une erreur)
 //       { type: 'veille' }                    ← cron 'veille-parcours' chaque matin : le robot a-t-il tourné ?
 //                                               les comptes Stripe encaissent-ils ? + mail récapitulatif
+//                                               (robot absent : mail seul si les pages répondent, SMS si panne)
 //       { type: 'test' }                      ← vérifie que le SMS et le mail arrivent
 //   - depuis GitHub Actions (en-tête x-github-oidc = jeton OIDC du workflow controle-parcours.yml du dépôt) :
 //       { type: 'resultat_controle', ok, boutiques: [...], run_url, ... }  ← robot client (scripts/controle-parcours)
@@ -151,7 +152,8 @@ async function resultatControle(corps: any, declencheurJeton: string) {
 
 // ── Veille du matin ─────────────────────────────────────────────────────────
 async function veille(essai: boolean) {
-  const problemes: string[] = [];
+  const problemes: string[] = []; // → SMS + mail « URGENT »
+  const infos: string[] = [];      // → mail seulement
   const [robot] = await sql`
     select ok, created_at, details, run_url from public.controles_parcours
      where created_at > now() - interval '3 hours' order by created_at desc limit 1`;
@@ -176,8 +178,10 @@ async function veille(essai: boolean) {
         }
       }
     }
-    problemes.push('le robot du matin n\'a pas tourné (GitHub ne l\'a pas lancé, rien reçu depuis 3 h) ; '
-      + (pages.length ? `pages en panne : ${pages.join(', ')}` : 'les pages boutique et panier répondent bien'));
+    // Choix de Paul 18/12 (« Garder GitHub, SMS si panne ») : robot absent mais pages OK → mail seulement ;
+    // SMS uniquement si une page boutique ou panier est en panne.
+    if (pages.length) problemes.push(`pages en panne : ${pages.join(', ')} (le robot du matin n'a pas tourné, GitHub ne l'a pas lancé)`);
+    else infos.push('le robot du matin n\'a pas tourné (GitHub ne l\'a pas lancé) ; les pages boutique et panier répondent bien');
   } else if (!robot.ok) problemes.push('le dernier contrôle du parcours client a échoué (SMS déjà envoyé)');
   const comptes: string[] = [];
   for (const b of payantes) {
@@ -202,18 +206,22 @@ async function veille(essai: boolean) {
      where m.abonnement_actif and not e.controle and e.created_at > now() - interval '24 hours'`;
 
   const resume = [
-    problemes.length ? `⚠️ À regarder :\n${problemes.map((p) => '• ' + p).join('\n')}\n` : '✅ Tout est bon ce matin.\n',
+    problemes.length ? `⚠️ À regarder :\n${problemes.map((p) => '• ' + p).join('\n')}\n` : (infos.length ? '✅ Pas de panne ce matin.\n' : '✅ Tout est bon ce matin.\n'),
+    ...(infos.length ? [`ℹ️ À savoir :\n${infos.map((p) => '• ' + p).join('\n')}\n`] : []),
     `Robot client : ${robot ? `${robot.ok ? 'parcours OK' : 'ÉCHEC'} (${heureParis(new Date(robot.created_at))})` : 'pas de résultat'}`,
     ...(robot?.details?.boutiques || []).map((b: any) => `  • ${b.slug} : ${b.ok ? 'OK jusqu\'au champ carte' : `bloqué à « ${etapeLisible(b.etape_ko)} »`}`),
     `Stripe :\n${comptes.map((c) => '  • ' + c).join('\n') || '  • aucune boutique payante'}`,
     `Dernières 24 h (boutiques payantes) : ${cmd.ok} commande(s) passée(s) dont ${cmd.sans_garantie} sans garantie (carte refusée), ${cmd.ratees} ratée(s) au paiement, ${err.n} erreur(s) vue(s) par des clients.`,
   ].join('\n');
 
-  if (essai) return json({ ok: true, essai: true, problemes, resume });
+  if (essai) return json({ ok: true, essai: true, problemes, infos, resume });
   let sms = null;
   if (problemes.length) sms = await envoyerSms(`Marchéo URGENT ${heureParis()} : ${problemes.join(' ; ')}.`);
-  const mail = await envoyerEmail(problemes.length ? 'URGENT : contrôle du matin des commandes' : 'Contrôle du matin : commandes et paiement OK', resume);
-  return json({ ok: true, problemes, sms, mail });
+  const sujet = problemes.length ? 'URGENT : contrôle du matin des commandes'
+    : infos.length ? 'Contrôle du matin : pas de panne (robot non lancé par GitHub)'
+    : 'Contrôle du matin : commandes et paiement OK';
+  const mail = await envoyerEmail(sujet, resume);
+  return json({ ok: true, problemes, infos, sms, mail });
 }
 
 // ── Accès ───────────────────────────────────────────────────────────────────
