@@ -851,18 +851,8 @@
         </div>
       </div>
 
-      <!-- RÉELS QUI ONT MARCHÉ (stats Instagram relevées 4 fois par jour) -->
-      <div class="mrr-section" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">
-        <div class="mrr-card">
-          <div class="mrr-titre">Nos réels qui ont marché hier <small id="reelsHierSub">Chargement…</small></div>
-          <div id="reelsHier"></div>
-        </div>
-        <div class="mrr-card">
-          <div class="mrr-titre">Nos réels qui ont marché ces 7 derniers jours <small id="reels7jSub">Chargement…</small></div>
-          <div id="reels7j"></div>
-          <a class="crm-lien-vue" href="#reseaux" onclick="allerPage('reseaux');return false;">Ouvrir le Studio réseaux →</a>
-        </div>
-      </div>
+      <!-- RÉELS QUI ONT MARCHÉ (stats Instagram relevées 4 fois par jour) : dessiné par afficherMeilleursReels, aussi dans le CRM -->
+      <div id="overviewReels"></div>
 
       <!-- BLOC ANTI NO-SHOW (Stripe) -->
       <div class="bloc-noshow" style="background:linear-gradient(135deg,rgba(var(--c-or2),0.1),rgba(var(--c-or2),0.02));border:1px solid rgba(var(--c-or2),0.25);border-radius:16px;padding:20px;margin:0 0 16px;">
@@ -1997,7 +1987,7 @@ async function chargerDashboard() {
 
   marquerMaj();
   try { await afficherPilotage(reels, cmds); } catch (e) { console.warn('pilotage', e); }
-  try { await afficherMeilleursReels(); } catch (e) { console.warn('meilleurs réels', e); }
+  try { await afficherMeilleursReels(); } catch (e) { console.warn('meilleurs réels', e); const z = document.getElementById('overviewReels'); if (z) z.querySelectorAll('[data-r$="Sub"]').forEach(x => { x.textContent = 'Chiffres des réels indisponibles pour le moment (actualisez).'; }); }
 }
 
 // ── COMMERÇANTS ───────────────────────────────────────
@@ -4851,13 +4841,29 @@ function titreReel(c) {
   const principal = a || t || String(c.legende || '').split('\n')[0].trim() || 'Réel sans titre';
   return { t: court(principal), fiche: a && t && t !== a ? court(t) : '' };
 }
-async function afficherMeilleursReels() {
+function htmlBlocMeilleursReels() {
+  return '<div class="mrr-section" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">'
+    + '<div class="mrr-card"><div class="mrr-titre">Nos réels qui ont marché hier <small data-r="hierSub">Chargement…</small></div><div data-r="hier"></div></div>'
+    + '<div class="mrr-card"><div class="mrr-titre">Nos réels qui ont marché ces 7 derniers jours <small data-r="semSub">Chargement…</small></div><div data-r="sem"></div>'
+    + '<a class="crm-lien-vue" href="#reseaux" onclick="allerPage(\'reseaux\');return false;">Ouvrir le Studio réseaux →</a></div></div>';
+}
+let _reelsCache = null;
+async function afficherMeilleursReels(racine) {
+  racine = racine || document.getElementById('overviewReels');
+  if (!racine) return;
+  if (!racine.querySelector('[data-r="hier"]')) racine.innerHTML = htmlBlocMeilleursReels();
+  const q = n => racine.querySelector('[data-r="' + n + '"]');
   const J = 86400000;
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
   const hier = new Date(auj.getTime() - J), debut7 = new Date(auj.getTime() - 7 * J);
-  const r = await sb('social_contenus', '?select=id,titre,accroche,legende,format,publie_le,lien,couverture,stats,stats_maj'
+  const cleCache = auj.getTime();
+  if (!_reelsCache || _reelsCache.cle !== cleCache || Date.now() - _reelsCache.t > 5 * 60000) {
+    _reelsCache = { cle: cleCache, t: Date.now(), r: await sb('social_contenus', '?select=id,titre,accroche,legende,format,publie_le,lien,couverture,stats,stats_maj'
     + '&format=in.(reel,reel_essai)&publie_le=gte.' + encodeURIComponent(debut7.toISOString())
-    + '&publie_le=lt.' + encodeURIComponent(auj.toISOString()) + '&order=publie_le.desc&limit=500');
+    + '&publie_le=lt.' + encodeURIComponent(auj.toISOString()) + '&order=publie_le.desc&limit=500') };
+    if (!Array.isArray(_reelsCache.r)) { const err = _reelsCache.r; _reelsCache = null; throw new Error('réels : ' + JSON.stringify(err).slice(0, 200)); }
+  }
+  const r = _reelsCache.r;
   const vues = c => Number(c.stats && c.stats.vues);
   const tous = (Array.isArray(r) ? r : []).filter(c => Number.isFinite(vues(c)));
   const tri = (a, b) => vues(b) - vues(a) || (Number(b.stats.likes) || 0) - (Number(a.stats.likes) || 0);
@@ -4883,13 +4889,13 @@ async function afficherMeilleursReels() {
   const fmtJ = d => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   const maj = tous.reduce((m, c) => c.stats_maj && c.stats_maj > m ? c.stats_maj : m, '');
   const majTxt = maj ? ' · chiffres du ' + new Date(maj).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-  document.getElementById('reelsHierSub').textContent = hier.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+  q('hierSub').textContent = hier.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
     + ' · ' + duHier.length + ' réel' + (duHier.length > 1 ? 's' : '') + ' publié' + (duHier.length > 1 ? 's' : '') + (duHier.length ? ' · médiane ' + nb(Math.round(mediane(duHier))) + ' vues' : '') + majTxt;
-  document.getElementById('reelsHier').innerHTML = duHier.length ? duHier.slice(0, 5).map((c, i) => carte(c, i, false)).join('')
+  q('hier').innerHTML = duHier.length ? duHier.slice(0, 5).map((c, i) => carte(c, i, false)).join('')
     : '<div style="padding:8px 0;font-size:13px;color:var(--a-ink-3);">Aucun réel publié hier (ou chiffres pas encore relevés).</div>';
   tous.sort(tri);
-  document.getElementById('reels7jSub').textContent = 'Du ' + fmtJ(debut7) + ' au ' + fmtJ(hier) + ' · ' + tous.length + ' réels · médiane ' + nb(Math.round(med7)) + ' vues';
-  document.getElementById('reels7j').innerHTML = tous.length ? tous.slice(0, 5).map((c, i) => carte(c, i, true)).join('')
+  q('semSub').textContent = 'Du ' + fmtJ(debut7) + ' au ' + fmtJ(hier) + ' · ' + tous.length + ' réels · médiane ' + nb(Math.round(med7)) + ' vues';
+  q('sem').innerHTML = tous.length ? tous.slice(0, 5).map((c, i) => carte(c, i, true)).join('')
     : '<div style="padding:8px 0;font-size:13px;color:var(--a-ink-3);">Aucun réel avec des chiffres sur la période.</div>';
 }
 
