@@ -155,12 +155,30 @@ async function veille(essai: boolean) {
   const [robot] = await sql`
     select ok, created_at, details, run_url from public.controles_parcours
      where created_at > now() - interval '3 hours' order by created_at desc limit 1`;
-  if (!robot) problemes.push('le robot du matin n\'a pas tourné (rien reçu depuis 3 h)');
-  else if (!robot.ok) problemes.push('le dernier contrôle du parcours client a échoué (SMS déjà envoyé)');
-
   const payantes = await sql`
     select slug, nom_boutique, stripe_connect_id from public.commercants
      where abonnement_actif and supprime_at is null and stripe_connect_id is not null order by slug`;
+
+  if (!robot) {
+    // 18/12 : GitHub n'a pas lancé le passage programmé. Sans robot, on vérifie au moins que les pages
+    // boutique et panier répondent, pour dire à Paul si le site lui-même a un souci.
+    const pages: string[] = [];
+    for (const b of payantes) {
+      for (const chemin of [`/${b.slug}`, `/${b.slug}/panier`]) {
+        try {
+          const r = await fetch(`https://xn--marcho-fva.fr${chemin}`, {
+            headers: { 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' },
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!r.ok) pages.push(`${chemin} en erreur (${r.status})`);
+        } catch (_) {
+          pages.push(`${chemin} ne répond pas`);
+        }
+      }
+    }
+    problemes.push('le robot du matin n\'a pas tourné (GitHub ne l\'a pas lancé, rien reçu depuis 3 h) ; '
+      + (pages.length ? `pages en panne : ${pages.join(', ')}` : 'les pages boutique et panier répondent bien'));
+  } else if (!robot.ok) problemes.push('le dernier contrôle du parcours client a échoué (SMS déjà envoyé)');
   const comptes: string[] = [];
   for (const b of payantes) {
     try {
