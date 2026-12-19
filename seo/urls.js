@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/menu-restaurant-en-ligne-gratuit",
   "/blog/constituer-fichier-client-commerce",
   "/blog/rushpilot-ou-marcheo-boucherie",
   "/blog/livraison-petit-dejeuner-entreprise-boulangerie",

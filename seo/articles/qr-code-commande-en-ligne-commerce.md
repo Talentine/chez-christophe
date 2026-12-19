@@ -3,7 +3,7 @@ title: "QR code pour commander en ligne : le guide du commerçant"
 titre_court: "QR code de commande en ligne"
 description: "QR code de commande en ligne : ce qu'il doit ouvrir, où l'afficher, combien il coûte et la différence avec la commande à table. Le guide du commerçant."
 date: 2026-11-24
-modified: 2026-12-13
+modified: 2026-12-19
 rubrique: Guide
 emoji: 📱
 keywords:
@@ -40,7 +40,7 @@ Ce guide complète notre [guide complet du click & collect pour commerçant](/bl
 
 C'est un code carré imprimé qui ouvre votre page de commande quand le client le scanne avec son téléphone. Il ne prend pas la commande lui-même : il remplace l'adresse du site, que personne ne tape à la main.
 
-Tout repose donc sur la page qu'il ouvre. Si elle affiche seulement votre carte en PDF, le client lit mais ne commande pas. Si elle ouvre une boutique avec vos produits, vos prix et des créneaux, le client commande en une minute. Les téléphones récents lisent les QR codes directement avec l'appareil photo, sans application.
+Tout repose donc sur la page qu'il ouvre. Si elle affiche seulement votre carte en PDF, le client lit mais ne commande pas (pour une carte à lire seulement, voir notre guide du [menu de restaurant en ligne gratuit](/blog/menu-restaurant-en-ligne-gratuit)). Si elle ouvre une boutique avec vos produits, vos prix et des créneaux, le client commande en une minute. Les téléphones récents lisent les QR codes directement avec l'appareil photo, sans application.
 
 ## Comment faire commander mes clients avec un QR code ?
 

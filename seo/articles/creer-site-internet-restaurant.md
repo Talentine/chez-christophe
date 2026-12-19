@@ -3,6 +3,7 @@ title: "Créer un site internet pour son restaurant : les 7 étapes"
 titre_court: "Créer le site internet de son restaurant"
 description: "Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission."
 date: 2026-12-04
+modified: 2026-12-19
 rubrique: Métier
 emoji: 🍽️
 keywords:
@@ -62,6 +63,8 @@ Saisissez la carte en texte, plat par plat, et jamais en PDF. Un PDF se lit mal 
 3. Indiquez les allergènes, plat par plat. C'est une obligation, en salle comme en ligne.
 4. Mettez le menu du jour ou la suggestion en tête, et changez-le le matin.
 5. Retirez un plat épuisé dès qu'il n'y en a plus, au lieu de décevoir à table.
+
+Les outils gratuits pour publier la carte (fiche Google, Canva, constructeur) sont comparés dans notre guide du [menu de restaurant en ligne gratuit](/blog/menu-restaurant-en-ligne-gratuit).
 
 ## Étape 4 : comment ouvrir la réservation en ligne ?
 
