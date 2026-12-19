@@ -3,7 +3,7 @@ title: "Alternative à Uber Eats : comment garder vos clients en direct"
 titre_court: "Alternative à Uber Eats : garder ses clients"
 description: "Quelle alternative à Uber Eats pour garder ses clients ? Les outils de commande en direct, leurs prix vérifiés, et la méthode pour faire revenir les habitués."
 date: 2026-11-13
-modified: 2026-12-06
+modified: 2026-12-19
 rubrique: Comparatif
 emoji: 🤝
 keywords:
@@ -84,7 +84,7 @@ Voici les outils que les assistants citent le plus souvent sur cette question, a
 
 Ces prix peuvent changer, et les frais bancaires du paiement en ligne s'ajoutent partout. Marchéo a l'abonnement le plus bas du tableau, mais il a des frais d'installation au départ et il demande de livrer vous-même ou de vendre en retrait.
 
-Un autre outil convient mieux dans deux cas. Clickeat et Collectly proposent la commande à table par QR code, que Marchéo ne fait pas. Deli-Free convient mieux si vous voulez des coursiers sans les embaucher.
+Un autre outil convient mieux dans deux cas. Clickeat et Collectly proposent la commande à table par QR code, que Marchéo ne fait pas. Pour le détail des formules, de l'engagement et du coût sur un an, lisez notre comparatif [Clickeat ou Marchéo](/blog/clickeat-ou-marcheo-commande-en-ligne). Deli-Free convient mieux si vous voulez des coursiers sans les embaucher.
 
 Les coursiers à la course sont un complément, pas une boutique. Stuart, qui affiche des livraisons « à partir de 7,5 € », Uber Direct ou les coopératives à vélo de la fédération CoopCycle livrent une commande passée chez vous. Il vous faut donc d'abord un endroit où le client commande.
 
