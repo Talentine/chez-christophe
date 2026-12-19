@@ -1,4 +1,4 @@
-// Edge Function — social-meta v3
+// Edge Function — social-meta v10 (v9 + adresses de fichiers autorisées : site marchéo.fr/assets/social et dossier Higgsfield de Paul, 19/12)
 // Connexion du CRM réseaux sociaux (admin) à l'API officielle de Meta (Graph API) pour le compte Instagram
 // professionnel marcheo.fr et la Page Facebook Marchéo.fr.
 //
@@ -10,6 +10,9 @@
 //               publications avec J'aime et commentaires).
 //   hashtags  : { tags: string[] } meilleures publications du moment pour chaque mot-dièse (tendances).
 //   publier   : publie sur Instagram les réels « programmé » du Studio dont l'heure est passée (toutes les 5 min).
+//               Carrousels (format 'carrousel') : images JPEG de script.carrousel.images (2 à 10), conteneurs enfants + CAROUSEL.
+//               Fichiers acceptés (v10) : stockage social-videos du Studio, https://xn--marcho-fva.fr/assets/social/
+//               (fichiers du dépôt) et le dossier Higgsfield du compte Marchéo (vidéos montées par Claude).
 //   media     : { ig_media_id } adresse de lecture fraîche d'une de nos vidéos (aperçu et remix dans l'admin).
 //   depot     : dépôt d'une vidéo depuis le PC (adresse d'envoi à usage unique + fiche du Studio) ;
 //               { couverture: true } renvoie aussi une adresse pour la couverture (JPEG), envoyée à Instagram en cover_url.
@@ -28,6 +31,12 @@ const cors = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 const json = (s: number, c: unknown) => new Response(JSON.stringify(c), { status: s, headers: { ...cors, 'Content-Type': 'application/json' } })
+
+// Adresses de fichiers acceptées à la publication, en plus du stockage social-videos du Studio (v10, accord de Paul 19/12).
+const AUTRES_ORIGINES = [
+  'https://xn--marcho-fva.fr/assets/social/',
+  'https://d2ol7oe51mr4n9.cloudfront.net/user_3Ik83YqD75C5vRWe24tODfUjMks/',
+]
 
 type Cx = { jeton: string | null; ig_user_id: string | null; page_id: string | null; cle_cron: string; detail: Record<string, unknown> }
 
@@ -59,6 +68,20 @@ async function graphPost(chemin: string, jeton: string, params: Record<string, s
 }
 
 const n = (v: unknown) => (typeof v === 'number' && isFinite(v) ? v : null)
+
+// Étiquette « Infos IA » d'Instagram (demande de Paul, 12/12) : is_ai_generated=true sur le conteneur publié
+// (réel, essai, conteneur CAROUSEL ; jamais sur les enfants d'un carrousel, Meta refuse). Si Meta rejette le
+// paramètre, on recrée le conteneur sans lui pour ne pas bloquer la publication (noté dans publication.ia).
+async function conteneurIA(ig: string, jeton: string, params: Record<string, string>): Promise<{ id: string; ia: boolean }> {
+  try {
+    const k = await graphPost('/' + ig + '/media', jeton, { ...params, is_ai_generated: 'true' })
+    return { id: String(k.id), ia: true }
+  } catch (e) {
+    if (!/is_ai_generated|param/i.test(String((e as Error).message))) throw e
+    const k = await graphPost('/' + ig + '/media', jeton, params)
+    return { id: String(k.id), ia: false }
+  }
+}
 
 async function insights(id: string, produit: string, jeton: string) {
   const reel = produit === 'REELS'
@@ -307,7 +330,8 @@ Deno.serve(async (req) => {
       // Une seule tentative de publication : en cas d'échec, l'état passe à « erreur » et rien n'est renvoyé.
       // Exception (règle de Paul, 12/12) : un réel d'essai qui bloque repart une fois en réel normal (publication.repli).
       const prefixe = url + '/storage/v1/object/public/social-videos/'
-      const { data: aFaire } = await service.from('social_contenus').select('id,titre,legende,hashtags,fichier,couverture,format,essai,publication,date_prevue')
+      const permis = (u: string) => u.startsWith(prefixe) || AUTRES_ORIGINES.some((p) => u.startsWith(p))
+      const { data: aFaire } = await service.from('social_contenus').select('id,titre,legende,hashtags,fichier,couverture,format,essai,publication,date_prevue,script')
         .eq('statut', 'programme').lte('date_prevue', new Date().toISOString()).is('ig_media_id', null).order('date_prevue').limit(6)
       const res: Record<string, unknown>[] = []
       for (const c of aFaire || []) {
@@ -320,15 +344,27 @@ Deno.serve(async (req) => {
           : maj({ etat: 'erreur', erreur })
         if (['publie', 'erreur', 'publication'].includes(String(pub.etat || ''))) continue
         try {
+          if (!pub.conteneur && c.format === 'carrousel') {
+            // Carrousel : une image par conteneur enfant, puis le conteneur CAROUSEL qui porte la légende.
+            const imgs = (((c.script || {}) as Record<string, any>).carrousel || {}).images
+            const liste = (Array.isArray(imgs) ? imgs : []).map(String).filter((u: string) => permis(u) && /\.jpe?g$/i.test(u))
+            if (liste.length < 2 || liste.length > 10) { await maj({ etat: 'erreur', erreur: 'Carrousel : il faut de 2 à 10 images JPEG déposées.' }); res.push({ id: c.id, erreur: 'images' }); continue }
+            const enfants: string[] = []
+            for (const u of liste) enfants.push(String((await graphPost('/' + ig + '/media', jeton, { image_url: u, is_carousel_item: 'true' })).id))
+            const legende = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
+            const k = await conteneurIA(ig, jeton, { media_type: 'CAROUSEL', children: enfants.join(','), caption: legende })
+            await maj({ etat: 'conteneur', conteneur: k.id, enfants, essai: false, ia: k.ia, cree_le: new Date().toISOString() })
+            res.push({ id: c.id, conteneur: k.id, carrousel: enfants.length }); continue
+          }
           if (!pub.conteneur) {
-            if (!c.fichier || !String(c.fichier).startsWith(prefixe)) { await maj({ etat: 'erreur', erreur: 'Aucune vidéo déposée dans la fiche.' }); res.push({ id: c.id, erreur: 'vidéo' }); continue }
+            if (!c.fichier || !permis(String(c.fichier))) { await maj({ etat: 'erreur', erreur: 'Aucune vidéo déposée dans la fiche.' }); res.push({ id: c.id, erreur: 'vidéo' }); continue }
             const legende = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
             const params: Record<string, string> = { media_type: 'REELS', video_url: String(c.fichier), caption: legende, share_to_feed: 'true' }
             // Couverture déposée dans le Studio (image à part) : Instagram l'affiche sans toucher à la vidéo.
-            if (c.couverture && String(c.couverture).startsWith(prefixe) && /\.jpe?g$/i.test(String(c.couverture))) params.cover_url = String(c.couverture)
+            if (c.couverture && permis(String(c.couverture)) && /\.jpe?g$/i.test(String(c.couverture))) params.cover_url = String(c.couverture)
             if (essai) params.trial_params = JSON.stringify({ graduation_strategy: 'MANUAL' })
-            const k = await graphPost('/' + ig + '/media', jeton, params)
-            await maj({ etat: 'conteneur', conteneur: k.id, essai, cree_le: new Date().toISOString() })
+            const k = await conteneurIA(ig, jeton, params)
+            await maj({ etat: 'conteneur', conteneur: k.id, essai, ia: k.ia, cree_le: new Date().toISOString() })
             res.push({ id: c.id, conteneur: k.id }); continue
           }
           const st = await graph('/' + pub.conteneur, jeton, { fields: 'status_code,status' })
@@ -346,9 +382,9 @@ Deno.serve(async (req) => {
           try { m = await graphPost('/' + ig + '/media_publish', jeton, { creation_id: String(pub.conteneur) }) }
           catch (e) { await echec('Publication refusée : ' + String((e as Error).message).slice(0, 200)); res.push({ id: c.id, erreur: 'publish' }); continue }
           let infos: Record<string, unknown> = {}
-          try { infos = await graph('/' + m.id, jeton, { fields: 'permalink,timestamp,thumbnail_url' }) } catch (_e) { /* facultatif */ }
+          try { infos = await graph('/' + m.id, jeton, { fields: 'permalink,timestamp,thumbnail_url,media_url' }) } catch (_e) { /* facultatif */ }
           await service.from('social_contenus').update({ ig_media_id: String(m.id), lien: infos.permalink || null, publie_le: infos.timestamp || new Date().toISOString(),
-            couverture: infos.thumbnail_url || null, statut: 'publie', source: 'admin',
+            couverture: infos.thumbnail_url || (c.format === 'carrousel' ? (infos.media_url || c.couverture) : null) || null, statut: 'publie', source: 'admin',
             publication: { ...pub, etat: 'publie', media: m.id, le: new Date().toISOString() } }).eq('id', c.id)
           res.push({ id: c.id, publie: m.id })
         } catch (e) {
