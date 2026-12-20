@@ -22,6 +22,7 @@ Chaque dimanche, la routine SEO (navigateur intégré, sans compte, une seule te
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-06 | non obtenu | non obtenu | non obtenu | non obtenu | l'outil gratuit d'Ahrefs affiche une vérification anti-robot avant de donner le score : non contournée, une seule tentative ; Search Console (rapport « Liens ») illisible, deux Chrome connectés sans choix possible sans Paul. À relever par Paul en 1 minute sur ahrefs.com/fr/website-authority-checker, ou nouvel essai le 13/12 |
 | 2026-12-13 | non obtenu | non obtenu | non mesuré | non mesuré | navigateur intégré, cookies refusés : l'outil gratuit d'Ahrefs n'affiche aucun résultat après la demande (une seule tentative, rien contourné) ; Search Console non lisible |
+| 2026-12-20 | non obtenu | non obtenu | non mesuré | non mesuré | navigateur intégré : l'outil gratuit d'Ahrefs affiche une vérification Cloudflare « humain » (non faite, une seule tentative) ; Search Console non lue. Proposé à Paul : relever le score lui-même une fois |
 
 ### Ce que les routines construisent seules pour attirer des liens (un chantier le samedi, routine SEO)
 

@@ -5,7 +5,7 @@ description: "Mettre en place le click and collect dans une fromagerie : vendre 
 meta_title: "Click and collect fromagerie : le guide pratique"
 meta_description: "Click and collect pour fromagerie : vente à la coupe, plateaux, formules raclette, créneaux de retrait et paiement. Le guide concret pour démarrer."
 date: 2026-10-16
-modified: 2026-12-05
+modified: 2026-12-20
 rubrique: Guide
 emoji: 🧀
 keywords:
@@ -53,7 +53,7 @@ Le click and collect sert d'abord ces clients-là : ceux qui savent ce qu'ils ve
 N'essayez pas de reproduire tout votre comptoir. Commencez par ce qui se commande déjà par téléphone et par ce que les clients rachètent souvent.
 
 1. **Les plateaux de fromages.** C'est le produit idéal : un prix fixe, un nombre de personnes, une date. Proposez trois tailles, par exemple pour 4, 8 et 12 personnes.
-2. **Les formules raclette et fondue.** De l'automne au printemps, c'est la demande la plus fréquente. Vendez-les par personne plutôt qu'au kilo : le client sait combien ils seront à table, il ne sait pas combien de grammes prévoir. Ajoutez la charcuterie et le vin en option si vous en avez.
+2. **Les formules raclette et fondue.** De l'automne au printemps, c'est la demande la plus fréquente. Vendez-les par personne plutôt qu'au kilo : le client sait combien ils seront à table, il ne sait pas combien de grammes prévoir. Ajoutez la charcuterie et le vin en option si vous en avez. Notre guide pour organiser la [commande de raclette en ligne](/blog/commande-raclette-en-ligne-fromagerie) détaille les paliers de personnes, les quantités et les créneaux du week-end.
 3. **Vos dix ou quinze fromages les plus vendus.** Ceux que les habitués rachètent chaque semaine.
 4. **Les produits de saison.** Mont d'or, fromages de chèvre frais au printemps : une fiche qui apparaît et disparaît selon la période.
 5. **L'épicerie fine.** Confitures, crackers, beurre à la motte. Un ajout facile au panier.

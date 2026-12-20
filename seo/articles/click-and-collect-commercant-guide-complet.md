@@ -5,7 +5,7 @@ description: "Click and collect, ça veut dire quoi pour un commerçant ? La dé
 meta_title: "Click and collect, ça veut dire quoi ? Définition, exemple"
 meta_description: "Click and collect, ça veut dire quoi ? Le client commande en ligne et retire en boutique. Les 5 étapes, un exemple chiffré en boucherie et les prix."
 date: 2026-10-21
-modified: 2026-12-19
+modified: 2026-12-20
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -202,7 +202,7 @@ Chaque métier a ses produits qui se commandent naturellement en retrait. Un log
 - **Primeur.** Paniers de la semaine, vente au kilo, fruits de saison. Voir [la solution pour primeur](/solutions/primeur) et le guide du [click and collect primeur](/blog/click-and-collect-primeur). Si vous hésitez avec une formule gratuite, lisez notre comparatif [Achil ou Marchéo pour un primeur](/blog/achil-ou-marcheo-primeur).
 - **Poissonnerie.** Poisson préparé, plateaux de fruits de mer. Lire notre article [click and collect poissonnerie](/blog/click-and-collect-poissonnerie) et voir [la solution pour poissonnerie](/solutions/poissonnerie).
 - **Traiteur.** Plats du jour, plateaux, buffets. Voir [la solution pour traiteur](/solutions/traiteur) et la [création de site internet de traiteur](/blog/creation-site-internet-traiteur). Pour choisir l'outil, lisez notre comparatif du [logiciel de commande pour traiteur](/blog/logiciel-commande-traiteur).
-- **Fromagerie.** Coupes au poids, plateaux, formules raclette. Voir [la solution pour fromagerie](/solutions/fromagerie) et le guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie).
+- **Fromagerie.** Coupes au poids, plateaux, formules raclette. Voir [la solution pour fromagerie](/solutions/fromagerie) le guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie) et celui de la [commande de raclette en ligne](/blog/commande-raclette-en-ligne-fromagerie).
 - **Épicerie.** Vrac en sachets, produits au poids, paniers garnis et coffrets cadeaux. Lire notre article [click and collect épicerie](/blog/click-and-collect-epicerie), notre méthode pour vendre vos [coffrets d'épicerie fine de Noël en précommande](/blog/coffret-epicerie-fine-noel-precommande) et voir [la solution pour épicerie](/solutions/epicerie).
 - **Fleuriste.** Bouquets par budget, commandes pour une date précise. Le détail est dans notre article [fleuriste click and collect](/blog/click-and-collect-fleuriste). Voir aussi [la solution pour fleuriste](/solutions/fleuriste).
 - **Pizzeria.** Commandes du soir à heure fixe, options et suppléments, nombre de pizzas limité par créneau selon le four. Le détail est dans notre article [click and collect pizzeria](/blog/click-and-collect-pizzeria). Voir aussi [la solution pour pizzeria](/solutions/pizzeria).

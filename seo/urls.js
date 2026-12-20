@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/commande-raclette-en-ligne-fromagerie",
   "/blog/clickeat-ou-marcheo-commande-en-ligne",
   "/blog/menu-restaurant-en-ligne-gratuit",
   "/blog/constituer-fichier-client-commerce",

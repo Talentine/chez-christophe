@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commande raclette en ligne : l'organiser dans sa fromagerie · Marchéo</title>
+<meta name="description" content="Fromager : prenez la commande de raclette en ligne. Formule par personne, quantités, charcuterie, appareil, créneaux du week-end et paiement à l'avance.">
+<link rel="canonical" href="https://marchéo.fr/blog/commande-raclette-en-ligne-fromagerie">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="Commande raclette en ligne : l'organiser dans sa fromagerie · Marchéo"><meta property="og:description" content="Fromager : prenez la commande de raclette en ligne. Formule par personne, quantités, charcuterie, appareil, créneaux du week-end et paiement à l'avance.">
+<meta property="og:url" content="https://marchéo.fr/blog/commande-raclette-en-ligne-fromagerie"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Commandes de raclette en ligne",
+     "item": "https://marchéo.fr/blog/commande-raclette-en-ligne-fromagerie"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Commande raclette en ligne : l'organiser dans sa fromagerie",
+   "description": "Fromager : prenez la commande de raclette en ligne. Formule par personne, quantités, charcuterie, appareil, créneaux du week-end et paiement à l'avance.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-12-20",
+   "dateModified": "2026-12-20",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/commande-raclette-en-ligne-fromagerie",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "commande raclette en ligne, commander raclette en ligne, commande fromage à raclette en ligne, plateau raclette fromagerie, formule raclette par personne, raclette à emporter fromagerie",
+   "articleSection": "Métier"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quel logiciel pour prendre les commandes de raclette en ligne dans une fromagerie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pour quelques raclettes par mois, le téléphone et un carnet suffisent. Pour expédier du fromage en colis, un site marchand généraliste convient mieux. Pour le retrait en boutique sur créneaux, Marchéo propose une formule par nombre de personnes avec options payantes : 39 € par mois, 0 % de commission, sans engagement, avec 399 € de frais d'installation uniques."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien de fromage à raclette prévoir par personne ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le repère courant du métier est de 200 à 250 g de fromage par personne quand la raclette fait le repas, soit 1,6 à 2 kg pour huit personnes. Comptez un peu moins pour les enfants. Affichez ce repère sur la fiche : le client choisit un nombre de personnes et sait ce qu'il emporte."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Peut-on louer un appareil à raclette avec la commande en ligne ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui, si vous prêtez déjà des appareils : ajoutez-le comme option payante sur la fiche de la formule. Marchéo ne prête pas d'appareil et ne gère ni la caution ni le planning de retour. Notez ces règles en clair sur la fiche et gardez votre carnet de prêts en boutique."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour prendre les commandes de raclette en ligne ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client règle par carte au retrait, il utilise le terminal de paiement déjà présent dans votre fromagerie."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+article{max-width:720px}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.exemple{display:flex;gap:20px;align-items:center}.exemple>p:first-child{flex:0 0 160px;margin:0}.exemple img{display:block;width:160px;height:auto;border-radius:18px;box-shadow:0 6px 20px rgba(14,30,60,.15)}.exemple p{margin:0 0 10px}.exemple p:last-child{margin:0}@media(max-width:560px){.exemple{flex-direction:column;align-items:flex-start}.exemple>p:first-child{flex:none}}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › Commandes de raclette en ligne</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Métier</p>
+<h1>Commande raclette en ligne : l'organiser dans sa fromagerie</h1>
+<p class="lead">Fromager : prenez la commande de raclette en ligne. Formule par personne, quantités, charcuterie, appareil, créneaux du week-end et paiement à l'avance.</p>
+<p class="meta">Par Paul Merieult · 20/12/2026 · 7 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte pour votre fromagerie</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Plateaux, raclettes, fondues, coffrets cadeaux : vos clients commandent à toute heure, et le carnet des fêtes se remplit bien avant décembre. Zéro commission.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre fromagerie apparaît sur Google avec ses plateaux et ses prix. Un lien pour Instagram, des SMS pour annoncer le retour du Mont d'Or ou de la raclette.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Les plateaux arrivent avec le nombre de personnes et l'heure de retrait : vous les préparez au calme, sans appels pendant le rush.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription?metier=fromagerie">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#pourquoi-prendre-les-commandes-de-raclette-en-ligne">Pourquoi prendre les commandes de raclette en ligne ?</a></li><li><a href="#comment-presenter-une-formule-raclette-par-personne">Comment présenter une formule raclette par personne ?</a></li><li><a href="#quelle-quantite-de-fromage-a-raclette-prevoir-par-personne">Quelle quantité de fromage à raclette prévoir par personne ?</a></li><li><a href="#comment-fixer-le-prix-d-une-raclette-par-personne">Comment fixer le prix d&rsquo;une raclette par personne ?</a></li><li><a href="#faut-il-proposer-l-appareil-a-raclette">Faut-il proposer l&rsquo;appareil à raclette ?</a></li><li><a href="#comment-organiser-les-retraits-du-week-end">Comment organiser les retraits du week-end ?</a></li><li><a href="#comment-eviter-les-raclettes-commandees-et-jamais-retirees">Comment éviter les raclettes commandées et jamais retirées ?</a></li><li><a href="#combien-coute-la-commande-en-ligne-pour-une-fromagerie">Combien coûte la commande en ligne pour une fromagerie ?</a></li><li><a href="#par-ou-commencer-avant-la-saison">Par où commencer avant la saison ?</a></li></ol></nav><p>Un fromager prend la commande de raclette en ligne avec une fiche « formule raclette » vendue par nombre de personnes, des options payantes pour la charcuterie et les pommes de terre, et des créneaux de retrait le vendredi soir et le samedi. Le client choisit seul, vous préparez au calme. Avec Marchéo, cela coûte 39 € par mois sans engagement, 0 % de commission, sans matériel à acheter.</p>
+<p>De janvier à mars, la raclette est la commande du week-end. Elle arrive souvent par téléphone, le samedi à 11 h, au moment où la file déborde : « on sera neuf, dont trois enfants, vous mettez combien ? ». Cet article complète notre <a href="/blog/click-and-collect-commercant-guide-complet">guide complet du click and collect pour commerçant</a> et notre article sur le <a href="/blog/click-and-collect-fromagerie">click and collect en fromagerie</a>.</p>
+<h2 id="pourquoi-prendre-les-commandes-de-raclette-en-ligne">Pourquoi prendre les commandes de raclette en ligne ?</h2>
+<p>Parce que la raclette se décide à l&rsquo;avance et se compte en personnes : c&rsquo;est la commande idéale à préparer avant que le client arrive. Vous coupez au calme, il repart en deux minutes.</p>
+<p>Au comptoir, une raclette pour dix demande cinq minutes de discussion et autant de coupe. Une page de commande règle trois problèmes :</p>
+<ul>
+<li>les appels du samedi matin pris en pleine affluence, avec les erreurs de quantité ;</li>
+<li>les fromages coupés à la dernière minute avec ce qui reste de la meule ;</li>
+<li>les clients qui arrivent tous entre 17 h et 18 h le vendredi.</li>
+</ul>
+<p>La commande de raclette en ligne ne supprime pas le conseil. Le client qui hésite entre une raclette au lait cru et une fumée vient toujours vous voir. Celui qui sait ce qu&rsquo;il veut commande le jeudi soir.</p>
+<h2 id="comment-presenter-une-formule-raclette-par-personne">Comment présenter une formule raclette par personne ?</h2>
+<p>Vendez la raclette par nombre de personnes, pas au kilo : le client sait combien ils seront à table, pas combien de grammes il lui faut. Affichez le poids total pour rester transparent.</p>
+<p>Sur Marchéo, une fiche produit peut proposer des choix au client, avec un prix facultatif pour chacun. Pour une fromagerie, le modèle prévoit le nombre de personnes, la coupe du fromage et des accompagnements à cocher. Une formule raclette se monte ainsi :</p>
+<table>
+<thead>
+<tr>
+<th>Choix sur la fiche</th>
+<th>Exemple de réglage</th>
+<th>Ce que le client voit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre de personnes (1 au choix)</td>
+<td>2, 4, 6 ou 8 personnes, avec un supplément par palier</td>
+<td>Le prix se met à jour selon son choix</td>
+</tr>
+<tr>
+<td>Fromages (1 au choix)</td>
+<td>Raclette nature, mélange nature et fumée, lait cru</td>
+<td>Les variétés et le lait de chaque fromage</td>
+</tr>
+<tr>
+<td>Coupe (1 au choix)</td>
+<td>Tranches fines, tranches épaisses, en morceau</td>
+<td>Le fromage prêt pour l&rsquo;appareil</td>
+</tr>
+<tr>
+<td>Accompagnements (plusieurs possibles)</td>
+<td>Charcuterie, pommes de terre, cornichons, avec leur prix</td>
+<td>Il compose son repas complet</td>
+</tr>
+<tr>
+<td>Message pour le client</td>
+<td>« Retrait à partir de 16 h, sortez le fromage 30 minutes avant »</td>
+<td>Vos consignes, écrites une fois pour toutes</td>
+</tr>
+</tbody>
+</table>
+<p>Indiquez sur la fiche les laits utilisés, la mention « lait cru » quand c&rsquo;est le cas, et les allergènes des accompagnements. La page officielle sur <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32192">les allergènes à mentionner sur un produit alimentaire</a> en donne la liste complète.</p>
+<h2 id="quelle-quantite-de-fromage-a-raclette-prevoir-par-personne">Quelle quantité de fromage à raclette prévoir par personne ?</h2>
+<p>Comptez 200 à 250 g de fromage par personne quand la raclette fait le repas. C&rsquo;est le repère courant du métier, à ajuster selon vos clients et l&rsquo;appétit qu&rsquo;ils annoncent.</p>
+<table>
+<thead>
+<tr>
+<th>Nombre de personnes</th>
+<th>Fromage à prévoir</th>
+<th>Charcuterie, repère courant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>400 à 500 g</td>
+<td>200 à 300 g</td>
+</tr>
+<tr>
+<td>4</td>
+<td>800 g à 1 kg</td>
+<td>400 à 600 g</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1,2 à 1,5 kg</td>
+<td>600 à 900 g</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1,6 à 2 kg</td>
+<td>800 g à 1,2 kg</td>
+</tr>
+</tbody>
+</table>
+<p>Pour les enfants, proposez une ligne « dont enfants » dans le message de commande, ou un palier plus léger. Si vous vendez aussi la raclette à la coupe, notre guide pour <a href="/blog/vendre-au-poids-en-ligne">vendre au poids en ligne</a> explique comment afficher un poids indicatif et ajuster le prix à la pesée.</p>
+<h2 id="comment-fixer-le-prix-d-une-raclette-par-personne">Comment fixer le prix d&rsquo;une raclette par personne ?</h2>
+<p>Partez du poids par personne, appliquez votre prix au kilo, ajoutez votre temps de coupe, puis arrondissez. Le supplément de chaque palier se calcule de la même façon.</p>
+<p>Voici un exemple, avec des chiffres à remplacer par les vôtres. Vous comptez 225 g par personne et vendez votre mélange de raclette 26 € le kilo. Pour 2 personnes, 450 g de fromage font 11,70 €. Ajoutez 1,50 € pour la coupe en tranches et l&rsquo;emballage : la formule s&rsquo;affiche à 13,20 €, arrondie à 13,50 €. Chaque palier de deux personnes ajoute 450 g, soit 11,70 € plus 0,80 € de coupe, arrondi à 12,50 €. La raclette pour 8 personnes coûte alors 13,50 + 3 × 12,50 = 51 €.</p>
+<p>La charcuterie et les pommes de terre restent des options cochées à part, avec leur propre prix. Le client voit ce qu&rsquo;il paie, et vous ne préparez que ce qui a été commandé.</p>
+<h2 id="faut-il-proposer-l-appareil-a-raclette">Faut-il proposer l&rsquo;appareil à raclette ?</h2>
+<p>Proposez-le seulement si vous prêtez déjà des appareils en boutique. La commande en ligne ne change rien à la logistique du prêt : c&rsquo;est vous qui la tenez.</p>
+<p>Si vous le faites, ajoutez l&rsquo;appareil comme option payante sur la fiche, avec une consigne claire : date de retour, caution, état attendu. Soyons précis : Marchéo ne prête pas d&rsquo;appareil à raclette et ne gère ni la caution ni le planning des retours. Gardez votre carnet de prêts au comptoir. Avec trois appareils, un samedi peut être complet dès le mercredi : dites-le sur la fiche plutôt que de décevoir au retrait.</p>
+<h2 id="comment-organiser-les-retraits-du-week-end">Comment organiser les retraits du week-end ?</h2>
+<p>Ouvrez des créneaux le vendredi en fin d&rsquo;après-midi et le samedi, avec un nombre maximum de commandes par créneau. Un créneau plein disparaît et le client prend le suivant.</p>
+<p>Trois réglages suffisent pour commencer :</p>
+<ol>
+<li><strong>Des créneaux de 30 minutes</strong>, le vendredi de 16 h à la fermeture et le samedi toute la journée.</li>
+<li><strong>Une capacité par créneau</strong>, par exemple quatre raclettes par demi-heure, selon le temps de coupe.</li>
+<li><strong>Un coin retrait</strong> près de la caisse, avec les sacs étiquetés au nom du client.</li>
+</ol>
+<p>Avec vingt raclettes à remettre un vendredi et quatre retraits par demi-heure, il vous faut cinq créneaux, soit deux heures et demie. Vous le savez dès le jeudi. Sur Marchéo, les créneaux s&rsquo;ouvrent sur les deux semaines à venir : assez pour les soirées de janvier et février. Certains clients voudront être livrés : notre guide <a href="/blog/fromagerie-livraison-a-domicile">fromagerie livraison à domicile</a> explique comment l&rsquo;organiser vous-même.</p>
+<h2 id="comment-eviter-les-raclettes-commandees-et-jamais-retirees">Comment éviter les raclettes commandées et jamais retirées ?</h2>
+<p>Faites payer en ligne à la commande : c&rsquo;est le moyen le plus sûr. Un fromage tranché ne retourne pas en vitrine.</p>
+<p>L&rsquo;empreinte bancaire est une autre option. Avec Marchéo, elle est facultative et bloque de 10 à 100 % du panier, au choix du commerçant (75 % conseillé), sans débiter le client. Elle est libérée 24 h après le retrait. Si le client ne vient pas, vous pouvez prélever le montant bloqué. Notre comparatif <a href="/blog/acompte-arrhes-ou-empreinte-bancaire-commande">acompte, arrhes ou empreinte bancaire</a> détaille chaque solution.</p>
+<h2 id="combien-coute-la-commande-en-ligne-pour-une-fromagerie">Combien coûte la commande en ligne pour une fromagerie ?</h2>
+<p>Une boutique Marchéo coûte 39 € par mois pour le retrait en boutique, avec 399 € de frais d&rsquo;installation uniques et 0 % de commission. La formule à 59 € par mois, avec 549 € d&rsquo;installation, ajoute la livraison que vous organisez vous-même.</p>
+<p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.</p>
+<p>Soyons honnêtes sur les limites. Pour trois raclettes par mois, le téléphone suffit. Pour expédier du fromage en colis dans toute la France, un site marchand généraliste est plus adapté. Marchéo ne livre pas, n&rsquo;a pas de coursiers et n&rsquo;apporte pas de clients comme une place de marché : c&rsquo;est à vous de faire connaître votre page. Il prend son sens si la boutique sert toute l&rsquo;année, pour la raclette, les plateaux et les commandes des habitués.</p>
+<h2 id="par-ou-commencer-avant-la-saison">Par où commencer avant la saison ?</h2>
+<p>Pour lancer la commande de raclette en ligne, commencez par fixer votre formule : paliers de personnes, prix, accompagnements. Puis créez votre page sur <a href="/inscription">la page d&rsquo;inscription de Marchéo</a> : choisissez « Fromagerie », tapez le nom de votre commerce, et l&rsquo;aperçu de votre boutique s&rsquo;affiche en 30 secondes, gratuitement.</p>
+<p>Ensuite, posez une affiche au comptoir avec un QR code : « Raclette du week-end : commandez avant jeudi soir ». La page <a href="/solutions/fromagerie">click &amp; collect pour fromagerie</a> montre ce qui est prévu pour votre métier.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quel logiciel pour prendre les commandes de raclette en ligne dans une fromagerie ?</summary><p>Pour quelques raclettes par mois, le téléphone et un carnet suffisent. Pour expédier du fromage en colis, un site marchand généraliste convient mieux. Pour le retrait en boutique sur créneaux, Marchéo propose une formule par nombre de personnes avec options payantes : 39 € par mois, 0 % de commission, sans engagement, avec 399 € de frais d'installation uniques.</p></details><details><summary>Combien de fromage à raclette prévoir par personne ?</summary><p>Le repère courant du métier est de 200 à 250 g de fromage par personne quand la raclette fait le repas, soit 1,6 à 2 kg pour huit personnes. Comptez un peu moins pour les enfants. Affichez ce repère sur la fiche : le client choisit un nombre de personnes et sait ce qu'il emporte.</p></details><details><summary>Peut-on louer un appareil à raclette avec la commande en ligne ?</summary><p>Oui, si vous prêtez déjà des appareils : ajoutez-le comme option payante sur la fiche de la formule. Marchéo ne prête pas d'appareil et ne gère ni la caution ni le planning de retour. Notez ces règles en clair sur la fiche et gardez votre carnet de prêts en boutique.</p></details><details><summary>Faut-il acheter du matériel pour prendre les commandes de raclette en ligne ?</summary><p>Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client règle par carte au retrait, il utilise le terminal de paiement déjà présent dans votre fromagerie.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/commande-plateau-de-fromage-noel-fromagerie">Commandes de plateaux de fromage de Noël</a><a href="/blog/click-and-collect-fromagerie">Le click &amp; collect pour une fromagerie</a><a href="/blog/fromagerie-livraison-a-domicile">Livrer à domicile quand on est fromager</a><a href="/blog/site-internet-fromagerie">Créer le site internet de sa fromagerie</a><a href="/solutions/fromagerie">Site et click &amp; collect pour fromageries et crèmeries</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>
