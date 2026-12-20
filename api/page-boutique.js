@@ -199,7 +199,9 @@ export default async function handler(req, res) {
     if (!/^[a-z0-9-]{1,80}$/.test(slug)) throw new Error('slug');
     const champs = 'id,slug,nom_boutique,business_type,ville,code_postal,adresse,telephone,description,slogan,texte_histoire,horaires,hero_photo_url,photo_banniere_url,logo_url,instagram,facebook,pays,latitude,longitude,adresse_latitude,adresse_longitude,option_click_collect,option_livraison,business_config,actif,abonnement_actif,is_fixture,est_demo_ambassadeur,supprime_at';
     const arr = await sb('commercants?slug=eq.' + encodeURIComponent(slug) + '&select=' + champs + '&limit=1');
-    const b = arr && arr[0];
+    // Base en erreur (réponse non OK) : ce n'est pas une boutique inconnue → page de secours ci-dessous
+    if (!arr) throw new Error('base');
+    const b = arr[0];
     if (!b) {
       // Slug inconnu : la page affiche « boutique introuvable » → pas d'indexation
       res.status(200).send(poser(html, /<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, follow">'));
@@ -212,6 +214,9 @@ export default async function handler(req, res) {
     } catch (e) {}
     res.status(200).send(construire(html, page, b, produits));
   } catch (e) {
+    // Page de secours (base lente ou en erreur) : le navigateur charge la boutique lui-même.
+    // Jamais gardée en cache, sinon tous les visiteurs et la surveillance la reçoivent pendant 5 minutes.
+    res.setHeader('Cache-Control', 'no-store');
     res.status(200).send(html);
   }
 }
