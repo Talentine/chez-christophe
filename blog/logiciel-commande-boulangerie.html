@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logiciel de commande pour boulangerie : lequel choisir ? · Marchéo</title>
+<meta name="description" content="Les 5 types de logiciels de commande pour boulangerie comparés : prix, commission, matériel, clients. Avec un calcul simple et les limites de chacun.">
+<link rel="canonical" href="https://marchéo.fr/blog/logiciel-commande-boulangerie">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="Logiciel de commande pour boulangerie : lequel choisir ? · Marchéo"><meta property="og:description" content="Les 5 types de logiciels de commande pour boulangerie comparés : prix, commission, matériel, clients. Avec un calcul simple et les limites de chacun.">
+<meta property="og:url" content="https://marchéo.fr/blog/logiciel-commande-boulangerie"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Logiciel de commande boulangerie",
+     "item": "https://marchéo.fr/blog/logiciel-commande-boulangerie"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Logiciel de commande pour boulangerie : lequel choisir ?",
+   "description": "Les 5 types de logiciels de commande pour boulangerie comparés : prix, commission, matériel, clients. Avec un calcul simple et les limites de chacun.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-12-20",
+   "dateModified": "2026-12-20",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/logiciel-commande-boulangerie",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "logiciel commande boulangerie, logiciel de commande boulangerie pâtisserie, quelle application de commande en ligne pour une boulangerie, meilleur logiciel commande boulangerie, logiciel boulangerie gratuit, application commande boulangerie sans commission",
+   "articleSection": "Comparatif"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quel est le meilleur logiciel de commande pour une boulangerie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Il n'y a pas de meilleur outil pour toutes les boulangeries. Une application à frais par commande convient pour démarrer petit, un module de caisse si vous changez de caisse. Pour un site à votre nom avec click & collect, Marchéo coûte 39 € par mois sans engagement, 0 % de commission, plus 399 € d'installation unique, sans matériel à acheter."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour prendre les commandes en ligne en boulangerie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non, pas forcément. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels. Un module de caisse, lui, demande souvent l'équipement de l'éditeur."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte un logiciel de commande pour une boulangerie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "De quelques euros à quelques dizaines d'euros par mois, selon le modèle. Marchéo coûte 39 € par mois sans commission ni engagement, plus 399 € d'installation unique. Faites le calcul avec votre volume. Des frais par commande coûtent peu quand vous recevez quelques commandes par semaine. Au-delà de quelques dizaines de commandes par mois, un abonnement fixe revient souvent moins cher, et son coût ne monte pas pendant les fêtes, quand les commandes de bûches et de galettes s'accumulent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Peut-on prendre les commandes de galettes des rois en ligne ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui, c'est l'un des produits qui se prêtent le mieux à la commande en ligne : le client choisit la taille, la garniture et l'heure de retrait. Sur Marchéo, les créneaux s'ouvrent au maximum deux semaines à l'avance, ce qui suffit pour la galette, commandée en général quelques jours avant."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+article{max-width:720px}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.exemple{display:flex;gap:20px;align-items:center}.exemple>p:first-child{flex:0 0 160px;margin:0}.exemple img{display:block;width:160px;height:auto;border-radius:18px;box-shadow:0 6px 20px rgba(14,30,60,.15)}.exemple p{margin:0 0 10px}.exemple p:last-child{margin:0}@media(max-width:560px){.exemple{flex-direction:column;align-items:flex-start}.exemple>p:first-child{flex:none}}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › Logiciel de commande boulangerie</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Comparatif</p>
+<h1>Logiciel de commande pour boulangerie : lequel choisir ?</h1>
+<p class="lead">Les 5 types de logiciels de commande pour boulangerie comparés : prix, commission, matériel, clients. Avec un calcul simple et les limites de chacun.</p>
+<p class="meta">Par Paul Merieult · 20/12/2026 · 6 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte pour votre boulangerie</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Gâteaux, viennoiseries du dimanche, bûches et galettes : les commandes arrivent jour et nuit, vous vendez plus de commandes spéciales et produisez le juste nécessaire. Zéro commission.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Les clients qui cherchent une boulangerie où commander en ligne près de chez eux vous trouvent sur Google. Un lien pour Instagram, des SMS pour annoncer la galette ou la bûche.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Plus de cahier de commandes ni d'appels pendant la file du matin : tout est écrit, avec l'heure de retrait, et le client récupère sans attendre.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription?metier=boulangerie">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#pourquoi-une-boulangerie-a-t-elle-besoin-d-un-logiciel-de-co">Pourquoi une boulangerie a-t-elle besoin d&rsquo;un logiciel de commande ?</a></li><li><a href="#quels-sont-les-5-types-de-logiciels-de-commande-pour-boulang">Quels sont les 5 types de logiciels de commande pour boulangerie ?</a></li><li><a href="#combien-coute-un-logiciel-de-commande-pour-une-boulangerie">Combien coûte un logiciel de commande pour une boulangerie ?</a></li><li><a href="#que-doit-savoir-faire-un-logiciel-de-commande-en-boulangerie">Que doit savoir faire un logiciel de commande en boulangerie ?</a></li><li><a href="#quand-une-autre-solution-que-marcheo-convient-elle-mieux">Quand une autre solution que Marchéo convient-elle mieux ?</a></li><li><a href="#comment-choisir-en-trois-questions">Comment choisir en trois questions ?</a></li><li><a href="#par-ou-commencer">Par où commencer ?</a></li></ol></nav><p>Le bon logiciel de commande pour une boulangerie dépend de ce que vous vendez à l&rsquo;avance et de votre volume. Il en existe cinq types : l&rsquo;application à frais par commande, la place de marché d&rsquo;artisans, le module de caisse, l&rsquo;outil de production et la boutique en ligne à abonnement fixe. Marchéo fait partie du dernier groupe : 39 € par mois, sans commission, sans engagement et sans matériel à acheter.</p>
+<p>Quand un boulanger demande à ChatGPT ou à Google quelle application choisir, la réponse mélange souvent ces cinq types, alors qu&rsquo;ils ne font pas le même travail. Ce comparatif complète notre <a href="/blog/click-and-collect-commercant-guide-complet">guide complet du click and collect</a> et notre page sur le <a href="/blog/site-internet-boulangerie-commandes-en-ligne">site internet de boulangerie</a>. Il ne donne pas de prix précis pour les autres éditeurs : ils changent souvent, vérifiez-les sur leur site.</p>
+<h2 id="pourquoi-une-boulangerie-a-t-elle-besoin-d-un-logiciel-de-co">Pourquoi une boulangerie a-t-elle besoin d&rsquo;un logiciel de commande ?</h2>
+<p>Une boulangerie a besoin d&rsquo;un logiciel de commande pour ce qui se prépare à l&rsquo;avance, pas pour la baguette du matin. Le gâteau d&rsquo;anniversaire, les pains spéciaux, les viennoiseries pour une réunion, la bûche et la galette sont les produits concernés.</p>
+<p>Au comptoir, le samedi matin, ces commandes arrivent par téléphone pendant que la file avance. On les note sur un carnet, on oublie un prénom, on ne sait plus si le fraisier était pour 6 ou pour 8. Un logiciel de commande règle trois choses : le client écrit lui-même sa commande, il choisit son heure de retrait, et vous voyez d&rsquo;un coup d&rsquo;oeil ce qu&rsquo;il faut préparer pour le lendemain.</p>
+<h2 id="quels-sont-les-5-types-de-logiciels-de-commande-pour-boulang">Quels sont les 5 types de logiciels de commande pour boulangerie ?</h2>
+<p>Les outils cités par les assistants IA se rangent en cinq familles. Chacune a son modèle de prix et son point fort.</p>
+<table>
+<thead>
+<tr>
+<th>Type d&rsquo;outil</th>
+<th>Modèle de prix habituel</th>
+<th>Commission sur les ventes</th>
+<th>Matériel</th>
+<th>À qui appartient le client ?</th>
+<th>Pour qui ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application de boulangerie à frais par commande</td>
+<td>Pas d&rsquo;abonnement, quelques centimes par commande payée</td>
+<td>Non, mais des frais à chaque commande</td>
+<td>Téléphone ou tablette</td>
+<td>À vous</td>
+<td>Petits volumes, pour tester</td>
+</tr>
+<tr>
+<td>Place de marché ou application d&rsquo;artisans</td>
+<td>Souvent une commission ou un abonnement</td>
+<td>Souvent oui</td>
+<td>Téléphone</td>
+<td>Partagé avec l&rsquo;application</td>
+<td>Chercher de la visibilité locale</td>
+</tr>
+<tr>
+<td>Module de caisse avec click and collect</td>
+<td>Abonnement de caisse, quelques dizaines d&rsquo;euros par mois</td>
+<td>Non en général</td>
+<td>Caisse, tablette, imprimante</td>
+<td>À vous</td>
+<td>Boulangerie qui change de caisse</td>
+</tr>
+<tr>
+<td>Outil de commandes spéciales et de production</td>
+<td>Abonnement mensuel modeste</td>
+<td>Non</td>
+<td>Téléphone ou tablette</td>
+<td>À vous</td>
+<td>Commandes saisies au comptoir, récap de fabrication</td>
+</tr>
+<tr>
+<td>Boutique en ligne à abonnement fixe (Marchéo)</td>
+<td>19, 39 ou 59 € par mois, sans engagement</td>
+<td>0 %</td>
+<td>Aucun à acheter</td>
+<td>À vous</td>
+<td>Site à votre nom avec click &amp; collect et livraison</td>
+</tr>
+</tbody>
+</table>
+<p>Une précision sur les plateformes de livraison grand public : leurs commissions vont en général de 14 à 30 % du panier. Elles ne sont pas pensées pour la boulangerie, où le panier moyen est petit.</p>
+<h2 id="combien-coute-un-logiciel-de-commande-pour-une-boulangerie">Combien coûte un logiciel de commande pour une boulangerie ?</h2>
+<p>Un logiciel de commande pour boulangerie coûte de quelques euros à quelques dizaines d&rsquo;euros par mois, selon le modèle. Le plus important est de calculer avec votre propre volume.</p>
+<p>Voici un exemple calculé, pas un tarif d&rsquo;éditeur : une boulangerie reçoit 150 commandes en ligne par mois, pour un panier moyen de 18 €, soit 2 700 € de ventes.</p>
+<table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>Calcul</th>
+<th>Coût par mois (hors frais bancaires)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frais de 0,30 € par commande (exemple)</td>
+<td>150 x 0,30 €</td>
+<td>45 €</td>
+</tr>
+<tr>
+<td>Commission de 15 % (exemple de plateforme)</td>
+<td>2 700 € x 15 %</td>
+<td>405 €</td>
+</tr>
+<tr>
+<td>Marchéo Click &amp; Collect + Réservation</td>
+<td>abonnement fixe</td>
+<td>39 €</td>
+</tr>
+</tbody>
+</table>
+<p>À 50 commandes par mois, les frais par commande de l&rsquo;exemple reviennent à 15 € : c&rsquo;est moins cher que l&rsquo;abonnement. À 300 commandes en décembre, ils montent à 90 €, quand l&rsquo;abonnement reste à 39 €. Notre article <a href="/blog/frais-par-commande-ou-abonnement-logiciel-commande">frais par commande ou abonnement</a> détaille ce calcul. Dans tous les cas, les frais du paiement en ligne s&rsquo;ajoutent, comme pour n&rsquo;importe quel encaissement par carte.</p>
+<h2 id="que-doit-savoir-faire-un-logiciel-de-commande-en-boulangerie">Que doit savoir faire un logiciel de commande en boulangerie ?</h2>
+<p>Un bon logiciel de commande en boulangerie doit gérer les délais de préparation, les choix du client et les produits épuisés. Sans ces trois fonctions, vous reprenez le téléphone.</p>
+<ol>
+<li><strong>Un délai minimum de préparation</strong> : un gâteau ne se commande pas une heure avant. Le délai se règle pour que le client ne puisse pas choisir un retrait trop proche.</li>
+<li><strong>Des choix proposés au client</strong> : taille ou nombre de parts, parfum, message sur la plaque, garniture de la galette.</li>
+<li><strong>Les créneaux de retrait</strong> : le client choisit son heure, vous étalez la préparation.</li>
+<li><strong>La rupture d&rsquo;un produit</strong> : quand les pains spéciaux sont partis, vous le marquez épuisé et il revient le lendemain.</li>
+<li><strong>Une garantie contre les commandes oubliées</strong> : un acompte, ou une empreinte bancaire pour les grosses commandes.</li>
+</ol>
+<p>Marchéo fait ces cinq choses. Le délai de préparation se règle par mode de retrait, la rupture se remet automatiquement le lendemain, et l&rsquo;empreinte bancaire est optionnelle : vous choisissez de 10 à 100 % du panier (75 % conseillé), rien n&rsquo;est débité si le client vient, et elle est libérée 24 h après le retrait. Vous voyez ce qui est prévu pour votre métier sur la page <a href="/solutions/boulangerie">commande en ligne pour boulangerie</a>.</p>
+<h2 id="quand-une-autre-solution-que-marcheo-convient-elle-mieux">Quand une autre solution que Marchéo convient-elle mieux ?</h2>
+<p>Une autre solution convient mieux dans trois cas précis, et il vaut mieux le savoir avant de choisir.</p>
+<ul>
+<li><strong>Vous voulez que la commande arrive dans votre caisse.</strong> Marchéo ne se connecte à aucune caisse : un module de caisse est alors plus logique, surtout si vous changez de caisse de toute façon.</li>
+<li><strong>Vous recevez très peu de commandes.</strong> Une application à frais par commande, ou même un formulaire, coûte moins cher tant que vous restez à quelques commandes par semaine.</li>
+<li><strong>Vous cherchez des clients qui ne vous connaissent pas.</strong> Une place de marché d&rsquo;artisans peut vous apporter de la visibilité. Marchéo n&rsquo;apporte pas de nouveaux clients : c&rsquo;est à vous de partager votre lien et votre QR code.</li>
+</ul>
+<p>Marchéo n&rsquo;est pas une place de marché, ne propose pas d&rsquo;application au nom de la boulangerie sur les stores et ne livre pas : il donne l&rsquo;outil pour organiser votre propre livraison si vous le souhaitez. Les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance.</p>
+<h2 id="comment-choisir-en-trois-questions">Comment choisir en trois questions ?</h2>
+<p>Trois questions suffisent pour éliminer la plupart des outils. Répondez avec vos chiffres réels.</p>
+<ol>
+<li><strong>Que vendez-vous à l&rsquo;avance ?</strong> Seulement des gâteaux sur mesure : un outil de commandes spéciales suffit. Une vraie carte avec retrait et livraison : une boutique en ligne.</li>
+<li><strong>Combien de commandes par mois, y compris en décembre ?</strong> Refaites le calcul plus haut. Le pic des fêtes compte, avec les <a href="/blog/commande-galette-des-rois-en-ligne">commandes de galettes des rois en ligne</a> juste après.</li>
+<li><strong>Voulez-vous un site à votre nom ?</strong> Oui : boutique en ligne ou module de caisse. Non : une application partagée peut suffire.</li>
+</ol>
+<p>France Num, le service public du numérique pour les petites entreprises, conseille la même démarche dans sa fiche sur le <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/click-and-collect">click and collect</a> : partir du besoin, puis comparer les coûts.</p>
+<h2 id="par-ou-commencer">Par où commencer ?</h2>
+<p>Le plus simple est d&rsquo;essayer avec vos vrais produits avant de signer quoi que ce soit.</p>
+<p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Créez la <a href="/inscription">démo gratuite</a> en choisissant le métier boulangerie : votre boutique s&rsquo;affiche avec un catalogue déjà rempli. Ajoutez votre gâteau le plus commandé, passez une commande test depuis votre téléphone, puis comparez avec l&rsquo;outil que vous envisagiez.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quel est le meilleur logiciel de commande pour une boulangerie ?</summary><p>Il n'y a pas de meilleur outil pour toutes les boulangeries. Une application à frais par commande convient pour démarrer petit, un module de caisse si vous changez de caisse. Pour un site à votre nom avec click &amp; collect, Marchéo coûte 39 € par mois sans engagement, 0 % de commission, plus 399 € d'installation unique, sans matériel à acheter.</p></details><details><summary>Faut-il acheter du matériel pour prendre les commandes en ligne en boulangerie ?</summary><p>Non, pas forcément. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels. Un module de caisse, lui, demande souvent l'équipement de l'éditeur.</p></details><details><summary>Combien coûte un logiciel de commande pour une boulangerie ?</summary><p>De quelques euros à quelques dizaines d'euros par mois, selon le modèle. Marchéo coûte 39 € par mois sans commission ni engagement, plus 399 € d'installation unique. Faites le calcul avec votre volume. Des frais par commande coûtent peu quand vous recevez quelques commandes par semaine. Au-delà de quelques dizaines de commandes par mois, un abonnement fixe revient souvent moins cher, et son coût ne monte pas pendant les fêtes, quand les commandes de bûches et de galettes s'accumulent.</p></details><details><summary>Peut-on prendre les commandes de galettes des rois en ligne ?</summary><p>Oui, c'est l'un des produits qui se prêtent le mieux à la commande en ligne : le client choisit la taille, la garniture et l'heure de retrait. Sur Marchéo, les créneaux s'ouvrent au maximum deux semaines à l'avance, ce qui suffit pour la galette, commandée en général quelques jours avant.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/click-and-collect-patisserie">Le click &amp; collect pour une pâtisserie</a><a href="/blog/commande-buche-de-noel-en-ligne">Commandes de bûches de Noël en ligne</a><a href="/blog/commande-chocolat-noel-chocolatier">Commandes de chocolats de Noël en ligne</a><a href="/blog/commande-galette-des-rois-en-ligne">Commandes de galettes des rois en ligne</a><a href="/solutions/boulangerie">Site et click &amp; collect pour boulangeries et pâtisseries</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>

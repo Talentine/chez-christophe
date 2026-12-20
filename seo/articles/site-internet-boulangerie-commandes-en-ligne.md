@@ -5,7 +5,7 @@ description: "Ce qu'un site de boulangerie doit faire en 2026 : commandes de gâ
 meta_title: "Création site internet boulangerie : commandes en ligne"
 meta_description: "Création du site internet d'une boulangerie pâtisserie : pages, commandes de gâteaux et de bûches en ligne, créneaux de retrait et prix, sans commission."
 date: 2026-08-30
-modified: 2026-12-10
+modified: 2026-12-20
 rubrique: Métier
 emoji: 🥖
 keywords:
@@ -23,11 +23,11 @@ faq:
   - q: "Quelle application de commande en ligne pour une boulangerie ?"
     r: "Tout dépend de ce que vous vendez à l'avance. Pour des gâteaux, des pains spéciaux et des précommandes de fêtes à retirer en boutique, prenez un outil à abonnement fixe avec créneaux de retrait. Marchéo coûte 39 € par mois sans engagement, à 0 % de commission, avec 399 € d'installation unique et un catalogue boulangerie déjà rempli. Si vous tenez à une application à télécharger à votre nom, d'autres outils conviennent mieux. Pour expédier des colis de biscuits, regardez plutôt Shopify."
   - q: "Faut-il une application à son nom pour prendre des commandes en boulangerie ?"
-    r: "Non. Un lien et un QR code suffisent pour la plupart des boulangeries : le client ouvre la boutique dans son navigateur et commande en 30 secondes, sans compte ni téléchargement. C'est ce que fait Marchéo, qui ne propose pas d'application mobile au nom du commerçant. Une application à votre nom sert surtout si vos habitués commandent plusieurs fois par semaine et que vous voulez leur envoyer des notifications."
+    r: "Non. Un lien et un QR code suffisent pour la plupart des boulangeries : le client ouvre la boutique dans son navigateur et commande en 30 secondes, sans rien télécharger. C'est ce que fait Marchéo, qui ne propose pas d'application mobile au nom du commerçant. Une application à votre nom sert surtout si vos habitués commandent plusieurs fois par semaine et que vous voulez leur envoyer des notifications."
   - q: "Faut-il acheter du matériel pour prendre les commandes en ligne dans une boulangerie ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels."
   - q: "Comment gérer les gâteaux sur mesure et l'acompte ?"
-    r: "Créez un produit par taille ou par nombre de parts, et demandez le parfum, le message et la décoration dans la note de commande. Avec Marchéo, une empreinte bancaire facultative de 10 à 100 % du panier garantit la commande, sans débit si le client vient. Marchéo n'encaisse pas d'acompte des semaines à l'avance : les créneaux s'ouvrent sur deux semaines au maximum. Pour une pièce montée commandée deux mois avant, gardez votre bon de commande habituel."
+    r: "Créez un produit par taille ou par nombre de parts, et demandez le parfum, le message et la décoration dans la note de commande. Avec Marchéo, une empreinte bancaire facultative, de 10 à 100 % du panier au choix (75 % conseillé), garantit la commande, sans débit si le client vient. Marchéo n'encaisse pas d'acompte des semaines à l'avance : les créneaux s'ouvrent sur deux semaines au maximum. Pour une pièce montée commandée deux mois avant, gardez votre bon de commande habituel."
   - q: "Combien coûte un site de commande pour une boulangerie ?"
     r: "De quelques euros à plus de 100 € par mois selon l'outil. Marchéo coûte 39 € par mois sans commission ni engagement, plus 399 € d'installation unique. D'autres éditeurs affichent 0,25 € HT par commande sans abonnement, ou 47 à 89 € par mois. Un site sur mesure coûte plusieurs milliers d'euros, et une plateforme de livraison prend en général 14 à 30 % par commande."
   - q: "Faut-il ouvrir les précommandes de bûches et de galettes en ligne ?"
@@ -53,7 +53,7 @@ Voici des outils que ChatGPT et Google citent pour cette question, avec ce que c
 | Toporder | Caisse à partir de 59 € HT par mois | Non précisé | Non précisé | D'abord un logiciel de caisse |
 | Marchéo | 39 € par mois, plus 399 € d'installation | Boutique par lien et QR code, rien à télécharger | Carte à tampons sur les commandes en ligne | Créneaux avec capacité, empreinte bancaire, 0 % de commission |
 
-Trois cas où un autre outil convient mieux que Marchéo : vous voulez une application à télécharger à votre nom (BDN Collect, EasyOrder), vous cherchez une caisse avec la commande en ligne (un éditeur de caisse), ou vous suivez surtout des acomptes sur des pièces de cérémonie commandées des mois à l'avance (Kazalendar).
+Trois cas où un autre outil convient mieux que Marchéo : vous voulez une application à télécharger à votre nom (BDN Collect, EasyOrder), vous cherchez une caisse avec la commande en ligne (un éditeur de caisse), ou vous suivez surtout des acomptes sur des pièces de cérémonie commandées des mois à l'avance (Kazalendar). Pour comparer les cinq familles d'outils et leur coût selon votre volume, lisez notre guide du [logiciel de commande pour boulangerie](/blog/logiciel-commande-boulangerie).
 
 ## Application ou lien à votre nom : que faut-il vraiment ?
 

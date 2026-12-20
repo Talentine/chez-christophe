@@ -5,6 +5,7 @@ description: "Coursier payé à la course, livreur salarié, indépendant ou vou
 meta_title: "Coursier ou livreur maison : que choisir pour livrer ?"
 meta_description: "Coursier à la course, livreur salarié, indépendant ou vous-même : le comparatif honnête et un calcul simple pour livrer vos clients sans commission."
 date: 2026-11-20
+modified: 2026-12-20
 rubrique: Comparatif
 emoji: 🚲
 keywords:
@@ -24,15 +25,17 @@ faq:
     r: "Un coursier payé à la course convient quand vous livrez peu et de façon irrégulière : vous payez seulement les courses faites, sans immobiliser quelqu'un de l'équipe. Livrer vous-même, ou avec un salarié, devient moins cher dès que vous regroupez plusieurs commandes sur un même créneau, car le coût de la tournée se partage. Dans les deux cas, les clients commandent sur votre propre site et restent les vôtres."
   - q: "Quel logiciel pour un commerçant qui livre avec son propre livreur ou un coursier ?"
     r: "Il faut un outil qui prenne les commandes en ligne et gère une zone, des créneaux, un minimum et des frais de livraison. Les plateformes de livraison fournissent le livreur mais prennent en général 14 à 30 % de commission. Marchéo prend les commandes et organise la livraison dans la formule Click & Collect + Livraison : 59 € par mois, sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Marchéo ne livre pas et n'a pas de coursiers : c'est vous qui choisissez qui livre, votre équipe ou un coursier que vous réservez."
+  - q: "Combien coûte un coursier pour livrer les clients d'un commerce ?"
+    r: "Le prix d'une course dépend de la ville, de la distance et du délai demandé : demandez une grille à deux ou trois services de votre secteur. Retenez la logique : le coursier coûte le même prix à chaque commande, alors qu'une tournée maison coûte moins cher par commande à mesure qu'elle se remplit."
   - q: "Faut-il acheter du matériel pour livrer ses clients ?"
     r: "Pas pour gérer les commandes : avec Marchéo, tout se fait depuis le téléphone ou l'ordinateur que vous avez déjà, sans tablette ni imprimante à acheter. Pour le transport, il faut en revanche un véhicule si vous livrez vous-même, et des sacs ou caisses isothermes pour les produits frais, quel que soit le livreur."
   - q: "Un livreur indépendant peut-il travailler pour un seul commerce ?"
     r: "C'est possible, mais un indépendant qui travaille seulement pour vous, à vos horaires et sous vos ordres, peut être considéré comme un salarié déguisé. Faites valider le cadre par votre comptable avant de commencer, et vérifiez que le livreur a sa propre assurance professionnelle."
 ---
 
-Pour livrer vos clients, vous avez quatre options : livrer vous-même, confier les tournées à un salarié, travailler avec un livreur indépendant ou réserver un coursier payé à la course. Le coursier convient aux petits volumes irréguliers, la livraison maison devient moins chère dès que vous regroupez plusieurs commandes par créneau. Avec Marchéo, les commandes arrivent sur votre propre site avec 0 % de commission, et vous choisissez librement qui livre.
+Un commerçant peut livrer ses clients de quatre façons : lui-même, avec un salarié, avec un livreur indépendant ou avec un coursier payé à la course. Le coursier coûte moins cher pour deux ou trois commandes isolées ; la tournée maison devient moins chère dès qu'elle regroupe plusieurs commandes sur un même créneau. Marchéo prend les commandes à livrer sur votre propre site pour 59 € par mois, sans commission, mais ne fournit pas de livreur : vous choisissez qui fait la tournée.
 
-Ce comparatif complète notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser), qui explique la zone, les créneaux et les frais. Ici, on répond à une seule question : qui fait la tournée, et combien cela vous coûte. Pour voir l'outil sur votre commerce, la [démo gratuite](/inscription) prend 30 secondes.
+Ce comparatif complète notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser), qui explique la zone, les créneaux et les frais. Ici, on répond à une seule question : qui fait la tournée, et combien cela vous coûte. Pour l'ordre des arrêts et l'itinéraire, voyez notre méthode pour [organiser une tournée de livraison](/blog/comment-organiser-une-tournee-de-livraison-commercant). Pour voir l'outil sur votre commerce, la [démo gratuite](/inscription) prend 30 secondes.
 
 ## Quelles sont les façons de livrer ses clients quand on est commerçant ?
 
@@ -82,7 +85,7 @@ Choisissez un coursier quand vos livraisons sont rares, dispersées dans la sema
 - **Vous êtes seul en boutique** et ne pouvez pas fermer pour livrer.
 - **Les commandes sont urgentes**, à livrer dans l'heure.
 
-Deux points à vérifier avec le service de coursiers : comment il transporte les produits frais, et ce qui se passe si le client est absent.
+Deux points à vérifier avec le service de coursiers : comment il transporte les produits frais, et ce qui se passe si le client est absent. Les règles de la chaîne du froid s'appliquent quel que soit le livreur : la DRAAF Occitanie les rappelle dans sa page sur le [commerce à distance de denrées](https://draaf.occitanie.agriculture.gouv.fr/commerce-a-distance-a6016.html).
 
 ## Quand garder un livreur maison ?
 
@@ -116,7 +119,7 @@ Quel que soit le livreur, il vous faut un outil de commande qui gère la zone et
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil, et vous décidez qui fait la tournée.
 
-Vous réglez votre zone, vos créneaux, le nombre maximum de commandes par créneau, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses, que la tournée soit faite par vous ou par un coursier. Le client commande en 30 secondes, sans créer de compte. L'empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sur sa carte sans le débiter, et se libère 24 heures après la remise : un trajet pour un client absent vous coûte moins cher.
+Vous réglez votre zone, vos créneaux, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses, que la tournée soit faite par vous ou par un coursier. L'empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier, au choix du commerçant (75 % conseillé), sur la carte du client sans le débiter, et se libère 24 heures après la remise : un trajet pour un client absent vous coûte moins cher.
 
 | Formule | Prix par mois | Installation unique | Ce qu'elle couvre |
 | --- | --- | --- | --- |
