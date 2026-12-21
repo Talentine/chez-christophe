@@ -1,4 +1,5 @@
-// stripe-setup-fee v15 - engagement 1 an : installation + 12 mois payes en une fois (2 mois offerts), sans renouvellement automatique
+// stripe-setup-fee v16 - option installation en 3 fois sans frais (sans engagement) : 1re echeance aujourd'hui, 2 autres prelevees automatiquement sur la carte a 1 et 2 mois (planning Stripe), dues meme en cas de resiliation
+// v15 - engagement 1 an : installation + 12 mois payes en une fois (2 mois offerts), sans renouvellement automatique
 // v14 - mail de bienvenue au commercant apres paiement (merci, recap + promo, activation Stripe, diffusion)
 // v13 - codes promo appliques au paiement (remise sur l'installation + mois offerts), verifies cote serveur
 // v12 : lien d'activation direct (slug) + checkout adapte Belgique (TVA BE obligatoire, adresse de facturation, locale fr)
@@ -20,6 +21,10 @@ const OFFRES = {
 // Engagement 1 an : 12 mois pour le prix de 10, payes en une fois avec l'installation. Pas d'abonnement Stripe, donc aucun prelevement ensuite.
 const MOIS_FACTURES_ANNUEL = 10;
 const finEngagement = (debut = new Date()) => { const d = new Date(Date.UTC(debut.getUTCFullYear() + 1, debut.getUTCMonth(), debut.getUTCDate())); return d.toISOString().slice(0, 10); };
+// Installation en 3 fois sans frais : 3 echeances egales, le centime en trop sur la 1re (ex. 339 EUR = 3 x 113 EUR ; 211 EUR = 70,34 + 70,33 + 70,33)
+const NB_ECHEANCES = 3;
+const echeances = (totalCents) => { const e = Math.floor(totalCents / NB_ECHEANCES); return { premiere: totalCents - e * (NB_ECHEANCES - 1), suivante: e }; };
+const eur = (cents) => (cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2).replace('.', ',')) + ' EUR';
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, stripe-signature', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
@@ -62,8 +67,10 @@ serve(async (req) => {
   if (path === 'webhook') return handleWebhook(req);
   try {
     const body = await req.json();
-    const { commercant_id: idIn, slug: slugIn, offre, return_url, cancel_url, referral_code, client_ip, fingerprint, user_agent, code_promo, simulation, engagement } = body || {};
+    const { commercant_id: idIn, slug: slugIn, offre, return_url, cancel_url, referral_code, client_ip, fingerprint, user_agent, code_promo, simulation, engagement, installation_3x } = body || {};
     const annuel = engagement === 'annuel';
+    // Paiement de l'installation en 3 fois : option, seulement sans engagement (l'engagement 1 an reste paye en une fois)
+    const troisFois = installation_3x === true && !annuel;
     if ((!idIn && !slugIn) || !offre) return json({ error: 'commercant_id (ou slug) et offre requis' }, 400);
     const config = OFFRES[offre];
     if (!config) return json({ error: 'Offre invalide' }, 400);
@@ -88,9 +95,14 @@ serve(async (req) => {
     const avecEssai = trialDays > 0;
     const libelleMois = moisOfferts > 1 ? moisOfferts + ' mois d abonnement OFFERTS' : '1er mois d abonnement OFFERT';
     const libellePromo = promo ? (' - Code ' + promo.code + (promo.pct ? ' (-' + promo.pct + ' %)' : '')) : '';
+    const ech = echeances(setupFee);
+    // Montant de l'installation encaisse aujourd'hui : tout, ou la 1re echeance
+    const setupAujourdhui = troisFois ? ech.premiere : setupFee;
+    const libelle3x = troisFois ? ' - 1re echeance sur 3 (paiement en 3 fois sans frais)' : '';
+    const texte3x = troisFois ? ' Installation de ' + eur(setupFee) + ' payee en 3 fois sans frais : ' + eur(ech.premiere) + ' aujourd hui, puis ' + eur(ech.suivante) + ' dans 1 mois et ' + eur(ech.suivante) + ' dans 2 mois, preleves automatiquement sur cette carte. Les 3 echeances restent dues meme si je resilie l abonnement.' : '';
 
     // Simulation (verification sans creer de paiement)
-    if (simulation === true) return json({ simulation: true, offre, engagement: annuel ? 'annuel' : 'mensuel', setup_fee: setupFee, setup_fee_normal: config.setup_fee, mois_offerts: moisOfferts, trial_days: trialDays, code: promo ? promo.code : null, annuel_fee: annuel ? annuelFee : null, total: annuel ? setupFee + annuelFee : null, engagement_fin: annuel ? finEngagement() : null });
+    if (simulation === true) return json({ simulation: true, offre, engagement: annuel ? 'annuel' : 'mensuel', setup_fee: setupFee, setup_fee_normal: config.setup_fee, mois_offerts: moisOfferts, trial_days: trialDays, code: promo ? promo.code : null, annuel_fee: annuel ? annuelFee : null, total: annuel ? setupFee + annuelFee : null, engagement_fin: annuel ? finEngagement() : null, installation_3x: troisFois, echeances: troisFois ? [ech.premiere, ech.suivante, ech.suivante] : null });
 
     let resolved_referral_code = null;
     if (referral_code && typeof referral_code === 'string') {
@@ -117,6 +129,7 @@ serve(async (req) => {
     if (user_agent) baseMeta.user_agent = String(user_agent).slice(0, 200);
     if (promo) { baseMeta.code_promo = promo.code; baseMeta.code_promo_id = promo.id; baseMeta.code_promo_saisi = promo.saisi ? '1' : '0'; }
     baseMeta.setup_fee_paye = String(setupFee);
+    if (troisFois) { baseMeta.installation_3x = '1'; baseMeta.echeance_1 = String(ech.premiere); baseMeta.echeance_suivante = String(ech.suivante); }
 
     // Adresse de facturation + numero de TVA, page en francais.
     // Commerce belge : le numero de TVA (BE0...) est OBLIGATOIRE des que le pays de facturation est la Belgique
@@ -155,15 +168,15 @@ serve(async (req) => {
         mode: 'payment', customer: customerId, payment_method_types: ['card'],
         ...facturation,
         payment_intent_data: { setup_future_usage: 'off_session' },
-        line_items: [{ price_data: { currency: 'eur', product_data: { name: config.name + ' - Frais d installation' + libellePromo, description: config.setup_description + ' ' + libelleMois + ', puis ' + prixMensuel + '.' }, unit_amount: setupFee }, quantity: 1 }],
+        line_items: [{ price_data: { currency: 'eur', product_data: { name: config.name + ' - Frais d installation' + libellePromo + libelle3x, description: config.setup_description + ' ' + libelleMois + ', puis ' + prixMensuel + '.' }, unit_amount: setupAujourdhui }, quantity: 1 }],
         success_url: successUrl, cancel_url: cancelUrl,
         metadata: { ...baseMeta, type: 'setup_then_trial', trial_days: String(trialDays), monthly_fee: config.monthly_fee.toString(), monthly_name: config.name + ' - Abonnement mensuel', monthly_description: config.monthly_description },
         invoice_creation: { enabled: true },
         consent_collection: { terms_of_service: 'required' },
-        custom_text: { terms_of_service_acceptance: { message: 'J accepte les [CGV Marcheo](https://www.xn--marcho-fva.fr/cgv). Je paie aujourd hui uniquement les frais d installation. ' + libelleMois + ' (' + trialDays + ' jours). Ensuite, l abonnement mensuel de ' + prixMensuel + ' est preleve automatiquement et reste resiliable a tout moment, sans engagement.' } },
+        custom_text: { terms_of_service_acceptance: { message: 'J accepte les [CGV Marcheo](https://www.xn--marcho-fva.fr/cgv). Je paie aujourd hui uniquement ' + (troisFois ? 'la 1re echeance des frais d installation.' : 'les frais d installation.') + ' ' + libelleMois + ' (' + trialDays + ' jours). Ensuite, l abonnement mensuel de ' + prixMensuel + ' est preleve automatiquement et reste resiliable a tout moment, sans engagement.' + texte3x } },
       });
     } else {
-      await stripe.invoiceItems.create({ customer: customerId, amount: setupFee, currency: 'eur', description: config.name + ' - ' + config.setup_description + libellePromo, metadata: { commercant_id, offre, type: 'setup_fee' } });
+      await stripe.invoiceItems.create({ customer: customerId, amount: setupAujourdhui, currency: 'eur', description: config.name + ' - ' + config.setup_description + libellePromo + libelle3x, metadata: { commercant_id, offre, type: 'setup_fee' } });
       session = await stripe.checkout.sessions.create({
         mode: 'subscription', customer: customerId, payment_method_types: ['card'],
         ...facturation,
@@ -172,10 +185,10 @@ serve(async (req) => {
         success_url: successUrl, cancel_url: cancelUrl,
         metadata: { ...baseMeta, type: 'setup_and_subscription' },
         consent_collection: { terms_of_service: 'required' },
-        custom_text: { terms_of_service_acceptance: { message: 'J accepte les [CGV Marcheo](https://www.xn--marcho-fva.fr/cgv). 1er paiement = frais d installation + 1er mois. Ensuite, abonnement preleve chaque mois et resiliable a tout moment.' } },
+        custom_text: { terms_of_service_acceptance: { message: 'J accepte les [CGV Marcheo](https://www.xn--marcho-fva.fr/cgv). 1er paiement = ' + (troisFois ? '1re echeance des frais d installation' : 'frais d installation') + ' + 1er mois. Ensuite, abonnement preleve chaque mois et resiliable a tout moment.' + texte3x } },
       });
     }
-    return json({ url: session.url, session_id: session.id, referral_attached: !!resolved_referral_code, code_promo: promo ? promo.code : null, setup_fee: setupFee, mois_offerts: moisOfferts, engagement: annuel ? 'annuel' : 'mensuel', total: annuel ? setupFee + annuelFee : null });
+    return json({ url: session.url, session_id: session.id, referral_attached: !!resolved_referral_code, code_promo: promo ? promo.code : null, setup_fee: setupFee, mois_offerts: moisOfferts, engagement: annuel ? 'annuel' : 'mensuel', total: annuel ? setupFee + annuelFee : null, installation_3x: troisFois, echeances: troisFois ? [ech.premiere, ech.suivante, ech.suivante] : null });
   } catch (e) { await dbg('checkout_create_error', { msg: e.message, stack: e.stack }); return json({ error: e.message || 'Erreur serveur' }, 500); }
 });
 
@@ -269,9 +282,53 @@ async function mailBienvenue(meta, session) {
       engagement: meta.type === 'setup_and_annual' ? 'annuel' : 'mensuel',
       annuel_cents: meta.annuel_fee ? parseInt(meta.annuel_fee, 10) : 0,
       engagement_fin: meta.engagement_fin || null,
+      echeance_1_cents: meta.installation_3x === '1' ? parseInt(meta.echeance_1 || '0', 10) : 0,
+      echeance_suivante_cents: meta.installation_3x === '1' ? parseInt(meta.echeance_suivante || '0', 10) : 0,
     });
     await dbg('mail_bienvenue_envoye', { commercant_id: meta.commercant_id, email, resend_id: res && res.id });
   } catch (e) { await dbg('mail_bienvenue_erreur', { commercant_id: meta.commercant_id, msg: e.message }); }
+}
+
+// Installation en 3 fois : apres la 1re echeance (payee au checkout), on programme les 2 suivantes
+// a J+30 et J+60 sur la carte enregistree, avec un planning Stripe (subscription schedule) qui
+// s'arrete tout seul apres 2 prelevements. Ce planning est independant de l'abonnement mensuel :
+// une resiliation de l'abonnement ne l'arrete pas (les 3 echeances restent dues).
+// Rejeu du webhook : cles d'idempotence Stripe + trace 'echeances_creees' par session.
+async function creerEcheancesInstallation(meta, session) {
+  if (meta.installation_3x !== '1' || !meta.commercant_id) return;
+  try {
+    const { data: deja } = await supabase.from('webhook_debug_logs').select('id').eq('source', 'stripe-setup-fee').eq('step', 'echeances_creees').eq('data->>session_id', session.id).limit(1);
+    if (deja && deja.length) return;
+    const montant = parseInt(meta.echeance_suivante || '0', 10);
+    if (!(montant > 0)) { await dbg('echeances_montant_invalide', { session_id: session.id, meta }); return; }
+    const customerId = typeof session.customer === 'string' ? session.customer : (session.customer && session.customer.id);
+    if (!customerId) { await dbg('echeances_sans_client', { session_id: session.id }); return; }
+    // Carte enregistree : celle du paiement (mode payment) ou celle de l'abonnement (mode subscription)
+    let pm = null;
+    if (session.payment_intent) {
+      const pi = typeof session.payment_intent === 'string' ? await stripe.paymentIntents.retrieve(session.payment_intent) : session.payment_intent;
+      if (pi && pi.payment_method) pm = typeof pi.payment_method === 'string' ? pi.payment_method : pi.payment_method.id;
+    } else if (session.subscription) {
+      const subId = typeof session.subscription === 'string' ? session.subscription : session.subscription.id;
+      const sub = await stripe.subscriptions.retrieve(subId);
+      if (sub && sub.default_payment_method) pm = typeof sub.default_payment_method === 'string' ? sub.default_payment_method : sub.default_payment_method.id;
+    }
+    if (!pm) { await dbg('echeances_sans_carte', { session_id: session.id, commercant_id: meta.commercant_id }); return; }
+    const offre = OFFRES[meta.offre];
+    const nom = (offre ? offre.name : 'Marcheo') + ' - Frais d installation (echeances 2 et 3 sur 3)';
+    const echMeta = { commercant_id: meta.commercant_id, slug: meta.slug || '', offre: meta.offre || '', type: 'installation_3x', setup_session_id: session.id, echeance: String(montant) };
+    const product = await stripe.products.create({ name: nom, metadata: echMeta }, { idempotencyKey: 'ech3x-produit-' + session.id });
+    const debut = Math.floor(Date.now() / 1000) + 30 * 86400;
+    const schedule = await stripe.subscriptionSchedules.create({
+      customer: customerId,
+      start_date: debut,
+      end_behavior: 'cancel',
+      default_settings: { default_payment_method: pm, collection_method: 'charge_automatically' },
+      phases: [{ items: [{ price_data: { currency: 'eur', product: product.id, unit_amount: montant, recurring: { interval: 'month' } }, quantity: 1 }], iterations: 2, metadata: echMeta }],
+      metadata: echMeta,
+    }, { idempotencyKey: 'ech3x-planning-' + session.id });
+    await dbg('echeances_creees', { session_id: session.id, commercant_id: meta.commercant_id, schedule_id: schedule.id, montant, premiere: parseInt(meta.echeance_1 || '0', 10), debut: new Date(debut * 1000).toISOString().slice(0, 10) });
+  } catch (e) { await dbg('echeances_erreur', { session_id: session.id, commercant_id: meta.commercant_id, msg: e.message, type: e.type, code: e.code }); }
 }
 
 async function handleWebhook(req) {
@@ -335,6 +392,9 @@ async function handleWebhook(req) {
         } catch (e) { await dbg('sub_create_failed', { msg: e.message, type: e.type, code: e.code }); }
       }
 
+      // Echeances 2 et 3 de l'installation en 3 fois (apres l'activation et l'enregistrement de la carte ci-dessus)
+      if ((meta.type === 'setup_then_trial' || meta.type === 'setup_and_subscription') && meta.installation_3x === '1') await creerEcheancesInstallation(meta, session);
+
       if (meta.referral_code && meta.commercant_id && meta.offre) {
         try { await traiterReferralPourCheckout(meta, session); }
         catch (e) { await dbg('referral_handler_error', { msg: e.message }); }
@@ -346,6 +406,13 @@ async function handleWebhook(req) {
       const sub = event.data.object;
       const meta = sub.metadata || {};
       if (!meta.commercant_id) return json({ ok: true, ignored: 'Pas de commercant_id' });
+      // Fin du planning des echeances d'installation (normal apres la 3e) : ce n'est PAS une resiliation, la boutique reste active
+      if (meta.type === 'installation_3x') {
+        let payees = null;
+        try { const inv = await stripe.invoices.list({ subscription: sub.id, status: 'paid', limit: 10 }); payees = inv.data.length; } catch (_) {}
+        await dbg(payees !== null && payees < 2 ? 'echeances_arretees_avant_fin' : 'echeances_terminees', { commercant_id: meta.commercant_id, sub_id: sub.id, echeances_payees_sur_2: payees });
+        return json({ ok: true, ignored: 'echeances installation' });
+      }
       const today = new Date().toISOString().slice(0, 10);
       await supabase.from('commercants').update({ abonnement_actif: false, abonnement_fin: today }).eq('id', meta.commercant_id);
       const { data: cb } = await supabase.rpc('fn_clawback_payout', { p_commercant_id: meta.commercant_id, p_motif: 'subscription_deleted' });
@@ -371,7 +438,8 @@ async function handleWebhook(req) {
 
     if (event.type === 'invoice.payment_failed') {
       const inv = event.data.object;
-      await dbg('payment_failed', { customer: inv.customer, invoice: inv.id });
+      const subMeta = (inv.subscription_details && inv.subscription_details.metadata) || {};
+      await dbg(subMeta.type === 'installation_3x' ? 'echeance_impayee' : 'payment_failed', { customer: inv.customer, invoice: inv.id, commercant_id: subMeta.commercant_id || null, montant: inv.amount_due });
       return json({ ok: true, payment_failed: inv.id });
     }
     return json({ ok: true, ignored: event.type });
