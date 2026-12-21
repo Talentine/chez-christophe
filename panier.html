@@ -1397,6 +1397,29 @@ function afficherErreurCarte(msg) {
   if (typeof afficherToastPanier === 'function') afficherToastPanier('💳 ' + msg, 'remove');
 }
 
+// ── PAIEMENT EN LIGNE (21/12) ─────────────────────────
+// Réglage boutique business_config.paiement_en_ligne : le client paie tout de suite
+// le total estimé. Seulement avec un compte Stripe Connect actif (l'argent va à la
+// boutique) ; le serveur (stripe-empreinte) revérifie et repasse sinon en empreinte.
+function paiementEnLigneActif() {
+  return !!(__BIZ__ && __BIZ__.abonnement_actif === true && __BIZ__.stripe_connect_actif === true
+    && __BIZ__.business_config && __BIZ__.business_config.paiement_en_ligne === true);
+}
+function carteRequise() {
+  return !!(__BIZ__ && __BIZ__.abonnement_actif === true && (__BIZ__.empreinte_obligatoire || paiementEnLigneActif()));
+}
+
+// Textes de la section carte en mode paiement en ligne
+function afficherSectionPaiement() {
+  const titre = document.querySelector('#empreinteSection .section-titre');
+  if (titre) titre.textContent = '💳 Paiement en ligne';
+  const info = document.querySelector('#empreinteSection .empreinte-info');
+  if (info) info.innerHTML = '<p style="margin-bottom:10px;"><strong>Vous réglez votre commande maintenant, en toute sécurité.</strong></p>'
+    + '<p style="margin:0;">Pour les produits vendus au poids, le montant payé est une estimation. Si le poids réel est un peu différent, la boutique s\'arrange avec vous au retrait.</p>';
+  const badges = document.querySelector('#empreinteSection .empreinte-info + div');
+  if (badges) badges.innerHTML = '<span>✓ Paiement sécurisé Stripe</span><span>✓ Code de votre banque (3D Secure)</span><span>✓ Données bancaires non stockées</span>';
+}
+
 // ── STRIPE ────────────────────────────────────────────
 // L'empreinte est OPTIONNELLE : pilotée par __BIZ__.empreinte_obligatoire.
 // Si false → section masquée, aucun appel Stripe.
@@ -1405,11 +1428,12 @@ function afficherErreurCarte(msg) {
 async function initialiserStripe() {
   const section = document.getElementById('empreinteSection');
   // Boutique démo (abonnement non actif) : commandes de test, jamais d'empreinte
-  if (!__BIZ__ || !__BIZ__.empreinte_obligatoire || __BIZ__.abonnement_actif !== true) {
+  if (!carteRequise()) {
     if (section) section.style.display = 'none';
     return;
   }
   section.style.display = '';
+  if (paiementEnLigneActif()) afficherSectionPaiement();
   // Maj affichage % no-show
   const pct = __BIZ__.no_show_pct || 75;
   const feeEl = document.getElementById('empreinteFee');
@@ -1449,6 +1473,7 @@ async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing, pa
   });
   const data = await r.json().catch(() => ({ error: 'Réponse illisible du serveur (HTTP ' + r.status + ')' }));
   if (data.error || !data.client_secret) return { ok: false, error: data.error || 'Empreinte indisponible', source: 'serveur' };
+  const modePaiement = data.mode === 'paiement';
 
   // 2) Stripe.js : confirme la carte → l'auth passe en 'requires_capture'
   const { paymentIntent, error } = await stripe.confirmCardPayment(data.client_secret, {
@@ -1457,7 +1482,7 @@ async function creerEtConfirmerEmpreinte(commande_id, montant_cents, billing, pa
   // 'carte' = refus de la banque, de Stripe ou du 3D Secure (la commande pourra passer sans garantie).
   if (error) return { ok: false, error: error.message,
     source: (error.type === 'card_error' || error.code === 'payment_intent_authentication_failure') ? 'carte' : 'serveur' };
-  if (paymentIntent.status !== 'requires_capture') {
+  if (paymentIntent.status !== (modePaiement ? 'succeeded' : 'requires_capture')) {
     return { ok: false, error: 'Empreinte non autorisée (statut ' + paymentIntent.status + ')', source: 'carte' };
   }
   return { ok: true, payment_intent_id: paymentIntent.id };
@@ -1496,7 +1521,7 @@ async function confirmerCommande() {
   const recapFormules = window.Formules ? Formules.recap(panier) : '';
   const note = [noteSaisie, recapFormules].filter(Boolean).join('\n\n');
 
-  const empreinteRequise = !!(__BIZ__ && __BIZ__.empreinte_obligatoire && __BIZ__.abonnement_actif === true);
+  const empreinteRequise = carteRequise();
   let commandeId = null;
 
   try {
@@ -1687,7 +1712,8 @@ async function confirmerCommande() {
     if (commandeId) {
       // Empreinte bancaire (si activée par le commerçant)
       if (empreinteRequise && commandeId && stripeCard) {
-        const pct = __BIZ__.no_show_pct || 75;
+        // Paiement en ligne : 100 % du total (le serveur l'impose de toute façon).
+        const pct = paiementEnLigneActif() ? 100 : (__BIZ__.no_show_pct || 75);
         // Base = total RECALCULÉ par le serveur (checkout_create_order le renvoie),
         // pas le total client : empêche de minorer la pré-autorisation.
         const baseTotal = Number(rpcResp?.total_ttc ?? total);
@@ -1794,7 +1820,7 @@ async function confirmerCommande() {
   const tel = document.getElementById('telephone').value.trim();
   if (tel) {
     const cMsg = __SANS_GARANTIE__
-      ? `Bonjour ${prenom} ! Votre commande ${numero} est bien transmise à la boutique. Votre carte n'a pas pu être enregistrée en garantie : la boutique vous appellera pour confirmer. À bientôt !`
+      ? `Bonjour ${prenom} ! Votre commande ${numero} est bien transmise à la boutique. ${paiementEnLigneActif() ? 'Le paiement par carte n\'a pas abouti' : 'Votre carte n\'a pas pu être enregistrée en garantie'} : la boutique vous appellera pour confirmer. À bientôt !`
       : modeCommande === 'livraison'
       ? `Bonjour ${prenom} ! Commande ${numero} confirmée. Livraison : ${creneau.jour} ${creneau.date} entre ${creneau.debut} et ${creneau.fin}. À bientôt !`
       : (() => {
@@ -1817,7 +1843,7 @@ async function confirmerCommande() {
     const t = document.querySelector('#step5 .succes-titre');
     const st = document.querySelector('#step5 .succes-sub');
     if (t) t.textContent = 'Commande transmise !';
-    if (st) st.innerHTML = 'Votre carte n\'a pas pu être enregistrée en garantie, mais votre commande est bien transmise à la boutique.<br><strong>La boutique vous appellera pour la confirmer.</strong>';
+    if (st) st.innerHTML = (paiementEnLigneActif() ? 'Le paiement par carte n\'a pas abouti (rien n\'a été débité)' : 'Votre carte n\'a pas pu être enregistrée en garantie') + ', mais votre commande est bien transmise à la boutique.<br><strong>La boutique vous appellera pour la confirmer.</strong>';
   }
   document.getElementById('succesNumero').textContent = numero;
   document.getElementById('succesRetrait').textContent = creneau.jour + ' ' + creneau.date + ' · ' + creneau.debut + ' – ' + creneau.fin;

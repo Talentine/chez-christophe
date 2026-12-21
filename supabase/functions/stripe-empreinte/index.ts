@@ -18,6 +18,16 @@
 //                    return: { ok }
 //   - 'auto-release' → libère toutes les empreintes expirées (cron)
 //                    return: { released_count }
+//   - 'refund'     → rembourse une commande payée en ligne (commande annulée)
+//                    body: { commande_id }
+//                    return: { ok }
+//
+// Paiement en ligne à la commande (21/12, Paul, La Belle Bio) : si la boutique a
+// business_config.paiement_en_ligne = true ET un compte Stripe Connect actif, 'create'
+// débite tout de suite le total estimé (capture automatique, argent versé à la
+// boutique) au lieu de poser une empreinte. Le commerçant s'arrange avec le client
+// si le poids réel diffère. Sans Connect actif : empreinte classique (jamais d'argent
+// encaissé sur le compte de la plateforme). empreinte_status passe à 'paid' / 'refunded'.
 //
 // Variables d'environnement requises :
 //   STRIPE_SECRET_KEY          (sk_test_... ou sk_live_...)
@@ -90,7 +100,7 @@ serve(async (req) => {
 
     // Actions sensibles (débit / libération d'empreinte) : réservées au commerçant
     // propriétaire de la commande. Le cron (auto-release) et le checkout (create) restent ouverts.
-    if (action === 'capture' || action === 'release') {
+    if (action === 'capture' || action === 'release' || action === 'refund') {
       const user = await getAuthUser(req);
       if (!user) return json({ error: 'Authentification requise' }, 401);
       if (!(await ownsCommande(user.id, payload.commande_id))) return json({ error: 'Accès refusé' }, 403);
@@ -101,6 +111,7 @@ serve(async (req) => {
     if (action === 'capture')       return await actionCapture(payload);
     if (action === 'release')       return await actionRelease(payload);
     if (action === 'auto-release')  return await actionAutoRelease();
+    if (action === 'refund')        return await actionRefund(payload);
 
     return json({ error: 'Unknown action' }, 400);
   } catch (e) {
@@ -111,13 +122,14 @@ serve(async (req) => {
 
 // ── CREATE ──────────────────────────────────────────────
 async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
+  montant_cents = Math.round(Number(montant_cents) || 0);
   if (!commande_id || !montant_cents) return json({ error: 'Missing params' }, 400);
   if (montant_cents < 50) return json({ error: 'Montant trop faible (min 0.50€)' }, 400);
 
   // Récupérer le stripe_connect_id du commerçant + total pour borner l'empreinte
   const { data: cmd } = await supabase
     .from('commandes')
-    .select('commercant_id, total_ttc, commercants(stripe_connect_id, stripe_connect_actif, abonnement_actif)')
+    .select('commercant_id, total_ttc, commercants(stripe_connect_id, stripe_connect_actif, abonnement_actif, business_config, no_show_pct)')
     .eq('id', commande_id)
     .single();
 
@@ -135,6 +147,20 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
   const connectId = (cmd?.commercants as any)?.stripe_connect_id;
   const connectActif = (cmd?.commercants as any)?.stripe_connect_actif;
 
+  // Paiement en ligne : seulement si l'argent peut aller directement à la boutique.
+  const paiementEnLigne = (cmd?.commercants as any)?.business_config?.paiement_en_ligne === true
+    && !!connectId && connectActif === true;
+  if (paiementEnLigne) {
+    // Toujours le total RECALCULÉ par le serveur, jamais le montant envoyé par le navigateur.
+    montant_cents = maxCents;
+  } else if ((cmd?.commercants as any)?.business_config?.paiement_en_ligne === true) {
+    // Boutique réglée en paiement en ligne mais sans compte Connect actif : le panier a
+    // envoyé le total complet, on repasse au pourcentage d'empreinte habituel.
+    const pct = Number((cmd?.commercants as any)?.no_show_pct) || 75;
+    montant_cents = Math.round(maxCents * pct / 100);
+  }
+  if (montant_cents < 50) return json({ error: 'Montant trop faible (min 0.50€)' }, 400);
+
   // Find or create Stripe customer — TOUJOURS sur le compte plateforme.
   // Le PaymentIntent est une "destination charge" créée sur la plateforme
   // (on_behalf_of + transfer_data) : le customer doit donc exister sur la
@@ -150,7 +176,7 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
     amount: montant_cents,
     currency: 'eur',
     customer: customer.id,
-    capture_method: 'manual',
+    capture_method: paiementEnLigne ? 'automatic' : 'manual',
     automatic_payment_methods: { enabled: true },
     // 17/12 (Paul, Pantalacci) : toujours demander la validation 3D Secure à la banque du client
     // (code ou appli bancaire). Un paiement authentifié par sa banque est bien moins souvent bloqué
@@ -159,7 +185,7 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
     // refuse pas si la cliente veut payer ». Stripe.js (confirmCardPayment) affiche la fenêtre 3DS.
     payment_method_options: { card: { request_three_d_secure: 'any' } },
     metadata: { commande_id: String(commande_id) },
-    description: `Empreinte commande ${commande_id}`,
+    description: paiementEnLigne ? `Paiement commande ${commande_id}` : `Empreinte commande ${commande_id}`,
   };
 
   if (connectId && connectActif) {
@@ -182,6 +208,8 @@ async function actionCreate({ commande_id, montant_cents, email, nom }: any) {
     client_secret: intent.client_secret,
     payment_intent_id: intent.id,
     customer_id: customer.id,
+    mode: paiementEnLigne ? 'paiement' : 'empreinte',
+    montant_cents,
   });
 }
 
@@ -229,6 +257,16 @@ async function actionFinalize({ commande_id, client_error, sans_garantie_si_refu
       empreinte_status: 'pending',
     }).eq('id', commande_id);
     return json({ ok: true, statut: 'nouvelle' });
+  }
+
+  // Paiement en ligne : le total est déjà débité (capture automatique).
+  if (pi.status === 'succeeded') {
+    await supabase.from('commandes').update({
+      statut: 'nouvelle',
+      empreinte_status: 'paid',
+      empreinte_capturee_at: new Date().toISOString(),
+    }).eq('id', commande_id);
+    return json({ ok: true, statut: 'nouvelle', paye: true });
   }
 
   // 17/12 (choix de Paul : « La laisser passer, sans garantie ») : quand la banque ou Stripe refuse
@@ -325,6 +363,29 @@ async function actionRelease({ commande_id }: any) {
 
   await supabase.from('commandes').update({
     empreinte_status: 'released',
+  }).eq('id', commande_id);
+
+  return json({ ok: true });
+}
+
+// ── REFUND (commande payée en ligne puis annulée) ──────────
+// Rembourse tout le montant payé. Avec Connect, le virement à la boutique est
+// repris (reverse_transfer) : la plateforme n'avance jamais l'argent.
+async function actionRefund({ commande_id }: any) {
+  const { data: cmd, error } = await supabase
+    .from('commandes').select('stripe_payment_intent_id, empreinte_status').eq('id', commande_id).single();
+  if (error || !cmd?.stripe_payment_intent_id) return json({ error: 'Commande introuvable' }, 404);
+  if (cmd.empreinte_status === 'refunded') return json({ ok: true, skipped: true });
+  if (cmd.empreinte_status !== 'paid') return json({ error: `Paiement état: ${cmd.empreinte_status}` }, 400);
+
+  const pi = await stripe.paymentIntents.retrieve(cmd.stripe_payment_intent_id);
+  await stripe.refunds.create({
+    payment_intent: pi.id,
+    ...(pi.transfer_data?.destination ? { reverse_transfer: true } : {}),
+  });
+
+  await supabase.from('commandes').update({
+    empreinte_status: 'refunded',
   }).eq('id', commande_id);
 
   return json({ ok: true });
