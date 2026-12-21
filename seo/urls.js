@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/alternative-thefork-restaurant",
   "/blog/photo-produit-site-internet-commerce",
   "/blog/commande-raclette-en-ligne-fromagerie",
   "/blog/logiciel-commande-boulangerie",

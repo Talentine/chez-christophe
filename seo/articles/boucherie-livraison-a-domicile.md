@@ -5,7 +5,7 @@ description: "Boucherie et livraison à domicile : zone, créneaux, froid, colis
 meta_title: "Boucherie livraison à domicile : le guide du boucher"
 meta_description: "Lancer la livraison à domicile dans votre boucherie : froid, zone, créneaux, colis, poids réel et frais. Sans plateforme, sans commission, sans matériel."
 date: 2026-10-31
-modified: 2026-12-17
+modified: 2026-12-21
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -35,6 +35,27 @@ faq:
 Pour lancer la livraison à domicile dans votre boucherie, il faut une zone courte, deux ou trois créneaux fixes par semaine, une chaîne du froid tenue jusqu'à la porte du client et un moyen d'ajuster le prix au poids réel. Vous livrez vous-même vos habitués, sans plateforme et sans commission. Tout se règle depuis votre téléphone, sans matériel à acheter pour gérer les commandes.
 
 Le cadre général, valable pour tous les commerces, est dans notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser). Ici, on parle de ce qui change quand on livre de la viande : le froid, les colis, le poids variable et une clientèle qui revient chaque semaine.
+
+## Comment organiser la livraison à domicile pour une boucherie ?
+
+Pour organiser la livraison à domicile d'une boucherie, fixez une zone courte, deux ou trois tournées par semaine, une heure limite de commande la veille et des frais clairs. Marchéo prend les commandes avec la zone, les frais, le minimum et la livraison offerte au-delà d'un montant, pour 59 € par mois, sans commission.
+
+Les quatre décisions à prendre avant la première tournée :
+
+1. **La zone** : un rayon que vous couvrez en une heure, souvent 5 à 15 km autour de la boutique.
+2. **Les jours et les secteurs** : un secteur par tournée, pour ne pas traverser la ville deux fois.
+3. **L'heure limite** : la veille à 18 h, par exemple, pour découper la bonne quantité le matin.
+4. **Les frais et le minimum** : un montant minimum, des frais fixes et un seuil de livraison offerte.
+
+Voici un exemple de semaine pour une boucherie de quartier qui livre elle-même. C'est une base à adapter, pas une règle.
+
+| Jour | Secteur | Horaire de tournée | Heure limite de commande |
+| --- | --- | --- | --- |
+| Mardi | Centre-ville et quartier de la boutique | 11 h à 12 h 30 | Lundi 18 h |
+| Jeudi | Communes au nord | 16 h à 18 h | Mercredi 18 h |
+| Vendredi | Communes au sud | 16 h à 18 h | Jeudi 18 h |
+
+Une journée de livraison type : découpe et mise sous vide des commandes le matin, colis rangés au froid par ordre de tournée, SMS au client avant le départ, tournée, puis retour au comptoir. Sur Marchéo, vous réglez le rayon de livraison en kilomètres, les frais, le montant minimum et le seuil de livraison offerte ; les commandes arrivent avec l'adresse et le créneau choisi.
 
 ## Pourquoi proposer la livraison à domicile dans une boucherie ?
 
@@ -117,7 +138,15 @@ Gardez au retrait en boutique ce qui voyage mal ou demande un échange avec le c
 
 Partez du coût réel d'une tournée, puis fixez un minimum de commande et des frais lisibles. Comptez votre temps ou celui d'un salarié, le carburant et les emballages, puis divisez par le nombre de commandes livrées.
 
-Pour une boucherie, une base de départ prudente est un minimum de 30 à 40 €, des frais de 4 à 6 €, et la livraison offerte à partir de 70 €. Ajustez selon vos distances et votre clientèle. La méthode est détaillée dans notre article pour [calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant).
+Pour une boucherie, une base de départ prudente est un minimum de 30 à 40 €, des frais de 4 à 6 €, et la livraison offerte à partir de 70 €. Ajustez selon vos distances et votre clientèle. Une grille simple, à adapter, suffit pour commencer :
+
+| Montant de la commande | Frais de livraison (exemple) |
+| --- | --- |
+| Moins de 35 € | Commande refusée en livraison, retrait proposé |
+| De 35 à 70 € | 5 € |
+| 70 € et plus | Offerte |
+
+Sur Marchéo, cette grille se règle en trois champs : minimum de commande, frais de livraison et « livraison offerte à partir de ». La méthode est détaillée dans notre article pour [calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant).
 
 ## Comment gérer le poids réel et le paiement ?
 

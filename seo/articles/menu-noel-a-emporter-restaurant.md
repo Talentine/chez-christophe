@@ -3,6 +3,7 @@ title: "Menu de Noël à emporter : le proposer dans son restaurant"
 titre_court: "Le menu de Noël à emporter au restaurant"
 description: "Menu de Noël à emporter au restaurant : composer la carte, fixer la date limite, ouvrir les créneaux du 24 et du 31 et éviter les commandes non retirées."
 date: 2026-11-21
+modified: 2026-12-21
 rubrique: Métier
 emoji: 🎄
 keywords:
@@ -19,13 +20,17 @@ faq:
     r: "Trois familles d'outils existent : les plateformes de livraison, qui prennent une commission sur chaque commande ; les formulaires en ligne gratuits, qui ne gèrent ni les créneaux ni les quantités ; et les logiciels de click and collect sur abonnement fixe. Marchéo en fait partie : 0 % de commission, 39 € par mois pour la formule Click & Collect + Réservation, sans engagement, avec 399 € de frais d'installation uniques. Les créneaux de retrait s'ouvrent sur les deux semaines à venir, donc à la mi-décembre environ pour le 24."
   - q: "Faut-il acheter du matériel pour vendre son menu de Noël à emporter en ligne ?"
     r: "Non. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Si le client paie au retrait, vous utilisez votre terminal de paiement habituel."
+  - q: "Est-il trop tard, après le 20 décembre, pour vendre un menu du Nouvel An à emporter ?"
+    r: "Non. Pour le 31 décembre, la plupart des restaurants ferment les commandes vers le 27 ou le 28 : il reste une semaine pour annoncer le menu en salle, sur la fiche Google et sur Instagram. Une boutique Marchéo se crée en quelques minutes, avec 39 € par mois sans engagement ni commission et 399 € de frais d'installation uniques ; les créneaux du 31 sont réservables dès maintenant, puisqu'ils s'ouvrent sur les deux semaines à venir."
   - q: "Quelle date limite fixer pour les commandes du menu de Noël ?"
     r: "La plupart des restaurants ferment les commandes trois à quatre jours avant, soit vers le 20 ou le 21 décembre pour le 24, et vers le 27 ou le 28 pour le 31. Ce délai laisse le temps de passer les commandes aux fournisseurs et de préparer en fonction des quantités réelles."
+  - q: "Combien coûte un outil pour vendre son menu de Noël à emporter en ligne ?"
+    r: "Une plateforme de livraison prend en général 14 à 30 % de chaque commande. Un abonnement fixe coûte quelques dizaines d'euros par mois. Marchéo coûte 39 € par mois pour le click & collect et la réservation, sans engagement et sans commission, avec 399 € de frais d'installation uniques."
   - q: "Comment éviter qu'un menu de Noël commandé ne soit jamais récupéré ?"
     r: "Le plus sûr est le paiement en ligne à la commande. L'empreinte bancaire convient aux commandes passées peu de temps avant le retrait : avec Marchéo, elle est facultative, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client et se libère 24 heures après le retrait. Les banques limitent cette réservation à environ 7 jours."
 ---
 
-Pour proposer un menu de Noël à emporter dans votre restaurant, composez une carte courte de plats qui se réchauffent bien, fixez une date limite de commande trois à quatre jours avant le 24, et ouvrez des créneaux de retrait avec un nombre maximum de menus par créneau. Le client commande en ligne et paie à l'avance ou laisse une empreinte bancaire. Avec Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter.
+Pour vendre un menu de Noël ou du Nouvel An à emporter, un restaurant a besoin d'une carte courte de plats qui se réchauffent bien, d'une date limite trois à quatre jours avant le 24 ou le 31, et de créneaux de retrait limités. Le client commande en ligne et paie à l'avance ou laisse une empreinte bancaire. Avec Marchéo, cela coûte 39 € par mois, sans commission et sans matériel à acheter.
 
 La méthode générale est expliquée dans notre [guide complet du click and collect pour commerçant](/blog/click-and-collect-commercant-guide-complet). Ici, on parle de ce qui change pour un restaurant pendant les fêtes : une cuisine pensée pour la salle, des plats qui doivent voyager, et deux soirées, le 24 et le 31, où tout le monde vient chercher sa commande en même temps.
 
@@ -55,7 +60,7 @@ Proposez un ou deux menus complets à prix fixe par personne, plus quelques plat
 
 ## Comment prendre les commandes du menu de Noël en ligne ?
 
-La commande en ligne remplace les réservations notées sur un cahier et les appels pendant le service. Le client choisit son menu, le nombre de personnes et son créneau de retrait, puis valide en 30 secondes sans créer de compte.
+La commande en ligne remplace les réservations notées sur un cahier et les appels pendant le service. Le client choisit son menu, le nombre de personnes et son créneau de retrait, puis valide en 30 secondes.
 
 1. **Créez une rubrique « Noël »** dans votre carte en ligne, avec les menus, les plats à l'unité et les photos.
 2. **Indiquez la date limite** en haut de la rubrique, en clair.
@@ -79,7 +84,7 @@ Pensez aussi au réveillon du 31, qui tombe lui aussi un jeudi en 2026. Les cré
 
 ## Paiement à l'avance, acompte ou empreinte bancaire ?
 
-Un menu de Noël doit être payé ou garanti à la commande, car un repas préparé et non retiré le 24 est perdu. Les produits de fêtes coûtent cher et ne se revendent pas le lendemain.
+Un menu de Noël doit être payé ou garanti à la commande, car un repas préparé et non retiré le 24 est perdu. Les produits de fêtes coûtent cher et ne se revendent pas le lendemain. Les règles du retrait en magasin côté client sont résumées par le [ministère de l'Économie](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/retrait-en-magasin-drive-et-click-collect-comment-ca-marche).
 
 | Solution | Quand l'utiliser |
 | --- | --- |
@@ -92,6 +97,8 @@ Avec Marchéo, l'empreinte bancaire est facultative. Elle bloque de 10 à 100 % 
 
 ## Ce qu'il vous faut, et ce qu'il ne vous faut pas
 
+Il vous faut une carte courte, des créneaux et un lien de commande ; il ne vous faut ni application, ni matériel, ni plateforme à commission.
+
 | Ce qu'il vous faut | Ce qu'il ne vous faut pas |
 | --- | --- |
 | Une carte de fêtes courte, avec prix par personne | Une application à faire télécharger aux clients |
@@ -100,6 +107,8 @@ Avec Marchéo, l'empreinte bancaire est facultative. Elle bloque de 10 à 100 % 
 | Un QR code et un lien à partager | Une commission sur chaque menu vendu |
 
 ## Combien coûte la vente du menu de Noël en ligne ?
+
+Avec Marchéo, la vente du menu de Noël en ligne coûte 39 € par mois, sans engagement et sans commission, plus 399 € de frais d'installation uniques.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
@@ -113,6 +122,8 @@ Tout est sans engagement et à 0 % de commission. Marchéo ne livre pas et n'a p
 
 ## Par où commencer ?
 
-Fixez votre menu et vos prix avant le 1er décembre, annoncez-le en salle et sur votre fiche Google, puis ouvrez la commande en ligne dès que les créneaux du 24 sont disponibles. Commencez avec une capacité prudente par créneau : vous l'augmenterez si la cuisine suit.
+Fixez votre menu et vos prix avant le 1er décembre, annoncez-le en salle et sur votre fiche Google, puis ouvrez la commande en ligne dès que les créneaux du 24 sont disponibles. Commencez avec une capacité prudente par créneau : vous l'augmenterez si la cuisine suit. Si vous lisez ceci après le 20 décembre, concentrez-vous sur le menu du 31 : une carte de deux ou trois menus, une date limite au 28 et des créneaux de 15 h à 19 h suffisent.
+
+Après les fêtes, gardez le même lien pour la réservation de table. Si vos habitués réservent aujourd'hui par une plateforme payée au couvert, notre comparatif sur l'[alternative à TheFork pour un restaurant indépendant](/blog/alternative-thefork-restaurant) montre comment les faire réserver en direct.
 
 La page détaillée pour votre métier est ici : [click and collect et réservation pour restaurant](/solutions/restaurant). Pour voir à quoi ressemblerait votre boutique, la [démo gratuite](/inscription) prend 30 secondes : vous choisissez « Restaurant », vous tapez le nom de votre restaurant, l'aperçu s'affiche.

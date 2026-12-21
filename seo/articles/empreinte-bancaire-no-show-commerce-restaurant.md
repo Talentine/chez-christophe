@@ -1,11 +1,11 @@
 ---
 title: "Empreinte bancaire et no-show : éviter les commandes non récupérées"
 titre_court: "Empreinte bancaire contre les no-shows"
-description: "Gâteau jamais récupéré, plateau oublié, table vide un samedi soir : comment marche l'empreinte bancaire, ce que dit la loi et les 7 leviers contre les no-shows."
+description: "Gâteau jamais récupéré, plateau oublié, table vide un samedi soir : comment marche l'empreinte bancaire, ce que dit la loi et les 9 leviers contre les no-shows."
 meta_title: "Empreinte bancaire et no-show : le guide"
-meta_description: "Empreinte bancaire au restaurant ou en click and collect : comment elle marche, ce que dit la loi, quel montant bloquer et 7 leviers contre les no-shows."
+meta_description: "Empreinte bancaire au restaurant ou en click and collect : comment elle marche, ce que dit la loi, quel montant bloquer et 9 leviers contre les no-shows."
 date: 2026-09-03
-modified: 2026-12-06
+modified: 2026-12-21
 rubrique: Guide
 emoji: 🛡️
 keywords:
@@ -68,7 +68,7 @@ Sur Marchéo, l'empreinte est facultative et couvre **de 10 à 100 % du panier, 
 
 Pour éviter les commandes non récupérées en click and collect, demandez une garantie à la commande et rappelez le retrait au client. Marchéo réunit les deux : empreinte bancaire facultative de 10 à 100 % du panier, créneaux précis et SMS aux clients, pour 39 € par mois, sans commission ni engagement.
 
-Sept leviers reviennent dans tous les guides. Les voici, du plus efficace au plus simple, avec ce que Marchéo fait pour chacun.
+Neuf leviers reviennent dans tous les guides. Les voici, du plus efficace au plus simple, avec ce que Marchéo fait pour chacun.
 
 1. **Le paiement en ligne.** La commande payée est presque toujours retirée. Marchéo : paiement en ligne ou au retrait, selon vos réglages.
 2. **L'empreinte bancaire.** Elle engage le client sans le débiter, utile quand le prix dépend de la pesée. Marchéo : facultative, de 10 à 100 % du panier, libérée 24 h après le retrait.
@@ -76,7 +76,9 @@ Sept leviers reviennent dans tous les guides. Les voici, du plus efficace au plu
 4. **Le SMS de rappel.** Un message la veille ou le matin du retrait évite les simples oublis. Marchéo permet d'envoyer des SMS à vos clients.
 5. **La confirmation par téléphone.** Pour une grosse commande, un appel la veille suffit. Chaque commande Marchéo arrive avec le nom et le téléphone du client.
 6. **Un créneau précis et un délai de retrait adapté au produit.** Le client s'engage sur une heure, pas sur une journée. Marchéo : créneaux de retrait avec un nombre maximum de commandes, ouverts sur deux semaines au plus.
-7. **Le suivi du taux de non-retrait.** Comptez chaque mois les commandes non retirées et divisez par les commandes prises : 3 sur 120, cela fait 2,5 %. Si le taux monte, activez l'empreinte.
+7. **La relance le jour même.** Si la commande n'est pas venue une heure après la fin du créneau, un appel ou un SMS suffit : la plupart des clients passent dans la journée. Le téléphone du client figure sur chaque commande Marchéo.
+8. **Une liste des commandes à retirer, regardée en fin de service.** Les oublis se voient tout de suite, avant que le produit frais ne perde de sa qualité. Les commandes du jour et leur créneau s'affichent dans l'application Marchéo.
+9. **Le suivi du taux de non-retrait.** Comptez chaque mois les commandes non retirées et divisez par les commandes prises : 3 sur 120, cela fait 2,5 %. Si le taux monte, activez l'empreinte.
 
 Si vous hésitez entre retrait et livraison pour limiter ce risque, notre comparatif [click and collect ou livraison à domicile](/blog/click-and-collect-ou-livraison-a-domicile) montre ce qui change pour chaque mode.
 
