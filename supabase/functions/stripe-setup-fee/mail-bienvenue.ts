@@ -30,6 +30,8 @@ export interface DonneesBienvenue {
   engagement?: string;              // 'annuel' = installation + 12 mois payes en une fois
   annuel_cents?: number;            // montant paye pour les 12 mois
   engagement_fin?: string | null;   // AAAA-MM-JJ
+  echeance_1_cents?: number;        // installation en 3 fois : 1re echeance payee aujourd'hui
+  echeance_suivante_cents?: number; // montant des 2 echeances suivantes (a 1 et 2 mois)
 }
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -94,9 +96,19 @@ export function construireMailBienvenue(d: DonneesBienvenue) {
     </div>`;
   }
 
+  // Installation en 3 fois sans frais : 1re echeance aujourd'hui, 2 autres prelevees a 1 et 2 mois
+  const troisFois = !estAnnuel && (d.echeance_1_cents || 0) > 0 && (d.echeance_suivante_cents || 0) > 0;
+  let ligneEcheances = '';
+  if (troisFois) {
+    const j30 = dateFr(new Date(Date.now() + 30 * 86400000));
+    const j60 = dateFr(new Date(Date.now() + 60 * 86400000));
+    ligneEcheances = ligneRecap('Paiement en 3 fois sans frais', esc(`${euros(d.echeance_1_cents!)} payés aujourd'hui, puis ${euros(d.echeance_suivante_cents!)} le ${j30} et ${euros(d.echeance_suivante_cents!)} le ${j60}, prélevés automatiquement sur votre carte. Ces 3 échéances restent dues même en cas de résiliation.`));
+  }
+
   const recap = [
     ligneRecap('Offre', esc(offre)),
-    ligneRecap('Frais d\'installation payés', fraisAffiches),
+    ligneRecap(troisFois ? 'Frais d\'installation' : 'Frais d\'installation payés', fraisAffiches),
+    ...(troisFois ? [ligneEcheances] : []),
     ligneRecap(estAnnuel ? 'Abonnement (engagement 1 an)' : 'Abonnement', esc(abonnement)),
     ...(estAnnuel ? [ligneRecap('Total payé aujourd\'hui', euros(d.frais_installation_cents + (d.annuel_cents || 0)))] : []),
     ligneRecap('Commission sur vos ventes', '0 %'),

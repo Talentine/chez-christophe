@@ -3730,6 +3730,15 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       <button type="button" class="m-eng-btn" data-eng="annuel" aria-pressed="false">Engagement 1 an <span class="m-eng-pill">2 mois offerts</span></button>
     </div>
 
+    <div class="m-3x" id="m3x">
+      <div class="m-3x-titre" id="m3xTitre">Payer l'installation</div>
+      <div class="m-eng m-3x-choix" role="group" aria-labelledby="m3xTitre">
+        <button type="button" class="m-eng-btn on" data-x="1" aria-pressed="true">En 1 fois</button>
+        <button type="button" class="m-eng-btn" data-x="3" aria-pressed="false">En 3 fois sans frais</button>
+      </div>
+      <p class="m-3x-note" id="m3xNote" hidden>1re échéance aujourd'hui, puis 2 échéances identiques prélevées automatiquement sur ta carte dans 1 mois et dans 2 mois. Les 3 échéances restent dues même si tu résilies l'abonnement.</p>
+    </div>
+
     <div class="m-offre-grid">
       <!-- VITRINE -->
       <div class="m-offre-item" onclick="choisirOffre('vitrine')">
@@ -3839,6 +3848,12 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
   #m-offre-modal.eng-annuel .m-eng-hide{display:none}
   .m-offre-an-detail{font-size:12px;line-height:1.5;margin-top:2px;opacity:.85}
   @media(max-width:420px){.m-eng-btn{font-size:12.5px;padding:0 6px}.m-eng-pill{font-size:10px;padding:2px 5px}}
+  .m-3x{max-width:440px;margin:-6px auto 18px;text-align:center}
+  .m-3x-titre{font-size:12px;font-weight:700;color:#6B7785;margin-bottom:6px}
+  .m-3x .m-3x-choix{margin:0 auto}
+  .m-3x .m-3x-choix .m-eng-btn{min-height:40px;font-size:13.5px}
+  .m-3x-note{font-size:12.5px;line-height:1.45;color:#3d4a5c;margin:8px 0 0}
+  #m-offre-modal.eng-annuel .m-3x{display:none}
   .m-offre-amount .m-prix-barre{font-size:.55em;text-decoration:line-through;opacity:.55;margin-right:6px;font-weight:600}
 </style>
 <script>
@@ -3866,6 +3881,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
         mo.innerHTML = '<strong style="color:#5BBE3A">🎁 ' + p.mois_offerts + ' mois d\'abonnement offerts</strong>';
       } else if (mo) { mo.remove(); }
     });
+    if (window.__maj3x) window.__maj3x();
   }
   window.appliquerCodePromoOffre = function(silencieux){
     var inp = document.getElementById('mOffrePromoInput'); if (!inp) return;
@@ -3898,6 +3914,63 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
     try { code = (new URLSearchParams(location.search).get('code') || '').toUpperCase(); } catch(e) {}
     if (!code) { try { code = (localStorage.getItem('marcheo_code_promo') || '').toUpperCase(); } catch(e) {} }
     if (code && /^[A-Z0-9_-]{3,30}$/.test(code)) { inp.value = code; setTimeout(function(){ appliquerCodePromoOffre(true); }, 600); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<script>
+// ── Installation en 1 fois (par défaut) ou en 3 fois sans frais (seulement sans engagement).
+//    Le montant réel est recalculé côté serveur (stripe-setup-fee) : ici ce n'est que l'affichage.
+(function(){
+  var PRIX = { vitrine: 249, clickcollect: 399, livraison: 549 };
+  var MOIS = { vitrine: 19, clickcollect: 39, livraison: 59 };
+  var ORDRE = ['vitrine','clickcollect','livraison'];
+  window.__marcheoInstall3x = false;
+  function eur(c){ return (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100)) + '€'; }
+  window.__maj3x = function(){
+    var modal = document.getElementById('m-offre-modal'); if (!modal) return;
+    var on = window.__marcheoInstall3x === true;
+    var p = window.__marcheoPromoRes;
+    var pct = (p && p.valeur && p.type === 'frais_acquisition_pct') ? Number(p.valeur) : 0;
+    modal.querySelectorAll('.m-offre-item').forEach(function(it, i){
+      var offre = ORDRE[i]; if (!PRIX[offre]) return;
+      var box = it.querySelector('.m-offre-pricebox:not(.m-offre-pricebox-an)'); if (!box) return;
+      var lab = box.querySelector('.m-offre-amount-label'), a = box.querySelector('.m-offre-amount'), note = box.querySelector('.m-offre-amount-note');
+      if (!a) return;
+      if (!a.dataset.base) a.dataset.base = a.innerHTML;
+      if (lab && lab.dataset.b3 == null) lab.dataset.b3 = lab.textContent;
+      if (note && note.dataset.b3 == null) note.dataset.b3 = note.textContent;
+      var install = pct ? Math.floor(PRIX[offre] * (100 - pct) / 100) * 100 : PRIX[offre] * 100;
+      if (on) {
+        var e = Math.floor(install / 3), premiere = install - 2 * e;
+        if (lab) lab.textContent = 'Installation en 3 fois';
+        a.innerHTML = '3 × ' + eur(e) + (premiere !== e ? '<span style="font-size:.4em;font-weight:600"> (1re : ' + eur(premiere) + ')</span>' : '');
+        if (note) note.textContent = (offre === 'vitrine' ? eur(premiere) + ' + 1er mois (' + MOIS[offre] + '€) aujourd\'hui' : eur(premiere) + ' aujourd\'hui') + ', puis 1 et 2 mois après · total ' + eur(install) + ', sans frais';
+      } else {
+        if (lab) lab.textContent = lab.dataset.b3;
+        if (note) note.textContent = note.dataset.b3;
+        a.innerHTML = pct ? '<span class="m-prix-barre">' + PRIX[offre] + '€</span>' + (install / 100) + '€' : a.dataset.base;
+      }
+    });
+    var n = document.getElementById('m3xNote'); if (n) n.hidden = !on;
+    modal.querySelectorAll('#m3x .m-eng-btn').forEach(function(b){ var x = (b.dataset.x === '3') === on; b.classList.toggle('on', x); b.setAttribute('aria-pressed', String(x)); });
+  };
+  function init(){
+    var zone = document.getElementById('m3x'); if (!zone) return;
+    zone.addEventListener('click', function(e){
+      e.stopPropagation();
+      var b = e.target.closest ? e.target.closest('.m-eng-btn') : null; if (!b) return;
+      window.__marcheoInstall3x = b.dataset.x === '3';
+      try { localStorage.setItem('marcheo_install_3x', window.__marcheoInstall3x ? '1' : '0'); } catch(_) {}
+      try { if (window.MarcheoAnalytics) window.MarcheoAnalytics.track('installation_3x_choix', { trois_fois: window.__marcheoInstall3x }); } catch(_) {}
+      window.__maj3x();
+    });
+    // Choix fait sur la page tarifs (?installation=3x) ou lors d'une visite précédente
+    var v = '';
+    try { v = new URLSearchParams(location.search).get('installation') || (localStorage.getItem('marcheo_install_3x') === '1' ? '3x' : ''); } catch(_) {}
+    if (v === '3x') window.__marcheoInstall3x = true;
+    window.__maj3x();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
@@ -4285,6 +4358,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
         referral_code: referralCode || undefined,
         code_promo: window.__marcheoCodePromo || undefined,
         engagement: window.__marcheoEngagement === 'annuel' ? 'annuel' : undefined,
+        installation_3x: (window.__marcheoInstall3x === true && window.__marcheoEngagement !== 'annuel') ? true : undefined,
         fingerprint: simpleFingerprint || undefined,
         user_agent: (navigator.userAgent || '').slice(0, 200)
       })
