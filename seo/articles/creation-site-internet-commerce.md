@@ -5,7 +5,7 @@ description: "Création du site internet de votre commerce : site vitrine ou de 
 meta_title: "Création site internet commerce : le guide complet 2026"
 meta_description: "Créer le site internet de son commerce : vitrine ou commande en ligne, pages utiles, nom de domaine, mentions légales et prix réels. Sans matériel à acheter."
 date: 2026-10-22
-modified: 2026-12-19
+modified: 2026-12-21
 rubrique: Guide complet
 emoji: 🌐
 keywords:
@@ -91,7 +91,7 @@ Les meilleures photos pour le site d'un commerce de bouche sont des photos réel
 - **Trois à cinq produits phares**, sur un fond simple.
 - **Vous ou votre équipe**, au travail.
 
-Cinq ou six photos suffisent au lancement. Vous les remplacerez au fil des saisons, depuis votre téléphone.
+Cinq ou six photos suffisent au lancement. Vous les remplacerez au fil des saisons, depuis votre téléphone. Pour la méthode pas à pas (lumière, fond, cadrage par métier), lisez notre guide de la [photo produit pour site internet faite au téléphone](/blog/photo-produit-site-internet-commerce).
 
 ## Nom de domaine, hébergement, mentions légales : que faut-il savoir ?
 

@@ -1,6 +1,7 @@
 ---
 title: "Lien de commande Instagram : où le mettre pour faire commander"
 titre_court: "Lien de commande Instagram"
+meta_title: "Lien de commande Instagram : où le mettre"
 description: "Lien en bio, autocollant de story, stories à la une : où placer le lien de commande Instagram de votre commerce pour que vos abonnés commandent vraiment."
 date: 2026-12-15
 rubrique: Guide

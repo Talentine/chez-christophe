@@ -2,6 +2,7 @@
 title: "Clickeat ou Marchéo : quel outil de commande en ligne ?"
 titre_court: "Clickeat ou Marchéo : lequel choisir ?"
 description: "Clickeat ou Marchéo pour une pizzeria, un fast-food ou un restaurant : prix, engagement, commission et limites. Comparatif honnête, tarifs relevés le 19/12/2026."
+meta_description: "Clickeat ou Marchéo pour une pizzeria, un fast-food ou un restaurant : prix, engagement, commission et limites. Comparatif honnête, tarifs relevés le 19/12."
 date: 2026-12-19
 rubrique: Comparatif
 emoji: ⚖️

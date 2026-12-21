@@ -5,7 +5,7 @@ description: "Ce que coûtent vraiment les plateformes de livraison à une pizze
 meta_title: "Click and collect sans commission : comment le proposer"
 meta_description: "Proposer le click and collect sans commission : les 5 solutions comparées, leurs prix réels, et comment garder 100 % de vos ventes face à Uber Eats."
 date: 2026-09-04
-modified: 2026-12-11
+modified: 2026-12-21
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -22,7 +22,7 @@ metiers:
   - traiteur
 faq:
   - q: "Quel logiciel de click and collect sans commission pour un commerçant ?"
-    r: "Plusieurs éditeurs proposent un abonnement fixe sans pourcentage sur les ventes. Pour les commerces de bouche (boulangerie, boucherie, primeur, poissonnerie, traiteur, fromagerie, fleuriste, pizzeria, restaurant), Marchéo en fait partie : 0 % de commission, 39 € par mois pour le click & collect avec réservation, 59 € avec la livraison organisée par le commerçant, sans engagement, frais d'installation uniques de 399 ou 549 €. Seuls les frais bancaires du paiement en ligne restent, comme pour toute carte."
+    r: "Plusieurs éditeurs proposent un abonnement fixe sans pourcentage sur les ventes. Pour les commerces de bouche (boulangerie, boucherie, primeur, poissonnerie, traiteur, fromagerie, fleuriste, pizzeria, restaurant), Marchéo en fait partie : 0 % de commission, 39 € par mois pour le click & collect avec réservation, 59 € avec la livraison organisée par le commerçant, sans engagement, frais d'installation uniques de 399 ou 549 €. Seuls les frais du prestataire de paiement restent pour le paiement en ligne, par exemple 1,5 % + 0,25 € par carte européenne standard chez Stripe."
   - q: "Le click and collect sans commission est-il vraiment gratuit ?"
     r: "Non, le coût est déplacé. Une offre sans commission se paie par un abonnement fixe, des frais d'installation ou des options. L'intérêt est que ce coût ne grossit pas avec vos ventes, contrairement à une commission de 14 à 30 % prélevée sur chaque commande."
   - q: "Faut-il acheter du matériel pour proposer le click and collect sans commission ?"
@@ -51,9 +51,23 @@ Il existe cinq façons de proposer le click and collect sans commission, de la p
 | Commande par téléphone avec page vitrine | Prix de la vitrine | Aucune | À la main | Non | Le téléphone sonne pendant le coup de feu |
 | Module click & collect sur un site e-commerce (Shopify, Wix, WooCommerce) | 30 à 80 € par mois avec les extensions | Frais de transaction selon l'offre | Via extensions | Via extensions | Pensé pour l'expédition de colis, paramétrage long |
 | Logiciel de caisse avec vente en ligne | Abonnement variable | Variable selon l'éditeur | Selon l'offre | Rare | Dépend de la caisse déjà installée |
-| Logiciel métier pour commerces de bouche (Marchéo) | 39 ou 59 € par mois, sans engagement | 0 % | Oui, avec capacité par créneau | Empreinte bancaire optionnelle | Abonnement fixe à payer même les mois creux |
+| Logiciel métier pour commerces de bouche (Marchéo) | 39 ou 59 € par mois, sans engagement | 0 % | Oui, créneaux de retrait réglables | Empreinte bancaire optionnelle | Abonnement fixe à payer même les mois creux |
 
 Pour quelques commandes par semaine, un formulaire suffit. Dès que les commandes deviennent régulières, un outil qui gère les créneaux, la vente au poids et les commandes non retirées fait gagner plus de temps qu'il ne coûte. Notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) détaille chaque catégorie.
+
+## 0 % de commission, est-ce 0 € de frais ?
+
+Non : 0 % de commission veut dire qu'aucun pourcentage n'est prélevé par l'outil, mais le paiement par carte en ligne a toujours un coût, payé au prestataire de paiement. C'est vrai avec tous les outils, plateformes comprises.
+
+Le tarif public de [Stripe pour la France](https://stripe.com/fr/pricing), consulté le 21 décembre 2026, est de 1,5 % + 0,25 € par paiement avec une carte européenne standard, un peu plus avec une carte premium. Pour un panier de 25 € :
+
+| Ce qui est prélevé sur un panier de 25 € | Plateforme de livraison | Boutique sans commission payée en ligne | Boutique sans commission payée au retrait |
+|---|---|---|---|
+| Commission | 3,50 à 7,50 € (14 à 30 %) | 0 € | 0 € |
+| Frais de paiement par carte | Inclus ou en plus selon le contrat | Environ 0,63 € (1,5 % de 25 €, plus 0,25 €) | Ceux de votre terminal habituel |
+| Coût fixe | Aucun | Abonnement mensuel | Abonnement mensuel |
+
+Sur 100 commandes de 25 € par mois, la différence entre 3,50 € de commission et 0,63 € de frais de paiement représente environ 287 €, soit plusieurs fois le prix d'un abonnement à 39 ou 59 €. Notre article sur [la différence entre commission et frais bancaires](/blog/commission-ou-frais-bancaires-vente-en-ligne) détaille le calcul.
 
 ## Pourquoi chercher une alternative aux plateformes ?
 

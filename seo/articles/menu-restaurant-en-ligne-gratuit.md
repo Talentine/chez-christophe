@@ -1,6 +1,7 @@
 ---
 title: "Menu de restaurant en ligne gratuit : le créer et le tenir à jour"
 titre_court: "Menu de restaurant en ligne"
+meta_title: "Menu de restaurant en ligne gratuit : le créer"
 description: "Créer le menu de son restaurant en ligne gratuitement : PDF, Canva, fiche Google ou vraie page de carte. Ce qui est gratuit, ce qui ne l'est pas, et le QR code."
 date: 2026-12-19
 rubrique: Métier

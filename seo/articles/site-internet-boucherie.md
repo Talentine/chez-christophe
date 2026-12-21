@@ -3,7 +3,7 @@ title: "Site internet boucherie : créer le site de votre boucherie de quartier"
 titre_court: "Créer le site internet de sa boucherie"
 description: "Site internet boucherie : pages utiles, vente au kilo, colis, commandes en ligne et prix réels. Le guide du boucher de quartier pour démarrer sans matériel."
 date: 2026-10-24
-modified: 2026-12-06
+modified: 2026-12-21
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -67,7 +67,7 @@ Cinq pages suffisent dans la plupart des cas. Inutile d'en faire plus : un clien
 
 Si vous vendez des plats cuisinés ou de la charcuterie maison, indiquez leurs allergènes sur chaque fiche : la page officielle sur [les allergènes à mentionner sur un produit alimentaire](https://entreprendre.service-public.gouv.fr/vosdroits/F32192) en donne la liste.
 
-Pour les photos, privilégiez vos vrais produits : votre vitrine, une côte de bœuf parée, un colis prêt. Une photo prise au téléphone en lumière du jour vaut mieux qu'une image de banque d'images que le client a déjà vue ailleurs.
+Pour les photos, privilégiez vos vrais produits : votre vitrine, une côte de bœuf parée, un colis prêt. Une photo prise au téléphone en lumière du jour vaut mieux qu'une image de banque d'images que le client a déjà vue ailleurs. Notre article sur la [photo produit pour site internet](/blog/photo-produit-site-internet-commerce) donne la méthode en sept étapes, avec le bon fond pour la viande.
 
 ## Comment vendre au kilo sur le site d'une boucherie ?
 

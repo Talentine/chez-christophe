@@ -3,7 +3,7 @@ title: "Livraison petit déjeuner entreprise : le guide du boulanger"
 titre_court: "Livrer des petits déjeuners aux entreprises"
 meta_title: "Livraison petit déjeuner entreprise : guide boulanger"
 description: "Boulanger, lancez la livraison de petits déjeuners en entreprise : formules par personne, minimum, commande la veille, tournée avant 9 h, facture et outil sans commission."
-meta_description: "Livraison de petit déjeuner en entreprise : formules par personne, minimum, commande la veille, tournée avant 9 h et facture. Le guide du boulanger, sans commission."
+meta_description: "Livraison de petit déjeuner en entreprise : formules par personne, minimum, commande la veille, tournée avant 9 h et facture. Le guide du boulanger."
 date: 2026-12-17
 rubrique: Métier
 emoji: 🥐
