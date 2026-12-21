@@ -3945,8 +3945,10 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       if (on) {
         var e = Math.floor(install / 3), premiere = install - 2 * e;
         if (lab) lab.textContent = 'Installation en 3 fois';
-        a.innerHTML = '3 × ' + eur(e) + (premiere !== e ? '<span style="font-size:.4em;font-weight:600"> (1re : ' + eur(premiere) + ')</span>' : '');
-        if (note) note.textContent = (offre === 'vitrine' ? eur(premiere) + ' + 1er mois (' + MOIS[offre] + '€) aujourd\'hui' : eur(premiere) + ' aujourd\'hui') + ', puis 1 et 2 mois après · total ' + eur(install) + ', sans frais';
+        a.innerHTML = '3 × ' + eur(e); // la note donne le montant exact de la 1re échéance (centime en plus si besoin)
+        var moisCode = p ? Math.max(parseInt(p.mois_offerts, 10) || 0, p.type === 'mois_offert' ? (parseInt(p.valeur, 10) || 0) : 0) : 0;
+        // Vitrine sans mois offerts : le 1er mois est payé aujourd'hui avec la 1re échéance
+        if (note) note.textContent = (offre === 'vitrine' && !moisCode ? eur(premiere) + ' + 1er mois (' + MOIS[offre] + '€) aujourd\'hui' : eur(premiere) + ' aujourd\'hui') + ', puis 1 et 2 mois après · total ' + eur(install) + ', sans frais';
       } else {
         if (lab) lab.textContent = lab.dataset.b3;
         if (note) note.textContent = note.dataset.b3;
