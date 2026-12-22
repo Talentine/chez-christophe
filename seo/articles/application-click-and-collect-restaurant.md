@@ -5,7 +5,7 @@ description: "Application click and collect restaurant : commandes à emporter e
 meta_title: "Application click and collect restaurant : le guide"
 meta_description: "Application click and collect restaurant : commandes à emporter en ligne, créneaux réglés sur la cuisine, 0 % de commission, sans matériel à acheter."
 date: 2026-11-03
-modified: 2026-12-06
+modified: 2026-12-22
 rubrique: Guide
 emoji: 🍴
 keywords:
@@ -50,7 +50,7 @@ Sur les plateformes de livraison, les commissions se situent en général entre 
 
 Le fonctionnement tient en quatre étapes : le client commande, le restaurant reçoit, la cuisine prépare au bon moment, le client retire.
 
-1. **Le client commande** depuis votre fiche Google, votre Instagram, un QR code sur la vitrine ou votre site. Avec Marchéo, il commande en 30 secondes, sans créer de compte.
+1. **Le client commande** depuis votre fiche Google, votre Instagram, un QR code sur la vitrine ou votre site. Avec Marchéo, il commande en 30 secondes.
 2. **Vous recevez la commande** sur le téléphone ou l'ordinateur du restaurant, avec les plats, les précisions (cuisson, sans oignon, allergie) et l'heure de retrait.
 3. **La cuisine prépare** en fonction de l'heure choisie. Une commande pour 12 h 30 se lance vers 12 h 15, pas à son arrivée.
 4. **Le client retire** au comptoir. Il a payé en ligne, ou il paie sur place avec votre terminal habituel.
@@ -99,6 +99,8 @@ Le coût dépend du modèle : commission sur chaque commande ou abonnement fixe.
 | Click & Collect + Livraison | 549 € | 59 € | Vente à emporter et livraison dans votre zone |
 
 Toutes les formules sont sans engagement, avec 0 % de commission. Marchéo ne livre pas et n'a pas de coursiers : la formule Livraison vous donne l'outil pour organiser votre propre livraison. Pour un calcul complet, avec agence et constructeurs de sites, lisez notre article sur le [prix d'un site internet de restaurant](/blog/prix-site-internet-restaurant), et pour la comparaison avec les plateformes, notre article [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo).
+
+Votre outil actuel est GloriaFood ? Il ferme le 30 avril 2027 : notre comparatif aide à choisir une [alternative à GloriaFood pour un restaurant](/blog/alternative-gloriafood-restaurant).
 
 Pour un snack, un kebab ou un burger, notre guide du [click and collect en restauration rapide](/blog/click-and-collect-restauration-rapide) règle les créneaux du rush du midi.
 

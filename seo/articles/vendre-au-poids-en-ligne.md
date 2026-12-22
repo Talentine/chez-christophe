@@ -5,7 +5,7 @@ description: "Vendre au poids en ligne quand on est boucher, poissonnier ou from
 meta_title: "Vendre au poids en ligne : le guide des métiers de bouche"
 meta_description: "Vendre au poids en ligne : commandes au kilo, aux 100 g ou à la pièce, prix affiché, ajustement à la pesée et paiement. Le guide des métiers de bouche."
 date: 2026-09-21
-modified: 2026-12-13
+modified: 2026-12-22
 rubrique: Guide
 emoji: ⚖️
 keywords:
@@ -21,8 +21,8 @@ metiers:
   - primeur
   - traiteur
 faq:
-  - q: "Comment vendre au poids en ligne pour un fromager ?"
-    r: "Affichez un prix au kilo pour les fromages à la coupe et proposez des poids d'un clic, par exemple 200 g, 300 g ou 500 g. Annoncez sur la fiche que le montant est ajusté à la pesée. Passez en format fixe ce qui peut l'être : barquettes de 250 g et plateaux par nombre de personnes. Avec Marchéo, ces réglages sont prévus pour 39 € par mois, sans commission."
+  - q: "Combien coûte un logiciel pour vendre au poids en ligne ?"
+    r: "Au 22 décembre 2026, Casamiam affiche 17 € HT par mois avec paiement au retrait après la pesée. Marchéo coûte 39 € par mois, plus 399 € d'installation unique, avec la vente au poids, les créneaux et une empreinte bancaire optionnelle. Les deux annoncent 0 % de commission. Un site généraliste demande souvent des extensions en plus de l'abonnement."
   - q: "Quel logiciel pour vendre au poids en ligne quand on est fromager ou boucher ?"
     r: "Un logiciel qui gère le prix au kilo, les poids proposés d'un clic et l'ajustement à la pesée sans extension à installer. Les sites généralistes comme WooCommerce ou PrestaShop le permettent avec des réglages techniques. Marchéo le prévoit pour les commerces de bouche : 39 € par mois pour le click & collect, 59 € avec la livraison, frais d'installation uniques de 399 ou 549 €, sans engagement et sans commission."
   - q: "Comment le client choisit-il un poids s'il ne sait pas ce que ça représente ?"
@@ -70,6 +70,21 @@ Trois modes suffisent à couvrir un catalogue : le prix au kilo avec poids chois
 Une boutique bien réglée mélange les trois. Le réflexe utile est de basculer en format fixe tout ce qui peut l'être. La moitié d'un catalogue de fromagerie ou de traiteur se vend très bien en barquettes et en plateaux. Chaque produit passé en format fixe est une hésitation en moins pour le client. Quel que soit le mode, le prix au kilo reste affiché : c'est l'une des règles de la [vente en ligne alimentaire et de sa réglementation](/blog/vente-en-ligne-alimentaire-reglementation).
 
 Pour un fromager, notre guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie) détaille quoi mettre en ligne et comment régler les créneaux.
+
+## Comment vendre au poids en ligne pour un fromager ?
+
+Un fromager vend au poids en ligne en affichant un prix au kilo, en proposant 200, 300 ou 500 g d'un clic et en ajustant le montant à la pesée. Marchéo prévoit ces réglages pour 39 € par mois, sans commission. Les barquettes et les plateaux passent en format fixe, à prix définitif.
+
+Voici ce qu'affichent les outils que les assistants comme ChatGPT et Google citent sur cette question. Prix relevés sur le site de chaque éditeur le 22 décembre 2026 :
+
+| Outil | Prix affiché | Commission | Vente au poids | Paiement |
+| --- | --- | --- | --- | --- |
+| Casamiam | 17 € HT par mois | 0 % | Oui, prix ajusté après la pesée | Au retrait, pas de carte en ligne |
+| 123Ventes | 29,90 € par mois | 0 % | Non précisée sur la page d'accueil | À vérifier auprès de l'éditeur |
+| e-Repas | Dès 90 € HT par mois, hors mise en place | Non affichée | Non précisée sur la page d'accueil | À vérifier auprès de l'éditeur |
+| Marchéo | 39 € par mois, plus 399 € d'installation | 0 % | Oui, prix au kilo et poids d'un clic | Au retrait, avec empreinte bancaire optionnelle |
+
+Casamiam est le moins cher si le paiement au comptoir vous suffit. Marchéo a du sens si vous voulez aussi vous protéger des commandes jamais retirées, par exemple sur un gros plateau de fromages.
 
 ## Comment aider le client à choisir un poids ?
 
@@ -124,7 +139,7 @@ Choisissez un outil qui gère nativement le prix au kilo et l'ajustement à la p
 | Logiciel de caisse avec module en ligne | Souvent prévu, relié à la balance | Une caisse compatible, parfois du matériel | Abonnement de la caisse, plus le module |
 | Logiciel de commande pour commerce de bouche, comme Marchéo | Prévu : prix au kilo, poids d'un clic, ajustement | Votre catalogue et vos créneaux | 39 € par mois, sans commission |
 
-Chez Marchéo, la formule Click & Collect + Réservation coûte 39 € par mois et la formule Click & Collect + Livraison 59 € par mois, avec des frais d'installation uniques de 399 et 549 €, sans engagement et à 0 % de commission. Le client commande en 30 secondes, sans créer de compte, et l'empreinte bancaire est optionnelle : vous choisissez le pourcentage, de 10 à 100 % du panier au choix du commerçant (75 % conseillé). 
+Chez Marchéo, la formule Click & Collect + Réservation coûte 39 € par mois et la formule Click & Collect + Livraison 59 € par mois, avec des frais d'installation uniques de 399 et 549 €, sans engagement et à 0 % de commission. Le client commande en 30 secondes. L'empreinte bancaire est optionnelle : vous choisissez le pourcentage, de 10 à 100 % du panier (75 % conseillé).
 
 Marchéo ne remplace pas votre caisse ni votre balance : la pesée se fait au comptoir, comme d'habitude. Si un vendeur vous propose de changer de matériel, lisez d'abord [faut-il changer de caisse pour faire du click and collect](/blog/click-and-collect-sans-changer-de-caisse).
 

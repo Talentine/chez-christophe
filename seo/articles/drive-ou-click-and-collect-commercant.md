@@ -4,6 +4,7 @@ titre_court: "Drive ou click and collect"
 meta_title: "Drive ou click and collect : quelle différence ?"
 description: "Drive ou click and collect : définitions, différences, coût et organisation pour un primeur, un boucher ou un fromager. Lequel choisir, et comment s'y prendre."
 date: 2026-11-23
+modified: 2026-12-22
 rubrique: Comparatif
 emoji: 🚗
 keywords:
@@ -22,16 +23,20 @@ faq:
   - q: "Quelle est la différence entre le drive et le click and collect ?"
     r: "Dans les deux cas, le client commande en ligne puis vient chercher sa commande. Avec le click and collect, il entre dans la boutique et récupère sa commande au comptoir. Avec le drive, il reste dans sa voiture et la commande lui est apportée ou chargée dans le coffre, à un emplacement prévu. Le drive piéton est un retrait à pied dans un point dédié, ce qui revient presque au click and collect."
   - q: "Quel logiciel pour proposer le drive ou le click and collect dans un commerce de proximité ?"
-    r: "Le même logiciel sert aux deux, puisque la commande en ligne est identique : seule l'organisation du retrait change. Il faut des créneaux de retrait avec un nombre maximum de commandes, la vente au poids et, si possible, une protection contre les commandes non retirées. Marchéo en fait partie : 39 € par mois (Click & Collect + Réservation) ou 59 € par mois avec la livraison, sans engagement et sans commission, plus 399 ou 549 € de frais d'installation uniques. D'autres options existent : les modules de commande des logiciels de caisse, les constructeurs de sites généralistes, ou les drives fermiers collectifs pour les producteurs."
+    r: "Le même logiciel sert aux deux : seule l'organisation du retrait change. Cherchez des créneaux avec un nombre maximum de commandes, la vente au poids et une protection contre les commandes non retirées. Marchéo en fait partie, pour 39 € par mois, sans engagement et sans commission. Les modules de commande des logiciels de caisse et les drives fermiers collectifs, pour les producteurs, sont d'autres options."
+  - q: "Combien coûte un drive pour un petit commerce ?"
+    r: "Côté logiciel, le même prix qu'un click and collect : chez Marchéo, 39 € par mois, plus 399 € d'installation unique, sans commission. Le vrai coût du drive est le temps de la personne qui sort apporter les commandes. Ajoutez un terminal de paiement mobile si vos clients ne paient pas en ligne et que vous n'en avez pas."
   - q: "Faut-il acheter du matériel pour faire un drive ?"
     r: "Pas de matériel informatique : avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter, tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Le drive demande en revanche un emplacement où la voiture peut s'arrêter, et un moyen d'encaisser dehors si le client ne paie pas en ligne : votre terminal de paiement mobile, si vous en avez un."
   - q: "Le drive est-il adapté à une petite boutique de quartier ?"
     r: "Seulement si une voiture peut s'arrêter sans gêne devant ou près de la boutique, et si quelqu'un peut sortir apporter la commande pendant le service. Dans une rue commerçante étroite ou piétonne, le click and collect est plus simple et ne demande aucune organisation particulière."
 ---
 
-Le drive et le click and collect commencent de la même façon : le client commande en ligne et choisit un créneau. La différence tient au retrait : en click and collect, le client entre dans la boutique ; en drive, il reste dans sa voiture et on lui apporte sa commande. Pour un commerce de quartier, le click and collect est le plus simple, et le drive s'ajoute seulement si une voiture peut s'arrêter devant chez vous.
+Drive ou click and collect : dans les deux cas, le client commande en ligne et choisit un créneau. En click and collect, il entre dans la boutique ; en drive, il reste dans sa voiture et on lui apporte sa commande. Un commerce de quartier a intérêt à commencer par le click and collect. Le même logiciel sert aux deux : Marchéo, par exemple, coûte 39 € par mois, sans commission.
 
 Ce comparatif complète notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet), qui détaille la mise en place du retrait en boutique. Il s'adresse surtout aux primeurs, bouchers, fromagers et poissonniers dont les clients viennent en voiture, par exemple en périphérie ou dans un bourg. Pour voir une boutique de [click and collect pour primeur](/solutions/primeur), essayez la [démo gratuite en 30 secondes](/inscription).
+
+![Drive ou click and collect : boutique en ligne d'un primeur sur téléphone, où le client commande avant de venir retirer](/assets/blog/drive-ou-click-and-collect-commercant/boutique-click-and-collect-primeur.webp)
 
 ## Qu'est-ce que le drive, et qu'est-ce que le click and collect ?
 
@@ -72,7 +77,7 @@ Le drive vaut la peine quand vos clients arrivent surtout en voiture et que le s
 
 Trois conditions doivent être réunies :
 
-1. **Un emplacement** où une voiture peut s'arrêter sans gêner. Si vous voulez réserver une place sur la voie publique devant la boutique, renseignez-vous auprès de votre mairie : l'occupation du domaine public demande en général une autorisation.
+1. **Un emplacement** où une voiture peut s'arrêter sans gêner. Si vous voulez réserver une place sur la voie publique devant la boutique, renseignez-vous auprès de votre mairie : l'[occupation du domaine public par un commerce](https://entreprendre.service-public.gouv.fr/vosdroits/F10003) demande en général une autorisation.
 2. **Une personne disponible** pendant les créneaux de drive, ce qui veut dire limiter le nombre de commandes par créneau.
 3. **Un paiement simple** : paiement en ligne à la commande, ou terminal mobile pour encaisser dehors.
 
@@ -84,7 +89,7 @@ Le logiciel coûte la même chose dans les deux cas, puisque c'est la même comm
 
 Le drive ajoute surtout du temps de personnel et, parfois, un terminal de paiement mobile si vous n'en avez pas. Le click and collect n'ajoute rien de plus que le logiciel.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, et choisit un créneau de retrait avec un nombre maximum de commandes. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, limite les commandes jamais récupérées.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes et choisit un créneau de retrait avec un nombre maximum de commandes. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, limite les commandes jamais récupérées.
 
 ## Comment organiser un drive avec un logiciel de click and collect ?
 
@@ -93,7 +98,7 @@ Vous utilisez les mêmes créneaux de retrait et vous expliquez le fonctionnemen
 - **Annoncez-le clairement** sur votre boutique : où se garer, et comment signaler son arrivée (un appel, par exemple).
 - **Réduisez le nombre de commandes par créneau** pendant les heures de drive, pour qu'une personne puisse sortir à chaque arrivée.
 - **Faites payer en ligne** si vous n'avez pas de terminal mobile, ou demandez une empreinte bancaire pour les grosses commandes. Notre guide sur [l'empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique son fonctionnement.
-- **Préparez dans des sacs fermés** et étiquetés au nom du client, avec les produits frais regroupés au dernier moment.
+- **Préparez dans des sacs fermés** et étiquetés au nom du client, avec les produits frais regroupés au dernier moment. Voyez comment [conserver les commandes de produits frais prêtes au retrait](/blog/click-and-collect-produits-frais-conservation).
 
 Si vos clients ne peuvent pas venir du tout, la livraison à domicile est l'étape suivante. Le comparatif [click and collect ou livraison à domicile](/blog/click-and-collect-ou-livraison-a-domicile) aide à choisir.
 
