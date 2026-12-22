@@ -226,6 +226,19 @@
       ]
     },
     {
+      "source": "/tournage/(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), geolocation=(), microphone=(self), browsing-topics=()"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/(admin|admin\\.html|app|app-commercant\\.html|compte|compte\\.html|ambassadeur-dashboard\\.html|ambassadeur/dashboard|reset-password\\.html|[^/]+/compte)",
       "headers": [
         {
