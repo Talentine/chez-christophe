@@ -1,4 +1,5 @@
-// Edge Function — social-meta v12 (v11 + réels programmés dans Meta, sans fichier au Studio, et carrousels sur la Page Facebook, 22/12)
+// Edge Function — social-meta v13 (v12 + paragraphe de mots-clés Marchéo ajouté à toute légende qui ne l'a pas, 22/12)
+// v12 (v11 + réels programmés dans Meta, sans fichier au Studio, et carrousels sur la Page Facebook, 22/12)
 // v11 (v10 + chaque réel publié sur Instagram, normal ou essai, part aussi en réel sur la Page Facebook, 22/12)
 // v10 : adresses de fichiers autorisées : site marchéo.fr/assets/social et dossier Higgsfield de Paul, 19/12
 // Connexion du CRM réseaux sociaux (admin) à l'API officielle de Meta (Graph API) pour le compte Instagram
@@ -106,6 +107,40 @@ async function insights(id: string, produit: string, jeton: string) {
   }
   return {}
 }
+
+// ── Mots-clés dans la légende (v13, demande de Paul 22/12) : Instagram et Google lisent le texte de la légende pour la
+// recherche. Toute légende qui n'a pas déjà le paragraphe Marchéo le reçoit juste avant l'appel (« Écris DÉMO… »),
+// adapté au métier du réel ; il remplace l'ancien « Moi c'est Paul… Je crée le site internet… » s'il y en a un.
+// Même texte que celui posé à la main sur les légendes programmées (/mnt/project-files/mots-cles-instagram/regle.md).
+const MARQUE_MOTS_CLES = 'Avec Marchéo, je crée le site internet'
+const METIERS: [string, string[]][] = [
+  ['primeurs', ['primeur', 'fruitsetlegumes', 'fruits et légumes']], ['bouchers', ['bouch']], ['fromagers', ['fromag']],
+  ['boulangers', ['boulang']], ['poissonniers', ['poisson']], ['traiteurs', ['traiteur']],
+]
+const FIN_MOTS_CLES = '. Ta boutique en ligne à ton nom : tes clients commandent en ligne, même quand tu es fermé, et passent récupérer chez toi (click and collect). Sans commission.'
+function avecMotsCles(legende: string, hashtags: string): string {
+  if (legende.includes(MARQUE_MOTS_CLES)) return legende
+  const l = legende.toLowerCase(), h = hashtags.toLowerCase()
+  const trouves = METIERS.map(([pluriel, racines]) => {
+    const pl = Math.min(...racines.map((r) => { const i = l.indexOf(r); return i < 0 ? Infinity : i }))
+    const ph = Math.min(...racines.map((r) => { const i = h.indexOf(r); return i < 0 ? Infinity : i }))
+    return { pluriel, rang: pl < Infinity ? pl : (ph < Infinity ? 100000 + ph : Infinity) }
+  }).filter((x) => x.rang < Infinity).sort((a, b) => a.rang - b.rang)
+  const tous = METIERS.map(([p]) => p)
+  const para = 'Moi c\'est Paul, primeur et fils de primeur. ' + (trouves.length >= 1 && trouves.length <= 2
+    ? MARQUE_MOTS_CLES + ' des ' + trouves[0].pluriel + ' et de tous les commerçants de proximité : ' + tous.filter((p) => p !== trouves[0].pluriel).join(', ')
+    : MARQUE_MOTS_CLES + ' des commerçants de proximité : ' + tous.join(', ')) + FIN_MOTS_CLES
+  const a = legende.trim() ? legende.split('\n\n') : []
+  const iMoi = a.findIndex((x) => /^Moi c'est Paul/.test(x) || /je crée le site internet/i.test(x))
+  if (iMoi >= 0) { a[iMoi] = para; return a.join('\n\n') }
+  let i = a.findIndex((x) => /^(👉|👇|Écris|Ecris|Commente|Abonne|Tu n'es pas|Tu as un commerce|Envoie|Partage)/.test(x))
+  if (i < 0) i = a.findIndex((x) => /^#/.test(x))
+  if (i < 0) i = a.length
+  a.splice(i, 0, para)
+  return a.join('\n\n')
+}
+const legendeComplete = (c: { legende?: string | null; hashtags?: string | null }) =>
+  [avecMotsCles(String(c.legende || ''), String(c.hashtags || '')), c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
 
 async function parLots<T, R>(items: T[], taille: number, f: (x: T) => Promise<R>): Promise<R[]> {
   const out: R[] = []
@@ -412,7 +447,7 @@ Deno.serve(async (req) => {
         const pub = (c.publication || {}) as Record<string, unknown>
         const noterFb = (fb: Record<string, unknown>, lien?: string) => service.from('social_contenus')
           .update({ publication: { ...pub, fb: { ...fb, le: new Date().toISOString() } }, ...(lien ? { lien_fb: lien } : {}) }).eq('id', c.id)
-        const description = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
+        const description = legendeComplete(c)
         // déjà sur la Page (même début de légende, posté à moins de 40 min de la sortie Instagram) : on note le lien, rien n'est republié
         const t = Date.parse(String(c.publie_le || '')) || 0
         const ex = deja.find((v) => v.d && v.d === debutLegende(description) && Math.abs(v.t - t) < 40 * 60000)
@@ -480,14 +515,14 @@ Deno.serve(async (req) => {
             if (liste.length < 2 || liste.length > 10) { await maj({ etat: 'erreur', erreur: 'Carrousel : il faut de 2 à 10 images JPEG déposées.' }); res.push({ id: c.id, erreur: 'images' }); continue }
             const enfants: string[] = []
             for (const u of liste) enfants.push(String((await graphPost('/' + ig + '/media', jeton, { image_url: u, is_carousel_item: 'true' })).id))
-            const legende = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
+            const legende = legendeComplete(c)
             const k = await conteneurIA(ig, jeton, { media_type: 'CAROUSEL', children: enfants.join(','), caption: legende })
             await maj({ etat: 'conteneur', conteneur: k.id, enfants, essai: false, ia: k.ia, cree_le: new Date().toISOString() })
             res.push({ id: c.id, conteneur: k.id, carrousel: enfants.length }); continue
           }
           if (!pub.conteneur) {
             if (!c.fichier || !permis(String(c.fichier))) { await maj({ etat: 'erreur', erreur: 'Aucune vidéo déposée dans la fiche.' }); res.push({ id: c.id, erreur: 'vidéo' }); continue }
-            const legende = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
+            const legende = legendeComplete(c)
             const params: Record<string, string> = { media_type: 'REELS', video_url: String(c.fichier), caption: legende, share_to_feed: 'true' }
             // Couverture déposée dans le Studio (image à part) : Instagram l'affiche sans toucher à la vidéo.
             if (c.couverture && permis(String(c.couverture)) && /\.jpe?g$/i.test(String(c.couverture))) params.cover_url = String(c.couverture)
