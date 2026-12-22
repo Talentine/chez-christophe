@@ -348,7 +348,7 @@ async function deposer(p){const {blob,...infos}=p;await envoyerChiffre(p.scene+'
 /* Envoi en arrière-plan : c'est Android qui envoie (une notification montre l'avancée), on peut donc changer d'appli.
    Les fichiers passent par /tournage/envoi/ (vercel.json) parce qu'Android n'envoie en arrière-plan que vers le même site.
    Un petit carnet à part retient ce qui est parti : sw.js y coche les clips arrivés, même appli fermée. */
-const LOT=1e9, BOUT=8e6;
+const LOT=1e9, BOUT=4e6; // le site refuse plus de 4,5 Mo d'un coup
 let lots=new Map(), direct=false, carnetBase=null;
 async function carnet(mode,f){
   carnetBase??=await new Promise((ok,ko)=>{const r=indexedDB.open('tournage-envois',1);r.onupgradeneeded=()=>r.result.createObjectStore('envois',{keyPath:'clip'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
@@ -385,7 +385,7 @@ async function envoyerFond(liste){
       $('toutEnv').textContent='Préparation '+(i+1)+' / '+liste.length+', reste ici un instant…';
       const {blob,...infos}=p, corps=await chiffrer({...infos,bonne:bonne(p)},blob), nom=p.scene+'_prise-'+p.n+'_'+crypto.randomUUID(), n=Math.ceil(corps.size/BOUT);
       const bouts=[...Array(n).keys()].map(k=>({k,nom:nom+'.'+String(k+1).padStart(2,'0')+'-'+String(n).padStart(2,'0')+'.bin'}));
-      while(bouts.length)req.push(...await Promise.all(bouts.splice(0,4).map(async b=>{
+      while(bouts.length)req.push(...await Promise.all(bouts.splice(0,6).map(async b=>{
         const {ok,code,v}=await appel('/storage/v1/object/upload/sign/social-rushes/tournage/'+b.nom,{method:'POST',body:'{}'},await jeton());
         if(!ok)throw Error('autorisation '+code);
         const t=v.token||new URL(v.url,BASE).searchParams.get('token');
