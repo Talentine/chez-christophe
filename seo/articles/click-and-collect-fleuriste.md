@@ -5,7 +5,7 @@ description: "Fleuriste click and collect : vendre ses bouquets par budget, le m
 meta_title: "Fleuriste click and collect : le guide pour démarrer"
 meta_description: "Fleuriste click and collect : vendre ses bouquets par budget, gérer les créneaux, les grandes dates et les commandes de deuil. Sans matériel, sans commission."
 date: 2026-10-25
-modified: 2026-12-06
+modified: 2026-12-22
 rubrique: Guide
 emoji: 💐
 keywords:
@@ -82,7 +82,7 @@ Commencez avec une capacité basse, puis augmentez-la.
 Ouvrez les commandes deux semaines avant chaque grande date et fixez une date limite. C'est le moyen le plus simple de transformer un rush subi en production planifiée. Dans Marchéo, les créneaux s'ouvrent au maximum deux semaines à l'avance : pour une commande prise plus tôt, comme un mariage, notez-la à part.
 
 - **Toussaint.** Les chrysanthèmes et les compositions pour le cimetière se commandent bien à l'avance. Proposez quelques tailles de pots et deux ou trois compositions, avec des retraits étalés sur la dernière semaine d'octobre.
-- **Saint-Valentin.** Bottes de roses par nombre de tiges, bouquets à budget fixe, et des créneaux de retrait le 13 et le 14, en particulier en fin de journée.
+- **Saint-Valentin.** Bottes de roses par nombre de tiges, bouquets à budget fixe, et des créneaux de retrait le 13 et le 14, en particulier en fin de journée. Le calendrier détaillé est dans notre guide [Saint-Valentin fleuriste : organiser les commandes de bouquets](/blog/saint-valentin-fleuriste-commandes-bouquets).
 - **Fête des mères.** Bouquets par budget et plantes, retraits répartis sur le vendredi et le samedi.
 
 Pour ces dates, envoyez un SMS de rappel à vos habitués qui ont accepté d'en recevoir, une dizaine de jours avant. Vous commandez ensuite à votre grossiste en connaissant vos volumes, ce qui limite les invendus. Pour faire revenir ces habitués entre deux fêtes, voyez aussi notre comparatif des solutions de [carte de fidélité digitale pour un commerce](/blog/carte-de-fidelite-digitale-commerce-de-bouche).

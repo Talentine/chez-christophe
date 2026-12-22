@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/saint-valentin-fleuriste-commandes-bouquets",
   "/blog/alternative-thefork-restaurant",
   "/blog/photo-produit-site-internet-commerce",
   "/blog/commande-raclette-en-ligne-fromagerie",

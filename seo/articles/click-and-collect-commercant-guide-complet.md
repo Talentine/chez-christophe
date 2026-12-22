@@ -5,7 +5,7 @@ description: "Click and collect, ça veut dire quoi pour un commerçant ? La dé
 meta_title: "Click and collect, ça veut dire quoi ? Définition, exemple"
 meta_description: "Click and collect, ça veut dire quoi ? Le client commande en ligne et retire en boutique. Les 5 étapes, un exemple chiffré en boucherie et les prix."
 date: 2026-10-21
-modified: 2026-12-20
+modified: 2026-12-22
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -204,7 +204,7 @@ Chaque métier a ses produits qui se commandent naturellement en retrait. Un log
 - **Traiteur.** Plats du jour, plateaux, buffets. Voir [la solution pour traiteur](/solutions/traiteur) et la [création de site internet de traiteur](/blog/creation-site-internet-traiteur). Pour choisir l'outil, lisez notre comparatif du [logiciel de commande pour traiteur](/blog/logiciel-commande-traiteur).
 - **Fromagerie.** Coupes au poids, plateaux, formules raclette. Voir [la solution pour fromagerie](/solutions/fromagerie) le guide du [click and collect en fromagerie](/blog/click-and-collect-fromagerie) et celui de la [commande de raclette en ligne](/blog/commande-raclette-en-ligne-fromagerie).
 - **Épicerie.** Vrac en sachets, produits au poids, paniers garnis et coffrets cadeaux. Lire notre article [click and collect épicerie](/blog/click-and-collect-epicerie), notre méthode pour vendre vos [coffrets d'épicerie fine de Noël en précommande](/blog/coffret-epicerie-fine-noel-precommande) et voir [la solution pour épicerie](/solutions/epicerie).
-- **Fleuriste.** Bouquets par budget, commandes pour une date précise. Le détail est dans notre article [fleuriste click and collect](/blog/click-and-collect-fleuriste). Voir aussi [la solution pour fleuriste](/solutions/fleuriste).
+- **Fleuriste.** Bouquets par budget, commandes pour une date précise. Le détail est dans notre article [fleuriste click and collect](/blog/click-and-collect-fleuriste). Pour le 14 février, voyez comment [organiser les commandes de Saint-Valentin chez un fleuriste](/blog/saint-valentin-fleuriste-commandes-bouquets). Voir aussi [la solution pour fleuriste](/solutions/fleuriste).
 - **Pizzeria.** Commandes du soir à heure fixe, options et suppléments, nombre de pizzas limité par créneau selon le four. Le détail est dans notre article [click and collect pizzeria](/blog/click-and-collect-pizzeria). Voir aussi [la solution pour pizzeria](/solutions/pizzeria).
 - **Restaurant.** Vente à emporter et réservation de table. Lire notre guide pour choisir une [application click and collect pour restaurant](/blog/application-click-and-collect-restaurant) et voir [la solution pour restaurant](/solutions/restaurant).
 - **Fast-food et food-truck.** Commandes prêtes à l'arrivée sur l'emplacement. Voir [la solution pour fast-food](/solutions/fastfood) et le guide du [click & collect pour food-truck](/blog/click-and-collect-food-truck). Pour un snack, un kebab ou un burger en boutique, voyez le [click and collect en restauration rapide](/blog/click-and-collect-restauration-rapide).
