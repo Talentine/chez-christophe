@@ -1,4 +1,5 @@
-// Edge Function — social-meta v13 (v12 + paragraphe de mots-clés Marchéo ajouté à toute légende qui ne l'a pas, 22/12)
+// Edge Function — social-meta v14 (v13 + carrousel déjà partagé par Meta sur la Page : plus de doublon, 22/12)
+// v13 (v12 + paragraphe de mots-clés Marchéo ajouté à toute légende qui ne l'a pas, 22/12)
 // v12 (v11 + réels programmés dans Meta, sans fichier au Studio, et carrousels sur la Page Facebook, 22/12)
 // v11 (v10 + chaque réel publié sur Instagram, normal ou essai, part aussi en réel sur la Page Facebook, 22/12)
 // v10 : adresses de fichiers autorisées : site marchéo.fr/assets/social et dossier Higgsfield de Paul, 19/12
@@ -169,6 +170,12 @@ async function jetonPage(page: string, jeton: string): Promise<string> {
 async function reelsPage(page: string, jp: string): Promise<{ id: string; d: string; t: number }[]> {
   const j = await graph('/' + page + '/video_reels', jp, { fields: 'id,description,created_time', limit: '80' })
   return (j.data || []).map((v: { id: string; description?: string; created_time?: string }) => ({ id: String(v.id), d: debutLegende(v.description), t: Date.parse(String(v.created_time || '')) || 0 }))
+}
+
+// Publications de la Page (v14) : un carrousel programmé dans Meta part souvent tout seul sur la Page, il n'est pas dans les réels.
+async function publicationsPage(page: string, jp: string): Promise<{ id: string; d: string; t: number }[]> {
+  const j = await graph('/' + page + '/posts', jp, { fields: 'id,message,created_time', limit: '50' })
+  return (j.data || []).map((v: { id: string; message?: string; created_time?: string }) => ({ id: String(v.id), d: debutLegende(v.message), t: Date.parse(String(v.created_time || '')) || 0 }))
 }
 
 // Publication d'un réel sur la Page en 3 temps (API Reels de Facebook) : start, envoi par adresse (file_url), finish.
@@ -450,10 +457,15 @@ Deno.serve(async (req) => {
         const description = legendeComplete(c)
         // déjà sur la Page (même début de légende, posté à moins de 40 min de la sortie Instagram) : on note le lien, rien n'est republié
         const t = Date.parse(String(c.publie_le || '')) || 0
-        const ex = deja.find((v) => v.d && v.d === debutLegende(description) && Math.abs(v.t - t) < 40 * 60000)
+        // (comparé à la légende complète et à la légende d'origine : le paragraphe de mots-clés n'est pas dans ce que Meta partage)
+        const debuts = [debutLegende(description), debutLegende(c.legende)]
+        const memePublication = (v: { d: string; t: number }) => !!v.d && debuts.includes(v.d) && Math.abs(v.t - t) < 40 * 60000
+        const ex = deja.find(memePublication)
         if (ex) { await noterFb({ etat: 'publie', video: ex.id, deja: true }, 'https://www.facebook.com/reel/' + ex.id); out.push({ id: c.id, deja_sur_facebook: ex.id }); continue }
         try {
           if (c.format === 'carrousel') {
+            const exPost = (await publicationsPage(cx.page_id, jp)).find(memePublication)
+            if (exPost) { await noterFb({ etat: 'publie', post: exPost.id, deja: true }, 'https://www.facebook.com/' + exPost.id); out.push({ id: c.id, deja_sur_facebook: exPost.id }); continue }
             const m = await graph('/' + c.ig_media_id, jeton, { fields: 'children{media_url,media_type}' })
             const images = ((m.children && m.children.data) || []).filter((x: { media_type?: string; media_url?: string }) => x.media_type === 'IMAGE' && x.media_url).map((x: { media_url: string }) => x.media_url)
             if (!images.length) throw new Error('Carrousel sans photo lisible sur Instagram')
