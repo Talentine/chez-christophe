@@ -91,6 +91,9 @@ h1{font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:800;letter-spacin
 #connexion .erreur{color:#ffd0cc;font-weight:700}
 #installer{width:100%;margin-top:14px}
 
+.essai{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ligne)}.essai b{grid-column:1/3}
+#essaiTxt{line-height:1.45}#essaiTxt.lire{font-size:22px;font-weight:700}
+
 /* Clips */
 #clips{min-height:100%;padding-bottom:40px}
 #clips header{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--haut)) 8px 8px;background:var(--nuit);color:#fff}
@@ -195,23 +198,26 @@ dialog video{width:100%;max-height:60vh;background:#000;border-radius:12px;displ
   </main>
 </section>
 
-<dialog id="lecteur"><h2></h2><div></div><div class="rang"><button class="plein" data-r="ok">Garder</button><button class="creux" data-r="refaire">Refaire</button><button class="creux danger" data-r="suppr">Supprimer</button></div></dialog>
+<dialog id="lecteur"><h2></h2><div></div><div class="rang"><button class="plein" data-r="ok">Garder</button><button class="creux" data-r="refaire">Refaire</button><button class="creux danger" data-r="suppr">Supprimer</button><button class="creux" id="envoi" hidden>Envoyer à Claude</button></div></dialog>
 <dialog id="edition"><h2>Modifier le texte</h2><textarea id="editTxt" rows="7" aria-label="Texte de la scène"></textarea><div class="rang"><button class="plein" data-r="ok">Enregistrer</button><button class="creux" data-r="origine">Texte d'origine</button><button class="creux" data-r="non">Annuler</button></div></dialog>
 <dialog id="demande"><h2></h2><p></p><div class="rang"><button class="plein" data-r="oui"></button><button class="creux" data-r="non">Annuler</button></div></dialog>
+<dialog id="essai"><h2>Comparer les 4 sons</h2><p id="essaiTxt"></p><div id="essaiListe"></div><div class="rang"><button class="plein" id="essaiGo">Démarrer</button><button class="creux" id="essaiNon">Fermer</button></div></dialog>
 <dialog id="regl"><h2>Réglages</h2>
   <label for="taille">Taille du texte</label><select id="taille"><option value="20">Petite</option><option value="25">Normale</option><option value="30">Grande</option><option value="36">Très grande</option></select>
   <label for="micro">Micro</label><select id="micro"><option value="">Micro par défaut</option></select>
   <p>Branche ton micro-cravate avant d'ouvrir la caméra, puis choisis-le ici. La barre verte bouge quand le micro t'entend.</p>
+  <label for="son">Son</label><select id="son"></select>
+  <button class="creux" id="testSon" style="width:100%;margin-top:10px">Comparer les 4 sons</button>
   <label for="auto">Après une prise</label><select id="auto"><option value="">Rester sur la scène</option><option value="1">Passer à la scène suivante</option></select>
   <div class="rang"><button class="plein" data-r="ok">Fermer</button></div></dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i), SITE='site' in document.documentElement.dataset; /* SITE : version installée sur marchéo.fr */
-const LIEN='https://www.xn--marcho-fva.fr/tournage/appli.html';
+const LIEN='https://xn--marcho-fva.fr/tournage/appli.html';
 const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem('tournage.'+k))??d}catch{return d}};
 const ecrire=(k,v)=>{try{localStorage.setItem('tournage.'+k,JSON.stringify(v))}catch{}};
-const S=Object.assign({onglet:'cam',lieu:'tous',scene:{},seul:false,face:'user',res:'4k',decompte:0,taille:25,auto:false,micro:''},lire('etat',{}));
+const S=Object.assign({son:'brut',onglet:'cam',lieu:'tous',scene:{},seul:false,face:'user',res:'4k',decompte:0,taille:25,auto:false,micro:''},lire('etat',{}));
 const garder=()=>ecrire('etat',S);
 const el=(t,p={},...e)=>{const n=Object.assign(document.createElement(t),p);n.append(...e);return n};
 const svg=d=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');for(const x of d.split('|')){const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',x);s.append(p)}return s};
@@ -295,7 +301,9 @@ async function lireBase(j){
   return {scripts:await dechiffrer(l.scripts.cle),suivi:l.suivi};
 }
 /* scripts.bin est illisible sans la clé, que la base ne donne qu'à l'admin. */
+let cleT='';
 async function dechiffrer(cle){
+  cleT=cle;
   let b;try{const r=await fetch('scripts.bin');if(!r.ok)throw 0;b=await r.arrayBuffer()}catch{throw horsLigne()}
   const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(cle),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
   const clair=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
@@ -313,6 +321,23 @@ async function envoyerSite(){
     if(JSON.stringify(attente)===d){attente={};ecrire('attente',attente)}
   }}catch(e){console.warn('avancement non envoyé',e.message)}
   envoi=false;
+}
+/* Envoi chiffré avec la même clé que les scripts : le fichier déposé est illisible pour les autres. */
+async function envoyerChiffre(nom,infos,blob){
+  const j=await jeton(); if(!cleT)await lireBase(j);
+  const tete=new TextEncoder().encode(JSON.stringify({...infos,type:blob.type,appareil:navigator.userAgent,modele:await navigator.userAgentData?.getHighEntropyValues?.(['model','platformVersion','fullVersionList']).catch(()=>null)}));
+  const clair=await new Blob([new Uint32Array([tete.length]),tete,blob]).arrayBuffer(), iv=crypto.getRandomValues(new Uint8Array(12));
+  const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(cleT),c=>c.charCodeAt(0)),'AES-GCM',false,['encrypt']);
+  /* Le dépôt n'accepte que des types audio ou vidéo, d'où le type annoncé. */
+  const corps=new Blob([iv,await crypto.subtle.encrypt({name:'AES-GCM',iv},k,clair)],{type:'video/mp4'});
+  const r=await fetch(BASE+'/storage/v1/object/social-rushes/tournage/'+nom+'_'+crypto.randomUUID()+'.bin',{method:'POST',headers:{apikey:CLE,Authorization:'Bearer '+j,'Content-Type':'video/mp4'},body:corps});
+  if(!r.ok)throw Error(r.status+' '+await r.text());
+}
+async function envoyerPrise(p){
+  const b=$('envoi'), fin=m=>{b.textContent=m;b.disabled=false};
+  if(p.taille>200e6)return fin('Trop lourde pour l\'envoi');
+  b.disabled=true;b.textContent='Envoi…';
+  try{const {blob,...infos}=p;await envoyerChiffre(p.scene+'_prise-'+p.n,infos,blob);fin('Envoyée');b.disabled=true}catch(e){console.warn(e);fin('Pas envoyée, réessayer')}
 }
 function seConnecter(){
   const f=$('connexion').querySelector('form'), dire=m=>{$('cxErreur').textContent=m;$('cxErreur').hidden=!m};
@@ -403,6 +428,10 @@ function accueil(){
 function filmer(id){S.scene[S.onglet]=id;garder();location.hash='film'}
 
 /* ---------- Tournage ---------- */
+/* Quatre façons de prendre le micro. Laquelle sonne le mieux dépend du téléphone : le test des réglages les compare. */
+const son_=(e,n,g,c)=>({echoCancellation:e,noiseSuppression:n,autoGainControl:g,...(c&&{channelCount:{ideal:c}})});
+const SONS={brut:son_(false,false,false),stereo:son_(false,false,false,2),fort:son_(false,false,true),voix:son_(true,true,true)};
+const NOMS_SONS={brut:'Son 1, naturel',stereo:'Son 2, stéréo',fort:'Son 3, volume remonté',voix:'Son 4, voix nettoyée'};
 let flux=null, enreg=null, etat='pret', debut=0, tic=0, son=null, pic=0, ouverture=0;
 const voix=()=>S.onglet==='voix';
 const scene=()=>parId[S.scene[S.onglet]]||file()[0]||scenes[S.onglet][0];
@@ -445,7 +474,7 @@ async function ouvrir(){
   veiller();
   fermer(); const moi=++ouverture;
   if(S.seul){$('porte').hidden=true;peindre();return}
-  const g=S.res==='4k'?[3840,2160]:[1920,1080], audio={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
+  const g=S.res==='4k'?[3840,2160]:[1920,1080], audio={...SONS[S.son]||SONS.brut};
   if(S.micro)audio.deviceId={ideal:S.micro};
   try{
     if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error(),{name:'NotAllowedError'});
@@ -467,7 +496,7 @@ async function ouvrir(){
 }
 function ecouter(f){
   try{
-    son=new AudioContext();son.resume().catch(()=>{});const a=son.createAnalyser();a.fftSize=8192;son.createMediaStreamSource(f).connect(a);const b=new Float32Array(8192),n=$('niveau').firstChild;
+    son=new AudioContext({latencyHint:'playback',sinkId:{type:'none'}});son.resume().catch(()=>{});const a=son.createAnalyser();a.fftSize=8192;son.createMediaStreamSource(f).connect(a);const b=new Float32Array(8192),n=$('niveau').firstChild;
     clearInterval(tic);tic=setInterval(()=>{a.getFloatTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x));if(etat==='enr')pic=Math.max(pic,m);n.style.transform='scaleX('+Math.min(1,Math.sqrt(m))+')';if(etat==='enr'){const s=Math.floor((performance.now()-debut)/1000);$('rec').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},100);
   }catch(e){console.warn(e)}
 }
@@ -509,7 +538,7 @@ async function ranger(s,genre,blob,duree,f){
   if(blob.size<1000){info('Cette prise est vide. Refais-la.');peindre();return}
   const v=f.getVideoTracks()[0]?.getSettings()||{}, n=Math.max(0,...prises.filter(p=>p.scene===s.id).map(p=>p.n))+1;
   const im=genre==='cam'&&blob.type.includes('mp4')?await images(blob).catch(()=>0):0;
-  const el_=$('vue'), p={scene:s.id,n,genre,blob,duree,taille:blob.size,l:el_.videoWidth||v.width||0,h:el_.videoHeight||v.height||0,ips:im?Math.round(im/duree):0,quand:Date.now(),enr:false,texte:texte(s)};
+  const el_=$('vue'), p={scene:s.id,n,genre,blob,duree,taille:blob.size,l:el_.videoWidth||v.width||0,h:el_.videoHeight||v.height||0,ips:im?Math.round(im/duree):0,quand:Date.now(),enr:false,texte:texte(s),tech:tech(f,blob)};
   if(genre==='voix')p.l=p.h=0;
   const garde=await ajouter(p); noter(s.id,'f',nb(s.id)); peindre();
   const m='Prise '+n+' : '+duree.toFixed(0)+' s'+(p.l?', '+p.l+' × '+p.h:'')+(p.ips?', '+p.ips+' images/s':'')+', '+mo(p.taille)+'.';
@@ -521,6 +550,7 @@ async function ranger(s,genre,blob,duree,f){
   else info(m,revoir);
   if(S.auto&&garde){const l=file().includes(s)?file():scenes[genre],x=l[l.indexOf(s)+1];if(x&&scene()===s){S.scene[genre]=x.id;garder();peindre()}}
 }
+const tech=(f,blob)=>{try{const a=f.getAudioTracks()[0];return {type:blob.type,micro:a?.label,son:a?.getSettings(),image:f.getVideoTracks()[0]?.getSettings(),pic}}catch{return null}};
 /* Compte les images réellement enregistrées dans un MP4, pour voir si le téléphone suit. */
 async function images(blob){
   const b=new DataView(await blob.arrayBuffer()), nom=o=>String.fromCharCode(b.getUint8(o),b.getUint8(o+1),b.getUint8(o+2),b.getUint8(o+3));
@@ -549,7 +579,7 @@ $('activer').onclick=ouvrir;
 $('vue').onloadedmetadata=$('vue').onresize=()=>peindre();
 $('sansCamera').onclick=()=>{S.seul=true;garder();ouvrir()};
 $('copier').onclick=async()=>{try{await navigator.clipboard.writeText(LIEN);$('copier').textContent='Lien copié'}catch{$('copier').textContent='Copie impossible ici'}};
-$('reglages').onclick=()=>{$('taille').value=S.taille;$('auto').value=S.auto?'1':'';$('regl').showModal()};
+$('reglages').onclick=()=>{$('taille').value=S.taille;$('auto').value=S.auto?'1':'';$('son').value=S.son;$('regl').showModal()};
 $('taille').onchange=()=>{S.taille=+$('taille').value;garder();peindre()};
 $('auto').onchange=()=>{S.auto=!!$('auto').value;garder()};
 $('micro').onchange=()=>{S.micro=$('micro').value;garder();ouvrir()};
@@ -562,9 +592,40 @@ addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{
   if($('film').hidden)return;
   if(document.hidden)arreter();else veiller();
-  if(document.hidden)return;
+  if(document.hidden||document.querySelector('dialog[open]'))return;
   if(!S.seul&&$('porte').hidden&&(!flux||flux.getTracks().some(t=>t.readyState==='ended')))ouvrir();
 });
+$('son').replaceChildren(...Object.keys(SONS).map(k=>el('option',{value:k,textContent:NOMS_SONS[k]})));
+$('son').onchange=()=>{S.son=$('son').value;garder();if(!$('film').hidden)ouvrir()};
+/* Enregistre la même phrase avec chaque réglage, l'un après l'autre, puis laisse choisir à l'oreille. */
+let essaiFini=false;
+$('testSon').onclick=()=>{
+  if(etat!=='pret')return;
+  $('regl').close();fermer();essaiFini=false;$('essaiListe').replaceChildren();$('essaiTxt').className='';
+  $('essaiTxt').textContent='Tiens le téléphone comme pour filmer. L\'appli t\'enregistre 4 fois de suite, 5 secondes à chaque fois : lis la phrase affichée à chaque fois.'+(SITE?' Les 4 essais partent aussi à Claude, chiffrés, pour vérifier le son.':'');
+  $('essaiGo').hidden=false;$('essaiGo').textContent='Démarrer';$('essai').showModal();
+};
+$('essaiGo').onclick=async()=>{
+  $('essaiGo').hidden=true;$('essaiListe').replaceChildren();const l=[];essaiFini=false;
+  try{
+    for(const [i,k] of Object.keys(SONS).entries()){
+      $('essaiTxt').className='';$('essaiTxt').textContent='Son '+(i+1)+' sur 4, prépare-toi…';
+      const f=await navigator.mediaDevices.getUserMedia({audio:{...SONS[k],...(S.micro&&{deviceId:{ideal:S.micro}})}});await pause(900);
+      if(!$('essai').open){f.getTracks().forEach(t=>t.stop());return}
+      const type=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus'].find(m=>MediaRecorder.isTypeSupported(m))||'', m=[], r=new MediaRecorder(f,{...(type&&{mimeType:type}),audioBitsPerSecond:192e3});
+      r.ondataavailable=e=>m.push(e.data);const fin=new Promise(ok=>r.onstop=ok);r.start();
+      $('essaiTxt').className='lire';$('essaiTxt').textContent='Son '+(i+1)+' sur 4, lis : «\u00a0Moi c\'est Paul, primeur et fils de primeur.\u00a0»';
+      await pause(5000);r.stop();await fin;const t=f.getAudioTracks()[0];l.push({k,blob:new Blob(m,{type:r.mimeType}),reglage:t.getSettings(),micro:t.label});f.getTracks().forEach(t=>t.stop());
+      if(!$('essai').open)return;
+    }
+  }catch(e){console.warn(e);$('essaiTxt').className='';$('essaiTxt').textContent='Le micro ne répond pas. Vérifie son autorisation, puis réessaie.';$('essaiGo').hidden=false;$('essaiGo').textContent='Réessayer';return}
+  essaiFini=true;$('essaiTxt').className='';
+  $('essaiListe').replaceChildren(...l.map(x=>{const c=el('button',{className:'creux',textContent:'Garder',onclick(){S.son=x.k;garder();$('essai').close()}});return el('div',{className:'essai'},el('b',{textContent:NOMS_SONS[x.k]}),el('audio',{controls:true,src:URL.createObjectURL(x.blob)}),c)}));
+  const dire=m=>{$('essaiTxt').textContent='Écoute les 4 essais, puis touche «\u00a0Garder\u00a0» sur celui qui sonne le mieux. '+m};dire('');
+  if(SITE){dire('Envoi à Claude…');envoyerChiffre('essai-son',{essais:l.map(({blob,...x})=>({...x,taille:blob.size,type:blob.type}))},new Blob(l.map(x=>x.blob))).then(()=>dire('Les essais sont envoyés à Claude.'),e=>{console.warn(e);dire('L\'envoi à Claude n\'a pas marché, ce n\'est pas grave.')})}
+};
+$('essaiNon').onclick=()=>$('essai').close();
+$('essai').onclose=()=>{$('essaiListe').querySelectorAll('audio').forEach(a=>{a.pause();URL.revokeObjectURL(a.src)});$('essaiListe').replaceChildren();if(!$('film').hidden&&!flux)ouvrir();if(essaiFini)info(NOMS_SONS[S.son]+' est gardé pour les prochaines prises.')};
 let edite=null;
 function editer(id,v){const s=parId[id];if(!s)return;edite=s;$('editTxt').value=v??texte(s);$('edition').showModal()}
 $('modifier').onclick=()=>editer(scene().id);
@@ -584,8 +645,11 @@ function lireClip(p){
   d.querySelector('h2').textContent=(parId[p.scene]?.nom||p.scene)+', prise '+p.n;d.children[1].replaceChildren(v);
   d.onclick=async e=>{const r=e.target.dataset.r;if(!r)return;d.close();
     if(r==='suppr'){await supprimer([p]);noter(p.scene,'f',nb(p.scene));rafraichir()}
-    if(r==='refaire'){S.onglet=p.genre;S.scene[p.genre]=p.scene;S.seul=false;garder();if(location.hash==='#film'){if(!flux)ouvrir();peindre()}else location.hash='film'}};
-  d.onclose=()=>{v.pause();d.children[1].replaceChildren();setTimeout(()=>URL.revokeObjectURL(u),500)};
+    if(r==='refaire'){S.onglet=p.genre;S.scene[p.genre]=p.scene;S.seul=false;garder();if(location.hash==='#film')peindre();else location.hash='film'}};
+  /* Micro et caméra coupés pendant la relecture : sinon Android change la qualité du son. */
+  const tournait=!!flux&&!$('film').hidden;if(tournait)fermer();
+  d.onclose=()=>{v.pause();d.children[1].replaceChildren();if(tournait&&!$('film').hidden&&!flux)ouvrir();setTimeout(()=>URL.revokeObjectURL(u),500)};
+  $('envoi').hidden=!SITE;$('envoi').disabled=false;$('envoi').textContent='Envoyer à Claude';$('envoi').onclick=()=>envoyerPrise(p);
   d.showModal();v.play().catch(()=>{});
 }
 let table;const crc=async blob=>{table??=Uint32Array.from({length:256},(_,n)=>{for(let k=8;k--;)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});let c=~0;for(let o=0;o<blob.size;o+=4<<20){for(const x of new Uint8Array(await blob.slice(o,o+(4<<20)).arrayBuffer()))c=table[(c^x)&255]^(c>>>8)}return ~c>>>0};
