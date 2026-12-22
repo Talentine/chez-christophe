@@ -1,4 +1,5 @@
-// Edge Function — social-meta v11 (v10 + chaque réel publié sur Instagram, normal ou essai, part aussi en réel sur la Page Facebook, 22/12)
+// Edge Function — social-meta v12 (v11 + réels programmés dans Meta, sans fichier au Studio, et carrousels sur la Page Facebook, 22/12)
+// v11 (v10 + chaque réel publié sur Instagram, normal ou essai, part aussi en réel sur la Page Facebook, 22/12)
 // v10 : adresses de fichiers autorisées : site marchéo.fr/assets/social et dossier Higgsfield de Paul, 19/12
 // Connexion du CRM réseaux sociaux (admin) à l'API officielle de Meta (Graph API) pour le compte Instagram
 // professionnel marcheo.fr et la Page Facebook Marchéo.fr.
@@ -15,7 +16,7 @@
 //               Fichiers acceptés (v10) : stockage social-videos du Studio, https://xn--marcho-fva.fr/assets/social/
 //               (fichiers du dépôt) et le dossier Higgsfield du compte Marchéo (vidéos montées par Claude).
 //               v11 : à chaque passage, les réels publiés sur Instagram (normaux ET essais) partent aussi en réel sur la
-//               Page Facebook Marchéo (même vidéo, même légende), 2 par passage ; lien dans social_contenus.lien_fb.
+//               Page Facebook Marchéo (même vidéo, même légende), carrousels compris (v12), 2 par passage ; lien dans social_contenus.lien_fb.
 //   facebook  : { ids: number[] } publie tout de suite sur la Page des réels déjà sortis sur Instagram (rattrapage).
 //   media     : { ig_media_id } adresse de lecture fraîche d'une de nos vidéos (aperçu et remix dans l'admin).
 //   depot     : dépôt d'une vidéo depuis le PC (adresse d'envoi à usage unique + fiche du Studio) ;
@@ -136,15 +137,38 @@ async function reelsPage(page: string, jp: string): Promise<{ id: string; d: str
 }
 
 // Publication d'un réel sur la Page en 3 temps (API Reels de Facebook) : start, envoi par adresse (file_url), finish.
-async function publierReelPage(page: string, jp: string, video: string, description: string): Promise<string> {
+// La vidéo est soit une adresse publique, soit son contenu (l'adresse des vidéos d'Instagram est refusée par Facebook).
+async function publierReelPage(page: string, jp: string, video: string | ArrayBuffer, description: string): Promise<string> {
   const s = await graphPost('/' + page + '/video_reels', jp, { upload_phase: 'start' })
   const vid = String(s.video_id || '')
   if (!vid) throw new Error('Facebook n’a pas donné d’identifiant vidéo')
-  const r = await fetch('https://rupload.facebook.com/video-upload/v23.0/' + vid, { method: 'POST', headers: { Authorization: 'OAuth ' + jp, file_url: video }, signal: AbortSignal.timeout(60000) })
+  const r = await fetch('https://rupload.facebook.com/video-upload/v23.0/' + vid, { method: 'POST', signal: AbortSignal.timeout(60000),
+    ...(typeof video === 'string' ? { headers: { Authorization: 'OAuth ' + jp, file_url: video } }
+      : { headers: { Authorization: 'OAuth ' + jp, offset: '0', file_size: String(video.byteLength), 'Content-Type': 'application/octet-stream' }, body: video }) })
   const j = await r.json().catch(() => ({}))
   if (!r.ok || !j.success) throw new Error('Envoi de la vidéo à Facebook refusé : ' + String((j.debug_info && j.debug_info.message) || (j.error && j.error.message) || ('HTTP ' + r.status)).slice(0, 200))
   await graphPost('/' + page + '/video_reels', jp, { upload_phase: 'finish', video_id: vid, video_state: 'PUBLISHED', description })
   return vid
+}
+
+async function telecharger(u: string): Promise<ArrayBuffer> {
+  const r = await fetch(u, { signal: AbortSignal.timeout(45000) })
+  if (!r.ok) throw new Error('Fichier Instagram illisible : HTTP ' + r.status)
+  return await r.arrayBuffer()
+}
+
+// Carrousel (v12) : les photos Instagram sont envoyées sans être publiées, puis réunies dans une seule publication de la Page.
+async function publierCarrouselPage(page: string, jp: string, images: string[], message: string): Promise<string> {
+  const params: Record<string, string> = { message }
+  for (let i = 0; i < images.length; i++) {
+    const f = new FormData()
+    f.set('access_token', jp); f.set('published', 'false'); f.set('source', new Blob([await telecharger(images[i])], { type: 'image/jpeg' }), 'image.jpg')
+    const r = await fetch('https://graph.facebook.com/v23.0/' + page + '/photos', { method: 'POST', body: f, signal: AbortSignal.timeout(60000) })
+    const j = await r.json().catch(() => ({}))
+    if (!r.ok || !j.id) throw Object.assign(new Error('Photo refusée par Facebook : ' + String((j.error && j.error.message) || ('HTTP ' + r.status)).slice(0, 200)), { code: j.error && j.error.code })
+    params['attached_media[' + i + ']'] = JSON.stringify({ media_fbid: String(j.id) })
+  }
+  return String((await graphPost('/' + page + '/feed', jp, params)).id)
 }
 
 Deno.serve(async (req) => {
@@ -367,8 +391,8 @@ Deno.serve(async (req) => {
     const versFacebook = async (ids: number[] | null): Promise<Record<string, unknown>[]> => {
       const out: Record<string, unknown>[] = []
       if (!cx.page_id) return [{ erreur: 'Page Facebook inconnue : lancez « Vérifier la connexion ».' }]
-      let q = service.from('social_contenus').select('id,legende,hashtags,fichier,format,publication,publie_le')
-        .eq('statut', 'publie').not('ig_media_id', 'is', null).is('lien_fb', null).in('format', ['reel', 'reel_essai'])
+      let q = service.from('social_contenus').select('id,legende,hashtags,fichier,format,publication,publie_le,ig_media_id')
+        .eq('statut', 'publie').not('ig_media_id', 'is', null).is('lien_fb', null).in('format', ['reel', 'reel_essai', 'carrousel'])
       q = ids ? q.in('id', ids) : q.gte('publie_le', FB_DEPUIS)
       const { data } = await q.order('publie_le').limit(60)
       const liste = (data || []).filter((c: { publication: unknown }) => {
@@ -393,9 +417,23 @@ Deno.serve(async (req) => {
         const t = Date.parse(String(c.publie_le || '')) || 0
         const ex = deja.find((v) => v.d && v.d === debutLegende(description) && Math.abs(v.t - t) < 40 * 60000)
         if (ex) { await noterFb({ etat: 'publie', video: ex.id, deja: true }, 'https://www.facebook.com/reel/' + ex.id); out.push({ id: c.id, deja_sur_facebook: ex.id }); continue }
-        if (!c.fichier) { await noterFb({ etat: 'erreur', erreur: 'Pas de fichier vidéo dans la fiche.' }); out.push({ id: c.id, erreur: 'fichier' }); continue }
         try {
-          const vid = await publierReelPage(cx.page_id, jp, String(c.fichier), description)
+          if (c.format === 'carrousel') {
+            const m = await graph('/' + c.ig_media_id, jeton, { fields: 'children{media_url,media_type}' })
+            const images = ((m.children && m.children.data) || []).filter((x: { media_type?: string; media_url?: string }) => x.media_type === 'IMAGE' && x.media_url).map((x: { media_url: string }) => x.media_url)
+            if (!images.length) throw new Error('Carrousel sans photo lisible sur Instagram')
+            const post = await publierCarrouselPage(cx.page_id, jp, images, description)
+            await noterFb({ etat: 'publie', post }, 'https://www.facebook.com/' + post)
+            out.push({ id: c.id, facebook: post }); reussi = true; continue
+          }
+          // réel programmé dans Meta : pas de fichier au Studio, on reprend la vidéo d'Instagram
+          let video: string | ArrayBuffer = String(c.fichier || '')
+          if (!video) {
+            const m = await graph('/' + c.ig_media_id, jeton, { fields: 'media_url' })
+            if (!m.media_url) throw new Error('Vidéo indisponible sur Instagram')
+            video = await telecharger(String(m.media_url))
+          }
+          const vid = await publierReelPage(cx.page_id, jp, video, description)
           await noterFb({ etat: 'publie', video: vid }, 'https://www.facebook.com/reel/' + vid)
           out.push({ id: c.id, facebook: vid }); reussi = true
         } catch (e) {
