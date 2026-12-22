@@ -84,7 +84,7 @@ Dans Marchéo, chaque commande arrive avec le créneau choisi par le client et s
 
 ## Faut-il livrer les bouquets de Saint-Valentin ?
 
-Livrer est utile si une partie de vos clients offre à quelqu'un qui habite ailleurs dans votre ville ou au bureau. Gardez alors une zone courte, deux ou trois créneaux fixes et des frais clairs. Pour le 14 février 2027, un dimanche, la livraison se fera surtout à domicile : demandez un numéro de téléphone du destinataire pour ne pas repartir avec le bouquet.
+Livrer est utile si une partie de vos clients offre à quelqu'un qui habite ailleurs dans votre ville ou au bureau. Gardez alors une zone courte, deux ou trois créneaux fixes et des frais clairs. Pour le 14 février 2027, un dimanche, la livraison se fera surtout à domicile : demandez à la commande le numéro de téléphone du destinataire, le code d'accès, l'étage et le nom sur l'interphone, et précisez si c'est une surprise, pour ne pas repartir avec le bouquet. Regroupez les adresses par quartier la veille au soir et annoncez des créneaux larges plutôt qu'une heure précise.
 
 Marchéo ne livre pas et n'a pas de coursiers : la formule Click & Collect + Livraison à 59 € par mois vous donne la zone, les créneaux, le minimum de commande, les frais et la liste des livraisons, et c'est vous ou votre équipe qui livrez. Notre guide [fleuriste livraison à domicile](/blog/fleuriste-livraison-a-domicile) détaille la zone, les frais et le message de la carte.
 
