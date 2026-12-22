@@ -1,4 +1,5 @@
-// Edge Function — social-meta v3
+// Edge Function — social-meta v11 (v10 + chaque réel publié sur Instagram, normal ou essai, part aussi en réel sur la Page Facebook, 22/12)
+// v10 : adresses de fichiers autorisées : site marchéo.fr/assets/social et dossier Higgsfield de Paul, 19/12
 // Connexion du CRM réseaux sociaux (admin) à l'API officielle de Meta (Graph API) pour le compte Instagram
 // professionnel marcheo.fr et la Page Facebook Marchéo.fr.
 //
@@ -10,6 +11,12 @@
 //               publications avec J'aime et commentaires).
 //   hashtags  : { tags: string[] } meilleures publications du moment pour chaque mot-dièse (tendances).
 //   publier   : publie sur Instagram les réels « programmé » du Studio dont l'heure est passée (toutes les 5 min).
+//               Carrousels (format 'carrousel') : images JPEG de script.carrousel.images (2 à 10), conteneurs enfants + CAROUSEL.
+//               Fichiers acceptés (v10) : stockage social-videos du Studio, https://xn--marcho-fva.fr/assets/social/
+//               (fichiers du dépôt) et le dossier Higgsfield du compte Marchéo (vidéos montées par Claude).
+//               v11 : à chaque passage, les réels publiés sur Instagram (normaux ET essais) partent aussi en réel sur la
+//               Page Facebook Marchéo (même vidéo, même légende), 2 par passage ; lien dans social_contenus.lien_fb.
+//   facebook  : { ids: number[] } publie tout de suite sur la Page des réels déjà sortis sur Instagram (rattrapage).
 //   media     : { ig_media_id } adresse de lecture fraîche d'une de nos vidéos (aperçu et remix dans l'admin).
 //   depot     : dépôt d'une vidéo depuis le PC (adresse d'envoi à usage unique + fiche du Studio) ;
 //               { couverture: true } renvoie aussi une adresse pour la couverture (JPEG), envoyée à Instagram en cover_url.
@@ -28,6 +35,12 @@ const cors = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 const json = (s: number, c: unknown) => new Response(JSON.stringify(c), { status: s, headers: { ...cors, 'Content-Type': 'application/json' } })
+
+// Adresses de fichiers acceptées à la publication, en plus du stockage social-videos du Studio (v10, accord de Paul 19/12).
+const AUTRES_ORIGINES = [
+  'https://xn--marcho-fva.fr/assets/social/',
+  'https://d2ol7oe51mr4n9.cloudfront.net/user_3Ik83YqD75C5vRWe24tODfUjMks/',
+]
 
 type Cx = { jeton: string | null; ig_user_id: string | null; page_id: string | null; cle_cron: string; detail: Record<string, unknown> }
 
@@ -60,6 +73,20 @@ async function graphPost(chemin: string, jeton: string, params: Record<string, s
 
 const n = (v: unknown) => (typeof v === 'number' && isFinite(v) ? v : null)
 
+// Étiquette « Infos IA » d'Instagram (demande de Paul, 12/12) : is_ai_generated=true sur le conteneur publié
+// (réel, essai, conteneur CAROUSEL ; jamais sur les enfants d'un carrousel, Meta refuse). Si Meta rejette le
+// paramètre, on recrée le conteneur sans lui pour ne pas bloquer la publication (noté dans publication.ia).
+async function conteneurIA(ig: string, jeton: string, params: Record<string, string>): Promise<{ id: string; ia: boolean }> {
+  try {
+    const k = await graphPost('/' + ig + '/media', jeton, { ...params, is_ai_generated: 'true' })
+    return { id: String(k.id), ia: true }
+  } catch (e) {
+    if (!/is_ai_generated|param/i.test(String((e as Error).message))) throw e
+    const k = await graphPost('/' + ig + '/media', jeton, params)
+    return { id: String(k.id), ia: false }
+  }
+}
+
 async function insights(id: string, produit: string, jeton: string) {
   const reel = produit === 'REELS'
   const essais = reel
@@ -83,6 +110,41 @@ async function parLots<T, R>(items: T[], taille: number, f: (x: T) => Promise<R>
   const out: R[] = []
   for (let i = 0; i < items.length; i += taille) out.push(...await Promise.all(items.slice(i, i + taille).map(f)))
   return out
+}
+
+// ── Page Facebook (v11, demande de Paul 22/12) : tout ce qui sort sur Instagram en réel (normal ou essai) est aussi
+// publié en réel sur la Page Marchéo, avec la même vidéo et la même légende. Toujours avec le jeton de la Page,
+// jamais depuis un profil personnel. Il faut la permission pages_manage_posts dans le jeton Meta.
+const FB_DEPUIS = '2026-12-22T11:00:00Z' // passage automatique : réels Instagram publiés après cette date (avant : action facebook)
+const FB_PAR_PASSAGE = 2
+const debutLegende = (s: unknown) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+const droitManquant = (e: unknown) => {
+  const c = (e as { code?: number }).code
+  return c === 10 || c === 190 || c === 200 || /permission|pages_manage_posts/i.test(String((e as Error).message))
+}
+
+async function jetonPage(page: string, jeton: string): Promise<string> {
+  const p = await graph('/' + page, jeton, { fields: 'access_token' })
+  if (!p.access_token) throw Object.assign(new Error('Jeton de la Page introuvable (pages_show_list ?)'), { code: 200 })
+  return String(p.access_token)
+}
+
+// Réels déjà présents sur la Page (pour ne jamais mettre deux fois la même vidéo, ex. partage automatique de Meta).
+async function reelsPage(page: string, jp: string): Promise<{ id: string; d: string; t: number }[]> {
+  const j = await graph('/' + page + '/video_reels', jp, { fields: 'id,description,created_time', limit: '80' })
+  return (j.data || []).map((v: { id: string; description?: string; created_time?: string }) => ({ id: String(v.id), d: debutLegende(v.description), t: Date.parse(String(v.created_time || '')) || 0 }))
+}
+
+// Publication d'un réel sur la Page en 3 temps (API Reels de Facebook) : start, envoi par adresse (file_url), finish.
+async function publierReelPage(page: string, jp: string, video: string, description: string): Promise<string> {
+  const s = await graphPost('/' + page + '/video_reels', jp, { upload_phase: 'start' })
+  const vid = String(s.video_id || '')
+  if (!vid) throw new Error('Facebook n’a pas donné d’identifiant vidéo')
+  const r = await fetch('https://rupload.facebook.com/video-upload/v23.0/' + vid, { method: 'POST', headers: { Authorization: 'OAuth ' + jp, file_url: video }, signal: AbortSignal.timeout(60000) })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok || !j.success) throw new Error('Envoi de la vidéo à Facebook refusé : ' + String((j.debug_info && j.debug_info.message) || (j.error && j.error.message) || ('HTTP ' + r.status)).slice(0, 200))
+  await graphPost('/' + page + '/video_reels', jp, { upload_phase: 'finish', video_id: vid, video_state: 'PUBLISHED', description })
+  return vid
 }
 
 Deno.serve(async (req) => {
@@ -301,13 +363,66 @@ Deno.serve(async (req) => {
       return json(200, { ok: true, video_id: vid, chemin, upload_url: s.signedUrl })
     }
 
+    // ── Page Facebook (v11) : réels Instagram publiés (normaux et essais) → réel sur la Page.
+    const versFacebook = async (ids: number[] | null): Promise<Record<string, unknown>[]> => {
+      const out: Record<string, unknown>[] = []
+      if (!cx.page_id) return [{ erreur: 'Page Facebook inconnue : lancez « Vérifier la connexion ».' }]
+      let q = service.from('social_contenus').select('id,legende,hashtags,fichier,format,publication,publie_le')
+        .eq('statut', 'publie').not('ig_media_id', 'is', null).is('lien_fb', null).in('format', ['reel', 'reel_essai'])
+      q = ids ? q.in('id', ids) : q.gte('publie_le', FB_DEPUIS)
+      const { data } = await q.order('publie_le').limit(60)
+      const liste = (data || []).filter((c: { publication: unknown }) => {
+        const fb = ((c.publication || {}) as Record<string, any>).fb
+        return !fb || !fb.etat || (ids !== null && fb.etat === 'erreur')
+      }).slice(0, ids ? 12 : FB_PAR_PASSAGE)
+      if (!liste.length) return out
+      const erreurConnexion = async (e: unknown) => {
+        await noter({ detail: { ...cx.detail, fb_erreur: String((e as Error).message).slice(0, 240), fb_erreur_le: new Date().toISOString() } })
+        return { erreur: 'Facebook : ' + String((e as Error).message).slice(0, 160) }
+      }
+      let jp: string, deja: { id: string; d: string; t: number }[]
+      try { jp = await jetonPage(cx.page_id, jeton); deja = await reelsPage(cx.page_id, jp) }
+      catch (e) { return [await erreurConnexion(e)] }
+      let reussi = false
+      for (const c of liste) {
+        const pub = (c.publication || {}) as Record<string, unknown>
+        const noterFb = (fb: Record<string, unknown>, lien?: string) => service.from('social_contenus')
+          .update({ publication: { ...pub, fb: { ...fb, le: new Date().toISOString() } }, ...(lien ? { lien_fb: lien } : {}) }).eq('id', c.id)
+        const description = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
+        // déjà sur la Page (même début de légende, posté à moins de 40 min de la sortie Instagram) : on note le lien, rien n'est republié
+        const t = Date.parse(String(c.publie_le || '')) || 0
+        const ex = deja.find((v) => v.d && v.d === debutLegende(description) && Math.abs(v.t - t) < 40 * 60000)
+        if (ex) { await noterFb({ etat: 'publie', video: ex.id, deja: true }, 'https://www.facebook.com/reel/' + ex.id); out.push({ id: c.id, deja_sur_facebook: ex.id }); continue }
+        if (!c.fichier) { await noterFb({ etat: 'erreur', erreur: 'Pas de fichier vidéo dans la fiche.' }); out.push({ id: c.id, erreur: 'fichier' }); continue }
+        try {
+          const vid = await publierReelPage(cx.page_id, jp, String(c.fichier), description)
+          await noterFb({ etat: 'publie', video: vid }, 'https://www.facebook.com/reel/' + vid)
+          out.push({ id: c.id, facebook: vid }); reussi = true
+        } catch (e) {
+          // droit manquant (jeton sans pages_manage_posts…) : rien n'est marqué sur la fiche, on réessaiera après la reconnexion
+          if (droitManquant(e)) { out.push(await erreurConnexion(e)); break }
+          await noterFb({ etat: 'erreur', erreur: String((e as Error).message).slice(0, 240) })
+          out.push({ id: c.id, erreur: String((e as Error).message).slice(0, 120) })
+        }
+      }
+      if (reussi && (cx.detail || {} as Record<string, unknown>).fb_erreur) await noter({ detail: { ...cx.detail, fb_erreur: null, fb_erreur_le: null } })
+      return out
+    }
+
+    if (action === 'facebook') {
+      const ids = (Array.isArray(corps.ids) ? corps.ids : []).map(Number).filter((x: number) => Number.isInteger(x) && x > 0).slice(0, 50)
+      if (!ids.length) return json(400, { error: 'ids manquants' })
+      return json(200, { ok: true, facebook: await versFacebook(ids) })
+    }
+
     if (action === 'publier') {
       // Réels « programmé » du Studio dont l'heure est passée. Deux temps (Meta traite la vidéo avant de la publier) :
       // 1) création du conteneur, 2) au passage suivant, publication quand le conteneur est prêt.
       // Une seule tentative de publication : en cas d'échec, l'état passe à « erreur » et rien n'est renvoyé.
       // Exception (règle de Paul, 12/12) : un réel d'essai qui bloque repart une fois en réel normal (publication.repli).
       const prefixe = url + '/storage/v1/object/public/social-videos/'
-      const { data: aFaire } = await service.from('social_contenus').select('id,titre,legende,hashtags,fichier,couverture,format,essai,publication,date_prevue')
+      const permis = (u: string) => u.startsWith(prefixe) || AUTRES_ORIGINES.some((p) => u.startsWith(p))
+      const { data: aFaire } = await service.from('social_contenus').select('id,titre,legende,hashtags,fichier,couverture,format,essai,publication,date_prevue,script')
         .eq('statut', 'programme').lte('date_prevue', new Date().toISOString()).is('ig_media_id', null).order('date_prevue').limit(6)
       const res: Record<string, unknown>[] = []
       for (const c of aFaire || []) {
@@ -320,15 +435,27 @@ Deno.serve(async (req) => {
           : maj({ etat: 'erreur', erreur })
         if (['publie', 'erreur', 'publication'].includes(String(pub.etat || ''))) continue
         try {
+          if (!pub.conteneur && c.format === 'carrousel') {
+            // Carrousel : une image par conteneur enfant, puis le conteneur CAROUSEL qui porte la légende.
+            const imgs = (((c.script || {}) as Record<string, any>).carrousel || {}).images
+            const liste = (Array.isArray(imgs) ? imgs : []).map(String).filter((u: string) => permis(u) && /\.jpe?g$/i.test(u))
+            if (liste.length < 2 || liste.length > 10) { await maj({ etat: 'erreur', erreur: 'Carrousel : il faut de 2 à 10 images JPEG déposées.' }); res.push({ id: c.id, erreur: 'images' }); continue }
+            const enfants: string[] = []
+            for (const u of liste) enfants.push(String((await graphPost('/' + ig + '/media', jeton, { image_url: u, is_carousel_item: 'true' })).id))
+            const legende = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
+            const k = await conteneurIA(ig, jeton, { media_type: 'CAROUSEL', children: enfants.join(','), caption: legende })
+            await maj({ etat: 'conteneur', conteneur: k.id, enfants, essai: false, ia: k.ia, cree_le: new Date().toISOString() })
+            res.push({ id: c.id, conteneur: k.id, carrousel: enfants.length }); continue
+          }
           if (!pub.conteneur) {
-            if (!c.fichier || !String(c.fichier).startsWith(prefixe)) { await maj({ etat: 'erreur', erreur: 'Aucune vidéo déposée dans la fiche.' }); res.push({ id: c.id, erreur: 'vidéo' }); continue }
+            if (!c.fichier || !permis(String(c.fichier))) { await maj({ etat: 'erreur', erreur: 'Aucune vidéo déposée dans la fiche.' }); res.push({ id: c.id, erreur: 'vidéo' }); continue }
             const legende = [c.legende || '', c.hashtags || ''].filter(Boolean).join('\n\n').slice(0, 2200)
             const params: Record<string, string> = { media_type: 'REELS', video_url: String(c.fichier), caption: legende, share_to_feed: 'true' }
             // Couverture déposée dans le Studio (image à part) : Instagram l'affiche sans toucher à la vidéo.
-            if (c.couverture && String(c.couverture).startsWith(prefixe) && /\.jpe?g$/i.test(String(c.couverture))) params.cover_url = String(c.couverture)
+            if (c.couverture && permis(String(c.couverture)) && /\.jpe?g$/i.test(String(c.couverture))) params.cover_url = String(c.couverture)
             if (essai) params.trial_params = JSON.stringify({ graduation_strategy: 'MANUAL' })
-            const k = await graphPost('/' + ig + '/media', jeton, params)
-            await maj({ etat: 'conteneur', conteneur: k.id, essai, cree_le: new Date().toISOString() })
+            const k = await conteneurIA(ig, jeton, params)
+            await maj({ etat: 'conteneur', conteneur: k.id, essai, ia: k.ia, cree_le: new Date().toISOString() })
             res.push({ id: c.id, conteneur: k.id }); continue
           }
           const st = await graph('/' + pub.conteneur, jeton, { fields: 'status_code,status' })
@@ -346,9 +473,9 @@ Deno.serve(async (req) => {
           try { m = await graphPost('/' + ig + '/media_publish', jeton, { creation_id: String(pub.conteneur) }) }
           catch (e) { await echec('Publication refusée : ' + String((e as Error).message).slice(0, 200)); res.push({ id: c.id, erreur: 'publish' }); continue }
           let infos: Record<string, unknown> = {}
-          try { infos = await graph('/' + m.id, jeton, { fields: 'permalink,timestamp,thumbnail_url' }) } catch (_e) { /* facultatif */ }
+          try { infos = await graph('/' + m.id, jeton, { fields: 'permalink,timestamp,thumbnail_url,media_url' }) } catch (_e) { /* facultatif */ }
           await service.from('social_contenus').update({ ig_media_id: String(m.id), lien: infos.permalink || null, publie_le: infos.timestamp || new Date().toISOString(),
-            couverture: infos.thumbnail_url || null, statut: 'publie', source: 'admin',
+            couverture: infos.thumbnail_url || (c.format === 'carrousel' ? (infos.media_url || c.couverture) : null) || null, statut: 'publie', source: 'admin',
             publication: { ...pub, etat: 'publie', media: m.id, le: new Date().toISOString() } }).eq('id', c.id)
           res.push({ id: c.id, publie: m.id })
         } catch (e) {
@@ -357,7 +484,10 @@ Deno.serve(async (req) => {
           res.push({ id: c.id, erreur: String((e as Error).message).slice(0, 120) })
         }
       }
-      return json(200, { ok: true, resultats: res })
+      // Page Facebook (v11) : après Instagram, sans jamais bloquer ni retarder la publication Instagram.
+      let facebook: Record<string, unknown>[] = []
+      try { facebook = await versFacebook(null) } catch (e) { facebook = [{ erreur: String((e as Error).message).slice(0, 160) }] }
+      return json(200, { ok: true, resultats: res, facebook })
     }
 
     return json(400, { error: 'action inconnue' })
