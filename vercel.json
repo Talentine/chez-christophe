@@ -179,6 +179,10 @@
       "destination": "/ambassadeur-conditions.html"
     },
     {
+      "source": "/tournage/envoi/:nom",
+      "destination": "https://epvdzhzwfmtnioedyfgm.supabase.co/storage/v1/object/upload/sign/social-rushes/tournage/:nom"
+    },
+    {
       "source": "/:slug",
       "destination": "/api/page-boutique?slug=:slug&page=boutique"
     },
