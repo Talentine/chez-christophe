@@ -345,12 +345,29 @@
     }
     return null;
   }
+  // Règle de Paul (22/12) : 10 réels d'essai par jour au plus, tous réels confondus ; au-delà, le réel part en réel normal.
+  // Exception : une fiche marquée script.essai_seulement ne passe jamais en normal, sa programmation est refusée.
+  var MAX_ESSAIS_JOUR = 10;
+  async function essaisProgrammes() {
+    // du début de la journée : les essais déjà sortis aujourd'hui comptent aussi
+    var minuit = new Date(); minuit.setHours(0, 0, 0, 0);
+    var l = await rest('GET', 'social_contenus?select=id,date_prevue&format=eq.reel_essai&statut=in.(programme,publie,analyse)&date_prevue=gte.' + encodeURIComponent(minuit.toISOString()) + '&limit=2000');
+    return l || [];
+  }
+  function formatDuJour(c, date, essais) {
+    if (c.format !== 'reel_essai') return {};
+    var k = jourDe(date), n = essais.filter(function (x) { return x.id !== c.id && x.date_prevue && jourDe(x.date_prevue) === k; }).length;
+    if (n < MAX_ESSAIS_JOUR) return {};
+    if ((c.script || {}).essai_seulement) throw new Error('Déjà ' + MAX_ESSAIS_JOUR + ' réels d\'essai ce jour-là : choisissez un autre jour');
+    return { format: 'reel', essai: false };
+  }
   async function programmerAuto(c) {
     if (!videoPrete(c)) throw new Error(estCarrousel(c) ? 'Les images du carrousel ne sont pas encore en ligne' : 'La vidéo n\'est pas encore arrivée du PC');
     if (!(c.legende || '').trim()) throw new Error('Écrivez d\'abord la légende (ouvrez le réel)');
     var d = await prochainCreneau(c);
     if (!d) throw new Error('Aucun créneau libre dans les 90 prochains jours');
-    await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'programme', date_prevue: d.toISOString(), publication: {} });
+    var f = c.format === 'reel_essai' ? formatDuJour(c, d, await essaisProgrammes()) : {};
+    await rest('PATCH', 'social_contenus?id=eq.' + c.id, Object.assign({ statut: 'programme', date_prevue: d.toISOString(), publication: {} }, f));
     return d;
   }
   // Bouton « À revoir » : le réel repart en montage avec ce qui ne va pas (même format que le « À refaire » des lots)
@@ -609,13 +626,17 @@
         if (!d.date_prevue) { toast('Choisissez la date de publication'); return; }
         if (!d.legende) { toast('Écrivez la légende'); return; }
         d.statut = 'programme';
+        if (d.format === 'reel_essai') try {
+          var fj = formatDuJour(Object.assign({}, c, d), d.date_prevue, await essaisProgrammes());
+          if (fj.format) { Object.assign(d, fj); toast('Déjà ' + MAX_ESSAIS_JOUR + ' essais ce jour-là : il partira en réel normal'); }
+        } catch (e) { toast(e.message); return; }
       } else if (auto && c.statut === 'programme') d.statut = 'pret';
       try { if (nouveau) await rest('POST', 'social_contenus', d); else await rest('PATCH', 'social_contenus?id=eq.' + c.id, d); toast('Enregistré'); v.remove(); afficher(); } catch (e) { toast(e.message); }
     };
     if (!nouveau) v.querySelector('#fSuppr').onclick = async function () { if (!confirm('Supprimer ce réel du studio ?')) return; try { await rest('DELETE', 'social_contenus?id=eq.' + c.id); v.remove(); afficher(); } catch (e) { toast(e.message); } };
   }
   // Versions montées d'un réel (5 accroches × 4 corps) : Paul les regarde, décoche celles qu'il ne veut pas,
-  // puis « Valider et programmer » les répartit (10 réels d'essai par jour au plus, jamais deux versions du même réel le même jour).
+  // puis « Valider et programmer » les répartit (10 réels d'essai par jour au plus, le reste en réel normal, jamais deux versions du même réel le même jour).
   // Pas de plafond maison (Paul, 13/12) : seulement la limite Meta de 100 publications par l'API sur 24 h.
   // Une seule version d'une même fiche par jour. Grille : un créneau toutes les 8 min de 8 h à 22 h.
   var MAX_JOUR = 100, PAR_FICHE = 1;
@@ -624,7 +645,7 @@
   function versionsHtml(c, l) {
     var aVerifier = c.statut === 'pret';
     return '<div class="rs-carte rs-versions" style="margin-top:12px"><h3>' + (aVerifier ? 'À vérifier : ' : '') + l.length + ' versions montées</h3>' +
-      (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent en réels d\'essai dès demain, une par jour, entre 8 h et 22 h.</div>' : '') +
+      (aVerifier ? '<div class="rs-note">Regardez-les, décochez celles qui ne vont pas, puis validez : elles partent dès demain, une par jour, entre 8 h et 22 h. En réel d\'essai tant qu\'il y en a moins de 10 ce jour-là, sinon en réel normal.</div>' : '') +
       '<div class="rs-versions-grille">' + l.map(function (x) {
         var p = x.publication || {};
         var ep = etatPub(x), libelle = ep[0] === 'vert' ? 'publiée · vérifiée' : ep[0] === 'rouge' ? (p.etat === 'erreur' ? 'échec' : 'pas publiée') : x.ig_media_id ? 'publiée · à vérifier' : dt(x.date_prevue, true);
@@ -666,7 +687,9 @@
         ok.sort(function (a, b) { var x = (a.script || {}).version || {}, y = (b.script || {}).version || {}; return ((x.rang || 0) - (y.rang || 0)) || (a.id - b.id); });
         var dates = await repartir(c.id, ok.length);
         if (dates.length < ok.length) throw new Error('Pas assez de créneaux libres');
-        await Promise.all(ok.map(function (x, i) { return rest('PATCH', 'social_contenus?id=eq.' + x.id, { statut: 'programme', date_prevue: dates[i] }); })
+        var essais = await essaisProgrammes();
+        var champs = ok.map(function (x, i) { return Object.assign({ statut: 'programme', date_prevue: dates[i] }, formatDuJour(x, dates[i], essais)); });
+        await Promise.all(ok.map(function (x, i) { return rest('PATCH', 'social_contenus?id=eq.' + x.id, champs[i]); })
           .concat(non.map(function (x) { return rest('PATCH', 'social_contenus?id=eq.' + x.id, { statut: 'archive' }); })));
         await rest('PATCH', 'social_contenus?id=eq.' + c.id, { statut: 'programme', date_prevue: null });
         toast('Programmé : du ' + dt(dates[0]) + ' au ' + dt(dates[dates.length - 1])); v.remove(); afficher();
