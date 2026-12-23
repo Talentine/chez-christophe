@@ -194,6 +194,7 @@ dialog video{width:100%;max-height:60vh;background:#000;border-radius:12px;displ
     <button class="plein" id="toutEnr" style="width:100%"></button>
     <button class="creux" id="toutEnv" style="width:100%;margin-top:10px" hidden></button>
     <p id="enCours" role="status" style="margin-top:12px" hidden></p>
+    <button class="creux" id="flot" style="width:100%;margin-top:10px" hidden></button>
     <p id="place"></p>
     <button class="creux danger" id="vider" hidden></button>
     <div id="blocs"></div>
@@ -533,11 +534,28 @@ async function ouvrirBase(){
   }
   if(!panne&&prises.length<avant)panne='Il manque '+plur(avant-prises.length,'clip')+' par rapport à la dernière fois. Préviens Claude avant de refilmer.';
   else if(!panne)compter();
-  await relireEnvois(); navigator.storage?.persist?.().catch(()=>{});
+  await relireEnvois(); await proteger(false);
 }
 async function ajouter(p){
   for(let i=0;i<2;i++)try{base??=await ouvrirTiroir();p.id=await idb('readwrite',s=>s.add(p));prises.push(p);compter();return true}catch(e){console.warn(e);delete p.id;if(e?.name==='InvalidStateError')base=null}
   p.id='m'+crypto.randomUUID();prises.push(p);return false;
+}
+/* Sans cette protection, Chrome efface lui-même les vidéos quand le téléphone est presque plein. Il l'accorde aux sites installés ou autorisés à notifier. */
+let protege=null, prevenu=false;
+async function proteger(demande){
+  if(!SITE||!navigator.storage?.persist)return true;
+  try{
+    if(await navigator.storage.persisted()||await navigator.storage.persist())return protege=true;
+    if(demande&&'Notification' in window&&Notification.permission==='default'&&await demander('Protéger tes prises','Quand ton téléphone est presque plein, Chrome peut effacer tes clips tout seul. Pour l\'en empêcher, touche «\u00a0Protéger\u00a0», puis autorise les notifications.','Protéger')){
+      await Notification.requestPermission().catch(()=>{});if(await navigator.storage.persist())return protege=true;
+    }
+  }catch(e){console.warn('protection',e)}
+  return protege=false;
+}
+async function avantDeFilmer(){
+  if(panne&&!base){await demander('Ne filme pas ici pour l\'instant',panne,'D\'accord');return false}
+  if(protege||prevenu||await proteger(true))return true;
+  return prevenu=await demander('Tes prises ne sont pas protégées','Chrome n\'a pas accepté de les protéger. Il peut les effacer si ton téléphone est presque plein. Garde beaucoup de place libre et envoie tes clips au fur et à mesure.','Filmer quand même');
 }
 const maj=p=>base&&typeof p.id==='number'?idb('readwrite',s=>s.put(p)).catch(()=>{}):0;
 async function supprimer(liste){
@@ -662,6 +680,7 @@ const format=()=>(voix()?['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;c
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function demarrer(){
   if(etat!=='pret')return; cacherInfo();
+  if(!await avantDeFilmer()||etat!=='pret')return;
   if(!flux||flux.getTracks().some(t=>t.readyState==='ended')){await ouvrir();if(!flux)return}
   const f=flux,s=scene();
   if(S.decompte){
@@ -693,7 +712,14 @@ async function ranger(s,genre,blob,duree,f){
   const im=genre==='cam'&&blob.type.includes('mp4')?await images(blob).catch(()=>0):0;
   const el_=$('vue'), p={scene:s.id,n,genre,blob,duree,taille:blob.size,l:el_.videoWidth||v.width||0,h:el_.videoHeight||v.height||0,ips:im?Math.round(im/duree):0,quand:Date.now(),enr:false,texte:texte(s),tech:tech(f,blob)};
   if(genre==='voix')p.l=p.h=0;
-  const garde=await ajouter(p); noter(s.id,'f',nb(s.id)); peindre();
+  let garde=await ajouter(p);
+  while(!garde&&SITE){
+    const partis=prises.filter(x=>x.envoye), l=partis.reduce((t,x)=>t+x.taille,0);
+    if(!await demander('Cette prise n\'est pas encore gardée','Ton téléphone est plein. Ne ferme pas l\'appli. '+(partis.length?'Je peux effacer d\'ici les '+partis.length+' clips déjà arrivés chez Claude ('+mo(l)+').':'Libère de la place sur le téléphone, puis reviens ici.'),partis.length?'Effacer et garder la prise':'Réessayer'))break;
+    prises=prises.filter(x=>x!==p);if(partis.length)await supprimer(partis);garde=await ajouter(p);
+  }
+  noter(s.id,'f',nb(s.id)); peindre();
+  if(SITE&&S.flot){voulus.add(p.id);garderVoulus();avancer()}
   const m='Prise '+n+' : '+duree.toFixed(0)+' s'+(p.l?', '+p.l+' × '+p.h:'')+(p.ips?', '+p.ips+' images/s':'')+', '+mo(p.taille)+'.';
   const revoir=['Revoir',()=>lireClip(p)];
   if(!garde)info(m+' Le téléphone manque de place : enregistre tes clips maintenant.',['Mes clips',()=>location.hash='clips']);
@@ -816,11 +842,14 @@ async function zip(entrees,suivi){
   const ti=index.reduce((s,x)=>s+x.byteLength,0),f=new DataView(new ArrayBuffer(22));f.setUint32(0,0x06054b50,true);f.setUint16(8,entrees.length,true);f.setUint16(10,entrees.length,true);f.setUint32(12,ti,true);f.setUint32(16,pos,true);
   return new Blob([...corps,...index,f],{type:'application/zip'});
 }
-let sauver=null, occupe=false;
+let sauver=null, occupe=false, sansChoix=false;
+/* un fichier de 1,5 Go au plus à la fois */
+const unFichier=liste=>{const lot=[];let t=0;for(const p of liste){if(lot.length&&t+p.taille>1.5e9)break;lot.push(p);t+=p.taille}return lot};
 async function enregistrer(liste,nom,bouton){
-  if(occupe||!liste.length)return; occupe=true;const avant=bouton.textContent;
-  /* un fichier de 1,5 Go au plus à la fois */
-  const lot=[];let t=0;for(const p of liste){if(lot.length&&t+p.taille>1.5e9)break;lot.push(p);t+=p.taille}
+  if(occupe||!liste.length)return;
+  const lot=unFichier(liste), avant=bouton.textContent;let fichier=null;
+  if(SITE&&window.showSaveFilePicker&&!sansChoix)try{fichier=await showSaveFilePicker({suggestedName:lot.length===1&&liste.length===1?nomClip(lot[0]):nom+'.zip',startIn:'downloads'})}catch(e){if(e.name==='AbortError')return;console.warn(e)}
+  occupe=true;let fini=true;
   try{
     let data,filename;
     if(lot.length===1&&liste.length===1){data=lot[0].blob;filename=nomClip(lot[0])}
@@ -831,9 +860,11 @@ async function enregistrer(liste,nom,bouton){
       filename=nom+'.zip';
     }
     bouton.textContent=SITE?'Enregistrement…':'Accepte l\'enregistrement…';
-    await sauver.save({filename,data});
-    for(const p of lot){p.enr=true;await maj(p)}
+    if(fichier){const w=await fichier.createWritable();await w.write(data);await w.close();if((await fichier.getFile()).size!==data.size)throw Error('fichier incomplet')}
+    else{await sauver.save({filename,data});if(SITE)fini=await demander('Le téléchargement est fini ?','Regarde la notification du téléphone et attends qu\'il soit terminé. S\'il a échoué, touche «\u00a0Annuler\u00a0»\u00a0: les clips resteront à enregistrer.','Oui, c\'est fini')}
+    if(fini){for(const p of lot){p.enr=true;await maj(p)}if(liste.length>lot.length)demander(plur(lot.length,'clip')+' dans ce fichier','Il en reste '+(liste.length-lot.length)+' à enregistrer. Touche à nouveau le bouton pour le fichier suivant.','D\'accord')}
   }catch(e){
+    if(fichier)sansChoix=true;
     console.warn(e);const m={declined:'Tu as refusé l\'enregistrement. Tes clips restent ici.',rate_limited:'Trop de demandes d\'un coup. Attends une minute, puis réessaie.',too_large:'Fichier trop lourd pour l\'appli Claude. Passe par l\'appli de tournage sur ton site.',host_unavailable:'L\'appli Claude ne sait pas enregistrer ce fichier. Passe par l\'appli de tournage sur ton site.'}[e?.code]||'L\'enregistrement n\'a pas marché. Tes clips restent ici, réessaie.';
     demander('Clips pas encore enregistrés',m,'D\'accord');
   }
@@ -841,12 +872,13 @@ async function enregistrer(liste,nom,bouton){
 }
 async function clips(){
   const neufs=prises.filter(p=>!p.enr), vieux=prises.filter(p=>p.enr||p.envoye), aEnvoyer=prises.filter(p=>!p.envoye&&!enRoute(p)&&!voulus.has(p.id)), poids=l=>l.reduce((s,p)=>s+p.taille,0), b=$('toutEnr');
-  b.hidden=!neufs.length||!sauver;b.textContent='Enregistrer '+(neufs.length>1?'les '+neufs.length+' nouveaux clips':'le nouveau clip')+' ('+mo(poids(neufs))+')';
+  b.hidden=!neufs.length||!sauver;const un=unFichier(neufs);if(!occupe)b.textContent='Enregistrer '+(un.length<neufs.length?un.length+' clips sur '+neufs.length:neufs.length>1?'les '+neufs.length+' nouveaux clips':'le nouveau clip')+' ('+mo(poids(un))+')';
   const d=new Date(),jour=[d.getFullYear(),d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes()].map(x=>String(x).padStart(2,'0'));
   b.onclick=()=>enregistrer(neufs,'tournage-'+jour.slice(0,3).join('-')+'-'+jour[3]+'h'+jour[4],b);
   peindreEnvoi();$('toutEnv').hidden=!SITE||!aEnvoyer.length;$('toutEnv').textContent='Envoyer '+(aEnvoyer.length>1?'les '+aEnvoyer.length+' clips':'le clip')+' à Claude ('+mo(poids(aEnvoyer))+')';$('toutEnv').onclick=()=>envoyerTout(aEnvoyer);
+  $('flot').hidden=!SITE;$('flot').textContent=S.flot?'Les prochaines prises partent toutes seules. Arrêter':'Envoyer chaque nouvelle prise toute seule';$('flot').onclick=()=>{S.flot=!S.flot;garder();if(S.flot&&aEnvoyer.length)envoyerTout(aEnvoyer);else clips()};
   $('vider').hidden=!vieux.length;$('vider').textContent='Libérer '+mo(poids(vieux))+' : effacer '+(vieux.length>1?'les '+vieux.length+' clips déjà enregistrés ou envoyés':'le clip déjà enregistré ou envoyé');
-  $('place').textContent=panne?panne:!prises.length?'Rien pour l\'instant. Tes prises arrivent ici dès que tu filmes.':(sauver?'Les clips vont dans les Téléchargements du téléphone, avec la liste des textes.':'L\'enregistrement n\'est pas possible ici. Passe par l\'appli de tournage sur ton site.');
+  $('place').textContent=(protege===false&&prises.length?'Attention, Chrome ne protège pas encore ces clips : il peut les effacer si le téléphone est presque plein. Envoie-les dès que tu peux. ':'')+(panne?panne:!prises.length?'Rien pour l\'instant. Tes prises arrivent ici dès que tu filmes.':(sauver?'Les clips vont dans les Téléchargements du téléphone, avec la liste des textes.':'L\'enregistrement n\'est pas possible ici. Passe par l\'appli de tournage sur ton site.'));
   const themes=[...new Set(prises.map(p=>p.scene.split('-')[0]))].sort((a,b)=>a.slice(1)-b.slice(1));
   $('blocs').replaceChildren(...themes.map(t=>{
     const l=prises.filter(p=>p.scene.split('-')[0]===t).sort((a,b)=>a.scene<b.scene?-1:a.scene>b.scene?1:a.n-b.n);
