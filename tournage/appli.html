@@ -475,6 +475,8 @@ async function lancerLot(r,l){
 }
 /* L'écran de tournage s'ouvre : tout envoi en cours s'arrête, les morceaux manquants repartiront ensuite. */
 const enTournage=()=>!$('film').hidden;
+/* Envoi automatique : on repart des clips eux-mêmes, car la liste d'attente peut se perdre si l'appli est fermée de force. */
+function toutVouloir(){if(!SITE||!S.flot)return;let n=0;for(const p of prises)if(!p.envoye&&!voulus.has(p.id)){voulus.add(p.id);n++}if(n)garderVoulus()}
 async function suspendre(){for(const [id,f] of [...lots]){coupes.add(id);ecrire('coupes',[...coupes].slice(-20));await f.abort().catch(()=>{})}}
 /* Sans Android : l'appli envoie elle-même, deux morceaux à la fois. */
 async function envoyerDirect(c){
@@ -508,7 +510,7 @@ async function avancer(){
     for(;;){
       if(stop())break;
       const l=prises.filter(p=>voulus.has(p.id)&&!p.envoye&&!enRoute(p));
-      if(!l.length){if(!lots.size){const n=prises.filter(p=>voulus.has(p.id)).length;voulus.clear();garderVoulus();mot=n?'Tout est arrivé chez Claude.':'';vie('repos');if($('film').hidden){eveil?.release().catch(()=>{});eveil=null}changer()}break}
+      if(!l.length){if(!lots.size){const n=prises.filter(p=>voulus.has(p.id)).length;voulus.clear();garderVoulus();const m=prises.filter(p=>!p.envoye).length;mot=n?(m?plur(n,'clip')+' chez Claude, il en reste '+m+' à envoyer.':'Tout est arrivé chez Claude.'):'';vie('repos');if($('film').hidden){eveil?.release().catch(()=>{});eveil=null}changer()}break}
       if(Date.now()<attendre)break;
       if(!navigator.onLine){mot='Pas de réseau. Ça reprendra tout seul dès qu\'il revient.';break}
       mot='';
@@ -824,7 +826,7 @@ async function ranger(s,genre,blob,duree,f,b){
   if(garde&&base){vie('relecture');const q=await idb('readonly',x=>x.get(p.id)).catch(()=>null);if(q?.blob?.size===p.taille){p.blob=q.blob;b.effacer()}}
   etat='pret';vie('gardee');noter(s.id,'f',nb(s.id)); peindre();
   if(SITE&&S.flot){voulus.add(p.id);garderVoulus()}
-  if(!enTournage())copier().then(avancer);
+  if(!enTournage()){toutVouloir();copier().then(avancer)}
   const abri=aCopier().length;
   const m='Prise '+n+' gardée : '+duree.toFixed(0)+' s'+(p.l?', '+p.l+' × '+p.h:'')+(p.ips?', '+p.ips+' images/s':'')+', '+mo(p.taille)+'.'+(abri&&abri%10===0?' '+abri+' prises à mettre à l\'abri : à ta prochaine pause, ouvre « Clips » une minute.':'');
   const revoir=['Revoir',()=>lireClip(p)];
@@ -1012,7 +1014,7 @@ async function route(){
   for(const x of ['accueil','film','clips'])$(x).hidden=x!==v;
   if(chg&&v==='clips')scrollTo(0,0);
   rafraichir();
-  if(v==='film')suspendre();else if(etat==='pret')copier().then(()=>{if(voulus.size){veiller();avancer()}});
+  if(v==='film')suspendre();else if(etat==='pret')toutVouloir(),copier().then(()=>{if(voulus.size){veiller();avancer()}});
   if(v==='film'&&!flux){
     if(S.seul)return ouvrir();
     const recharge=SITE?'':' La page peut se recharger une fois : c\'est normal, touche alors le bouton une deuxième fois.';
