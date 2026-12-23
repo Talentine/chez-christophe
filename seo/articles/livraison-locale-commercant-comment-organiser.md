@@ -5,7 +5,7 @@ description: "Mettre en place un service de livraison à domicile : zone, créne
 meta_title: "Mettre en place la livraison à domicile : le guide"
 meta_description: "Comment mettre en place un service de livraison à domicile dans votre commerce : zone, créneaux, frais, paiement, tournée, sans plateforme et sans commission."
 date: 2026-08-28
-modified: 2026-12-17
+modified: 2026-12-23
 rubrique: Guide complet
 emoji: 🚚
 keywords:
@@ -101,6 +101,8 @@ Pour les produits vendus au poids, le montant final dépend de la pesée : voyez
 ### 5. Organiser la tournée
 
 La tournée doit être préparée par créneau : la liste des commandes, les adresses dans l'ordre et l'itinéraire, ouvrable dans Google Maps ou Waze. Vous chargez dans l'ordre inverse des arrêts et vous partez. Un SMS au départ, « Votre commande arrive dans l'heure », évite la plupart des absences. Pour l'ordre des arrêts, le chargement et le nombre de livraisons par heure, lisez [comment organiser une tournée de livraison](/blog/comment-organiser-une-tournee-de-livraison-commercant).
+
+Si vous êtes en retard, écrivez avant l'heure prévue. Nos huit modèles de [message de retard de livraison](/blog/message-retard-de-livraison-client) couvrent le petit retard, la panne et le report au lendemain.
 
 ### 6. Confirmer la livraison
 

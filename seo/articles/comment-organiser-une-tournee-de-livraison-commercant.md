@@ -3,6 +3,7 @@ title: "Comment organiser une tournée de livraison quand on est commerçant"
 titre_court: "Organiser une tournée de livraison"
 description: "Comment organiser une tournée de livraison dans un commerce de proximité : regrouper par créneau, ordonner les arrêts, charger, prévenir les clients."
 date: 2026-11-27
+modified: 2026-12-23
 rubrique: Guide
 emoji: 🗺️
 keywords:
@@ -80,10 +81,12 @@ Notez sur chaque sac le nom du client et le numéro de l'arrêt. Séparez le fra
 
 Un client absent, c'est un trajet perdu et parfois un produit frais à jeter. On l'évite avec un créneau court, un message au départ et une garantie de paiement.
 
-- **Un créneau de deux heures au plus.** « Vendredi entre 17 h et 19 h » se retient, « vendredi après-midi » non.
+- **Un créneau de deux heures au plus.** « Vendredi entre 17 h et 19 h » se retient, « vendredi après-midi » non. Le délai doit de toute façon être clair : le [ministère de l'Économie](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/livraison-quels-sont-vos-droits) classe « dès que possible » parmi les clauses présumées abusives.
 - **Un SMS au départ**, avec votre numéro pour que le client puisse vous joindre.
 - **Une consigne à la commande** : code de la porte, étage, voisin qui peut réceptionner les produits non frais.
 - **Le paiement en ligne ou une empreinte bancaire**, pour que le client s'engage avant que vous ne preniez la route.
+
+Et si la tournée prend du retard, prévenez avant l'heure promise : nos modèles de [message de retard de livraison](/blog/message-retard-de-livraison-client) sont prêts à copier.
 
 Si personne n'ouvre, appelez, attendez deux ou trois minutes, puis continuez. La commande revient au froid au magasin et le client vient la retirer.
 
@@ -98,7 +101,9 @@ Un logiciel n'est pas obligatoire pour quelques livraisons par semaine, mais il 
 | Optimiseur de tournée | Calcule l'ordre des arrêts, suit le livreur | Ne prend pas les commandes | Version gratuite limitée, puis abonnement mensuel |
 | Logiciel de commande avec livraison | Prend la commande, l'adresse et le paiement, prépare la liste par créneau | Ne livre pas à votre place | Abonnement fixe |
 
-Marchéo appartient à la dernière famille. La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d'installation uniques et 0 % de commission. Vous réglez la zone, les créneaux et leur capacité, le minimum de commande et les frais. Pour chaque créneau, la liste des commandes et des adresses est prête sur votre téléphone, avec l'itinéraire à ouvrir dans Google Maps ou Waze. Marchéo ne livre pas et n'a pas de coursiers : c'est vous, ou votre livreur, qui faites la tournée. Notre comparatif [quel logiciel pour livrer ses clients soi-même](/blog/logiciel-pour-livrer-ses-clients-soi-meme) détaille quand un optimiseur suffit.
+Marchéo appartient à la dernière famille. La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d'installation uniques et 0 % de commission. Vous réglez la zone, les créneaux et leur capacité, le minimum de commande et les frais.
+
+Pour chaque créneau, la liste des commandes et des adresses est prête sur votre téléphone, avec l'itinéraire à ouvrir dans Google Maps ou Waze. Marchéo ne livre pas et n'a pas de coursiers : c'est vous, ou votre livreur, qui faites la tournée. Notre comparatif [quel logiciel pour livrer ses clients soi-même](/blog/logiciel-pour-livrer-ses-clients-soi-meme) détaille quand un optimiseur suffit.
 
 ## Ce qu'il vous faut, et ce qu'il ne vous faut pas
 

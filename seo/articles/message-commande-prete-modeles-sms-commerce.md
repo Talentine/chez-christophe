@@ -3,6 +3,7 @@ title: "Message commande prête : modèles de SMS pour votre commerce"
 titre_court: "Message commande prête : modèles"
 description: "Message commande prête : 6 modèles de SMS à copier pour prévenir vos clients (retrait, retard, article remplacé, annulation), les règles à respecter et le prix."
 date: 2026-12-11
+modified: 2026-12-23
 rubrique: Guide
 emoji: 💬
 keywords:
@@ -61,6 +62,8 @@ Voici six modèles prêts à copier, à adapter avec le nom de votre commerce. I
 | Livraison en route | Bonjour Paul, votre commande part de la boutique. Notre livreur sera chez vous entre 17 h et 17 h 30. |
 
 Les prénoms, numéros et adresses de ce tableau sont des exemples. Gardez le vouvoiement, même avec un habitué : le message peut être lu par son conjoint. Signez toujours du nom du commerce, jamais d'un simple prénom.
+
+Pour une tournée qui prend du retard, un seul modèle ne suffit pas : nous en avons écrit huit dans notre article sur le [message de retard de livraison à un client](/blog/message-retard-de-livraison-client).
 
 Pour un mail de commande prête, reprenez le même texte. Mettez l'essentiel dans l'objet, par exemple « Votre commande 128 est prête, retrait jusqu'à 19 h ». Beaucoup de clients ne lisent que cette ligne.
 

@@ -4,6 +4,7 @@ titre_court: "La Saint-Valentin chez le fleuriste"
 meta_title: "Saint-Valentin fleuriste : préparer vos commandes"
 description: "Saint-Valentin fleuriste : bouquets à budget fixe, commandes ouvertes 2 semaines avant, retraits les 13 et 14, livraison, vitrine et affiche. Le plan pas à pas."
 date: 2026-12-22
+modified: 2026-12-23
 rubrique: Métier
 emoji: 🌹
 keywords:
@@ -23,14 +24,18 @@ faq:
   - q: "Faut-il acheter du matériel pour prendre les commandes de bouquets en ligne ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà, avec le créneau choisi et la note du client."
   - q: "Comment éviter les bouquets de Saint-Valentin commandés et jamais récupérés ?"
-    r: "Demandez une garantie à la commande. Sur Marchéo, l'empreinte bancaire est optionnelle : elle bloque 75 % du panier sur la carte du client, rien n'est débité s'il vient chercher son bouquet, et elle est libérée 24 heures après le retrait. Un rappel la veille par SMS ou par message réduit aussi les oublis."
+    r: "Demandez une garantie à la commande. Sur Marchéo, l'empreinte bancaire est optionnelle : elle bloque de 10 à 100 % du panier sur la carte du client, au choix du commerçant (75 % conseillé), rien n'est débité s'il vient chercher son bouquet, et elle est libérée 24 heures après le retrait. Un rappel la veille par SMS ou par message réduit aussi les oublis."
 ---
 
-Pour réussir la Saint-Valentin quand on est fleuriste, il faut transformer le rush du 14 février en commandes prises à l'avance : trois ou quatre bouquets à budget fixe, des roses vendues par nombre de tiges, des commandes ouvertes deux semaines avant avec une date limite, et des retraits étalés sur le 13 et le 14. Vous commandez alors à votre grossiste en connaissant vos volumes. En 2027, le 14 février tombe un dimanche : décidez dès janvier si vous ouvrez ce jour-là et à quelles heures.
+Pour réussir la Saint-Valentin, un fleuriste prend ses commandes à l'avance : trois ou quatre bouquets à budget fixe, des roses par nombre de tiges, des commandes ouvertes deux semaines avant avec une date limite, et des retraits étalés sur le 13 et le 14. Il achète alors à son grossiste en connaissant ses volumes.
+
+En 2027, le 14 février tombe un dimanche. Décidez dès janvier si vous ouvrez ce jour-là et à quelles heures.
 
 Cet article applique au fleuriste notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet), qui détaille le fonctionnement général : créneaux, paiement, commandes non récupérées. Il complète aussi notre article [fleuriste click and collect](/blog/click-and-collect-fleuriste), écrit pour toute l'année. Tout se fait depuis votre téléphone, sans matériel à acheter et sans commission sur les ventes.
 
-## Pourquoi prendre les commandes de Saint-Valentin à l'avance ?
+![Bouquet de roses rouges préparé par un fleuriste pour la Saint-Valentin](/assets/blog/saint-valentin-fleuriste-commandes-bouquets/bouquet-roses-rouges-saint-valentin.webp)
+
+## Pourquoi un fleuriste doit-il prendre ses commandes de Saint-Valentin à l'avance ?
 
 Prendre les commandes à l'avance vous permet d'acheter juste et de préparer sans file d'attente. Le 14 février, la plupart des clients arrivent aux mêmes heures, souvent en fin de journée, et veulent repartir vite. Sans commandes, vous devinez les quantités de roses la semaine d'avant, avec le risque d'en manquer ou d'en jeter.
 
@@ -84,7 +89,11 @@ Dans Marchéo, chaque commande arrive avec le créneau choisi par le client et s
 
 ## Faut-il livrer les bouquets de Saint-Valentin ?
 
-Livrer est utile si une partie de vos clients offre à quelqu'un qui habite ailleurs dans votre ville ou au bureau. Gardez alors une zone courte, deux ou trois créneaux fixes et des frais clairs. Pour le 14 février 2027, un dimanche, la livraison se fera surtout à domicile : demandez à la commande le numéro de téléphone du destinataire, le code d'accès, l'étage et le nom sur l'interphone, et précisez si c'est une surprise, pour ne pas repartir avec le bouquet. Regroupez les adresses par quartier la veille au soir et annoncez des créneaux larges plutôt qu'une heure précise.
+Livrer est utile si une partie de vos clients offre à quelqu'un qui habite ailleurs dans votre ville ou au bureau. Gardez alors une zone courte, deux ou trois créneaux fixes et des frais clairs.
+
+Pour le 14 février 2027, un dimanche, la livraison se fera surtout à domicile. Demandez à la commande le téléphone du destinataire, le code d'accès, l'étage et le nom sur l'interphone. Demandez aussi si c'est une surprise. Regroupez les adresses par quartier la veille au soir et annoncez des créneaux larges plutôt qu'une heure précise.
+
+Le 14 février ne se rattrape pas le 15. Quand la date est essentielle et que le vendeur le sait, le client peut annuler sans délai supplémentaire, rappelle le [ministère de l'Économie](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/livraison-quels-sont-vos-droits). N'acceptez donc que les livraisons que vous pouvez tenir, et gardez sous la main un [message de retard de livraison](/blog/message-retard-de-livraison-client) déjà écrit.
 
 Marchéo ne livre pas et n'a pas de coursiers : la formule Click & Collect + Livraison à 59 € par mois vous donne la zone, les créneaux, le minimum de commande, les frais et la liste des livraisons, et c'est vous ou votre équipe qui livrez. Notre guide [fleuriste livraison à domicile](/blog/fleuriste-livraison-a-domicile) détaille la zone, les frais et le message de la carte.
 
@@ -105,7 +114,7 @@ Une garantie à la commande protège votre travail sans faire payer le client qu
 | Solution | Ce que paie le client | Pour le fleuriste |
 |---|---|---|
 | Paiement au retrait sans garantie | Rien avant de venir | Simple, mais risque de bouquets perdus |
-| Empreinte bancaire Marchéo (optionnelle) | Rien si le bouquet est retiré | 75 % du panier bloqué sur la carte, libéré 24 heures après le retrait |
+| Empreinte bancaire Marchéo (optionnelle) | Rien si le bouquet est retiré | De 10 à 100 % du panier bloqué sur la carte (75 % conseillé), libéré 24 heures après le retrait |
 | Acompte en boutique | Une partie à la commande | Sûr, mais demande un passage en boutique |
 
 Notre article sur l'[empreinte bancaire contre les commandes non retirées](/blog/empreinte-bancaire-no-show-commerce-restaurant) explique son fonctionnement en détail.
