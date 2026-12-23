@@ -517,7 +517,8 @@ async function chargerSite(){
     suite_();
   });
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)suite_()});
-  setInterval(()=>{if(voulus.size&&surClips()){peindreEnvoi();avancer()}},5000);
+  // veiller() ici aussi : Android rend l'écran à la veille dès qu'on quitte l'appli, il faut redemander en revenant, sinon l'écran s'éteint et l'envoi s'arrête.
+  setInterval(()=>{if(voulus.size&&surClips()){if(!document.hidden)veiller();peindreEnvoi();avancer()}},5000);
   addEventListener('online',()=>{attendre=0;rates=0;if(voulus.size)suite_()});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('installer').hidden=false;$('installer').onclick=async()=>{e.prompt();await e.userChoice;$('installer').hidden=true}});
   addEventListener('appinstalled',()=>{$('installer').hidden=true});
