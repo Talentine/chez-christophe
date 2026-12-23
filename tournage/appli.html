@@ -195,6 +195,7 @@ dialog video{width:100%;max-height:60vh;background:#000;border-radius:12px;displ
     <button class="creux" id="toutEnv" style="width:100%;margin-top:10px" hidden></button>
     <p id="enCours" role="status" style="margin-top:12px" hidden></p>
     <button class="creux" id="flot" style="width:100%;margin-top:10px" hidden></button>
+    <button class="creux" id="copie" style="width:100%;margin-top:10px" hidden></button>
     <p id="place"></p>
     <button class="creux danger" id="vider" hidden></button>
     <div id="blocs"></div>
@@ -220,7 +221,7 @@ const $=i=>document.getElementById(i), SITE='site' in document.documentElement.d
 const LIEN='https://xn--marcho-fva.fr/tournage/appli.html';
 const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem('tournage.'+k))??d}catch{return d}};
 const ecrire=(k,v)=>{try{localStorage.setItem('tournage.'+k,JSON.stringify(v))}catch{}};
-const S=Object.assign({son:'brut',onglet:'cam',lieu:'tous',scene:{},seul:false,face:'user',res:'4k',decompte:0,taille:25,auto:false,micro:''},lire('etat',{}));
+const S=Object.assign({son:'brut',onglet:'cam',lieu:'tous',scene:{},seul:false,face:'user',res:'4k',decompte:0,taille:25,auto:false,micro:'',copie:true},lire('etat',{}));
 if(S.version!==2){S.version=2;S.res='4k'}
 const garder=()=>ecrire('etat',S);
 const el=(t,p={},...e)=>{const n=Object.assign(document.createElement(t),p);n.append(...e);return n};
@@ -354,8 +355,9 @@ async function deposer(p){const {blob,...infos}=p;await envoyerChiffre(p.scene+'
    seul clip, les morceaux partent directement de l'appli, sans rien copier sur le téléphone.
    Le carnet retient pour chaque clip son dépôt et de quoi refaire exactement les mêmes octets : après une coupure, seuls les
    morceaux manquants repartent. Un clip n'est coché « envoyé » que si tous ses morceaux sont chez Claude. */
-const BOUT=4e6, LOT=24e7; // le site refuse plus de 4,5 Mo d'un coup
+const BOUT=4e6, LOT=24e7, FIGE=6e4; // le site refuse plus de 4,5 Mo d'un coup
 let lots=new Map(), perdus=new Map(), carnets=new Map(), carnetBase=null;
+let coupes=new Set(lire('coupes',[])), avance=new Map(), sansFond=0;
 let voulus=new Set(lire('voulus',[])), moteur=false, taille=LOT, serre=false, attendre=0, rates=0, mot='', journal=false, direct=null;
 const duree_=ms=>new Promise(ok=>setTimeout(ok,ms));
 async function carnet(mode,f){
@@ -375,11 +377,23 @@ async function relireEnvois(){
     for(const id of avant)if(!vus.has(id)){if(!perdus.has(id))perdus.set(id,Date.now());if(finis.has(id)||Date.now()-perdus.get(id)>2e4)lots.delete(id)}
     for(const p of prises){const x=carnets.get(p.id);if(x){p.lot=x.lot;if(x.fait)p.envoye=true}}
     for(const x of bilans){
+      if(coupes.delete(x.fin)){ecrire('coupes',[...coupes]);continue}
       if(x.type==='backgroundfetchabort'){voulus.clear();garderVoulus();mot='Envoi arrêté depuis la notification. Tes clips sont toujours ici.'}
-      else if(x.bons)rates=0;else attendre=Date.now()+Math.min(3e5,1e4*2**rates++);
+      else if(x.bons)rates=0;else attendre=Date.now()+Math.min(6e4,1e4*2**rates++);
     }
     if(bilans.length)await carnet('readwrite',s=>{for(const x of bilans)s.delete(x.clip)});
   }catch(e){console.warn('envois',e)}
+}
+/* Réseau capricieux : un lot en arrière-plan qui n'avance plus depuis une minute, appli ouverte, est arrêté ; l'appli envoie
+   elle-même les morceaux manquants pendant dix minutes, puis redonne la main à Android. */
+async function surveiller(){
+  if(document.hidden||!navigator.onLine){avance.clear();return}
+  for(const [id,f] of lots){
+    const a=avance.get(id);
+    if(perdus.has(id)||!a||a.u!==f.uploaded){avance.set(id,{u:f.uploaded,quand:Date.now()});continue}
+    if(Date.now()-a.quand<FIGE)continue;
+    avance.delete(id);coupes.add(id);ecrire('coupes',[...coupes].slice(-20));sansFond=Date.now()+6e5;await f.abort().catch(()=>{});
+  }
 }
 function peindreEnvoi(){
   let u=0,t=0,n=0,faits_=0;
@@ -428,7 +442,7 @@ async function envoyerDirect(c){
   try{
     await Promise.all([0,1].map(async()=>{for(let b;b=q.shift();){
       for(let i=0;;i++){
-        const r=await fetch(requete(b,b.o)).catch(()=>null);
+        const r=await fetch(requete(b,b.o),{signal:AbortSignal.timeout(12e4)}).catch(()=>null);
         if(r?.ok||r?.status===400)break; // 400 : morceau déjà là, la liste ci-dessous tranche
         if(i>1)throw Error('morceau '+(r?.status||'sans réponse'));await duree_(2000*(i+1));
       }
@@ -452,9 +466,9 @@ async function avancer(){
       const l=prises.filter(p=>voulus.has(p.id)&&!p.envoye&&!enRoute(p));
       if(!l.length){if(!lots.size){const n=prises.filter(p=>voulus.has(p.id)).length;voulus.clear();garderVoulus();mot=n?'Tout est arrivé chez Claude.':'';if($('film').hidden){eveil?.release().catch(()=>{});eveil=null}changer()}break}
       if(Date.now()<attendre)break;
-      if(navigator.connection?.type==='cellular'&&!lire('sansWifi',false)){mot='En pause : ton téléphone n\'est plus en wifi. Ça reprendra tout seul au retour du wifi.';break}
+      if(!navigator.onLine){mot='Pas de réseau. Ça reprendra tout seul dès qu\'il revient.';break}
       mot='';
-      const r=await navigator.serviceWorker?.getRegistration(), fond=!!(r?.active&&r.backgroundFetch);
+      const r=await navigator.serviceWorker?.getRegistration(), fond=!!(r?.active&&r.backgroundFetch&&Date.now()>sansFond);
       if(lots.size>=(serre?1:2))break;
       let lot=[],poids=0;
       for(const p of l){await libre();if(!voulus.has(p.id))continue;const c=await preparerClip(p);if(!c){changer();continue}lot.push(c);poids+=c.poids;if(!fond||poids>=taille)break}
@@ -464,16 +478,14 @@ async function avancer(){
       }
       if(lot?.length){if(lots.size)break;await envoyerDirect(lot[0]);rates=0;changer()}
     }
-  }catch(e){console.warn('envoi',e);attendre=Date.now()+Math.min(3e5,1e4*2**rates++);if(e.refus)mot='Ta connexion a expiré : ferme et rouvre l\'appli pour te reconnecter.';else if(rates>1)mot='Le réseau ne répond pas, je réessaie tout seul.'}
+  }catch(e){console.warn('envoi',e);attendre=Date.now()+Math.min(6e4,1e4*2**rates++);if(e.refus)mot='Ta connexion a expiré : ferme et rouvre l\'appli pour te reconnecter.';else if(rates>1)mot='Le réseau ne répond pas, je réessaie tout seul.'}
   moteur=false;peindreEnvoi();
 }
 const changer=()=>{if(!$('clips').hidden&&!occupe)clips()};
 const suite_=()=>relireEnvois().then(()=>{changer();return avancer()});
 async function envoyerTout(liste){
   if(!liste.length)return;
-  const total=liste.reduce((t,p)=>t+p.taille,0), mobile=navigator.connection?.type==='cellular';
-  if(mobile&&total>3e8&&!await demander('Envoyer sans wifi ?','Il y a '+mo(total)+' à envoyer avec ton forfait mobile. Tu peux aussi attendre le wifi.','Envoyer'))return;
-  ecrire('sansWifi',mobile);if(!voulus.size||prises.every(p=>!voulus.has(p.id)||p.envoye))voulus.clear();
+  if(prises.every(p=>!voulus.has(p.id)||p.envoye))voulus.clear();
   for(const p of liste)voulus.add(p.id);garderVoulus();attendre=0;rates=0;mot='';veiller();changer();avancer();
 }
 function seConnecter(){
@@ -500,7 +512,8 @@ async function chargerSite(){
     suite_();
   });
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)suite_()});
-  setInterval(()=>{if(voulus.size||lots.size)relireEnvois().then(()=>{peindreEnvoi();avancer()})},5000);
+  setInterval(()=>{if(voulus.size||lots.size)relireEnvois().then(surveiller).then(()=>{peindreEnvoi();avancer()})},5000);
+  addEventListener('online',()=>{attendre=0;rates=0;if(voulus.size)suite_()});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('installer').hidden=false;$('installer').onclick=async()=>{e.prompt();await e.userChoice;$('installer').hidden=true}});
   addEventListener('appinstalled',()=>{$('installer').hidden=true});
   addEventListener('online',()=>sur?envoyer():lireBase().then(recevoir).then(()=>{if(etat==='pret')rafraichir()}).catch(()=>{}));
@@ -565,18 +578,21 @@ async function supprimer(liste){
 const bonne=p=>{const l=prises.filter(x=>x.scene===p.scene);return (l.find(x=>x.choisie)||l.at(-1))===p};
 
 /* ---------- Accueil ---------- */
-const file=()=>scenes[S.onglet].filter(s=>S.onglet==='voix'||S.lieu==='tous'||s.theme.lieu===S.lieu);
+/* Phrases dont les clips ont été perdus le 23/12. */
+const REFAIRE=new Set([...[3,4,5,6,7,8,10,11,20,23,25,30,35,39,40,43,45,47,48].flatMap(r=>[1,2,3,4,5].map(i=>'R'+r+'-A'+i)),'R15-A1','R15-A2','R15-A3','R15-A4','R2-A5','R13-A3','R13-A4','R13-A5','R17-A5']);
+const dansLieu=s=>S.lieu==='tous'||(S.lieu==='refaire'?REFAIRE.has(s.id):s.theme.lieu===S.lieu);
+const file=()=>scenes[S.onglet].filter(s=>S.onglet==='voix'||dansLieu(s));
 function accueil(){
   const tous=scenes[S.onglet], ok=tous.filter(s=>fait(s.id)).length;
   $('compte').textContent=ok+' sur '+tous.length+(S.onglet==='cam'?' phrases filmées':' textes enregistrés');
   $('jauge').style.width=(tous.length?100*ok/tous.length:0)+'%';
   document.querySelectorAll('[data-onglet]').forEach(b=>b.setAttribute('aria-selected',b.dataset.onglet===S.onglet));
   $('lieux').hidden=S.onglet!=='cam';
-  $('lieux').replaceChildren(...[{id:'tous',nom:'Tout'},...D.lieux].map(l=>{const b=el('button',{textContent:l.nom,onclick(){S.lieu=l.id;garder();accueil()}});b.setAttribute('aria-pressed',S.lieu===l.id);return b}));
-  const q=$('q').value.trim().toLowerCase(), groupes=S.onglet==='cam'?D.lieux.filter(l=>S.lieu==='tous'||S.lieu===l.id):[{id:null,nom:'Dans l\'ordre des thèmes'}];
+  $('lieux').replaceChildren(...[{id:'tous',nom:'Tout'},...(SITE?[{id:'refaire',nom:'À refaire ('+scenes.cam.filter(s=>REFAIRE.has(s.id)&&!fait(s.id)).length+')'}]:[]),...D.lieux].map(l=>{const b=el('button',{textContent:l.nom,onclick(){S.lieu=l.id;garder();accueil()}});b.setAttribute('aria-pressed',S.lieu===l.id);return b}));
+  const q=$('q').value.trim().toLowerCase(), groupes=S.onglet==='cam'?D.lieux.filter(l=>S.lieu==='tous'||S.lieu==='refaire'||S.lieu===l.id):[{id:null,nom:'Dans l\'ordre des thèmes'}];
   const sortie=[];
   for(const g of groupes){
-    const l=scenes[S.onglet].filter(s=>!g.id||s.theme.lieu===g.id);
+    const l=scenes[S.onglet].filter(s=>!g.id||(s.theme.lieu===g.id&&dansLieu(s)));
     const themes=[...new Set(l.map(s=>s.theme))].filter(t=>!q||(t.titre+' '+t.id+' '+t.decor+' '+l.filter(s=>s.theme===t).map(texte).join(' ')).toLowerCase().includes(q));
     if(!themes.length)continue;
     sortie.push(el('div',{className:'groupe'},el('h2',{textContent:g.nom}),el('span',{textContent:l.filter(s=>fait(s.id)).length+' / '+l.length})));
@@ -712,6 +728,8 @@ async function ranger(s,genre,blob,duree,f){
   const im=genre==='cam'&&blob.type.includes('mp4')?await images(blob).catch(()=>0):0;
   const el_=$('vue'), p={scene:s.id,n,genre,blob,duree,taille:blob.size,l:el_.videoWidth||v.width||0,h:el_.videoHeight||v.height||0,ips:im?Math.round(im/duree):0,quand:Date.now(),enr:false,texte:texte(s),tech:tech(f,blob)};
   if(genre==='voix')p.l=p.h=0;
+  /* Copie hors de Chrome : si Chrome perd sa base, la prise reste dans les Téléchargements. */
+  let copie=false;if(SITE&&S.copie){const d=new Date(p.quand),h=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0'));p.fichier=nomClip(p).replace(/(\.\w+)$/,'_'+h[0]+'h'+h[1]+'m'+h[2]+'$1');try{await sauver.save({filename:p.fichier,data:blob});copie=true}catch(e){console.warn('copie',e);delete p.fichier}}
   let garde=await ajouter(p);
   while(!garde&&SITE){
     const partis=prises.filter(x=>x.envoye), l=partis.reduce((t,x)=>t+x.taille,0);
@@ -720,7 +738,7 @@ async function ranger(s,genre,blob,duree,f){
   }
   noter(s.id,'f',nb(s.id)); peindre();
   if(SITE&&S.flot){voulus.add(p.id);garderVoulus();avancer()}
-  const m='Prise '+n+' : '+duree.toFixed(0)+' s'+(p.l?', '+p.l+' × '+p.h:'')+(p.ips?', '+p.ips+' images/s':'')+', '+mo(p.taille)+'.';
+  const m='Prise '+n+' : '+duree.toFixed(0)+' s'+(p.l?', '+p.l+' × '+p.h:'')+(p.ips?', '+p.ips+' images/s':'')+', '+mo(p.taille)+'.'+(copie?' Copie dans tes Téléchargements.':'');
   const revoir=['Revoir',()=>lireClip(p)];
   if(!garde)info(m+' Le téléphone manque de place : enregistre tes clips maintenant.',['Mes clips',()=>location.hash='clips']);
   else if(son?.state==='running'&&pic<.004)info(m+' Attention, le micro n\'a rien entendu.',revoir);
@@ -876,6 +894,7 @@ async function clips(){
   const d=new Date(),jour=[d.getFullYear(),d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes()].map(x=>String(x).padStart(2,'0'));
   b.onclick=()=>enregistrer(neufs,'tournage-'+jour.slice(0,3).join('-')+'-'+jour[3]+'h'+jour[4],b);
   peindreEnvoi();$('toutEnv').hidden=!SITE||!aEnvoyer.length;$('toutEnv').textContent='Envoyer '+(aEnvoyer.length>1?'les '+aEnvoyer.length+' clips':'le clip')+' à Claude ('+mo(poids(aEnvoyer))+')';$('toutEnv').onclick=()=>envoyerTout(aEnvoyer);
+  $('copie').hidden=!SITE;$('copie').textContent=S.copie?'Chaque prise est copiée dans tes Téléchargements. Arrêter':'Copier chaque prise dans mes Téléchargements';$('copie').onclick=()=>{S.copie=!S.copie;garder();clips()};
   $('flot').hidden=!SITE;$('flot').textContent=S.flot?'Les prochaines prises partent toutes seules. Arrêter':'Envoyer chaque nouvelle prise toute seule';$('flot').onclick=()=>{S.flot=!S.flot;garder();if(S.flot&&aEnvoyer.length)envoyerTout(aEnvoyer);else clips()};
   $('vider').hidden=!vieux.length;$('vider').textContent='Libérer '+mo(poids(vieux))+' : effacer '+(vieux.length>1?'les '+vieux.length+' clips déjà enregistrés ou envoyés':'le clip déjà enregistré ou envoyé');
   $('place').textContent=(protege===false&&prises.length?'Attention, Chrome ne protège pas encore ces clips : il peut les effacer si le téléphone est presque plein. Envoie-les dès que tu peux. ':'')+(panne?panne:!prises.length?'Rien pour l\'instant. Tes prises arrivent ici dès que tu filmes.':(sauver?'Les clips vont dans les Téléchargements du téléphone, avec la liste des textes.':'L\'enregistrement n\'est pas possible ici. Passe par l\'appli de tournage sur ton site.'));
