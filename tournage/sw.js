@@ -32,7 +32,7 @@ async function noter(e) {
     const t = b.transaction('envois', 'readwrite'), s = t.objectStore('envois'), l = s.getAll();
     l.onsuccess = () => {
       for (const x of l.result) if (x.lot === e.registration.id && !x.fait && arrives[x.depot] >= x.bouts) { bons++; s.put({ ...x, fait: true }); }
-      if (e.type === 'backgroundfetchfail' && !bons) s.put({ clip: 'echec', quand: Date.now(), raison: e.registration.failureReason });
+      s.put({ clip: 'fin-' + e.registration.id, fin: e.registration.id, type: e.type, bons, raison: e.registration.failureReason });
     };
     t.oncomplete = fin; t.onerror = t.onabort = () => ko(t.error);
   });
