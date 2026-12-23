@@ -189,6 +189,7 @@ dialog video{width:100%;max-height:60vh;background:#000;border-radius:12px;displ
 </section>
 
 <section id="clips" hidden>
+  <video id="reveil" muted loop playsinline aria-hidden="true" tabindex="-1" src="data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIvEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggEeTbuMU6uEHFO7a1OsggIZ7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjAuMTYuMTAwV0GNTGF2ZjYwLjE2LjEwMESJiECfQAAAAAAAFlSua8GuAQAAAAAAADjXgQFzxYjr9VVx2PkhJ5yBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhB3NZQDgibCBILqBIJqBAhJUw2f8c3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY2MC4xNi4xMDBzc9ZjwItjxYjr9VVx2PkhJ2fIoUWjh0VOQ09ERVJEh5RMYXZjNjAuMzEuMTAyIGxpYnZweGfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDIuMDAwMDAwMDAwAB9DtnX154EAo6uBAACAUAIAnQEqIAAgAABHCIWFiIWEiAICAAeREmOQAP7/iRg/4NkimuwAo5WBAfQAsQEAARAQABgAGFgv9AAIcACjlYED6ACxAQABEBAAGAAYWC/0AAhwAKOVgQXcALEBAAEQEAAYABhYL/QACHAAHFO7a5G7j7OBALeK94EB8YIBn/CBAw==" style="position:fixed;left:0;top:0;width:100%;height:50vh;object-fit:fill;opacity:.01;pointer-events:none;z-index:-1"></video>
   <header><button id="clipsRetour" aria-label="Retour à la liste"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Mes clips</h1></header>
   <main>
     <button class="plein" id="toutEnv" style="width:100%" hidden></button>
@@ -379,7 +380,7 @@ async function arreterFond(){
 function peindreEnvoi(){
   const l=prises.filter(p=>voulus.has(p.id)), t=l.reduce((s,p)=>s+p.taille,0), u=l.reduce((s,p)=>s+(p.envoye?p.taille:0),0)+(direct?direct.fait:0), n=l.length, e=$('enCours');
   e.hidden=!n&&!mot;
-  e.textContent=!n?mot:'Envoi : '+(t?Math.min(99,Math.floor(100*u/t)):0)+' %, '+l.filter(p=>p.envoye).length+' sur '+n+(n>1?' clips arrivés':' clip arrivé')+'. '+(mot||'Laisse cet écran ouvert. L\'envoi s\'arrête si tu le quittes et reprend quand tu reviens.');
+  e.textContent=!n?mot:'Envoi : '+(t?Math.min(99,Math.floor(100*u/t)):0)+' %, '+l.filter(p=>p.envoye).length+' sur '+n+(n>1?' clips arrivés':' clip arrivé')+'. '+(mot||(eteint||eveilRefus&&$('reveil').paused?'Si ton écran s\'éteint tout seul, coupe l\'économiseur de batterie du téléphone. L\'envoi reprend dès que tu reviens ici.':'Laisse cet écran ouvert. L\'envoi s\'arrête si tu le quittes et reprend quand tu reviens.'));
 }
 async function cocher(p){p.envoye=true;const x=carnets.get(p.id)||{clip:p.id};x.fait=true;carnets.set(p.id,x);await carnet('readwrite',s=>s.put(x))}
 /* Les morceaux de ce dépôt déjà chez Claude. */
@@ -474,7 +475,7 @@ async function avancer(){
     for(;;){
       if(stop())break;
       const l=prises.filter(p=>voulus.has(p.id)&&!p.envoye);
-      if(!l.length){const n=prises.filter(p=>voulus.has(p.id)).length;voulus.clear();garderVoulus();const m=prises.filter(p=>!p.envoye).length;mot=n?(m?plur(n,'clip')+' chez Claude, il en reste '+m+' à envoyer.':'Tout est arrivé chez Claude.'):'';vie('repos');if($('film').hidden){eveil?.release().catch(()=>{});eveil=null}changer();break}
+      if(!l.length){const n=prises.filter(p=>voulus.has(p.id)).length;voulus.clear();garderVoulus();const m=prises.filter(p=>!p.envoye).length;mot=n?(m?plur(n,'clip')+' chez Claude, il en reste '+m+' à envoyer.':'Tout est arrivé chez Claude.'):'';vie('repos');if($('film').hidden)dormir();changer();break}
       if(Date.now()<attendre)break;
       if(!navigator.onLine){mot='Pas de réseau. Ça reprendra tout seul dès qu\'il revient.';break}
       mot='';
@@ -518,7 +519,11 @@ async function chargerSite(){
   });
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)suite_()});
   // veiller() ici aussi : Android rend l'écran à la veille dès qu'on quitte l'appli, il faut redemander en revenant, sinon l'écran s'éteint et l'envoi s'arrête.
-  setInterval(()=>{if(voulus.size&&surClips()){if(!document.hidden)veiller();peindreEnvoi();avancer()}},5000);
+  setInterval(()=>{
+    if(!surClips())return;
+    if(!document.hidden){if(voulus.size||copieEnCours)veiller().then(signalerEcran);else if(eveil)dormir()}
+    if(voulus.size){peindreEnvoi();avancer()}
+  },5000);
   addEventListener('online',()=>{attendre=0;rates=0;if(voulus.size)suite_()});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('installer').hidden=false;$('installer').onclick=async()=>{e.prompt();await e.userChoice;$('installer').hidden=true}});
   addEventListener('appinstalled',()=>{$('installer').hidden=true});
@@ -662,7 +667,21 @@ function porte(titre,txt,o={}){
   $('lien').hidden=$('copier').hidden=!o.lien;$('lien').href=LIEN;$('activer').className=o.lien?'creux':'plein';
 }
 function fermer(){ouverture++;clearInterval(tic);flux?.getTracks().forEach(t=>{t.onended=null;t.stop()});flux=null;$('vue').srcObject=null;son?.close?.().catch(()=>{});son=null}
-let eveil=null;const veiller=async()=>{try{if(!eveil||eveil.released)eveil=await navigator.wakeLock.request('screen')}catch{}};
+/* Garder l'écran allumé, par deux moyens. Le verrou d'abord. Sur « Clips », une vidéo muette et invisible tourne en plus : Chrome garde aussi
+   l'écran allumé pour une vidéo. Le téléphone peut refuser les deux sans le dire (économiseur de batterie) : on le remarque quand l'appli passe
+   à l'arrière-plan alors que Paul n'a rien touché, puis on le lui dit et on l'envoie une fois à Claude. */
+let eveil=null, eveilRefus='', touche=Date.now(), eteint=0, signale=false;
+const veiller=async()=>{
+  if(surClips()&&$('reveil').paused)$('reveil').play().catch(()=>{});
+  try{if(!eveil||eveil.released)eveil=await navigator.wakeLock.request('screen');eveilRefus=''}catch(e){eveilRefus=e.name||'refus'}
+};
+const dormir=()=>{$('reveil').pause();eveil?.release().catch(()=>{});eveil=null;eveilRefus=''};
+addEventListener('pointerdown',()=>{touche=Date.now()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{const s=Date.now()-touche;if(document.hidden&&surClips()&&(voulus.size||copieEnCours)&&s>2e4)eteint=Math.round(s/1000);touche=Date.now()});
+async function signalerEcran(){
+  if(!SITE||signale||!eteint&&!eveilRefus)return;signale=true;
+  try{const b=await navigator.getBattery?.();await envoyerChiffre('ecran',{ecran:{refus:eveilRefus,verrou:!!eveil,video:!$('reveil').paused,secondes:eteint,batterie:b&&{niveau:b.level,charge:b.charging}}},new Blob([new Uint8Array(1200)],{type:'video/mp4'}))}catch(e){console.warn('ecran',e)}
+}
 async function ouvrir(){
   veiller();
   fermer(); const moi=++ouverture;
@@ -969,7 +988,7 @@ $('vider').onclick=async()=>{const l=prises.filter(p=>p.enr||p.envoye);if(await 
 function rafraichir(){if(!$('accueil').hidden)accueil();if(!$('film').hidden)peindre();if(!$('clips').hidden)clips()}
 async function route(){
   const v={'#film':'film','#clips':'clips'}[location.hash]||'accueil', chg=$(v).hidden;
-  if(v!=='film'){arreter();fermer();eveil?.release().catch(()=>{});eveil=null}
+  if(v!=='film'){arreter();fermer();dormir()}
   for(const x of ['accueil','film','clips'])$(x).hidden=x!==v;
   if(chg&&v==='clips')scrollTo(0,0);
   rafraichir();
