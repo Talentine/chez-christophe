@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Où sont mes clips ?</title>
+<style>body{margin:0;background:#0F2C52;color:#FAF8F3;font:18px/1.5 Manrope,system-ui,sans-serif;padding:28px 22px}h1{font-size:26px;line-height:1.2;margin:0 0 14px}#ligne{white-space:pre-line;font-size:15px;opacity:.85}#verdict{font-size:20px;font-weight:700}</style></head>
+<body><h1>Où sont mes clips ?</h1><p>Cette page regarde seulement. Elle n'efface rien et n'écrit rien dans tes clips.</p><p id="verdict">Je regarde…</p><p id="ligne"></p>
+<script>
+/* Constat en lecture seule du stockage de l'appli de tournage : n'ouvre que des bases qui existent déjà, sans les créer ni les modifier. */
+const R={}, go=o=>(o/1e9).toFixed(2)+' Go';
+const ouvrir=nom=>new Promise((ok,ko)=>{const r=indexedDB.open(nom);r.onupgradeneeded=()=>{r.transaction.abort()};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko(Error('bloquée'))});
+const lire=(b,t,f)=>new Promise((ok,ko)=>{const r=f(b.transaction(t,'readonly').objectStore(t));r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const dit=e=>(e?.name||'')+' : '+(e?.message||e);
+const lignes=()=>'Fais une capture de cet écran.\n\n'+Object.entries(R).map(([k,v])=>k+' : '+(typeof v==='object'?JSON.stringify(v):v)).join('\n');
+setTimeout(()=>{const v=document.getElementById('verdict');if(v.textContent.startsWith('Je regarde')){v.textContent='Je regarde toujours, c\'est long…';document.getElementById('ligne').textContent=lignes()}},25000);
+(async()=>{
+  try{R.bases=(await indexedDB.databases()).map(b=>b.name+' v'+b.version)}catch(e){R.bases=dit(e)}
+  try{const e=await navigator.storage.estimate();R.pris=e.usage;R.detail=e.usageDetails;R.quota=e.quota;R.fixe=await navigator.storage.persisted()}catch(e){R.place=dit(e)}
+  const a=n=>Array.isArray(R.bases)?R.bases.some(b=>b.startsWith(n+' v')):true;
+  if(a('tournage'))try{const b=await ouvrir('tournage'), c=await lire(b,'prises',s=>s.getAllKeys());R.clips=c.length;R.cles=[c[0],c.at(-1)];
+    let l=0,o=0,ko=0,err;for(const k of c)try{const p=await lire(b,'prises',s=>s.get(k));o+=p.blob.size;await p.blob.slice(0,64).arrayBuffer();l++}catch(e){ko++;err=dit(e)}
+    R.lisibles=l;R.octets=o;R.illisibles=ko;R.erreurClip=err;b.close()}catch(e){R.erreur=dit(e)}
+  if(a('tournage-envois'))try{const b=await ouvrir('tournage-envois'), l=await lire(b,'envois',s=>s.getAll());R.carnet=l.length;R.partis=l.filter(x=>x.fait).length;R.refus=l.find(x=>x.clip==='echec');b.close()}catch(e){R.erreurCarnet=dit(e)}
+  try{const f=JSON.parse(localStorage.getItem('tournage.faits')||'{}');R.filmees=Object.values(f).reduce((s,x)=>s+x,0)}catch{}
+  document.getElementById('verdict').textContent=R.clips?R.clips+' clips sont toujours sur ton téléphone ('+go(R.octets||0)+').':R.erreur?'Tes clips n\'ont pas pu être lus. Ils sont peut-être toujours là.':R.pris>1e9?'La liste est vide, mais '+go(R.pris)+' sont encore occupés par l\'appli.':'Il n\'y a plus de clips dans l\'appli.';
+  document.getElementById('ligne').textContent=lignes();
+})();
+</script></body></html>
