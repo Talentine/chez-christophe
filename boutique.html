@@ -1816,29 +1816,19 @@ async function chargerPaniers(commercantId) {
     if (hiddenP.size && cats.every(c => hiddenP.has(c.slug))) { cachePaniers(); return; }
     const catIds = cats.map(c => c.id);
 
-    // 2. produits_base de ces catégories
+    // 2. Lignes catalogue actives de CE commerçant dans ces catégories (produit joint).
+    //    On part du catalogue de la boutique : les paniers des autres boutiques n'entrent jamais en compte.
     const filterCats = '(' + catIds.join(',') + ')';
-    const produitsBase = await supabase('produits_base',
-      '?categorie_id=in.' + filterCats
-      + '&select=id,nom,unite,prix_marche_indicatif,photo_url,description,categorie_id&limit=50');
-    if (!produitsBase || produitsBase.error || !produitsBase.length) {
-      container.innerHTML = '<p style="color:#aaa;font-size:13px;padding:10px;">Aucun panier disponible</p>';
-      return;
-    }
-    const pbMap = {}; produitsBase.forEach(p => pbMap[p.id] = p);
-    const pbIds = produitsBase.map(p => p.id);
-    const filterPbIds = '(' + pbIds.join(',') + ')';
-
-    // 3. Lignes catalogue actives du commerçant pour ces produits
     const rows = await supabase('catalogue',
       '?commercant_id=eq.' + commercantId
-      + '&actif=eq.true&produit_base_id=in.' + filterPbIds
-      + '&select=id,prix_vente,prix_lot,prix_lot_qte,produit_base_id,custom_fields,en_stock'
+      + '&actif=eq.true&produits_base.categorie_id=in.' + filterCats
+      + '&select=id,prix_vente,prix_lot,prix_lot_qte,produit_base_id,custom_fields,en_stock,'
+      + 'produits_base!inner(id,nom,unite,prix_marche_indicatif,photo_url,description,categorie_id)'
       + '&order=id.desc&limit=12');
 
-    // Reconstruire l'objet produit complet en fusionnant catalogue + produits_base mappé
+    // Reconstruire l'objet produit complet en fusionnant catalogue + produits_base joint
     const produits = (Array.isArray(rows) ? rows : []).map(row => {
-      const pb = pbMap[row.produit_base_id] || {};
+      const pb = row.produits_base || {};
       return {
         id: pb.id || row.produit_base_id,
         catalogue_id: row.id,
