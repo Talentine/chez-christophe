@@ -1,11 +1,11 @@
 ---
-title: "Fiche Google Business pour un commerce de bouche : le réglage qui vous fait trouver avant vos concurrents"
+title: "Fiche Google Business d'un commerce : la régler pour être trouvé"
 titre_court: "La fiche Google d'un commerce de bouche"
 description: "Vos clients ne cherchent pas votre nom, ils cherchent « boulangerie ouverte dimanche ». Voici comment régler votre fiche Google Business pour apparaître dans ces recherches, et le champ que presque personne ne remplit."
 meta_title: "Fiche Google Business : le guide du commerce de bouche"
 meta_description: "Régler sa fiche Google Business quand on est boulanger, boucher ou primeur : catégorie, horaires, photos, avis et lien de commande en ligne. Guide pratique."
 date: 2026-09-28
-modified: 2026-12-06
+modified: 2026-12-24
 rubrique: Guide
 emoji: 📍
 keywords:
@@ -38,9 +38,11 @@ faq:
     r: "Répondez, calmement, publiquement, dans les jours qui suivent. Un avis négatif avec une réponse posée rassure souvent plus qu'une page d'avis parfaits. Vous ne pouvez pas supprimer un avis parce qu'il vous déplaît ; seuls les avis qui enfreignent les règles de Google, insultes ou contenu sans rapport, peuvent être signalés."
 ---
 
-Une fiche Google Business bien réglée fait apparaître un commerce de bouche parmi les trois résultats affichés avec la carte quand un client cherche « boulangerie » ou « boucherie » près de chez lui. Les quatre réglages qui comptent le plus sont la catégorie principale, des horaires exacts, des avis récents et un lien de commande vers votre propre boutique en ligne plutôt que vers une plateforme qui prend 14 à 30 % de commission. La fiche est gratuite, se règle en une heure, et une boutique Marchéo à mettre en lien coûte de 19 à 59 € par mois, sans commission et sans engagement.
+Une fiche Google Business bien réglée aide un commerce de bouche à apparaître parmi les trois résultats affichés avec la carte, quand un client cherche « boulangerie » ou « boucherie » près de chez lui. Quatre réglages comptent le plus : la catégorie principale, des horaires exacts, des avis récents et un lien vers votre propre boutique en ligne. La fiche est gratuite et se règle en une heure.
 
-Un client qui cherche votre boulangerie par son nom vous connaît déjà. Le client qui compte, c'est celui qui tape « boulangerie ouverte dimanche », « boucherie près de chez moi » ou « poissonnerie » plus le nom de sa ville, à 9 h un samedi, depuis son téléphone. Celui-là ne vous connaît pas encore. Il va voir trois commerces dans un encadré avec une carte, et il va en choisir un. Ce qui décide lequel, ce n'est pas votre site : c'est votre fiche Google Business.
+Un client qui cherche votre boulangerie par son nom vous connaît déjà. Le client qui compte, c'est celui qui tape « boulangerie ouverte dimanche », « boucherie près de chez moi » ou « poissonnerie » plus le nom de sa ville, à 9 h un samedi, depuis son téléphone. Celui-là ne vous connaît pas encore.
+
+Il va voir trois commerces dans un encadré avec une carte, et il va en choisir un. Ce qui décide lequel, ce n'est pas votre site : c'est votre fiche Google Business.
 
 C'est l'outil de visibilité locale le plus puissant dont dispose un commerce de quartier, il est gratuit, et il est presque toujours à moitié rempli.
 
@@ -80,7 +82,9 @@ C'est le champ le plus rentable de la fiche, et c'est celui qu'on trouve vide ou
 - **Il est vide.** Le client qui voulait commander vous appelle, ou ne fait rien. Vous êtes visible sans être joignable au moment où il était décidé.
 - **Il pointe vers une plateforme de livraison.** Vous payez alors une commission de 14 à 30 % sur un client qui vous avait trouvé tout seul, par une recherche où votre nom apparaissait déjà. C'est le pire cas : vous avez fait le travail d'acquisition, quelqu'un d'autre encaisse la marge.
 
-Mettez votre propre adresse de commande. Si vous avez une boutique Marchéo, c'est `marchéo.fr/votre-commerce`, et la vente se fait sans commission. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement. Le bouton apparaît directement dans les résultats de recherche, à côté de l'itinéraire et du numéro de téléphone.
+Mettez votre propre adresse de commande. Si vous avez une boutique Marchéo, c'est `marchéo.fr/votre-commerce`, et la vente se fait sans commission. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement.
+
+Le bouton apparaît directement dans les résultats de recherche, à côté de l'itinéraire et du numéro de téléphone.
 
 Ce lien rend aussi service à Google : une fiche vérifiée qui pointe vers votre site aide ce site à être exploré et indexé.
 
@@ -106,6 +110,29 @@ Prenez-les vous-même, en lumière du jour, sans flash : la vitrine du matin qua
 Remplacez-les deux ou trois fois par an, au rythme des saisons. Une fiche dont les photos bougent est une fiche vivante.
 
 La fiche Google n'est que la première étape : notre guide pour [digitaliser son commerce de bouche](/blog/digitaliser-commerce-bouche) donne les quatre suivantes, avec leur coût.
+
+## Où inscrire son commerce en plus de Google ?
+
+Sur Apple Business, Bing Places et PagesJaunes, dans cet ordre, puis sur Yelp si vous recevez des touristes. Google reste la première fiche à soigner, mais une partie de vos clients cherche avec Plans sur iPhone ou pose la question à un assistant IA, qui recoupe plusieurs sites publics.
+
+| Où | Ce que cela vous apporte | Prix de la fiche | À savoir |
+| --- | --- | --- | --- |
+| [Apple Business](https://www.apple.com/fr/newsroom/2026/03/introducing-apple-business/) | Votre commerce dans Plans, avec photos, horaires et bouton « Commander » | Gratuit | Remplace Apple Business Connect depuis le 14 avril 2026 |
+| [Bing Places](https://www.bing.com/forbusiness) | Votre commerce sur Bing et Bing Maps | Gratuit | Vous pouvez importer votre fiche Google au lieu de tout ressaisir |
+| PagesJaunes | Votre commerce dans l'annuaire, et dans [son application pour ChatGPT](https://www.solocal.com/sites/default/storage/files/2026-06/Communique_pagesjaunes_app_ChatGPT_29062026.pdf), ouverte en France depuis juin 2026 | Une version gratuite existe | On vous proposera sans doute une option payante : elle n'est pas nécessaire pour être inscrit |
+| Yelp | Des avis lus surtout par une clientèle étrangère | Fiche de base gratuite | Peu utilisé en France : à faire en dernier |
+
+Aucune de ces fiches ne garantit d'être cité par une IA. OpenAI indique que ChatGPT peut s'appuyer sur des moteurs de recherche partenaires, dont Bing, mais rien de public ne confirme que les fiches Bing Places servent directement à ses recommandations. Ce qui compte, c'est que les mêmes faits se retrouvent partout.
+
+Avant de commencer, écrivez votre fiche d'identité une seule fois, puis copiez-la à l'identique :
+
+1. **Le nom**, tel qu'il est sur votre devanture.
+2. **L'adresse**, écrite d'une seule manière (« 12 rue de la Halle », pas « 12, r. de la Halle » ailleurs).
+3. **Le téléphone**, un seul numéro.
+4. **Les horaires**, y compris les jours fériés.
+5. **Le lien**, celui de votre propre boutique en ligne.
+
+Comptez une matinée pour les trois premières fiches. Notez ensuite où vous êtes inscrit : le jour où vos horaires changent, il faut les corriger partout.
 
 ## Quelles erreurs coûtent le plus cher ?
 

@@ -5,7 +5,7 @@ description: "Création d'un site internet pour traiteur : les pages indispensab
 meta_title: "Création site traiteur : prix 2026, pages, commandes"
 meta_description: "Création de site traiteur : 3 solutions comparées, de 19 € par mois à plusieurs milliers d'euros, les pages à prévoir et la commande de plateaux en ligne."
 date: 2026-10-17
-modified: 2026-12-13
+modified: 2026-12-24
 rubrique: Métier
 emoji: 🍽️
 keywords:
@@ -122,6 +122,19 @@ C'est là qu'un site de traiteur rapporte vraiment. Quelques réglages suffisent
 Le plat du jour se gère à part : vous publiez le menu de la semaine, les bureaux du quartier commandent avant une heure limite, vous préparez exactement les quantités vendues.
 
 Pour choisir l'outil qui prendra ces commandes, comparez les familles de [logiciels de commande pour traiteur](/blog/logiciel-commande-traiteur) : logiciel de devis, site généraliste ou outil de commande en ligne.
+
+## Comment encaisser ses clients quand on est traiteur ?
+
+Adaptez l'encaissement au type de commande : paiement en ligne ou au retrait pour ce qui a un prix fixe, acompte pour ce qui se fait sur devis, facture pour les entreprises.
+
+| Type de commande | Encaissement le plus simple | Quand |
+| --- | --- | --- |
+| Plat du jour, plateau à l'unité | Carte en ligne, ou caisse au retrait | À la commande ou au retrait |
+| Plateaux pour un groupe | Carte en ligne, ou empreinte bancaire pour vous couvrir | À la commande |
+| Buffet, mariage, réception | Acompte par virement, puis solde | À la signature du devis, puis à la date convenue |
+| Entreprise régulière | Facture payée par virement | Selon le délai écrit sur la facture |
+
+Marchéo gère les deux premières lignes : paiement par carte en ligne ou au retrait, et empreinte bancaire facultative. Les devis, les acomptes et les factures d'entreprise restent dans votre outil habituel. Pour choisir le bon mot sur votre devis, voyez la différence entre [acompte, arrhes et empreinte bancaire](/blog/acompte-arrhes-ou-empreinte-bancaire-commande) : les conséquences d'une annulation ne sont pas les mêmes.
 
 ## Comment éviter les commandes annulées au dernier moment ?
 

@@ -5,7 +5,7 @@ description: "Ce que coûtent vraiment les plateformes de livraison à une pizze
 meta_title: "Click and collect sans commission : comment le proposer"
 meta_description: "Proposer le click and collect sans commission : les 5 solutions comparées, leurs prix réels, et comment garder 100 % de vos ventes face à Uber Eats."
 date: 2026-09-04
-modified: 2026-12-21
+modified: 2026-12-24
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -84,6 +84,23 @@ Le coût caché est ailleurs : **le client appartient à la plateforme.** Vous n
 | 14 € (une pizza) | 4,20 € | 9,80 € |
 | 25 € (menu pour deux) | 7,50 € | 17,50 € |
 | 60 € (plateau traiteur) | 18 € | 42 € |
+
+## Existe-t-il des plateformes de livraison avec des commissions plus faibles ?
+
+Oui, mais l'écart vient surtout de qui livre. Sur une même plateforme, la commission descend vers 14 % quand le client vient retirer sa commande et monte vers 30 % quand un coursier de la plateforme la livre. Avant de changer de plateforme, regardez donc quelles commandes pourraient passer en retrait.
+
+| Qui prend la commande | Qui livre | Ce que vous payez |
+|---|---|---|
+| La plateforme | Son coursier | Environ 30 % de la commande |
+| La plateforme | Personne, le client retire | Environ 14 % de la commande |
+| Votre boutique en ligne | Vous ou votre livreur | Un abonnement fixe et votre temps de livraison |
+| Votre boutique en ligne | Un coursier local que vous appelez | Un abonnement fixe et le prix de la course |
+
+## Peut-on faire livrer sans passer par le paiement d'une plateforme ?
+
+Oui : le client commande et paie sur votre propre boutique, et la livraison est assurée par vous, par un salarié ou par un coursier local payé à la course. L'argent de la vente arrive chez vous, pas chez un intermédiaire qui vous le reverse ensuite.
+
+Marchéo couvre la première moitié : commande, paiement, zone, créneaux et frais de livraison, pour 59 € par mois. Marchéo n'a pas de coursiers et n'en réserve pas pour vous. Pour savoir quand un coursier revient moins cher qu'un livreur à vous, lisez [coursier ou livreur maison](/blog/coursier-ou-livreur-maison-commerce).
 
 ## Le principe de l'alternative : deux canaux, deux rôles
 

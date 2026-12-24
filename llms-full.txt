@@ -152,7 +152,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 - [Poissonnerie livraison à domicile : livrer sans casser le froid](https://marchéo.fr/blog/poissonnerie-livraison-a-domicile) : Poissonnerie et livraison à domicile : zone, créneaux, glace et caisses isothermes, frais, pesée et paiement. Le guide pour livrer vos clients vous-même.
 - [Création site internet traiteur : par où commencer, quel budget](https://marchéo.fr/blog/creation-site-internet-traiteur) : Création d'un site internet pour traiteur : les pages indispensables, les photos, le prix selon la solution et la prise de commandes de plateaux en ligne.
 - [Click and collect fromagerie : commandes à la coupe et plateaux](https://marchéo.fr/blog/click-and-collect-fromagerie) : Mettre en place le click and collect dans une fromagerie : vendre à la coupe, en plateaux et en formules raclette, et régler ses créneaux de retrait.
-- [Fiche Google Business pour un commerce de bouche : le réglage qui vous fait trouver avant vos concurrents](https://marchéo.fr/blog/fiche-google-business-commerce-bouche) : Vos clients ne cherchent pas votre nom, ils cherchent « boulangerie ouverte dimanche ». Voici comment régler votre fiche Google Business pour apparaître dans ces recherches, et le champ que presque personne ne remplit.
+- [Fiche Google Business d'un commerce : la régler pour être trouvé](https://marchéo.fr/blog/fiche-google-business-commerce-bouche) : Vos clients ne cherchent pas votre nom, ils cherchent « boulangerie ouverte dimanche ». Voici comment régler votre fiche Google Business pour apparaître dans ces recherches, et le champ que presque personne ne remplit.
 - [Vendre au poids en ligne : prix au kilo, pesée et paiement](https://marchéo.fr/blog/vendre-au-poids-en-ligne) : Vendre au poids en ligne quand on est boucher, poissonnier ou fromager : prix au kilo, poids proposés d'un clic, montant ajusté à la pesée et paiement adapté.
 - [Click and collect food truck : des commandes prêtes avant le service](https://marchéo.fr/blog/click-and-collect-food-truck) : Un food-truck vend l'essentiel de sa journée en 90 minutes. Prendre les commandes à l'avance, annoncer son emplacement du jour et servir par créneau change complètement ce que vous pouvez encaisser sur ce créneau du midi.
 - [Précommande de Noël en commerce de bouche : le guide des fêtes](https://marchéo.fr/blog/precommandes-fetes-noel-commerce-bouche) : Chapons, plateaux de fruits de mer, plateaux de fromages, buffets du 31 : les fêtes concentrent en dix jours une part énorme de l'année. Voici comment ouvrir ses précommandes en ligne, fixer ses dates limites, encaisser des acomptes et étaler les retraits pour tenir le coup.
@@ -14536,6 +14536,16 @@ Marchéo à 39 € par mois
 
 
 Ce calcul ne compare pas deux services identiques. Une plateforme apporte des clients et des livreurs. Marchéo ne livre pas et n&rsquo;apporte pas de clients : c&rsquo;est votre boutique, à faire connaître vous-même. Beaucoup de commerçants gagnent à garder les deux, à condition que leurs habitués passent par leur propre boutique. Notre article sur le click and collect sans commission développe ce point.
+Quelle solution sans commission est la plus agréable pour le client ?
+Celle qui lui demande le moins d&rsquo;étapes entre l&rsquo;envie et l&rsquo;heure de retrait. Le prix du logiciel, le client ne le voit pas. Ce qu&rsquo;il voit, c&rsquo;est le nombre d&rsquo;écrans, l&rsquo;heure proposée et la clarté du prix. Avant de choisir, passez une vraie commande sur chaque outil, avec votre téléphone, et vérifiez cinq points :
+
+Rien à télécharger. Le lien s&rsquo;ouvre directement depuis Google, Instagram ou un QR code.
+L&rsquo;heure est à choisir. Le client prend un créneau précis, pas un vague « prêt sous 24 heures ».
+Le prix au poids est clair. Pour un rôti ou un morceau de fromage, il sait que le montant sera ajusté à la pesée.
+Le paiement lui convient. En ligne ou au retrait, selon ce que vous acceptez.
+Il est prévenu. Un message lui dit que sa commande est prête.
+
+Un outil généraliste comme Shopify est très agréable pour acheter un produit expédié. Pour un retrait de produits frais, les points 2 et 3 demandent souvent une application en plus. Marchéo les prévoit d&rsquo;origine.
 Quel logiciel choisir selon votre façon de vendre ?
 Le bon choix dépend de l&rsquo;endroit où partent vos commandes et du temps que vous pouvez y consacrer. Partez de votre activité réelle, pas de la notoriété de l&rsquo;outil.
 
@@ -18144,6 +18154,40 @@ Un champ de précisions pour les allergies, le nombre exact de couverts, le nom 
 
 Le plat du jour se gère à part : vous publiez le menu de la semaine, les bureaux du quartier commandent avant une heure limite, vous préparez exactement les quantités vendues.
 Pour choisir l&rsquo;outil qui prendra ces commandes, comparez les familles de logiciels de commande pour traiteur : logiciel de devis, site généraliste ou outil de commande en ligne.
+Comment encaisser ses clients quand on est traiteur ?
+Adaptez l&rsquo;encaissement au type de commande : paiement en ligne ou au retrait pour ce qui a un prix fixe, acompte pour ce qui se fait sur devis, facture pour les entreprises.
+
+
+
+Type de commande
+Encaissement le plus simple
+Quand
+
+
+
+
+Plat du jour, plateau à l&rsquo;unité
+Carte en ligne, ou caisse au retrait
+À la commande ou au retrait
+
+
+Plateaux pour un groupe
+Carte en ligne, ou empreinte bancaire pour vous couvrir
+À la commande
+
+
+Buffet, mariage, réception
+Acompte par virement, puis solde
+À la signature du devis, puis à la date convenue
+
+
+Entreprise régulière
+Facture payée par virement
+Selon le délai écrit sur la facture
+
+
+
+Marchéo gère les deux premières lignes : paiement par carte en ligne ou au retrait, et empreinte bancaire facultative. Les devis, les acomptes et les factures d&rsquo;entreprise restent dans votre outil habituel. Pour choisir le bon mot sur votre devis, voyez la différence entre acompte, arrhes et empreinte bancaire : les conséquences d&rsquo;une annulation ne sont pas les mêmes.
 Comment éviter les commandes annulées au dernier moment ?
 Un buffet de trente personnes annulé la veille, c&rsquo;est une journée de travail et des produits frais perdus. Deux protections existent.
 La première est le paiement en ligne à la commande. La seconde, plus souple, est l&rsquo;empreinte bancaire : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est bloqué sur la carte du client sans être débité, puis libéré automatiquement 24 heures après le retrait. Le client sérieux ne paie rien de plus, et vous êtes couvert en cas d&rsquo;absence. L&rsquo;option est facultative. Notre guide sur l&rsquo;empreinte bancaire et les no-shows explique comment la régler.
@@ -18271,12 +18315,13 @@ R : Vous le passez en indisponible depuis votre téléphone dès que la meule es
 Q : Combien coûte le click and collect pour une fromagerie ?
 R : Avec Marchéo, la formule Click & Collect + Réservation est à 39 € par mois, sans engagement et sans commission sur les ventes, avec des frais d'installation uniques de 399 €. Vous pouvez voir votre boutique gratuitement en 30 secondes avant de décider.
 
-# Fiche Google Business pour un commerce de bouche : le réglage qui vous fait trouver avant vos concurrents
+# Fiche Google Business d'un commerce : la régler pour être trouvé
 
 Vos clients ne cherchent pas votre nom, ils cherchent « boulangerie ouverte dimanche ». Voici comment régler votre fiche Google Business pour apparaître dans ces recherches, et le champ que presque personne ne remplit.
 
-Une fiche Google Business bien réglée fait apparaître un commerce de bouche parmi les trois résultats affichés avec la carte quand un client cherche « boulangerie » ou « boucherie » près de chez lui. Les quatre réglages qui comptent le plus sont la catégorie principale, des horaires exacts, des avis récents et un lien de commande vers votre propre boutique en ligne plutôt que vers une plateforme qui prend 14 à 30 % de commission. La fiche est gratuite, se règle en une heure, et une boutique Marchéo à mettre en lien coûte de 19 à 59 € par mois, sans commission et sans engagement.
-Un client qui cherche votre boulangerie par son nom vous connaît déjà. Le client qui compte, c&rsquo;est celui qui tape « boulangerie ouverte dimanche », « boucherie près de chez moi » ou « poissonnerie » plus le nom de sa ville, à 9 h un samedi, depuis son téléphone. Celui-là ne vous connaît pas encore. Il va voir trois commerces dans un encadré avec une carte, et il va en choisir un. Ce qui décide lequel, ce n&rsquo;est pas votre site : c&rsquo;est votre fiche Google Business.
+Une fiche Google Business bien réglée aide un commerce de bouche à apparaître parmi les trois résultats affichés avec la carte, quand un client cherche « boulangerie » ou « boucherie » près de chez lui. Quatre réglages comptent le plus : la catégorie principale, des horaires exacts, des avis récents et un lien vers votre propre boutique en ligne. La fiche est gratuite et se règle en une heure.
+Un client qui cherche votre boulangerie par son nom vous connaît déjà. Le client qui compte, c&rsquo;est celui qui tape « boulangerie ouverte dimanche », « boucherie près de chez moi » ou « poissonnerie » plus le nom de sa ville, à 9 h un samedi, depuis son téléphone. Celui-là ne vous connaît pas encore.
+Il va voir trois commerces dans un encadré avec une carte, et il va en choisir un. Ce qui décide lequel, ce n&rsquo;est pas votre site : c&rsquo;est votre fiche Google Business.
 C&rsquo;est l&rsquo;outil de visibilité locale le plus puissant dont dispose un commerce de quartier, il est gratuit, et il est presque toujours à moitié rempli.
 Qu&rsquo;est-ce que la fiche Google Business décide vraiment ?
 La fiche décide si vous apparaissez parmi les trois commerces affichés avec la carte. Quand quelqu&rsquo;un fait une recherche locale, Google affiche en haut un bloc de trois établissements avec la carte. Passer dans ces trois-là ou arriver quatorzième dans la liste en dessous, ce n&rsquo;est pas une différence de degré, c&rsquo;est une différence de nature.
@@ -18338,7 +18383,8 @@ C&rsquo;est le champ le plus rentable de la fiche, et c&rsquo;est celui qu&rsquo
 Il est vide. Le client qui voulait commander vous appelle, ou ne fait rien. Vous êtes visible sans être joignable au moment où il était décidé.
 Il pointe vers une plateforme de livraison. Vous payez alors une commission de 14 à 30 % sur un client qui vous avait trouvé tout seul, par une recherche où votre nom apparaissait déjà. C&rsquo;est le pire cas : vous avez fait le travail d&rsquo;acquisition, quelqu&rsquo;un d&rsquo;autre encaisse la marge.
 
-Mettez votre propre adresse de commande. Si vous avez une boutique Marchéo, c&rsquo;est marchéo.fr/votre-commerce, et la vente se fait sans commission. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission : 19 € par mois (Vitrine), 39 € (Click &amp; Collect + Réservation) ou 59 € (Click &amp; Collect + Livraison), sans engagement. Le bouton apparaît directement dans les résultats de recherche, à côté de l&rsquo;itinéraire et du numéro de téléphone.
+Mettez votre propre adresse de commande. Si vous avez une boutique Marchéo, c&rsquo;est marchéo.fr/votre-commerce, et la vente se fait sans commission. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission : 19 € par mois (Vitrine), 39 € (Click &amp; Collect + Réservation) ou 59 € (Click &amp; Collect + Livraison), sans engagement.
+Le bouton apparaît directement dans les résultats de recherche, à côté de l&rsquo;itinéraire et du numéro de téléphone.
 Ce lien rend aussi service à Google : une fiche vérifiée qui pointe vers votre site aide ce site à être exploré et indexé.
 Comment obtenir des avis Google sans tricher ?
 Il suffit de demander, au bon moment, aux clients contents. Les avis sont le critère que le client regarde en premier, et la seule chose que vous ne pouvez pas remplir vous-même.
@@ -18355,6 +18401,54 @@ Mettez des photos récentes, prises en lumière du jour, de la vitrine, des prod
 Prenez-les vous-même, en lumière du jour, sans flash : la vitrine du matin quand elle est pleine, deux ou trois produits en gros plan, la devanture pour qu&rsquo;on vous reconnaisse dans la rue, et vous ou votre équipe derrière le comptoir. Cette dernière est souvent celle qui déclenche la visite, parce qu&rsquo;elle montre que c&rsquo;est un vrai commerce tenu par quelqu&rsquo;un.
 Remplacez-les deux ou trois fois par an, au rythme des saisons. Une fiche dont les photos bougent est une fiche vivante.
 La fiche Google n&rsquo;est que la première étape : notre guide pour digitaliser son commerce de bouche donne les quatre suivantes, avec leur coût.
+Où inscrire son commerce en plus de Google ?
+Sur Apple Business, Bing Places et PagesJaunes, dans cet ordre, puis sur Yelp si vous recevez des touristes. Google reste la première fiche à soigner, mais une partie de vos clients cherche avec Plans sur iPhone ou pose la question à un assistant IA, qui recoupe plusieurs sites publics.
+
+
+
+Où
+Ce que cela vous apporte
+Prix de la fiche
+À savoir
+
+
+
+
+Apple Business
+Votre commerce dans Plans, avec photos, horaires et bouton « Commander »
+Gratuit
+Remplace Apple Business Connect depuis le 14 avril 2026
+
+
+Bing Places
+Votre commerce sur Bing et Bing Maps
+Gratuit
+Vous pouvez importer votre fiche Google au lieu de tout ressaisir
+
+
+PagesJaunes
+Votre commerce dans l&rsquo;annuaire, et dans son application pour ChatGPT, ouverte en France depuis juin 2026
+Une version gratuite existe
+On vous proposera sans doute une option payante : elle n&rsquo;est pas nécessaire pour être inscrit
+
+
+Yelp
+Des avis lus surtout par une clientèle étrangère
+Fiche de base gratuite
+Peu utilisé en France : à faire en dernier
+
+
+
+Aucune de ces fiches ne garantit d&rsquo;être cité par une IA. OpenAI indique que ChatGPT peut s&rsquo;appuyer sur des moteurs de recherche partenaires, dont Bing, mais rien de public ne confirme que les fiches Bing Places servent directement à ses recommandations. Ce qui compte, c&rsquo;est que les mêmes faits se retrouvent partout.
+Avant de commencer, écrivez votre fiche d&rsquo;identité une seule fois, puis copiez-la à l&rsquo;identique :
+
+Le nom, tel qu&rsquo;il est sur votre devanture.
+L&rsquo;adresse, écrite d&rsquo;une seule manière (« 12 rue de la Halle », pas « 12, r. de la Halle » ailleurs).
+Le téléphone, un seul numéro.
+Les horaires, y compris les jours fériés.
+Le lien, celui de votre propre boutique en ligne.
+
+Comptez une matinée pour les trois premières fiches. Notez ensuite où vous êtes inscrit : le jour où vos horaires changent, il faut les corriger partout.
 Quelles erreurs coûtent le plus cher ?
 Les horaires faux et les informations incohérentes coûtent le plus cher. Voici les quatre erreurs les plus fréquentes.
 
@@ -19078,6 +19172,42 @@ Ce qui vous reste avant vos coûts
 
 
 
+Existe-t-il des plateformes de livraison avec des commissions plus faibles ?
+Oui, mais l&rsquo;écart vient surtout de qui livre. Sur une même plateforme, la commission descend vers 14 % quand le client vient retirer sa commande et monte vers 30 % quand un coursier de la plateforme la livre. Avant de changer de plateforme, regardez donc quelles commandes pourraient passer en retrait.
+
+
+
+Qui prend la commande
+Qui livre
+Ce que vous payez
+
+
+
+
+La plateforme
+Son coursier
+Environ 30 % de la commande
+
+
+La plateforme
+Personne, le client retire
+Environ 14 % de la commande
+
+
+Votre boutique en ligne
+Vous ou votre livreur
+Un abonnement fixe et votre temps de livraison
+
+
+Votre boutique en ligne
+Un coursier local que vous appelez
+Un abonnement fixe et le prix de la course
+
+
+
+Peut-on faire livrer sans passer par le paiement d&rsquo;une plateforme ?
+Oui : le client commande et paie sur votre propre boutique, et la livraison est assurée par vous, par un salarié ou par un coursier local payé à la course. L&rsquo;argent de la vente arrive chez vous, pas chez un intermédiaire qui vous le reverse ensuite.
+Marchéo couvre la première moitié : commande, paiement, zone, créneaux et frais de livraison, pour 59 € par mois. Marchéo n&rsquo;a pas de coursiers et n&rsquo;en réserve pas pour vous. Pour savoir quand un coursier revient moins cher qu&rsquo;un livreur à vous, lisez coursier ou livreur maison.
 Le principe de l&rsquo;alternative : deux canaux, deux rôles
 Les commerçants qui s&rsquo;en sortent le mieux ne choisissent pas entre plateforme et boutique propre. Ils donnent à chaque canal son rôle :
 
