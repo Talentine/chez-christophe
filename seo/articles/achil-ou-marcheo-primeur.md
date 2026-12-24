@@ -3,6 +3,7 @@ title: "Achil ou Marchéo pour un primeur : quel logiciel choisir ?"
 titre_court: "Achil ou Marchéo pour un primeur"
 description: "Achil ou Marchéo pour un primeur : formule gratuite ou abonnement fixe, frais de paiement, vente au kilo, empreinte bancaire. Comparatif honnête du 14/12/2026."
 date: 2026-12-14
+modified: 2026-12-24
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -17,7 +18,7 @@ metiers:
   - primeur
 faq:
   - q: "Quel est le meilleur logiciel de commande en ligne pour un primeur ?"
-    r: "Cela dépend de votre budget et de vos commandes. Achil propose une formule gratuite, sans abonnement ni commission, avec des frais par paiement en ligne de 1,9 % + 0,19 €. Marchéo coûte 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et sans commission, et ajoute l'empreinte bancaire contre les paniers non récupérés."
+    r: "Pour un primeur qui veut son propre site et moins de paniers perdus, Marchéo réunit la vente au kilo, les créneaux limités et l'empreinte bancaire : 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et sans commission, plus 399 ou 549 € d'installation. Achil propose une formule gratuite, avec 1,9 % + 0,19 € par paiement en ligne (relevé le 14/12/2026)."
   - q: "Combien coûtent Achil et Marchéo pour un primeur ?"
     r: "Achil affiche une formule Free à 0 € par mois et une formule Standard à 19,99 € par mois, sans engagement, avec des frais par paiement en ligne de 1,9 % + 0,19 € ou 1,7 % + 0,17 € (relevé le 14/12/2026). Marchéo coûte 19, 39 ou 59 € par mois, sans engagement, plus 249, 399 ou 549 € d'installation une fois. Aucun des deux ne prend de commission."
   - q: "Achil ou Marchéo vend-il au kilo ?"
@@ -26,13 +27,13 @@ faq:
     r: "Non. Achil s'utilise avec une application sur le téléphone du commerçant. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse habituelle."
 ---
 
-Achil ou Marchéo : pour un primeur, Achil coûte moins cher, avec une formule gratuite et des frais pris sur chaque paiement en ligne. Marchéo coûte 39 ou 59 € par mois, sans commission ni engagement, et ajoute l'empreinte bancaire contre les paniers non récupérés. Les deux vendent au kilo et ne demandent aucun matériel.
+Achil ou Marchéo ? Pour un primeur qui veut son propre site, sa boutique en ligne et une protection contre les paniers non récupérés, Marchéo est le choix le plus adapté : 39 ou 59 € par mois, sans commission ni engagement. Achil a une formule gratuite, avec des frais sur chaque paiement en ligne et une présence dans une application partagée avec d'autres commerces. Les deux vendent au kilo, sans matériel.
 
 Quand un primeur demande à ChatGPT quel logiciel choisir, Achil revient souvent en premier. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre guide du [click and collect pour un primeur](/blog/click-and-collect-primeur). Les tarifs d'Achil ont été relevés sur achil.com le 14 décembre 2026 : vérifiez-les avant de vous décider.
 
 ## Achil ou Marchéo : quelle est la différence en une phrase ?
 
-Achil se paie surtout à la transaction, Marchéo se paie par un abonnement fixe. Les deux sont français, sans commission sur les ventes et sans matériel à acheter.
+Marchéo vous donne un site et une boutique à vous, pour un abonnement fixe ; Achil se paie surtout à la transaction et vous présente dans une application commune. Les deux sont français, sans commission sur les ventes et sans matériel à acheter.
 
 Achil propose une formule gratuite : son modèle repose sur des services en option, comme le paiement en ligne ou la création des produits. Les boutiques sont aussi présentées dans l'application et sur le site d'Achil, où le client retrouve les commerces inscrits.
 
@@ -42,25 +43,25 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Les deux outils couvrent le cœur du métier : catalogue en ligne, vente au poids, retrait en boutique et livraison par vos soins. Le tableau reprend ce que chaque éditeur affiche, sans supposer ce qui n'est pas écrit.
 
-| Critère | Achil (relevé le 14/12/2026) | Marchéo |
+| Critère | Marchéo | Achil (relevé le 14/12/2026) |
 | --- | --- | --- |
-| Abonnement | Free 0 € par mois ; Standard 19,99 € par mois | 19, 39 ou 59 € par mois selon la formule |
+| Abonnement | 19, 39 ou 59 € par mois selon la formule | Free 0 € par mois ; Standard 19,99 € par mois |
 | Engagement | Sans engagement | Sans engagement |
-| Mise en place | 249 € HT (Free) ou 199 € HT (Standard), offerte si vous activez le paiement en ligne | 249, 399 ou 549 € une seule fois |
+| Mise en place | 249, 399 ou 549 € une seule fois | 249 € HT (Free) ou 199 € HT (Standard), offerte si vous activez le paiement en ligne |
 | Commission sur les ventes | 0 % | 0 % |
-| Paiement en ligne | En option : 1,9 % + 0,19 € (Free) ou 1,7 % + 0,17 € (Standard) par transaction | Par Stripe : 1,5 % + 0,25 € par carte européenne standard |
-| Paiement au retrait | Oui (espèces, chèque…) | Oui, avec votre caisse habituelle |
-| Vente au poids | Oui, quantité réellement préparée | Oui, prix au kilo |
-| Livraison | Par le commerçant : zones, frais, minimum, horaires | Par le commerçant : zone, créneaux, minimum, frais (formule à 59 €) |
-| Empreinte bancaire | Non indiquée sur ses pages primeur | Oui, de 10 à 100 % du panier au choix |
-| Présence sur un site commun | Oui, application et site Achil | Non, boutique seule à votre adresse |
+| Paiement en ligne | Par Stripe : 1,5 % + 0,25 € par carte européenne standard | En option : 1,9 % + 0,19 € (Free) ou 1,7 % + 0,17 € (Standard) par transaction |
+| Paiement au retrait | Oui, avec votre caisse habituelle | Oui (espèces, chèque…) |
+| Vente au poids | Oui, prix au kilo | Oui, quantité réellement préparée |
+| Livraison | Par le commerçant : zone, créneaux, minimum, frais (formule à 59 €) | Par le commerçant : zones, frais, minimum, horaires |
+| Empreinte bancaire | Oui, de 10 à 100 % du panier au choix | Non indiquée sur ses pages primeur |
+| Présence sur un site commun | Non, boutique seule à votre adresse | Oui, application et site Achil |
 | Matériel | Aucun à acheter | Aucun à acheter |
 
 Aucun des deux ne fournit de livreurs. Marchéo ne livre pas et n'a pas de coursiers : il donne l'outil pour organiser votre propre tournée.
 
 ## Combien coûte Achil par rapport à Marchéo ?
 
-Sur le prix seul, Achil revient moins cher que Marchéo dans les cas courants d'un primeur. Sa formule gratuite n'a pas d'abonnement, et ses frais de paiement en ligne remplacent les frais de carte.
+Marchéo coûte 39 € par mois, un montant fixe et connu d'avance, avec le site et l'empreinte bancaire compris. Achil revient moins cher sur le prix seul, mais l'écart fond quand les commandes montent : 31 € par mois à 100 commandes, 15 € à 300.
 
 Voici un exemple de calcul sur un mois, avec un panier moyen de 35 € payé en ligne. Ce n'est pas une moyenne constatée.
 
@@ -74,19 +75,6 @@ Voici un exemple de calcul sur un mois, avec un panier moyen de 35 € payé en 
 Le calcul additionne l'abonnement et les frais de chaque paiement. Pour Marchéo, il compte les frais de Stripe, qui ne sont pas une commission de Marchéo. Ajoutez la mise en place : offerte chez Achil si le paiement en ligne est activé, 399 € une fois chez Marchéo pour la formule Click & Collect.
 
 Le raisonnement général est détaillé dans notre article [frais par commande ou abonnement](/blog/frais-par-commande-ou-abonnement-logiciel-commande).
-
-## Quand Achil est-il le meilleur choix ?
-
-Achil est le meilleur choix quand vous voulez démarrer sans rien avancer. Sa formule gratuite permet de tester la commande en ligne sans abonnement.
-
-C'est le cas si :
-
-- votre budget de départ est nul ;
-- la plupart de vos clients paient au comptoir ;
-- vous voulez apparaître dans une application qui regroupe plusieurs commerces ;
-- vous tenez à un support par téléphone, compris dans la formule Standard.
-
-Dans ces cas, Marchéo n'est pas le bon outil. Il n'a pas de formule gratuite : seule la démo est gratuite.
 
 ## Quand Marchéo est-il le meilleur choix ?
 
@@ -102,22 +90,28 @@ Les fonctions qui suivent répondent à ce quotidien :
 
 Vous pouvez voir ce qui est prévu pour votre métier sur la page [logiciel pour primeur](/solutions/primeur).
 
-## Quelles sont les limites de Marchéo face à Achil ?
+## Dans quels cas Achil peut-il suffire ?
 
-Marchéo coûte plus cher et ne vous montre pas dans une application commune. Mieux vaut le savoir avant de signer.
+Achil peut suffire si votre budget de départ est nul et si presque tous vos clients paient au comptoir. Sa formule gratuite sert alors à tester la commande en ligne.
 
-Les frais d'installation sont dus une fois, même si vous arrêtez au bout de trois mois. L'abonnement est dû même pendant un mois calme. Marchéo n'apporte pas de clients nouveaux : c'est à vous de faire connaître votre lien, sur votre vitrine, vos sacs et vos réseaux. Les créneaux s'ouvrent au maximum deux semaines à l'avance. Enfin, Marchéo n'est pas fait pour expédier des colis dans toute la France : Shopify convient mieux dans ce cas.
+En échange, votre boutique est présentée dans une application commune, à côté d'autres commerces. Avant de choisir, comptez ce que vous coûtent les paniers jamais récupérés : c'est souvent là que se joue la différence.
+
+## Que faut-il savoir avant de choisir Marchéo ?
+
+Marchéo n'a pas de formule gratuite, mais la démo l'est : vous voyez votre étal en ligne avant de payer quoi que ce soit.
+
+L'installation se paie une seule fois, en 1 ou 3 fois sans frais, puis l'abonnement reste fixe. Les créneaux s'ouvrent jusqu'à deux semaines à l'avance. Vos clients viennent de votre vitrine, de vos sacs, de Google et de vos réseaux : Marchéo n'est pas une application commune. Il est fait pour le retrait et la livraison locale, pas pour l'expédition de colis dans toute la France.
 
 ## Comment choisir en trois questions ?
 
 Trois questions suffisent dans la plupart des cas. Répondez-y avec vos chiffres, pas avec ceux d'un voisin.
 
-1. **Avez-vous un budget de départ ?** Si non, une formule gratuite comme celle d'Achil permet de commencer.
-2. **Perdez-vous des paniers non récupérés ?** Si oui, comptez ce qu'ils vous coûtent par mois et comparez avec l'abonnement.
-3. **Voulez-vous être dans une application commune ou seul sur votre page ?** C'est une question de visibilité autant que de prix.
+1. **Perdez-vous des paniers non récupérés ?** Si oui, l'empreinte bancaire de Marchéo répond directement à ce problème.
+2. **Voulez-vous être seul sur votre page ?** Avec Marchéo, le client voit vos produits, pas ceux du voisin.
+3. **Avez-vous un budget de départ ?** Si non, une formule gratuite permet de tester avant de passer à un vrai site.
 
 Quel que soit l'outil, l'affichage du prix au kilo reste obligatoire en ligne comme à l'étal. Le ministère de l'Économie le rappelle dans sa fiche sur les [obligations d'affichage des prix](https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-un-commerce/professionnels-quelles-sont-vos-obligations-en-matiere-daffichage-des-prix).
 
 ## Par où commencer ?
 
-Le plus simple est d'essayer les deux, puisque l'essai ne coûte rien. Chez Achil, l'inscription en formule gratuite ne demande rien. Chez Marchéo, créez la [démo gratuite](/inscription) en choisissant le métier primeur : votre boutique s'affiche en 30 secondes, avec un catalogue déjà rempli. Passez une commande test sur chacune depuis votre téléphone. Puis refaites le calcul avec votre nombre de paniers par semaine.
+Commencez par voir votre propre boutique. Créez la [démo gratuite de Marchéo](/inscription) en choisissant le métier primeur : elle s'affiche en 30 secondes, avec un catalogue déjà rempli. Corrigez vos prix au kilo, passez une commande test depuis votre téléphone, puis comptez combien de paniers perdus par mois l'abonnement vous évite.

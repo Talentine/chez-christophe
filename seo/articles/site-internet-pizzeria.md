@@ -111,7 +111,7 @@ Le prix dépend de qui fait le site et de ce qu'il doit faire. Voici les grandes
 | Outil de commande pour restaurants, comme OrdraFood (vérifié le 06/12/2026 sur ordrafood.fr) | 0 € par mois jusqu'à 20 commandes par mois, puis 19,99 € HT par mois jusqu'à 350 commandes | 0 % de commission ; paiement en ligne en option à 19,99 € par mois |
 | Logiciel métier comme Marchéo | 19, 39 ou 59 € par mois, sans engagement | Catalogue pizzeria prêt, 0 % de commission |
 
-Si vous recevez moins de vingt commandes en ligne par mois, une formule gratuite limitée comme celle d'OrdraFood coûte moins cher qu'un abonnement.
+Regardez le prix de l'ensemble, pas celui de la formule d'entrée. Une formule gratuite dépanne sous vingt commandes par mois, mais le site, le paiement en ligne et la réservation s'y ajoutent en options. Notre comparatif [OrdraFood ou Marchéo](/blog/ordrafood-ou-marcheo-pizzeria) fait le calcul sur deux ans.
 
 Chez Marchéo, les frais d'installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click & Collect avec Réservation de table, 549 € pour le Click & Collect avec Livraison. Pour comparer avec le cas d'un restaurant classique, voyez notre article sur le [prix d'un site internet de restaurant](/blog/prix-site-internet-restaurant).
 
