@@ -33,6 +33,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
 #compte{font-size:16px;margin:8px 0 14px;color:#d5e0f0}
 .jauge{height:10px;border-radius:5px;background:#26497a;overflow:hidden}.jauge i{display:block;height:100%;background:var(--vert);width:0}
+#avant{margin-top:14px;line-height:1.4}
 .onglets{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px;background:#0a2040;border-radius:12px;padding:4px}
 .onglets button{color:#d5e0f0;font-weight:700;border-radius:9px}.onglets [aria-selected=true]{background:#fff;color:#0f2c52}
 #accueil main{padding:16px}
@@ -143,6 +144,7 @@ dialog video{width:100%;max-height:60vh;background:#000;border-radius:12px;displ
   <main>
     <input id="q" type="search" placeholder="Chercher un thème ou une phrase" aria-label="Chercher un thème ou une phrase">
     <button class="creux" id="installer" hidden>Installer l'appli sur ton écran d'accueil</button>
+    <p id="avant"><b>Avant de filmer :</b> mode Ne pas déranger activé, vibreur coupé, haut clair ou coloré.</p>
     <div id="lieux" class="scroll"></div>
     <div id="liste"></div>
   </main>
@@ -249,8 +251,13 @@ const texte=s=>textes[s.id]||s.origine;
 /* ---------- Avancement : gardé sur le téléphone, et partagé avec Claude ---------- */
 let faits=lire('faits',{}), textes=lire('textes',{}), attente=lire('attente',{}), db=null, sur=false, connus=new Set(), envoi=false;
 const nb=id=>prises.filter(p=>p.scene===id&&p.retrouvee!=='coupee').length;
-const fait=id=>nb(id)>0||(faits[id]||0)>0;
+/* Phrases à refaire (texte dit avec une erreur, téléphone qui vibre) : leurs vieux clips sont encore sur le téléphone, seule une prise faite après cette date compte. */
+const REPRISES=new Set(['R3-A2','R10-A2','R4-A4']), DEPUIS=Date.parse('2026-12-24T12:00:00+01:00'), reprises=new Set(lire('reprises',[]));
+const neuve=id=>prises.some(p=>p.scene===id&&p.retrouvee!=='coupee'&&p.quand>=DEPUIS);
+const fait=id=>REPRISES.has(id)?reprises.has(id)||neuve(id):nb(id)>0||(faits[id]||0)>0;
+function retenir(id,oui){if(REPRISES.has(id)&&reprises.has(id)!==oui){reprises[oui?'add':'delete'](id);ecrire('reprises',[...reprises])}}
 function noter(id,champ,v){
+  if(champ==='f'){retenir(id,v>0&&(S.seul||neuve(id)));if(REPRISES.has(id)&&!fait(id))v=0;if(v>0)vues.add(id)}
   (champ==='f'?faits:textes)[id]=v; ecrire('faits',faits); ecrire('textes',textes);
   const t=id.split('-')[0]; ((attente[t]??={})[champ]??={})[id]=v; ecrire('attente',attente); envoyer();
 }
@@ -321,6 +328,8 @@ async function dechiffrer(cle){
 function reprendreSuivi(v){
   const a={f:{},t:{}};for(const x of Object.values(attente)){Object.assign(a.f,x.f);Object.assign(a.t,x.t)}
   faits={...faits,...v?.f,...a.f};textes={...textes,...v?.t,...a.t};ecrire('faits',faits);ecrire('textes',textes);
+  /* Une version de l'appli restée ouverte peut avoir recoché une phrase à refaire : on la décoche. */
+  for(const id of REPRISES)if(neuve(id))retenir(id,true);else if(!fait(id)&&faits[id]>0)noter(id,'f',0);
 }
 async function envoyerSite(){
   if(!sur||envoi||!Object.keys(attente).length)return; envoi=true;
@@ -589,35 +598,43 @@ async function supprimer(liste){
 const bonne=p=>{const l=prises.filter(x=>x.scene===p.scene);return (l.find(x=>x.choisie)||l.at(-1))===p};
 
 /* ---------- Accueil ---------- */
-/* Phrases dont les clips ont été perdus le 23/12. */
-const REFAIRE=new Set([...[3,4,5,6,7,8,10,11,20,23,25,30,35,39,40,43,45,47,48].flatMap(r=>[1,2,3,4,5].map(i=>'R'+r+'-A'+i)),'R15-A1','R15-A2','R15-A3','R15-A4','R2-A5','R13-A3','R13-A4','R13-A5','R17-A5']);
-const dansLieu=s=>S.lieu==='tous'||(S.lieu==='refaire'?REFAIRE.has(s.id):s.theme.lieu===S.lieu);
-const file=()=>scenes[S.onglet].filter(s=>S.onglet==='voix'||dansLieu(s));
+/* « Reste à filmer » : les phrases face cam pas encore faites, par urgence et non par lieu (choix du 24/12, le fond est changé au montage). */
+const URGENCE=[55,56,60,57,58,50,3,10,15,4,63,36,37,38,41,42,49,52,53,62,14,16,19,21,22,24,26,27,34].map(n=>'R'+n);
+const rangUrgence=s=>(URGENCE.indexOf(s.theme.id)+1)||99;
+/* Une phrase filmée depuis l'ouverture garde sa place dans la file : sinon « Suivante » perdrait l'ordre juste après chaque prise. */
+const vues=new Set();
+const reste=()=>scenes.cam.filter(s=>!fait(s.id)).sort((a,b)=>rangUrgence(a)-rangUrgence(b));
+const fileReste=()=>scenes.cam.filter(s=>!fait(s.id)||vues.has(s.id)||s.id===S.scene.cam).sort((a,b)=>rangUrgence(a)-rangUrgence(b));
+const plusieurs=l=>l.length>1&&l.every(x=>x.startsWith('Accroche '))?'Accroches '+l.map(x=>x.slice(9)).join(', '):l.join(', ');
+const enReste=()=>S.onglet==='cam'&&S.lieu==='reste';
+const dansLieu=s=>S.lieu==='tous'||s.theme.lieu===S.lieu;
+const file=()=>enReste()?fileReste():scenes[S.onglet].filter(s=>S.onglet==='voix'||dansLieu(s));
 function accueil(){
   const tous=scenes[S.onglet], ok=tous.filter(s=>fait(s.id)).length;
   $('compte').textContent=ok+' sur '+tous.length+(S.onglet==='cam'?' phrases filmées':' textes enregistrés');
   $('jauge').style.width=(tous.length?100*ok/tous.length:0)+'%';
   document.querySelectorAll('[data-onglet]').forEach(b=>b.setAttribute('aria-selected',b.dataset.onglet===S.onglet));
-  $('lieux').hidden=S.onglet!=='cam';
-  $('lieux').replaceChildren(...[{id:'tous',nom:'Tout'},...(SITE?[{id:'refaire',nom:'À refaire ('+scenes.cam.filter(s=>REFAIRE.has(s.id)&&!fait(s.id)).length+')'}]:[]),...D.lieux].map(l=>{const b=el('button',{textContent:l.nom,onclick(){S.lieu=l.id;garder();accueil()}});b.setAttribute('aria-pressed',S.lieu===l.id);return b}));
-  const q=$('q').value.trim().toLowerCase(), groupes=S.onglet==='cam'?D.lieux.filter(l=>S.lieu==='tous'||S.lieu==='refaire'||S.lieu===l.id):[{id:null,nom:'Dans l\'ordre des thèmes'}];
+  $('lieux').hidden=$('avant').hidden=S.onglet!=='cam';
+  $('lieux').replaceChildren(...[{id:'reste',nom:'Reste à filmer ('+reste().length+')'},{id:'tous',nom:'Tout'},...D.lieux].map(l=>{const b=el('button',{textContent:l.nom,onclick(){S.lieu=l.id;garder();accueil()}});b.setAttribute('aria-pressed',S.lieu===l.id);return b}));
+  const q=$('q').value.trim().toLowerCase(), groupes=enReste()?[{id:null,nom:'Par ordre d\'urgence'}]:S.onglet==='cam'?D.lieux.filter(l=>S.lieu==='tous'||S.lieu===l.id):[{id:null,nom:'Dans l\'ordre des thèmes'}];
   const sortie=[];
   for(const g of groupes){
-    const l=scenes[S.onglet].filter(s=>!g.id||(s.theme.lieu===g.id&&dansLieu(s)));
+    const l=enReste()?reste():scenes[S.onglet].filter(s=>!g.id||(s.theme.lieu===g.id&&dansLieu(s)));
     const themes=[...new Set(l.map(s=>s.theme))].filter(t=>!q||(t.titre+' '+t.id+' '+t.decor+' '+l.filter(s=>s.theme===t).map(texte).join(' ')).toLowerCase().includes(q));
     if(!themes.length)continue;
-    sortie.push(el('div',{className:'groupe'},el('h2',{textContent:g.nom}),el('span',{textContent:l.filter(s=>fait(s.id)).length+' / '+l.length})));
+    sortie.push(el('div',{className:'groupe'},el('h2',{textContent:g.nom}),el('span',{textContent:enReste()?plur(l.length,'phrase'):l.filter(s=>fait(s.id)).length+' / '+l.length})));
     for(const t of themes){
       const ss=l.filter(s=>s.theme===t), c=el('span',{className:'cases'});
-      ss.forEach(s=>c.append(el('i',{className:fait(s.id)?'ok':''})));
+      const cases=enReste()?scenes.cam.filter(s=>s.theme===t):ss;
+      cases.forEach(s=>c.append(el('i',{className:fait(s.id)?'ok':''})));
       const b=el('button',{className:'theme',onclick(){filmer((ss.find(s=>!fait(s.id))||ss[0]).id)}},el('b',{textContent:(t.id==='R0'?'':t.id.slice(1)+'. ')+t.titre}),c);
-      const sous=S.onglet==='cam'?t.decor:(t.sansCam?'Accroches et corps en voix off':ss.length+' corps');
+      const sous=enReste()?(ss.length<cases.length?plusieurs(ss.map(s=>s.nom)):plur(ss.length,'phrase')):S.onglet==='cam'?t.decor:(t.sansCam?'Accroches et corps en voix off':ss.length+' corps');
       if(sous)b.append(el('small',{textContent:sous[0].toUpperCase()+sous.slice(1)}));
-      b.setAttribute('aria-label',t.titre+', '+ss.filter(s=>fait(s.id)).length+' sur '+ss.length);
+      b.setAttribute('aria-label',t.titre+', '+cases.filter(s=>fait(s.id)).length+' sur '+cases.length);
       sortie.push(b);
     }
   }
-  if(!sortie.length)sortie.push(el('p',{className:'vide',textContent:D.themes.length?'Aucun thème ne correspond à ta recherche.':'Les scripts se chargent…'}));
+  if(!sortie.length)sortie.push(el('p',{className:'vide',textContent:D.themes.length?(enReste()&&!q?'Tout est filmé.':'Aucun thème ne correspond à ta recherche.'):'Les scripts se chargent…'}));
   $('liste').replaceChildren(...sortie);
   const r=file().find(s=>!fait(s.id));
   $('continuer').textContent=!r?'Tout est fait, revoir':(ok?'Continuer':(S.onglet==='cam'?'Commencer à filmer':'Commencer la voix'));
@@ -639,7 +656,7 @@ function peindre(){
   $('ou').textContent=s.nom+', '+(sous.indexOf(s)+1)+' sur '+sous.length+(s.theme.id==='R0'?'':'. '+s.theme.titre);
   if($('texte').textContent!==texte(s)){$('texte').textContent=texte(s);$('texte').scrollTop=0}
   $('texte').style.fontSize=(+S.taille+(voix()&&S.taille<30?1:0))+'px';
-  $('decor').textContent=voix()||s.theme.id==='R0'?'':'Décor : '+s.theme.decor;
+  $('decor').textContent=voix()||enReste()||s.theme.id==='R0'?'':'Décor : '+s.theme.decor;
   $('decor').hidden=!$('decor').textContent;
   $('film').classList.toggle('sansvue',voix()||S.seul);
   $('vue').hidden=voix()||S.seul; $('niveau').style.visibility=S.seul?'hidden':'';
@@ -1013,6 +1030,8 @@ async function lancer(d){
   await ouvrirBase();if(SITE)boiteNoire();
   try{preparer(SITE?await chargerSite():await (await fetch('scripts.json')).json())}catch(e){console.warn(e);$('compte').textContent='Les scripts n\'ont pas chargé. Vérifie ta connexion, puis recharge la page.';return}
   if(SITE)await reprendreBrouillons().catch(e=>console.warn('reprise',e));
+  /* À l'ouverture : ce qui reste à filmer. Si la page se recharge pendant le tournage, on ne change pas l'onglet. */
+  if(location.hash!=='#film'){S.onglet='cam';S.lieu='reste'}else if(S.lieu==='refaire')S.lieu='reste';
   await route();
   if(d?.q){$('q').value=d.q;accueil()}
   if(d?.edite)editer(d.edite,d.txt);
