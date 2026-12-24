@@ -80,3 +80,17 @@ Quand une fiche est en ligne, colle son adresse ici. Je l'ajouterai dans les don
 | Trustpilot | | |
 | Instagram | | |
 | Facebook | | |
+
+## Ajout du 24/12/2026 : être présent là où les assistants vont chercher
+
+Vérifié le 24/12/2026, d'après un réel de benjamin.gads (Apple, Bing, Yelp, PagesJaunes) et des sources plus récentes.
+
+| Ordre | Site | Adresse | Pour Marchéo | Pour les commerçants clients |
+|---|---|---|---|---|
+| 1 | ChatGPT Business Hub (bêta gratuite, novembre 2026) | chatgpt.com/business-hub | Oui : une activité en ligne peut revendiquer sa fiche hors des États-Unis. Validation par e-mail ou par le nom de domaine, puis contrôle d'identité. | Pas encore garanti : les commerces physiques hors États-Unis passent souvent en liste d'attente. |
+| 2 | Bing Places | bing.com/forbusiness | Oui, en important la fiche Google (si Bing accepte une activité sans adresse publique) | Oui, gratuit |
+| 3 | Apple Business (remplace Business Connect depuis avril 2026) | business.apple.com | À voir : utile surtout pour un lieu ouvert au public | Oui, gratuit |
+| 4 | PagesJaunes (application dans ChatGPT depuis juin 2026) | pagesjaunes.fr, espace pro Solocal | Version gratuite seulement, refuser l'option payante | Oui, version gratuite |
+| 5 | Yelp | biz.yelp.com | Non prioritaire | Surtout avec une clientèle étrangère |
+
+Ces comptes se créent par Paul (compte, identité, conditions à accepter).

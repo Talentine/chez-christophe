@@ -3,7 +3,7 @@ title: "Quel logiciel pour vendre en ligne sans commission ni matériel ?"
 titre_court: "Vendre en ligne sans commission"
 description: "Logiciel pour vendre en ligne sans commission : ce que coûtent vraiment 100 commandes de 30 € avec Marchéo, Shopify, Wix, WooCommerce et PrestaShop."
 date: 2026-11-01
-modified: 2026-12-15
+modified: 2026-12-24
 rubrique: Comparatif
 emoji: 🧾
 keywords:
@@ -92,6 +92,18 @@ L'économie dépend de vos ventes en ligne, mais un abonnement fixe devient vite
 | Marchéo à 39 € par mois | 867 € (468 € d'abonnement + 399 € d'installation) | 468 € |
 
 Ce calcul ne compare pas deux services identiques. Une plateforme apporte des clients et des livreurs. Marchéo ne livre pas et n'apporte pas de clients : c'est votre boutique, à faire connaître vous-même. Beaucoup de commerçants gagnent à garder les deux, à condition que leurs habitués passent par leur propre boutique. Notre article sur le [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo) développe ce point.
+
+## Quelle solution sans commission est la plus agréable pour le client ?
+
+Celle qui lui demande le moins d'étapes entre l'envie et l'heure de retrait. Le prix du logiciel, le client ne le voit pas. Ce qu'il voit, c'est le nombre d'écrans, l'heure proposée et la clarté du prix. Avant de choisir, passez une vraie commande sur chaque outil, avec votre téléphone, et vérifiez cinq points :
+
+1. **Rien à télécharger.** Le lien s'ouvre directement depuis Google, Instagram ou un QR code.
+2. **L'heure est à choisir.** Le client prend un créneau précis, pas un vague « prêt sous 24 heures ».
+3. **Le prix au poids est clair.** Pour un rôti ou un morceau de fromage, il sait que le montant sera ajusté à la pesée.
+4. **Le paiement lui convient.** En ligne ou au retrait, selon ce que vous acceptez.
+5. **Il est prévenu.** Un message lui dit que sa commande est prête.
+
+Marchéo réunit ces cinq points d'origine : lien direct, créneaux de retrait, vente au poids ajustée à la pesée, paiement en ligne ou au retrait, message quand la commande est prête. Sur un outil généraliste comme Shopify, les points 2 et 3 demandent souvent une application en plus.
 
 ## Quel logiciel choisir selon votre façon de vendre ?
 
