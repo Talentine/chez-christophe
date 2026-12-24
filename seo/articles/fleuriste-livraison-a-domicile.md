@@ -5,7 +5,7 @@ description: "Fleuriste et livraison à domicile : zone, créneaux, frais, carte
 meta_title: "Fleuriste livraison à domicile : le guide pratique"
 meta_description: "Lancer la livraison à domicile chez un fleuriste de quartier : zone, créneaux, frais, message de la carte, deuil et fêtes. Sans réseau, sans commission."
 date: 2026-11-07
-modified: 2026-12-17
+modified: 2026-12-24
 rubrique: Métier
 emoji: 💐
 keywords:
@@ -19,7 +19,7 @@ metiers:
   - fleuriste
 faq:
   - q: "Quel est le meilleur logiciel pour qu'un fleuriste indépendant livre ses bouquets à domicile ?"
-    r: "Il n'y a pas un meilleur logiciel pour tous les fleuristes, tout dépend de l'endroit où partent vos bouquets. Pour envoyer des fleurs dans une autre ville, un réseau de transmission florale est fait pour cela. Pour expédier des colis dans toute la France, un créateur de site généraliste comme Shopify convient mieux. Pour livrer vous-même votre ville et les communes voisines, un logiciel pensé pour les commerces de proximité suffit. Marchéo en fait partie : la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et avec 0 % de commission, plus 549 € de frais d'installation uniques. Marchéo ne livre pas : il gère la zone, les créneaux, les frais, le message de la carte et la liste des livraisons, et le fleuriste livre lui-même."
+    r: "Tout dépend de l'endroit où partent vos bouquets. Vers une autre ville, un réseau de transmission florale est fait pour cela. Pour expédier des colis dans toute la France, Shopify convient mieux. Pour livrer vous-même votre ville, un logiciel pour commerces de proximité suffit. Marchéo en fait partie : 59 € par mois avec la livraison, sans engagement, 0 % de commission, plus 549 € d'installation unique. Marchéo ne livre pas : le fleuriste fait lui-même la tournée."
   - q: "Faut-il acheter du matériel pour proposer la livraison de fleurs ?"
     r: "Non, pas côté commande. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Pour la tournée, il vous faut seulement un véhicule et de quoi caler les bouquets et les compositions."
   - q: "Combien facturer la livraison d'un bouquet ?"
@@ -28,11 +28,15 @@ faq:
     r: "Demandez à la commande le lieu exact (funérarium, église, domicile), la date et l'heure de la cérémonie, le nom du défunt et le texte du ruban. Livrez avant l'heure prévue, jamais pendant. Un créneau dédié, avec une heure limite de commande la veille, évite les oublis."
 ---
 
-Un fleuriste de quartier peut livrer ses bouquets lui-même en fixant quatre règles : une zone courte, deux ou trois créneaux fixes par jour, des frais clairs avec un minimum de commande, et une commande écrite qui contient l'adresse, le nom du destinataire et le message de la carte. Il n'a besoin ni d'un réseau de transmission florale ni d'une plateforme pour livrer sa propre ville. Avec Marchéo, la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et avec 0 % de commission, plus 549 € de frais d'installation uniques, sans matériel à acheter ; Marchéo ne livre pas, c'est le fleuriste qui fait la tournée.
+Pour un fleuriste, la livraison à domicile tient en quatre règles : une zone courte, deux ou trois créneaux fixes par jour, des frais clairs avec un minimum de commande, et une commande écrite avec l'adresse, le destinataire et le message de la carte. Pour livrer sa propre ville, il n'a besoin ni d'un réseau de transmission florale ni d'une plateforme.
+
+Avec Marchéo, la formule Click & Collect + Livraison coûte 59 € par mois, sans engagement et avec 0 % de commission, plus 549 € de frais d'installation uniques, sans matériel à acheter ; Marchéo ne livre pas, c'est le fleuriste qui fait la tournée.
 
 Ce guide complète notre [guide de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser), qui pose la méthode pour tous les métiers. Ici, on parle des points propres aux fleurs : le cadeau, la surprise, le deuil et les pics de fêtes.
 
-## Pourquoi un fleuriste a-t-il intérêt à livrer à domicile ?
+![Bouquet de roses rouges préparé par un fleuriste pour une livraison à domicile](/assets/blog/saint-valentin-fleuriste-commandes-bouquets/bouquet-roses-rouges-saint-valentin.webp)
+
+## Pourquoi un fleuriste doit-il proposer la livraison à domicile ?
 
 Un fleuriste a intérêt à livrer parce qu'une grande partie de ses bouquets est offerte. Le client qui paie n'est pas celui qui reçoit, et il n'a souvent pas le temps de passer, ou il habite ailleurs. Sans livraison, cette vente part chez quelqu'un d'autre.
 
@@ -99,6 +103,7 @@ Les formules les plus courantes chez les fleuristes de quartier :
 - **Des frais fixes**, identiques pour toute la zone et simples à comprendre pour le client.
 - **Un minimum de commande**, pour éviter de livrer un petit bouquet à l'autre bout de la zone.
 - **La livraison gratuite au-delà d'un montant**, qui pousse vers le bouquet de la taille au-dessus.
+
 « Livraison gratuite » attire beaucoup, mais elle a un coût. Réservez-la aux commandes qui la paient d'elles-mêmes.
 
 ## Quelles informations demander à la commande ?
@@ -116,6 +121,8 @@ Demandez toujours :
 Pour le deuil, ajoutez le lieu exact, l'heure de la cérémonie, le nom du défunt et le texte du ruban. Livrez avant l'heure, jamais pendant.
 
 Sur une boutique en ligne, le client remplit tout cela lui-même. Vous recevez une commande écrite, que vous relisez avant de composer.
+
+La date promise vous engage. Si elle est essentielle, comme pour un anniversaire ou des obsèques, et que vous le savez, un retard peut permettre au client d'annuler tout de suite. Le ministère de l'Économie résume les [droits du client en cas de retard de livraison](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/livraison-quels-sont-vos-droits).
 
 ## Comment préparer et transporter les bouquets ?
 
@@ -144,7 +151,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de quartier : bouquets par budget, message de la carte, créneaux, catalogue fleuriste déjà rempli.
 
-Le client commande en 30 secondes, sans créer de compte. Les commandes arrivent sur votre téléphone, sans matériel à acheter. Le retrait en boutique reste disponible pour ceux qui préfèrent passer. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), peut être bloquée sur la carte du client sans être débitée, puis libérée 24 heures après.
+Le client commande en 30 secondes depuis son téléphone. Les commandes arrivent sur votre téléphone, sans matériel à acheter. Le retrait en boutique reste disponible pour ceux qui préfèrent passer. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), peut être bloquée sur la carte du client sans être débitée, puis libérée 24 heures après.
 
 | Ce qu'il vous faut | Ce qu'il ne vous faut pas |
 | --- | --- |

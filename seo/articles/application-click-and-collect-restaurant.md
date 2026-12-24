@@ -5,7 +5,7 @@ description: "Application click and collect restaurant : commandes à emporter e
 meta_title: "Application click and collect restaurant : le guide"
 meta_description: "Application click and collect restaurant : commandes à emporter en ligne, créneaux réglés sur la cuisine, 0 % de commission, sans matériel à acheter."
 date: 2026-11-03
-modified: 2026-12-22
+modified: 2026-12-24
 rubrique: Guide
 emoji: 🍴
 keywords:
@@ -75,6 +75,8 @@ Sur Marchéo, les créneaux s'ouvrent sur les deux semaines à venir, ce qui suf
 Non, le click and collect peut fonctionner sans être relié à votre caisse. La commande en ligne vous indique ce qu'il faut préparer, et l'encaissement se fait comme d'habitude : en ligne au moment de la commande, ou au retrait sur votre terminal.
 
 Le lien avec la caisse devient utile pour les gros volumes. Pour un restaurant indépendant qui fait quelques dizaines de commandes à emporter par semaine, un outil simple et séparé est souvent plus rapide à mettre en place. Marchéo fonctionne ainsi, sans matériel à acheter : ni tablette, ni imprimante, ni caisse neuve.
+
+Les taux de TVA restent réglés dans votre caisse. Un plat chaud et une canette n'ont pas le même : notre guide de la [TVA de la vente à emporter au restaurant](/blog/tva-vente-a-emporter-restaurant) donne le tableau par produit.
 
 ## Paiement en ligne ou au retrait : que choisir pour un restaurant ?
 

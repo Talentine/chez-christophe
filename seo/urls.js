@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/tva-vente-a-emporter-restaurant",
   "/blog/message-retard-de-livraison-client",
   "/blog/alternative-gloriafood-restaurant",
   "/blog/saint-valentin-fleuriste-commandes-bouquets",

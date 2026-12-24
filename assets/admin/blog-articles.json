@@ -1,5 +1,11 @@
 [
  {
+  "slug": "tva-vente-a-emporter-restaurant",
+  "titre": "La TVA de la vente à emporter",
+  "date": "2026-12-24",
+  "rubrique": "Guide"
+ },
+ {
   "slug": "message-retard-de-livraison-client",
   "titre": "Message de retard de livraison",
   "date": "2026-12-23",

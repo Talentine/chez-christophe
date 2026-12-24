@@ -5,7 +5,7 @@ description: "Service de livraison restaurant : qui livre, quelle zone, quels cr
 meta_title: "Service de livraison restaurant : le guide du restaurateur"
 meta_description: "Mettre en place un service de livraison dans votre restaurant : livreur, zone, créneaux, frais, plats qui voyagent bien. Sans plateforme ni commission."
 date: 2026-11-19
-modified: 2026-12-14
+modified: 2026-12-24
 rubrique: Métier
 emoji: 🛵
 keywords:
@@ -20,11 +20,13 @@ metiers:
   - fastfood
 faq:
   - q: "Quel logiciel pour un restaurant qui veut livrer ses clients lui-même ?"
-    r: "Il faut un outil qui prenne les commandes en ligne, gère une zone, des créneaux, un minimum et des frais, puis sorte la liste des commandes à livrer. Les plateformes de livraison font tout, livreur compris, contre une commission de l'ordre de 14 à 30 % par commande. Les optimiseurs de tournée calculent l'itinéraire mais ne prennent pas les commandes. Marchéo prend les commandes et organise la livraison dans la formule Click & Collect + Livraison : 59 € par mois, sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Marchéo ne livre pas : c'est votre restaurant qui livre."
+    r: "Il faut un outil qui prenne les commandes et gère la zone, les créneaux, le minimum et les frais. Les plateformes font tout, livreur compris, contre une commission de l'ordre de 14 à 30 %. Les optimiseurs de tournée ne prennent pas les commandes. Marchéo organise la livraison pour 59 € par mois, sans engagement, 0 % de commission, plus 549 € d'installation unique. Marchéo ne livre pas : c'est votre restaurant qui livre."
   - q: "Faut-il acheter du matériel pour proposer la livraison dans un restaurant ?"
     r: "Pas pour gérer les commandes : avec Marchéo, tout se fait depuis le téléphone ou l'ordinateur que vous avez déjà, sans tablette ni imprimante à acheter. Pour transporter les plats, il vous faut en revanche un véhicule, des sacs ou caisses isothermes et des emballages adaptés."
   - q: "Qui peut livrer pour mon restaurant si je n'ai pas de livreur ?"
     r: "Trois options existent : un salarié du restaurant sur un créneau calme, un livreur indépendant que vous rémunérez à la tournée, ou une plateforme qui fournit le livreur contre une commission. Faites vérifier par votre comptable le cadre adapté (contrat, statut) et prévenez votre assureur avant de commencer."
+  - q: "Combien coûte un service de livraison pour un restaurant ?"
+    r: "Comptez le temps du livreur, le carburant, les emballages et l'outil de commande. Avec Marchéo, l'outil coûte 59 € par mois et 549 € d'installation unique, sans commission. Une plateforme ne demande pas toujours d'abonnement, mais prend de l'ordre de 14 à 30 % de chaque commande, livreur compris."
   - q: "Peut-on garder Uber Eats et livrer soi-même ses habitués ?"
     r: "Oui. Beaucoup de restaurants gardent une plateforme pour être découverts et livrent eux-mêmes leurs habitués depuis leur propre site de commande, sans commission. Le plus simple est de glisser une carte avec l'adresse de votre site dans chaque sac livré."
 ---
@@ -86,6 +88,8 @@ Sur Marchéo, vous limitez le nombre de commandes par créneau. Quand un crénea
 Partez du coût réel d'une tournée, puis fixez un minimum de commande et des frais simples. Comptez le temps du livreur, le carburant et les emballages, puis divisez par le nombre de commandes livrées en un créneau.
 
 Pour un restaurant, une base de départ prudente est un minimum de 20 à 30 €, des frais de 2 à 4 €, et la livraison offerte au-delà d'un montant plus élevé, par exemple 50 €. Ajustez selon vos distances et votre ticket moyen. La méthode est détaillée dans notre article pour [calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant).
+
+Pensez aussi au taux de taxe : un repas livré prêt à manger est à 10 %, une canette à 5,5 %, une bière à 20 %, selon [la fiche de Service Public Entreprendre](https://entreprendre.service-public.gouv.fr/vosdroits/F22399). Le détail est dans notre tableau de la [TVA sur la vente à emporter et la livraison de repas](/blog/tva-vente-a-emporter-restaurant).
 
 ## Comment garder les plats chauds et en bon état ?
 
