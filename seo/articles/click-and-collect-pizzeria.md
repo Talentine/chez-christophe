@@ -91,15 +91,15 @@ Les plateformes de livraison prennent en général entre 14 et 30 % de commissio
 
 | Outil | Prix affiché | Commission | Limite | À savoir |
 | --- | --- | --- | --- | --- |
+| Marchéo | 39 € par mois (59 € avec la livraison), plus 399 ou 549 € d'installation | 0 % | Fixée par vous, par créneau | Capacité du four par créneau, sans engagement |
 | OrdraFood | 0 €, puis 19,99 ou 49,99 € HT par mois | 0 % | 20, 350 ou 600 commandes par mois selon la formule | Paiement en ligne compris seulement à 49,99 €, sinon en option à 19,99 € HT |
 | DISH by METRO | Non affiché, démo sur demande | 0 % annoncé sur la commande en ligne | Non précisé | Réservation de table et commande à emporter |
 | Dishop | 49 € HT par semaine, soit 196 € HT pour 4 semaines | 0 % | Non précisé | Engagement de 12 mois, application et site à votre nom |
 | WhatsApp Business | Messagerie, pas de boutique | Aucune | Aucune | Pas de créneaux ni de limite de four : vous répondez à la main |
-| Marchéo | 39 € par mois (59 € avec la livraison), plus 399 ou 549 € d'installation | 0 % | Fixée par vous, par créneau | Capacité du four par créneau, sans engagement |
 
-Quand un autre outil convient mieux :
+Marchéo réunit le site, la limite de pizzas par créneau, le paiement en ligne et la réservation dans le même abonnement. Un autre outil peut suffire dans quelques cas précis :
 
-- **Moins de 20 commandes par mois, payées au retrait.** La formule gratuite d'OrdraFood suffit. Le détail des prix et des options est dans notre comparatif [OrdraFood ou Marchéo pour une pizzeria](/blog/ordrafood-ou-marcheo-pizzeria).
+- **Moins de 20 commandes par mois, payées au retrait.** La formule gratuite d'OrdraFood peut suffire, sans site ni réservation. Le coût réel, options comprises, est dans notre comparatif [OrdraFood ou Marchéo pour une pizzeria](/blog/ordrafood-ou-marcheo-pizzeria).
 - **Un ticket imprimé en cuisine à chaque commande.** OrdraFood l'annonce dès 19,99 € HT par mois. Marchéo n'imprime pas de ticket : la commande s'affiche sur votre téléphone.
 - **Une application à télécharger au nom de la pizzeria.** Dishop en propose une. Marchéo n'en a pas.
 - **Quelques commandes d'habitués par semaine.** WhatsApp Business peut suffire, comme l'explique notre comparatif [WhatsApp Business ou boutique en ligne](/blog/whatsapp-ou-boutique-en-ligne-commerce).
