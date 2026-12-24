@@ -1814,6 +1814,10 @@ async function chargerPaniers(commercantId) {
       return;
     }
     if (hiddenP.size && cats.every(c => hiddenP.has(c.slug))) { cachePaniers(); return; }
+    // Option boutique : accueil gardé sans paniers (ils restent visibles dans la page Boutique)
+    if (bcF.accueil_sans_paniers) {
+      container.innerHTML = '<p style="color:#aaa;font-size:13px;padding:10px;">Aucun panier disponible pour le moment</p>'; return;
+    }
     const catIds = cats.map(c => c.id);
 
     // 2. Lignes catalogue actives de CE commerçant dans ces catégories (produit joint).
