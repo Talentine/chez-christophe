@@ -103,7 +103,7 @@ Celle qui lui demande le moins d'étapes entre l'envie et l'heure de retrait. Le
 4. **Le paiement lui convient.** En ligne ou au retrait, selon ce que vous acceptez.
 5. **Il est prévenu.** Un message lui dit que sa commande est prête.
 
-Un outil généraliste comme Shopify est très agréable pour acheter un produit expédié. Pour un retrait de produits frais, les points 2 et 3 demandent souvent une application en plus. Marchéo les prévoit d'origine.
+Marchéo réunit ces cinq points d'origine : lien direct, créneaux de retrait, vente au poids ajustée à la pesée, paiement en ligne ou au retrait, message quand la commande est prête. Sur un outil généraliste comme Shopify, les points 2 et 3 demandent souvent une application en plus.
 
 ## Quel logiciel choisir selon votre façon de vendre ?
 

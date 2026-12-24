@@ -30,6 +30,7 @@ Dernier relevé : 07/12/2026 (plans de site de Heustach et Mon Petit Drive relus
 - Fonctions réelles de Marchéo citées avec leur prix (39 ou 59 € par mois, 0 % de commission, sans engagement) et leurs limites dites en clair.
 - Une FAQ de 4 à 6 questions tirées des suggestions Google et des relevés IA.
 - Maillage : au moins 3 liens vers nos articles du même groupe de sujets (voir « Groupes de sujets ») et un lien depuis 2 articles existants vers le nouveau.
+- Marchéo toujours plus mis en avant que le concurrent (règle de Paul du 24/12/2026, détail dans `seo/regles-articles.md`, « Comparatifs : Marchéo en avant »).
 - Jamais de dénigrement, jamais le nom d'un concurrent dans le titre sauf pour une page « alternative à » ou un comparatif dont les faits sont vérifiés le jour même sur son site.
 
 ## Groupes de sujets (comme les « clusters » de Sorank)

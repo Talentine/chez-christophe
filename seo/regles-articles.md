@@ -6,6 +6,19 @@ Demandé par Paul le 04/12/2026 : « pour chaque blog, respecte les 100 principe
 
 Chaque jour, en plus de l'article du jour, la routine SEO corrige **l'article qui a le plus petit score** dans `seo/rapports/audit-articles.md` (ou le relance) jusqu'à ce que tous les articles soient à 90 ou plus.
 
+## Comparatifs : Marchéo en avant (règle de Paul du 24/12/2026, prioritaire)
+
+Paul, à propos de l'article sur OrdraFood : « on le met trop en avant par rapport à nous. Si tu fais des articles de comparaison, faut que tu nous mettes d'une façon ou d'une autre plus en avant que lui. » Vaut pour « X ou Marchéo », « alternative à X » et tout tableau qui cite un concurrent, à la création comme au rafraîchissement. Modèle à suivre : `ordrafood-ou-marcheo-pizzeria`.
+
+- **Réponse en tête et 1re FAQ** : Marchéo d'abord, avec ce qu'il apporte et son prix ; le concurrent ensuite, en une phrase.
+- **Tableaux** : Marchéo dans la première colonne (ou la première ligne), et les critères où il est fort en premier.
+- **Coût** : comparer d'abord à besoin égal (site, commande, paiement en ligne, réservation), options du concurrent comprises. Si le concurrent est moins cher dans un cas, garder la ligne, plus bas, sans en faire le message.
+- **Image** : elle montre un avantage réel de Marchéo, jamais un graphique où le concurrent gagne.
+- **Ordre des parties** : « Pourquoi choisir Marchéo » (liste détaillée) avant « Dans quels cas X peut-il suffire ? » (deux courts paragraphes, pas de liste d'avantages).
+- **Limites de Marchéo** : exactes mais courtes, sous le titre « Que faut-il savoir avant de choisir Marchéo ? ». Ne jamais écrire « Marchéo n'est pas le bon outil » ni « X est le meilleur choix ».
+- **Fin** : la démo de Marchéo. Ne pas envoyer le lecteur s'inscrire chez le concurrent.
+- **Toujours vrai** : prix relevés et datés, aucun défaut inventé, aucun dénigrement, « non affiché sur son site » quand on ne sait pas. On choisit l'ordre et l'angle, jamais les faits.
+
 ## 1. Intention de recherche et mot-clé (1 à 10)
 
 1. **[relire]** Un seul mot-clé principal par article, choisi dans `seo/mots-cles.md` ou `seo/concurrents.md`, avec une vraie demande (suggestions Google, Search Console ou relevé IA).
@@ -70,7 +83,7 @@ Chaque jour, en plus de l'article du jour, la routine SEO corrige **l'article qu
 48. **[relire]** Aucun chiffre inventé : chaque statistique a une source nommée et datée, sinon elle est retirée ; le « 5 à 30 % de CA en plus » de Paul est présenté comme un ordre de grandeur constaté, jamais comme une étude.
 49. **[relire]** Les prix de Marchéo sont exacts et à jour (page tarifs et `llms.txt` relus le jour même) ; aucune promotion datée dans un article.
 50. **[relire]** Les fonctions de Marchéo citées existent vraiment (vérifiées dans le code) ; les limites sont dites en clair (pas de coursiers, pas de caisse, pas de réception séparée par boutique).
-51. **[relire]** Quand un concurrent ou un autre outil convient mieux à un cas, l'article le dit : c'est ce qui rend la page crédible et citable.
+51. **[relire]** Quand un concurrent convient mieux à un cas, l'article le dit en deux ou trois phrases, après avoir présenté Marchéo : c'est ce qui rend la page crédible. Dans un comparatif, Marchéo est toujours plus mis en avant que l'autre outil (voir « Comparatifs : Marchéo en avant »).
 52. **[relire]** Les noms de concurrents cités le sont avec des faits vérifiés sur leur site et datés, jamais de dénigrement.
 53. **[relire]** Les obligations légales (allergènes, prix au kilo, chaîne du froid, mentions légales, CGV) sont exactes et renvoient à la source officielle.
 54. **[relire]** Le vocabulaire du domaine est présent naturellement (entités : click & collect, créneau de retrait, empreinte bancaire, commission, panier moyen, fiche Google…), sans bourrage.

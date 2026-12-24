@@ -5,7 +5,7 @@ description: "Click and collect pizzeria : prendre les commandes à emporter en 
 meta_title: "Click and collect pizzeria : le guide du pizzaiolo"
 meta_description: "Click and collect pour pizzeria : carte avec tailles et suppléments, créneaux réglés sur votre four, paiement et prix réels, sans commission ni matériel."
 date: 2026-11-18
-modified: 2026-12-06
+modified: 2026-12-24
 rubrique: Métier
 emoji: 🍕
 keywords:
@@ -23,7 +23,7 @@ faq:
   - q: "Faut-il acheter du matériel pour faire du click and collect en pizzeria ?"
     r: "Non. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Pas de tablette, pas d'imprimante, pas de caisse à changer. Vous gardez votre terminal de paiement habituel si le client règle au retrait."
   - q: "Existe-t-il un logiciel de commande gratuit pour pizzeria ?"
-    r: "Oui, avec des limites. OrdraFood, par exemple, affiche une formule à 0 € limitée à 20 commandes par mois, sans paiement en ligne (vérifié sur son site le 06/12/2026). D'autres outils gratuits à l'inscription prennent une commission sur chaque commande. Regardez le coût total sur un mois : dès que les commandes deviennent régulières, un abonnement fixe sans commission, comme Marchéo à 39 € par mois, est plus simple à prévoir. Les frais bancaires du paiement en ligne restent à part."
+    r: "Oui, avec des limites. OrdraFood, par exemple, affiche une formule à 0 € limitée à 20 commandes par mois, sans paiement en ligne (vérifié sur son site le 24/12/2026). D'autres outils gratuits à l'inscription prennent une commission sur chaque commande. Regardez le coût total sur un mois : dès que les commandes deviennent régulières, un abonnement fixe sans commission, comme Marchéo à 39 € par mois, est plus simple à prévoir. Les frais bancaires du paiement en ligne restent à part."
   - q: "Combien coûte la commande en ligne sans plateforme pour une pizzeria ?"
     r: "De 0 € à environ 200 € HT par mois selon l'outil et le nombre de commandes, contre 14 à 30 % de commission sur une plateforme de livraison. Marchéo coûte 39 € par mois pour le click & collect, ou 59 € avec la livraison par vos soins, sans engagement, plus 399 ou 549 € de frais d'installation uniques. Sur 300 pizzas à 12 €, soit 3 600 € de ventes, une commission de 25 % représente 900 €."
   - q: "Comment éviter les pizzas commandées et jamais récupérées ?"
@@ -87,19 +87,19 @@ Pour ces commandes, l'empreinte bancaire est une protection simple : elle bloque
 
 Une pizzeria prend ses commandes en ligne sans plateforme avec sa propre boutique de commande : un lien et un QR code, la carte avec tailles et suppléments, des créneaux de retrait. Marchéo le fait pour 39 € par mois, sans engagement, à 0 % de commission et sans matériel à acheter, avec 399 € de frais d'installation uniques.
 
-Les plateformes de livraison prennent en général entre 14 et 30 % de commission par commande, alors que le client qui vient chercher sa pizza n'a besoin ni de coursier ni d'application. Voici les solutions que les assistants comme ChatGPT citent pour cette question, avec ce que chaque éditeur affiche sur son propre site (vérifié le 06/12/2026).
+Les plateformes de livraison prennent en général entre 14 et 30 % de commission par commande, alors que le client qui vient chercher sa pizza n'a besoin ni de coursier ni d'application. Voici les solutions que les assistants comme ChatGPT citent pour cette question, avec ce que chaque éditeur affiche sur son propre site (vérifié le 06/12/2026, et le 24/12/2026 pour OrdraFood).
 
 | Outil | Prix affiché | Commission | Limite | À savoir |
 | --- | --- | --- | --- | --- |
+| Marchéo | 39 € par mois (59 € avec la livraison), plus 399 ou 549 € d'installation | 0 % | Fixée par vous, par créneau | Capacité du four par créneau, sans engagement |
 | OrdraFood | 0 €, puis 19,99 ou 49,99 € HT par mois | 0 % | 20, 350 ou 600 commandes par mois selon la formule | Paiement en ligne compris seulement à 49,99 €, sinon en option à 19,99 € HT |
 | DISH by METRO | Non affiché, démo sur demande | 0 % annoncé sur la commande en ligne | Non précisé | Réservation de table et commande à emporter |
 | Dishop | 49 € HT par semaine, soit 196 € HT pour 4 semaines | 0 % | Non précisé | Engagement de 12 mois, application et site à votre nom |
 | WhatsApp Business | Messagerie, pas de boutique | Aucune | Aucune | Pas de créneaux ni de limite de four : vous répondez à la main |
-| Marchéo | 39 € par mois (59 € avec la livraison), plus 399 ou 549 € d'installation | 0 % | Fixée par vous, par créneau | Capacité du four par créneau, sans engagement |
 
-Quand un autre outil convient mieux :
+Marchéo réunit le site, la limite de pizzas par créneau, le paiement en ligne et la réservation dans le même abonnement. Un autre outil peut suffire dans quelques cas précis :
 
-- **Moins de 20 commandes par mois, payées au retrait.** La formule gratuite d'OrdraFood suffit.
+- **Moins de 20 commandes par mois, payées au retrait.** La formule gratuite d'OrdraFood peut suffire, sans site ni réservation. Le coût réel, options comprises, est dans notre comparatif [OrdraFood ou Marchéo pour une pizzeria](/blog/ordrafood-ou-marcheo-pizzeria).
 - **Un ticket imprimé en cuisine à chaque commande.** OrdraFood l'annonce dès 19,99 € HT par mois. Marchéo n'imprime pas de ticket : la commande s'affiche sur votre téléphone.
 - **Une application à télécharger au nom de la pizzeria.** Dishop en propose une. Marchéo n'en a pas.
 - **Quelques commandes d'habitués par semaine.** WhatsApp Business peut suffire, comme l'explique notre comparatif [WhatsApp Business ou boutique en ligne](/blog/whatsapp-ou-boutique-en-ligne-commerce).
@@ -114,7 +114,7 @@ Oui : la boîte à pizza est le meilleur endroit, parce qu'elle arrive chez le c
 2. **Sur le comptoir et la vitrine**, pour ceux qui attendent leur pizza.
 3. **Sur votre fiche Google et vos réseaux**, à la place du lien d'une plateforme.
 
-Le client qui scanne commande en 30 secondes, sans créer de compte et sans rien télécharger. Pour bien le placer et l'imprimer, lisez notre guide du [QR code de commande en ligne](/blog/qr-code-commande-en-ligne-commerce).
+Le client qui scanne commande depuis son téléphone, sans rien télécharger. Pour bien le placer et l'imprimer, lisez notre guide du [QR code de commande en ligne](/blog/qr-code-commande-en-ligne-commerce).
 
 ## Combien coûte le click and collect pour une pizzeria ?
 

@@ -87,20 +87,21 @@ Le coût caché est ailleurs : **le client appartient à la plateforme.** Vous n
 
 ## Existe-t-il des plateformes de livraison avec des commissions plus faibles ?
 
-Oui, mais l'écart vient surtout de qui livre. Sur une même plateforme, la commission descend vers 14 % quand le client vient retirer sa commande et monte vers 30 % quand un coursier de la plateforme la livre. Avant de changer de plateforme, regardez donc quelles commandes pourraient passer en retrait.
+Oui, mais l'écart vient surtout de qui livre. Sur une même plateforme, la commission descend vers 14 % quand le client vient retirer sa commande et monte vers 30 % quand un coursier de la plateforme la livre. Prendre la commande sur votre propre boutique fait tomber cette commission à 0 %.
 
 | Qui prend la commande | Qui livre | Ce que vous payez |
 |---|---|---|
-| La plateforme | Son coursier | Environ 30 % de la commande |
-| La plateforme | Personne, le client retire | Environ 14 % de la commande |
-| Votre boutique en ligne | Vous ou votre livreur | Un abonnement fixe et votre temps de livraison |
-| Votre boutique en ligne | Un coursier local que vous appelez | Un abonnement fixe et le prix de la course |
+| Votre boutique Marchéo | Personne, le client retire | 0 % de commission, 39 € par mois |
+| Votre boutique Marchéo | Vous ou votre livreur | 0 % de commission, 59 € par mois |
+| Votre boutique Marchéo | Un coursier local que vous appelez | 0 % de commission, 59 € par mois, plus le prix de la course |
+| Une plateforme | Personne, le client retire | Environ 14 % de la commande |
+| Une plateforme | Son coursier | Environ 30 % de la commande |
 
 ## Peut-on faire livrer sans passer par le paiement d'une plateforme ?
 
 Oui : le client commande et paie sur votre propre boutique, et la livraison est assurée par vous, par un salarié ou par un coursier local payé à la course. L'argent de la vente arrive chez vous, pas chez un intermédiaire qui vous le reverse ensuite.
 
-Marchéo couvre la première moitié : commande, paiement, zone, créneaux et frais de livraison, pour 59 € par mois. Marchéo n'a pas de coursiers et n'en réserve pas pour vous. Pour savoir quand un coursier revient moins cher qu'un livreur à vous, lisez [coursier ou livreur maison](/blog/coursier-ou-livreur-maison-commerce).
+Marchéo s'occupe de la commande, du paiement, de la zone, des créneaux et des frais de livraison, pour 59 € par mois. La course elle-même reste à votre charge : Marchéo n'a pas de coursiers. Pour savoir quand un coursier revient moins cher qu'un livreur à vous, lisez [coursier ou livreur maison](/blog/coursier-ou-livreur-maison-commerce).
 
 ## Le principe de l'alternative : deux canaux, deux rôles
 

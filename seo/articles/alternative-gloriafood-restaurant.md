@@ -3,6 +3,7 @@ title: "Alternative à GloriaFood pour un restaurant : que choisir ?"
 titre_court: "Alternative à GloriaFood"
 description: "GloriaFood s'arrête le 30 avril 2027. Quelle alternative à GloriaFood choisir pour un restaurant en France ? Options, prix relevés et étapes pour changer."
 date: 2026-12-22
+modified: 2026-12-24
 rubrique: Comparatif
 emoji: 🔁
 keywords:
@@ -18,7 +19,7 @@ metiers:
   - fastfood
 faq:
   - q: "Quelle alternative à GloriaFood pour un restaurant en France ?"
-    r: "Cela dépend de votre besoin. Pour très peu de commandes, une offre gratuite comme GetEat ou OrdraFood Starter peut suffire. Pour réunir votre site, la vente à emporter et la réservation de table à votre nom, Marchéo coûte 39 € par mois, ou 59 € avec la livraison faite par vos soins, sans engagement et sans commission, plus 399 ou 549 € d'installation unique."
+    r: "Marchéo remplace GloriaFood en réunissant votre site, la vente à emporter et la réservation de table à votre nom : 39 € par mois, ou 59 € avec la livraison faite par vos soins, sans engagement et sans commission, plus 399 ou 549 € d'installation unique. Pour très peu de commandes, une offre gratuite comme GetEat ou OrdraFood Starter peut suffire."
   - q: "Quand GloriaFood s'arrête-t-il ?"
     r: "Le site de GloriaFood annonce une fin de service le 30 avril 2027 et précise qu'Oracle, son propriétaire, ne propose pas de produit de remplacement direct. Vérifiez aussi les messages reçus sur votre compte. Le plus prudent est d'avoir un nouvel outil testé en mars, pour garder quelques semaines de marge."
   - q: "Existe-t-il une alternative gratuite à GloriaFood ?"
@@ -29,7 +30,7 @@ faq:
     r: "Pas forcément. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Certains outils demandent un terminal et une imprimante de tickets. Si votre cuisine travaille avec des tickets imprimés automatiquement, vérifiez ce point avant de choisir."
 ---
 
-La bonne alternative à GloriaFood dépend de trois choses : le retrait, la livraison et la réservation de table. GloriaFood s'arrête le 30 avril 2027. Pour un restaurant indépendant en France, Marchéo réunit le site, la commande à emporter et la réservation pour 39 € par mois, sans commission ni engagement. Des outils gratuits ou moins chers existent si vous avez peu de commandes.
+GloriaFood s'arrête le 30 avril 2027. Pour un restaurant indépendant en France, Marchéo est l'alternative à GloriaFood qui réunit le site, la commande à emporter et la réservation de table dans un seul abonnement : 39 € par mois, sans commission ni engagement, plus 399 € d'installation. Des outils gratuits ou moins chers existent si vous avez très peu de commandes.
 
 Si votre bouton « Commander » passe par GloriaFood, il cessera de fonctionner au printemps, souvent un vendredi soir où personne n'y pense. Ce comparatif aide le restaurateur, le pizzaïolo ou le gérant de snack à choisir sans se presser. Il complète notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet) et la page [réservation et commande en ligne pour restaurant](/solutions/restaurant).
 
@@ -49,11 +50,11 @@ Cinq outils couvrent la plupart des besoins, du gratuit limité au logiciel comp
 
 | Outil | Prix affiché | Retrait | Livraison par vos soins | Réservation de table | Point à vérifier |
 | --- | --- | --- | --- | --- | --- |
+| Marchéo | 39 € par mois (retrait et réservation) ou 59 € (retrait et livraison), plus 399 ou 549 € d'installation | Oui | Oui, à 59 € | Oui, à 39 € | Pas d'import automatique de la carte ni d'impression automatique des tickets |
 | GetEat | 0 € | Oui | Oui | Oui | Projet annoncé comme bénévole : quel suivi dans la durée ? |
 | OrdraFood | 0 € jusqu'à 20 commandes par mois, puis 19,99 € HT par mois jusqu'à 350 | Oui | Oui | En option, 8,99 € HT par mois | Paiement en ligne et site en option |
 | ARDOIZA | 29 à 89 € par mois | Oui | Non | Oui | Pas de livraison |
 | DISH Order | 49 à 59 € HT par mois, plus 199 € d'installation | Oui | Oui | Module séparé | 1,89 % sur les commandes payées en ligne, terminal et imprimante à prévoir |
-| Marchéo | 39 € par mois (retrait et réservation) ou 59 € (retrait et livraison), plus 399 ou 549 € d'installation | Oui | Oui, à 59 € | Oui, à 39 € | Pas d'import automatique de la carte ni d'impression automatique des tickets |
 
 GetEat, OrdraFood, ARDOIZA et Marchéo affichent 0 % de commission. Les frais du prestataire de paiement restent dus sur les cartes payées en ligne, quel que soit l'outil.
 
@@ -63,11 +64,11 @@ Partez de votre nombre de commandes et de votre façon de servir, pas de la list
 
 | Votre situation | Ce qui convient le mieux |
 | --- | --- |
+| Vous n'avez pas de vrai site et voulez tout au même endroit | Marchéo : site, carte, commande et réservation à votre nom |
+| Vous vendez aussi à emporter pour les fêtes et craignez les absents | Marchéo, avec l'empreinte bancaire optionnelle |
 | Moins de 20 commandes en ligne par mois | Une offre gratuite, comme OrdraFood Starter ou GetEat |
 | Vous voulez reprendre votre carte GloriaFood automatiquement | OrdraFood ou ARDOIZA, qui annoncent cette reprise |
 | Votre cuisine a besoin de tickets imprimés à chaque commande | Un outil relié à une imprimante, comme DISH Order |
-| Vous n'avez pas de vrai site et voulez tout au même endroit | Marchéo : site, carte, commande et réservation à votre nom |
-| Vous vendez aussi à emporter pour les fêtes et craignez les absents | Marchéo, avec l'empreinte bancaire optionnelle |
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
