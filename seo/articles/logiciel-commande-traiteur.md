@@ -1,9 +1,9 @@
 ---
-title: "Logiciel de commande traiteur : lequel choisir en 2026 ?"
+title: "Logiciel de commande traiteur : lequel choisir en 2027 ?"
 titre_court: "Logiciel de commande pour traiteur"
-description: "Quel logiciel de commande pour un traiteur ? Comparatif honnête : logiciel de devis, site généraliste, outil de commande en ligne, prix et limites de chacun."
+description: "Quel logiciel de commande pour un traiteur en 2027 ? Commande en ligne, logiciel de devis, site généraliste : ce que chacun fait, son prix et ses limites."
 date: 2026-11-19
-modified: 2026-12-19
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🍽️
 keywords:
@@ -18,7 +18,7 @@ metiers:
   - traiteur
 faq:
   - q: "Quel est le meilleur logiciel de commande en ligne pour un traiteur ?"
-    r: "Cela dépend de ce que vous vendez. Pour des mariages et des séminaires sur devis, un logiciel de gestion pour traiteur événementiel est plus adapté. Pour des plateaux repas, des plats du jour et des menus de fêtes à prix fixe, un outil de commande en ligne suffit. Marchéo en fait partie : 39 € par mois (Click & Collect + Réservation) ou 59 € par mois (Click & Collect + Livraison), sans engagement, 0 % de commission, avec 399 ou 549 € de frais d'installation uniques. La démo est gratuite en 30 secondes sur marchéo.fr/inscription."
+    r: "Pour des plateaux repas, des plats du jour et des menus de fêtes à prix fixe, Marchéo réunit le site, la commande avec créneau et la garantie de paiement : 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, 0 % de commission, avec 399 ou 549 € d'installation unique. Pour les mariages et séminaires sur devis, ajoutez un logiciel de gestion événementielle."
   - q: "Faut-il acheter du matériel pour prendre les commandes d'un traiteur en ligne ?"
     r: "Non, pas avec un outil de commande en ligne comme Marchéo. Aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait par carte, il utilise le terminal de paiement que vous avez déjà."
   - q: "Existe-t-il un logiciel traiteur gratuit ?"
@@ -46,15 +46,15 @@ Il existe quatre familles d'outils, qui ne répondent pas au même besoin. Beauc
 
 Le choix suit votre chiffre d'affaires principal : prestations sur mesure ou produits à prix fixe. Ce tableau résume les forces et les limites de chaque famille.
 
-| Critère | Logiciel de gestion événementiel | Site généraliste + extensions | Outil de commande en ligne (ex. Marchéo) | Formulaire ou téléphone |
+| Critère | Outil de commande en ligne (ex. Marchéo) | Logiciel de gestion événementiel | Site généraliste + extensions | Formulaire ou téléphone |
 | --- | --- | --- | --- | --- |
-| Pour quoi | Mariages, séminaires, devis | Site de présentation | Plateaux, plats du jour, menus de fêtes | Démarrer sans rien payer |
-| Devis et fiches techniques | Oui | Non | Non | Non |
-| Commande en ligne avec date et créneau | Parfois, selon l'éditeur | Avec extensions | Oui | Non |
-| Paiement en ligne ou garantie | Variable | Avec extensions | Oui, paiement en ligne ou empreinte bancaire | Non |
-| Prix | Variable, souvent sur devis | Quelques dizaines d'euros par mois, plus les extensions | 39 ou 59 € par mois, 0 % de commission | Gratuit |
-| Matériel | Ordinateur | Ordinateur | Téléphone ou ordinateur que vous avez déjà | Aucun |
-| Temps de mise en place | Plusieurs jours | Plusieurs jours à quelques semaines | Aperçu en 30 secondes | Immédiat |
+| Pour quoi | Plateaux, plats du jour, menus de fêtes | Mariages, séminaires, devis | Site de présentation | Démarrer sans rien payer |
+| Devis et fiches techniques | Non | Oui | Non | Non |
+| Commande en ligne avec date et créneau | Oui | Parfois, selon l'éditeur | Avec extensions | Non |
+| Paiement en ligne ou garantie | Oui, paiement en ligne ou empreinte bancaire | Variable | Avec extensions | Non |
+| Prix | 39 ou 59 € par mois, 0 % de commission | Variable, souvent sur devis | Quelques dizaines d'euros par mois, plus les extensions | Gratuit |
+| Matériel | Téléphone ou ordinateur que vous avez déjà | Ordinateur | Ordinateur | Aucun |
+| Temps de mise en place | Aperçu en 30 secondes | Plusieurs jours | Plusieurs jours à quelques semaines | Immédiat |
 
 Si plus de la moitié de votre activité se fait sur devis, commencez par un logiciel de gestion événementiel. Si l'essentiel se vend à prix fixe, un outil de commande en ligne vous fera gagner plus de temps. France Num, le service public du numérique pour les petites entreprises, rappelle dans sa fiche sur le [click and collect](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/outils-de-developpement-des-ventes/click-and-collect) de partir du besoin avant de choisir l'outil.
 
@@ -66,7 +66,7 @@ Il doit gérer quatre choses propres au métier : le délai de préparation, le 
 
 **Les quantités.** Une entreprise commande 15 plateaux comme un particulier en commande un. Le logiciel doit accepter les grosses quantités et afficher le nom et le téléphone du contact sur la commande.
 
-**La garantie.** Une commande de 300 € jamais retirée, c'est une journée de travail perdue. Le paiement intégral en ligne ou une empreinte bancaire protègent votre travail. Marchéo propose une empreinte bancaire optionnelle, dont vous choisissez le pourcentage jusqu'à 75 % du panier, libérée 24 h après le retrait, sans rien débiter si le client vient.
+**La garantie.** Une commande de 300 € jamais retirée, c'est une journée de travail perdue. Le paiement intégral en ligne ou une empreinte bancaire protègent votre travail. Marchéo propose une empreinte bancaire optionnelle, dont vous choisissez le pourcentage de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait, sans rien débiter si le client vient.
 
 **Les fêtes.** En décembre, les commandes de menus et de plateaux arrivent toutes en même temps. Il faut une date limite de commande et un nombre maximum de commandes par créneau. Notre guide des [précommandes des fêtes](/blog/precommandes-fetes-noel-commerce-bouche) explique comment s'organiser pour le 24 et le 31.
 

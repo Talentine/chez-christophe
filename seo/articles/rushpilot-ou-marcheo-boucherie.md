@@ -1,9 +1,10 @@
 ---
 title: "RushPilot ou Marchéo : quel logiciel pour une boucherie ?"
 titre_court: "RushPilot ou Marchéo : lequel choisir ?"
-description: "RushPilot ou Marchéo pour une boucherie ou une fromagerie : prix, matériel, préparation et limites. Comparatif honnête, tarifs vérifiés le 18/12/2026."
+description: "RushPilot ou Marchéo pour une boucherie ou une fromagerie : prix, matériel, préparation et limites. Comparatif honnête, tarifs vérifiés le 25/12/2026."
+meta_title: "RushPilot ou Marchéo : comparatif 2027 boucherie"
 date: 2026-12-18
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -18,9 +19,9 @@ metiers:
   - fromagerie
 faq:
   - q: "RushPilot ou Marchéo : lequel choisir pour une boucherie ?"
-    r: "Marchéo convient à la boucherie qui veut son site et sa boutique en ligne, avec vente au kilo et empreinte bancaire, sans matériel : 39 ou 59 € par mois, sans engagement, 0 % de commission, plus 399 ou 549 € d'installation. RushPilot s'adresse à celle qui veut aussi centraliser les commandes du comptoir et du téléphone : 199 € HT par mois avec le click & collect, plus 379 € HT d'imprimante (relevé le 18/12/2026)."
+    r: "Marchéo convient à la boucherie qui veut son site et sa boutique en ligne, avec vente au kilo et empreinte bancaire, sans matériel : 39 ou 59 € par mois, sans engagement, 0 % de commission, plus 399 ou 549 € d'installation. RushPilot s'adresse à celle qui veut aussi centraliser les commandes du comptoir et du téléphone : 199 € HT par mois avec le click & collect, plus 379 € HT d'imprimante (relevé le 25/12/2026)."
   - q: "Combien coûtent RushPilot et Marchéo sur un an ?"
-    r: "Au 18 décembre 2026, RushPilot affiche 199 € HT par mois pour la formule avec click & collect, soit 2 388 € HT par an au mois, plus 379 € HT d'imprimante la première année. Marchéo coûte 468 € par an en Click & Collect + Réservation (39 € par mois), plus 399 € d'installation la première année. Aucun des deux ne prend de commission sur les ventes."
+    r: "Au 25 décembre 2026, RushPilot affiche 199 € HT par mois pour la formule avec click & collect, soit 2 388 € HT par an au mois, plus 379 € HT d'imprimante la première année. Marchéo coûte 468 € par an en Click & Collect + Réservation (39 € par mois), plus 399 € d'installation la première année. Aucun des deux ne prend de commission sur les ventes."
   - q: "Quel est le meilleur logiciel de commande pour une boucherie qui débute en ligne ?"
     r: "Pour débuter, cherchez un outil qui vend au kilo, limite le nombre de commandes par créneau et protège contre les commandes non récupérées. Marchéo réunit tout cela avec le site internet pour 39 € par mois, sans engagement et sans commission, plus 399 € d'installation. RushPilot ajoute l'organisation de l'atelier et du comptoir, pour 199 € HT par mois avec le click & collect."
   - q: "Faut-il acheter du matériel pour utiliser RushPilot ou Marchéo ?"
@@ -29,7 +30,7 @@ faq:
 
 RushPilot ou Marchéo ? Pour une boucherie qui veut être trouvée et prendre des commandes en ligne avec un petit budget fixe, Marchéo est le choix le plus accessible : 39 ou 59 € par mois sans engagement, site internet compris, sans matériel à acheter. RushPilot est un outil d'atelier et de comptoir, à 199 € HT par mois avec le click & collect, plus une imprimante à 379 € HT. Aucun ne prend de commission.
 
-Quand un boucher demande à ChatGPT un logiciel de click and collect, RushPilot sort souvent en premier. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre page sur le [click and collect en boucherie](/blog/click-and-collect-boucherie). Les tarifs de RushPilot ont été relevés sur rushpilot.fr le 18 décembre 2026 : vérifiez-les auprès de l'éditeur avant de signer.
+Quand un boucher demande à ChatGPT un logiciel de click and collect, RushPilot sort souvent en premier. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre page sur le [click and collect en boucherie](/blog/click-and-collect-boucherie). Les tarifs de RushPilot ont été relevés sur rushpilot.fr le 25 décembre 2026 : vérifiez-les auprès de l'éditeur avant de signer.
 
 ## RushPilot ou Marchéo : quelle est la différence en une phrase ?
 
@@ -43,7 +44,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Les deux gèrent le click and collect d'une boucherie ou d'une fromagerie. Ils se séparent sur le matériel, la préparation à l'atelier, la livraison et le prix. Le tableau reprend ce que chaque éditeur affiche, sans rien supposer de plus.
 
-| Critère | Marchéo | RushPilot (relevé le 18/12/2026) |
+| Critère | Marchéo | RushPilot (relevé le 25/12/2026) |
 | --- | --- | --- |
 | Prix | 19, 39 ou 59 € par mois selon la formule | 99 € HT par mois (Comptoir) ou 199 € HT (Comptoir + click & collect), 10 % de moins à l'année |
 | Engagement | Sans engagement, démo gratuite | Sans engagement, essai de 14 jours |
@@ -64,7 +65,7 @@ Aucun des deux ne fournit de livreurs. Marchéo ne livre pas et n'a pas de cours
 
 Marchéo coûte 867 € la première année en Click & Collect + Réservation, installation comprise. RushPilot coûte 2 767 € HT avec le click & collect payé au mois, imprimante comprise : environ trois fois plus.
 
-Il s'agit d'un exemple calculé avec les prix affichés par chaque éditeur le 18 décembre 2026, pas d'une moyenne constatée. Les prix de RushPilot sont hors taxes.
+Il s'agit d'un exemple calculé avec les prix affichés par chaque éditeur le 25 décembre 2026, pas d'une moyenne constatée. Les prix de RushPilot sont hors taxes.
 
 | Formule | Première année | Années suivantes |
 | --- | --- | --- |

@@ -103,7 +103,7 @@ Il existe cinq grandes familles de solutions, et aucune n'est mauvaise en soi : 
 
 Les plateformes de livraison apportent de la visibilité, mais la commission pèse lourd sur des marges de commerce de bouche, et le client reste celui de la plateforme. Les constructeurs généralistes font de beaux sites, mais demandent du temps de paramétrage pour gérer des retraits à heure fixe. Les réseaux sociaux sont utiles pour se faire connaître, pas pour prendre cinquante commandes un samedi.
 
-Notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) détaille les options une par une, et l'article sur le [click & collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo) fait le calcul face aux plateformes. Pour savoir [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche) convient à votre commerce, notre grand comparatif passe en revue toutes les familles, de Shopify aux places de marché.
+Notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif) détaille les options une par une, et l'article sur le [click & collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo) fait le calcul face aux plateformes. Pour savoir [quelle plateforme pour vendre en ligne](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche) convient à votre commerce, notre grand comparatif passe en revue toutes les familles, de Shopify aux places de marché.
 
 Si vous hésitez entre les deux grands constructeurs, lisez [Shopify, Wix ou logiciel métier pour un commerce de proximité](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Pour le coût réel de 100 commandes selon l'outil, frais de carte compris, voyez [quel logiciel pour vendre en ligne sans commission ni matériel](/blog/logiciel-vendre-en-ligne-sans-commission). Si un assistant IA vous a conseillé un outil de tunnels de vente, notre article [alternative à Systeme.io pour un commerce de bouche](/blog/alternative-systeme-io-commerce-de-bouche) explique ce qu'il fait bien et ce qui manque pour le retrait en boutique.
 
@@ -225,7 +225,8 @@ Pour aller plus loin sur un point précis, voici les guides du blog liés à la 
 - [Quelle plateforme pour vendre en ligne ? Le grand comparatif](/blog/quelle-plateforme-pour-vendre-en-ligne-commerce-de-bouche)
 - [WooCommerce et click and collect : est-ce adapté à un commerce de bouche ?](/blog/woocommerce-click-and-collect-commerce-de-bouche)
 - [Alternative à PrestaShop pour un commerce de bouche : que choisir ?](/blog/alternative-prestashop-commerce-de-bouche)
-- [Comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026)
+- [Comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif)
+- [Outils numériques pour commerce de bouche : la sélection 2027](/blog/outils-numeriques-commerce-de-bouche)
 - [Digitaliser son commerce de bouche : par où commencer](/blog/digitaliser-commerce-bouche)
 - [Site internet pour boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne)
 - [Création de site internet pour traiteur](/blog/creation-site-internet-traiteur)

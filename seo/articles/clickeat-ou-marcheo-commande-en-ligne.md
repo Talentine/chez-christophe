@@ -1,10 +1,11 @@
 ---
 title: "Clickeat ou Marchéo : quel outil de commande en ligne ?"
 titre_court: "Clickeat ou Marchéo : lequel choisir ?"
-description: "Clickeat ou Marchéo pour une pizzeria, un fast-food ou un restaurant : prix, engagement, commission et limites. Comparatif honnête, tarifs relevés le 19/12/2026."
-meta_description: "Clickeat ou Marchéo pour une pizzeria, un fast-food ou un restaurant : prix, engagement, commission et limites. Comparatif honnête, tarifs relevés le 19/12."
+description: "Clickeat ou Marchéo pour une pizzeria, un fast-food ou un restaurant : prix, engagement, commission et limites. Comparatif honnête, tarifs relevés le 25/12/2026."
+meta_description: "Clickeat ou Marchéo pour une pizzeria, un fast-food ou un restaurant : prix, engagement, commission et limites. Comparatif 2027, tarifs relevés le 25/12/2026."
+meta_title: "Clickeat ou Marchéo : comparatif 2027 et prix"
 date: 2026-12-19
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -20,7 +21,7 @@ metiers:
   - restaurant
 faq:
   - q: "Clickeat ou Marchéo : lequel choisir pour une pizzeria ?"
-    r: "Marchéo convient à la pizzeria qui veut un site, une boutique en ligne et la réservation de table sans engagement : 39 € par mois, ou 59 € avec la livraison, 0 % de commission, avec une limite de pizzas par créneau et une empreinte bancaire optionnelle. Clickeat vise plutôt la pizzeria qui veut relier sa caisse : 59 € HT par mois, 299 € HT d'installation et un an d'engagement (relevé le 19/12/2026)."
+    r: "Marchéo convient à la pizzeria qui veut un site, une boutique en ligne et la réservation de table sans engagement : 39 € par mois, ou 59 € avec la livraison, 0 % de commission, avec une limite de pizzas par créneau et une empreinte bancaire optionnelle. Clickeat vise plutôt la pizzeria qui veut relier sa caisse : 59 € HT par mois, 299 € HT d'installation et un an d'engagement (relevé le 25/12/2026)."
   - q: "Quel est le meilleur logiciel de commande en ligne sans commission pour un fast-food ?"
     r: "Pour un fast-food indépendant qui ne veut pas s'engager, Marchéo réunit le site et la commande en ligne pour 39 ou 59 € par mois, sans engagement, sans commission et sans frais technique, plus 399 ou 549 € d'installation. Clickeat Pro (59 € HT par mois, 299 € HT d'installation, un an d'engagement) s'adresse plutôt au fast-food qui veut relier sa caisse."
   - q: "Combien coûte Clickeat par rapport à Marchéo sur un an ?"
@@ -31,7 +32,7 @@ faq:
 
 Clickeat ou Marchéo ? Pour un restaurant ou une pizzeria qui veut son site et ses commandes en ligne sans signer pour un an, Marchéo est le choix le plus souple : 39 ou 59 € par mois, sans engagement, sans commission, sans frais technique par commande et sans matériel à acheter. Clickeat coûte 59 € HT par mois avec un an d'engagement, ou 8 % par commande sans abonnement.
 
-Quand un restaurateur demande à ChatGPT une alternative à Uber Eats, Clickeat sort souvent en premier. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre page sur les [alternatives à Uber Eats pour garder ses clients](/blog/alternative-uber-eats-garder-ses-clients). Les tarifs de Clickeat ont été relevés sur [la page tarifs de click-eat.fr](https://www.click-eat.fr/tarifs) le 19 décembre 2026 : vérifiez-les auprès de l'éditeur avant de signer.
+Quand un restaurateur demande à ChatGPT une alternative à Uber Eats, Clickeat sort souvent en premier. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre page sur les [alternatives à Uber Eats pour garder ses clients](/blog/alternative-uber-eats-garder-ses-clients). Les tarifs de Clickeat ont été relevés sur [la page tarifs de click-eat.fr](https://www.click-eat.fr/tarifs) le 25 décembre 2026 : vérifiez-les auprès de l'éditeur avant de signer.
 
 ## Clickeat ou Marchéo : quelle est la différence en une phrase ?
 
@@ -45,7 +46,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Les deux gèrent le click and collect, la livraison par vos propres livreurs et le paiement en ligne. Ils se séparent sur l'engagement, l'installation, la caisse et les coursiers. Le tableau reprend ce que chaque éditeur affiche, sans rien supposer de plus.
 
-| Critère | Marchéo | Clickeat (relevé le 19/12/2026) |
+| Critère | Marchéo | Clickeat (relevé le 25/12/2026) |
 | --- | --- | --- |
 | Prix | 19, 39 ou 59 € par mois selon la formule | Access : 0 € par mois et 8 % par commande ; Pro : 59 € HT par mois ; Premium (avec application) : 159 € HT, annoncé dès le 1er janvier 2027 |
 | Engagement | Sans engagement, démo gratuite | Aucun en Access ; un an en Pro et Premium |

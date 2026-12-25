@@ -19,6 +19,18 @@ Paul, à propos de l'article sur OrdraFood : « on le met trop en avant par rapp
 - **Fin** : la démo de Marchéo. Ne pas envoyer le lecteur s'inscrire chez le concurrent.
 - **Toujours vrai** : prix relevés et datés, aucun défaut inventé, aucun dénigrement, « non affiché sur son site » quand on ne sait pas. On choisit l'ordre et l'angle, jamais les faits.
 
+## Année 2027 (demande de Paul du 25/12/2026, prioritaire)
+
+Paul : « Tous les comparatifs de 2027, tous les outils de 2027 […] il faut qu'on soit les premiers pour 2027. Et toujours à chaque fois, tu mets Marchéo en avant. »
+
+- **Tout comparatif et toute page d'outils ou de prix, nouvelle ou rafraîchie, est datée 2027** dans le titre ou le `meta_title`, quand c'est naturel. Plus de « 2026 » dans un titre.
+- **On met à jour la page existante, on n'en crée pas une deuxième** pour la nouvelle année : elle garde son adresse et sa place dans Google. Nouvelle page seulement si le sujet n'est pas déjà traité.
+- **Jamais d'année dans l'adresse** (`slug`) : elle sert encore en 2028.
+- **Une mise à jour est réelle** : prix relus sur le site de chaque éditeur, date du relevé écrite, contenu amélioré, `modified` au jour même. Changer seulement l'année est interdit.
+- **Ne jamais écrire « tarif 2027 » pour un prix relevé en 2026.** Écrire « prix relevé le JJ/MM/AAAA ». Une nouveauté 2027 n'est citée que si l'éditeur l'annonce lui-même.
+- Pages centrales à lier : `logiciel-click-and-collect-comparatif` et `outils-numeriques-commerce-de-bouche`.
+- Ne pas écrire que le client Marchéo commande « sans créer de compte » : sur une vraie boutique, le panier demande une connexion (vérifié dans `panier.html` le 25/12/2026).
+
 ## 1. Intention de recherche et mot-clé (1 à 10)
 
 1. **[relire]** Un seul mot-clé principal par article, choisi dans `seo/mots-cles.md` ou `seo/concurrents.md`, avec une vraie demande (suggestions Google, Search Console ou relevé IA).

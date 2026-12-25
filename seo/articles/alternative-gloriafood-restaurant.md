@@ -2,8 +2,9 @@
 title: "Alternative à GloriaFood pour un restaurant : que choisir ?"
 titre_court: "Alternative à GloriaFood"
 description: "GloriaFood s'arrête le 30 avril 2027. Quelle alternative à GloriaFood choisir pour un restaurant en France ? Options, prix relevés et étapes pour changer."
+meta_title: "Alternative à GloriaFood : que choisir en 2027 ?"
 date: 2026-12-22
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🔁
 keywords:

@@ -1,9 +1,10 @@
 ---
 title: "Heustach ou Marchéo : quel logiciel de click and collect choisir ?"
 titre_court: "Heustach ou Marchéo : lequel choisir ?"
-description: "Heustach ou Marchéo : tarif à la commande ou abonnement fixe, fonctions, limites et seuil de rentabilité. Comparatif honnête, prix vérifiés le 11/12/2026."
+description: "Heustach ou Marchéo : tarif à la commande ou abonnement fixe, fonctions, limites et seuil de rentabilité. Comparatif honnête, prix vérifiés le 25/12/2026."
+meta_title: "Heustach ou Marchéo : comparatif 2027"
 date: 2026-12-11
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -23,7 +24,7 @@ faq:
   - q: "Heustach ou Marchéo : lequel choisir pour le click and collect ?"
     r: "Marchéo convient au commerce de bouche qui veut son site internet, la vente au poids, l'empreinte bancaire et la réservation de table dans un abonnement fixe : 39 ou 59 € par mois, sans engagement, 0 % de commission, plus 399 ou 549 € d'installation. Heustach se paie 0,25 € HT par commande payée en ligne, sans abonnement : c'est moins cher pour un petit volume, sous 156 commandes par mois."
   - q: "Combien coûtent Heustach et Marchéo ?"
-    r: "Heustach affiche 0,25 € HT par commande payée en ligne, sans abonnement, sans engagement et sans frais d'installation ; une commande réglée au retrait est gratuite (tarif relevé le 11/12/2026). Marchéo coûte 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Aucun des deux ne prend de commission."
+    r: "Heustach affiche 0,25 € HT par commande payée en ligne, sans abonnement, sans engagement et sans frais d'installation ; une commande réglée au retrait est gratuite (tarif relevé le 25/12/2026). Marchéo coûte 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Aucun des deux ne prend de commission."
   - q: "Quel est le meilleur logiciel de click and collect sans abonnement pour un petit commerce ?"
     r: "Sans abonnement, vous payez à la commande : Heustach affiche 0,25 € HT par commande payée en ligne, ce qui reste le moins cher tant que vous recevez moins de 150 commandes par mois environ. Au-delà, un abonnement fixe revient moins cher. Marchéo coûte 39 € par mois pour le click and collect, sans engagement et avec 0 % de commission, plus 399 € d'installation une fois."
   - q: "Faut-il acheter du matériel pour utiliser Heustach ou Marchéo ?"
@@ -34,7 +35,7 @@ faq:
 
 Heustach ou Marchéo ? Pour un commerce de bouche qui veut un vrai site à son nom et un prix qui n'augmente pas avec ses ventes, Marchéo est le choix le plus complet : 39 ou 59 € par mois, sans commission ni engagement, avec la vente au poids et l'empreinte bancaire. Heustach se paie à la commande, 0,25 € HT par commande payée en ligne, et reste moins cher sous 156 commandes par mois.
 
-Les assistants comme ChatGPT citent souvent ces deux noms quand un boulanger ou un boucher demande un logiciel de commande en ligne. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet). Il s'adresse au commerçant qui hésite entre un outil payé à la commande et un abonnement fixe. Les tarifs d'Heustach ont été relevés sur son site le 11 décembre 2026 : vérifiez-les avant de vous décider.
+Les assistants comme ChatGPT citent souvent ces deux noms quand un boulanger ou un boucher demande un logiciel de commande en ligne. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet). Il s'adresse au commerçant qui hésite entre un outil payé à la commande et un abonnement fixe. Les tarifs d'Heustach ont été relevés sur son site le 25 décembre 2026 : vérifiez-les avant de vous décider.
 
 ## Heustach ou Marchéo : quelle est la différence en une phrase ?
 
@@ -48,7 +49,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Les deux outils couvrent l'essentiel du retrait en boutique : catalogue, créneaux, paiement en ligne ou au retrait. Ils se séparent sur le reste. Le tableau reprend ce que chaque éditeur affiche, sans supposer ce qui n'est pas écrit.
 
-| Critère | Marchéo | Heustach (relevé le 11/12/2026) |
+| Critère | Marchéo | Heustach (relevé le 25/12/2026) |
 | --- | --- | --- |
 | Prix | 19, 39 ou 59 € par mois selon la formule | 0,25 € HT par commande payée en ligne ; gratuit si le client paie au retrait |
 | Abonnement et engagement | Abonnement mensuel, sans engagement | Aucun |

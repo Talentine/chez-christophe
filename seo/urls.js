@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/outils-numeriques-commerce-de-bouche",
   "/blog/exemple-bon-de-commande-boulangerie",
   "/blog/restaurant-sans-site-internet-commande-en-ligne",
   "/blog/ordrafood-ou-marcheo-pizzeria",
@@ -122,7 +123,7 @@ export default [
   "/blog/digitaliser-commerce-bouche",
   "/blog/site-internet-boulangerie-commandes-en-ligne",
   "/blog/livraison-locale-commercant-comment-organiser",
-  "/blog/logiciel-click-and-collect-comparatif-2026",
+  "/blog/logiciel-click-and-collect-comparatif",
   "/solutions/boulangerie",
   "/solutions/boucherie",
   "/solutions/primeur",

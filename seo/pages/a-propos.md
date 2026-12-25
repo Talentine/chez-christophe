@@ -71,7 +71,7 @@ Marchéo ne prend **aucune commission** sur les ventes. **Marchéo ne livre pas*
 
 Marchéo est pensé pour la vente locale : retrait en boutique et livraison dans la zone du commerçant. Pour expédier des colis dans toute la France, une plateforme comme Shopify est plus adaptée. Marchéo n'est pas une place de marché qui apporte des clients : c'est la boutique du commerçant, à faire connaître par sa fiche Google, ses réseaux et sa vitrine. Et si vous voulez qu'un tiers livre à votre place avec ses coursiers, ce sont les plateformes de livraison qui le font, avec une commission.
 
-Pour comparer en détail, lisez [Shopify, Wix ou logiciel métier pour un commerce de proximité](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite) et le [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026).
+Pour comparer en détail, lisez [Shopify, Wix ou logiciel métier pour un commerce de proximité](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite) et le [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif).
 
 ## Les tarifs
 

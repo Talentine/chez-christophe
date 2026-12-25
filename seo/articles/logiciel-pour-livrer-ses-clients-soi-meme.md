@@ -1,9 +1,9 @@
 ---
-title: "Quel logiciel pour livrer ses clients soi-même ?"
+title: "Quel logiciel pour livrer ses clients soi-même en 2027 ?"
 titre_court: "Le logiciel pour livrer ses clients soi-même"
 description: "Logiciel de tournée, plateforme ou boutique avec livraison : ce que fait chaque outil pour livrer vos clients vous-même, son coût et quand le choisir."
 date: 2026-11-03
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🚐
 keywords:
@@ -56,7 +56,7 @@ Il existe trois familles d'outils, qui ne répondent pas au même besoin. Quand 
 
 ### Les logiciels cités par les assistants et leurs prix
 
-Voici ce que chaque éditeur affiche sur son propre site (vérifié le 06/12/2026).
+Voici ce que chaque éditeur affiche sur son propre site (vérifié le 25/12/2026).
 
 | Outil | Ce qu'il fait | Prix affiché |
 | --- | --- | --- |
@@ -143,6 +143,6 @@ Le cas des fruits et légumes, avec paniers fixes et vente au kilo, est détaill
 
 ## Pour commencer
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Vos clients commandent en 30 secondes, sans créer de compte, et la tournée de chaque créneau est prête sur votre téléphone.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Vos clients commandent en 30 secondes, et la tournée de chaque créneau est prête sur votre téléphone.
 
 Commencez petit : un ou deux créneaux par semaine, une zone courte, vos habitués d'abord. Vous pouvez tester votre boutique avec la [démo gratuite](/inscription) avant de décider.

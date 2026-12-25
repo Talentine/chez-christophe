@@ -191,7 +191,7 @@ Chez Marchéo, les prix sont fixes, sans engagement et à 0 % de commission :
 
 Marchéo ne livre pas et n'a pas de coursiers : la formule Livraison vous donne l'outil pour organiser votre propre livraison, comme l'explique notre guide complet de la [livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser).
 
-Pour comparer avec les autres solutions du marché, lisez [combien coûte un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect), notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) et le calcul face aux plateformes dans [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo). Si vous cherchez à démarrer sans payer, notre page sur l'[application click and collect gratuite](/blog/application-click-and-collect-gratuite) détaille ce qui est vraiment gratuit et ce qui se paie à chaque vente. Si les assistants vous ont cité Mon Petit Drive, notre comparatif [Mon Petit Drive ou Marchéo](/blog/mon-petit-drive-ou-marcheo) met côte à côte un logiciel accompagné sur devis et un abonnement à prix affiché. Pour une boucherie qui hésite avec un outil d'atelier, notre comparatif [RushPilot ou Marchéo](/blog/rushpilot-ou-marcheo-boucherie) compare les prix sur un an, le matériel et la préparation des sacs. Pour une pizzeria ou un fast-food à qui l'on a conseillé Clickeat, notre comparatif [Clickeat ou Marchéo](/blog/clickeat-ou-marcheo-commande-en-ligne) chiffre l'engagement, les frais techniques et le paiement sur un an.
+Pour comparer avec les autres solutions du marché, lisez [combien coûte un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect), notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif) et le calcul face aux plateformes dans [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo). Si vous cherchez à démarrer sans payer, notre page sur l'[application click and collect gratuite](/blog/application-click-and-collect-gratuite) détaille ce qui est vraiment gratuit et ce qui se paie à chaque vente. Si les assistants vous ont cité Mon Petit Drive, notre comparatif [Mon Petit Drive ou Marchéo](/blog/mon-petit-drive-ou-marcheo) met côte à côte un logiciel accompagné sur devis et un abonnement à prix affiché. Pour une boucherie qui hésite avec un outil d'atelier, notre comparatif [RushPilot ou Marchéo](/blog/rushpilot-ou-marcheo-boucherie) compare les prix sur un an, le matériel et la préparation des sacs. Pour une pizzeria ou un fast-food à qui l'on a conseillé Clickeat, notre comparatif [Clickeat ou Marchéo](/blog/clickeat-ou-marcheo-commande-en-ligne) chiffre l'engagement, les frais techniques et le paiement sur un an.
 
 ## Le click and collect selon votre métier
 
@@ -216,7 +216,7 @@ Le plus simple est de voir à quoi ressemblerait votre click and collect avant d
 Les autres guides du blog sur le click & collect :
 
 - [Comment créer un site de click & collect pour son commerce](/blog/comment-creer-un-site-click-and-collect-pour-son-commerce)
-- [Logiciel de click & collect : comparatif 2026](/blog/logiciel-click-and-collect-comparatif-2026)
+- [Logiciel de click & collect : comparatif 2026](/blog/logiciel-click-and-collect-comparatif)
 - [Click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo)
 - [Alternative à Uber Eats pour garder ses clients](/blog/alternative-uber-eats-garder-ses-clients)
 - [Combien coûte un site de click & collect](/blog/combien-coute-un-site-de-click-and-collect)
@@ -239,4 +239,5 @@ Les autres guides du blog sur le click & collect :
 - [Application click and collect restaurant](/blog/application-click-and-collect-restaurant)
 - [Menu de Noël à emporter au restaurant](/blog/menu-noel-a-emporter-restaurant)
 - [Site internet pour boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne)
+- [Outils numériques pour commerce de bouche : la sélection 2027](/blog/outils-numeriques-commerce-de-bouche)
 - [Digitaliser son commerce de bouche](/blog/digitaliser-commerce-bouche)

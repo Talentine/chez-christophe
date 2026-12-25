@@ -1,11 +1,11 @@
 ---
-title: "Application click and collect restaurant sans commission"
+title: "Application click and collect restaurant : comparatif 2027"
 titre_court: "Le click & collect pour un restaurant"
 description: "Application click and collect restaurant : commandes à emporter en ligne, créneaux réglés sur le service, commandes non retirées évitées, sans commission."
-meta_title: "Application click and collect restaurant : le guide"
+meta_title: "Application click and collect restaurant : guide 2027"
 meta_description: "Application click and collect restaurant : commandes à emporter en ligne, créneaux réglés sur la cuisine, 0 % de commission, sans matériel à acheter."
 date: 2026-11-03
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Guide
 emoji: 🍴
 keywords:
@@ -15,11 +15,12 @@ keywords:
   - click and collect pour restaurant
   - plateforme de commande en ligne restaurant gratuit
   - mettre en place le click and collect restaurant
+  - meilleure application click and collect restaurant 2027
 metiers:
   - restaurant
 faq:
   - q: "Quelle application de click and collect pour un restaurant ?"
-    r: "Trois familles existent : les plateformes de livraison qui proposent aussi le retrait, avec une commission sur chaque commande ; les modules de commande en ligne liés à une caisse enregistreuse ; et les logiciels à abonnement fixe pensés pour les indépendants. Marchéo fait partie de cette dernière famille : la formule Click & Collect + Réservation coûte 39 € par mois, la formule avec livraison 59 € par mois, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 399 € ou 549 €. Elle réunit la vente à emporter et la réservation de table dans le même outil."
+    r: "Marchéo réunit la vente à emporter, la réservation de table et le site du restaurant pour 39 € par mois, ou 59 € avec la livraison, sans engagement et avec 0 % de commission, plus une installation unique de 399 € ou 549 €. Les autres familles sont les plateformes de livraison, qui prennent une commission sur chaque commande, et les modules liés à une caisse enregistreuse."
   - q: "Faut-il acheter du matériel pour faire du click and collect dans un restaurant ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà, et vous encaissez au retrait comme d'habitude, ou en ligne si vous le choisissez."
   - q: "Comment éviter d'être débordé en cuisine par les commandes en ligne ?"
@@ -31,6 +32,8 @@ faq:
 Une application de click and collect pour restaurant permet à vos clients de commander leurs plats à emporter en ligne, de choisir une heure de retrait et de passer les récupérer sans attendre. Le restaurant reçoit la commande par écrit, la prépare au bon moment et ne paie aucune commission s'il passe par un logiciel à abonnement fixe. C'est la vente à emporter des plateformes, mais sous votre nom et avec vos clients.
 
 Beaucoup de restaurateurs ont découvert la vente à emporter avec Uber Eats ou Deliveroo, et gardent un mauvais souvenir des commissions. Le click and collect en direct répond à ce problème : le client vient lui-même, vous gardez la marge. Ce guide applique au restaurant notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet), avec ce qui change quand on a une salle et une cuisine à faire tourner en même temps.
+
+![Application click and collect restaurant Marchéo : commande, réservation et site compris à 39 € par mois](/assets/blog/logiciel-click-and-collect-comparatif/logiciel-click-and-collect-marcheo-39-euros-compris.webp)
 
 ## Pourquoi un restaurant a intérêt à proposer le click and collect ?
 
@@ -89,6 +92,20 @@ Pour une commande importante, comme un repas pour huit ou un menu de fête, le r
 Oui, et c'est souvent le plus pratique pour un restaurant. La même page permet au client de réserver une table ou de commander à emporter, et vous gérez les deux au même endroit.
 
 Avec Marchéo, la formule Click & Collect + Réservation réunit les deux : réservation en ligne 24 h sur 24, couverts par créneau, empreinte bancaire par couvert si vous le souhaitez, et vente à emporter. Les détails sont sur la [page dédiée aux restaurants](/solutions/restaurant).
+
+## Quelle application de click and collect choisir pour un restaurant en 2027 ?
+
+Pour un restaurant indépendant, Marchéo réunit le site, la vente à emporter, la réservation, l'empreinte bancaire et 50 SMS par mois dans un prix fixe, sans option à ajouter. Les prix des autres outils ont été relevés sur leur site le 25 décembre 2026.
+
+| Application | Prix par mois | Commission | Réservation de table | Engagement |
+| --- | --- | --- | --- | --- |
+| Marchéo | 39 €, plus 399 € d'installation une fois | 0 % | Comprise | Aucun |
+| OrdraFood Pro | 19,99 € HT, plus 44,97 € HT d'options pour le site, le paiement en ligne et la réservation | 0 % | Option à 8,99 € HT | Aucun |
+| Clickeat Pro | 59 € HT, plus 299 € HT d'installation | 0 %, plus 1 % de frais techniques | Non affichée | Un an |
+| ARDOIZA Essentiel | 40 € | 0 % | Comprise | Aucun |
+| Uber Eats, en retrait | 1,99 à 5,49 € par semaine | 15 % | Non affichée | Selon le contrat |
+
+Pour tous les commerces, avec le coût sur deux ans, voyez notre [comparatif 2027 des logiciels de click and collect](/blog/logiciel-click-and-collect-comparatif). Pour les outils pensés autour du four, lisez [OrdraFood ou Marchéo](/blog/ordrafood-ou-marcheo-pizzeria).
 
 ## Combien coûte une application de click and collect pour un restaurant ?
 

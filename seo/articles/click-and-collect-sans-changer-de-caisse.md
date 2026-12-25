@@ -101,7 +101,7 @@ La limite principale est que les commandes en ligne n'apparaissent pas dans votr
 
 Il faut aussi connaître les limites de Marchéo. Il ne remplace pas votre logiciel de caisse : celui-ci continue d'enregistrer les ventes du comptoir. Marchéo ne livre pas et n'a pas de coursiers, il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients, c'est votre boutique. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
 
-Pour comparer les principales solutions de commande en ligne, consultez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026). Si vous hésitez encore entre un formulaire gratuit et un vrai outil, lisez [Google Forms ou logiciel de commande](/blog/google-forms-ou-logiciel-de-commande-commerce).
+Pour comparer les principales solutions de commande en ligne, consultez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif). Si vous hésitez encore entre un formulaire gratuit et un vrai outil, lisez [Google Forms ou logiciel de commande](/blog/google-forms-ou-logiciel-de-commande-commerce).
 
 Pour un boucher, la question de la balance, de la caisse et de la norme NF525 est traitée dans notre guide du [click and collect pour boucherie](/blog/click-and-collect-boucherie).
 

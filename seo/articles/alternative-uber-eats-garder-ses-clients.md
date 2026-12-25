@@ -1,9 +1,9 @@
 ---
-title: "Alternative à Uber Eats : comment garder vos clients en direct"
+title: "Alternative à Uber Eats en 2027 : garder vos clients en direct"
 titre_court: "Alternative à Uber Eats : garder ses clients"
 description: "Quelle alternative à Uber Eats pour garder ses clients ? Les outils de commande en direct, leurs prix vérifiés, et la méthode pour faire revenir les habitués."
 date: 2026-11-13
-modified: 2026-12-19
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🤝
 keywords:
@@ -13,6 +13,7 @@ keywords:
   - commande en direct restaurant
   - faire passer ses clients uber eats en direct
   - garder son fichier clients restaurant
+  - alternative uber eats 2027
 metiers:
   - restaurant
   - pizzeria
@@ -20,11 +21,11 @@ metiers:
   - traiteur
 faq:
   - q: "Quelle alternative à Uber Eats pour un commerçant qui veut garder ses clients ?"
-    r: "La meilleure alternative est un canal de commande à votre nom, sur lequel le client commande et paie chez vous. Marchéo coûte 39 € par mois (Click & Collect + Réservation) ou 59 € par mois (Click & Collect + Livraison), sans engagement, avec 0 % de commission et 399 ou 549 € de frais d'installation uniques. Marchéo ne fournit pas de livreurs : vous livrez vous-même. Clickeat, Collectly ou Deli-Free suivent le même principe, avec d'autres prix et d'autres services."
+    r: "La meilleure alternative est un canal de commande à votre nom, sur lequel le client commande et paie chez vous. Marchéo coûte 39 € par mois (Click & Collect + Réservation) ou 59 € par mois (Click & Collect + Livraison), sans engagement, avec 0 % de commission et 399 ou 549 € de frais d'installation uniques. Vous livrez vous-même ou le client vient chercher. Vos clients et leurs coordonnées restent chez vous."
   - q: "Combien coûte une alternative à Uber Eats sans commission ?"
-    r: "Un outil de commande en direct coûte un abonnement fixe au lieu d'un pourcentage. Prix relevés sur le site de chaque éditeur le 06/12/2026 : Marchéo 39 ou 59 € par mois, Clickeat 59 € par mois et par établissement, Collectly 49,99 € HT par mois, Deli-Free 83 € HT par mois. Sur 2 000 € de commandes, une commission de 14 à 30 % coûterait 280 à 600 €. Les frais bancaires du paiement en ligne s'ajoutent dans tous les cas."
+    r: "Un outil de commande en direct coûte un abonnement fixe au lieu d'un pourcentage. Marchéo : 39 ou 59 € par mois sans engagement, plus 399 ou 549 € d'installation. Clickeat Pro : 59 € HT par mois, un an d'engagement et 299 € HT d'installation (relevé le 25/12/2026). Sur 2 000 € de commandes, une commission de 15 à 30 % coûterait 300 à 600 €. Les frais bancaires s'ajoutent dans tous les cas."
   - q: "Quel logiciel de commande en ligne pour un restaurant qui veut vendre sans plateforme ?"
-    r: "Pour la vente à emporter, la livraison faite par vos soins et la réservation de table, Marchéo convient : 39 ou 59 € par mois, sans engagement, 0 % de commission, sans tablette ni imprimante à acheter. Si vous voulez la commande à table par QR code ou des coursiers commandés automatiquement, regardez plutôt des outils de restauration comme Clickeat, Collectly ou Deli-Free, que Marchéo ne remplace pas sur ces points."
+    r: "Pour la vente à emporter, la livraison faite par vos soins et la réservation de table, Marchéo convient : 39 ou 59 € par mois, sans engagement, 0 % de commission, sans tablette ni imprimante à acheter. Il ne fait ni la commande à table par QR code ni l'appel de coursiers : si l'un des deux vous est indispensable, vérifiez ce point avant de choisir."
   - q: "Peut-on récupérer les coordonnées de ses clients Uber Eats ?"
     r: "Non. Les coordonnées des clients qui commandent sur une plateforme restent chez la plateforme. La seule façon de les connaître est de les amener à commander une fois chez vous, sur votre propre boutique, avec leur accord pour être recontactés."
   - q: "Faut-il quitter Uber Eats pour vendre en direct ?"
@@ -36,6 +37,8 @@ faq:
 La meilleure alternative à Uber Eats pour garder vos clients est un canal de commande à votre nom : le client commande sur votre boutique en ligne, vous payez un prix fixe au lieu d'une commission de 14 à 30 %, et le contact reste chez vous. Marchéo coûte 39 € par mois pour le click & collect, ou 59 € par mois avec la livraison, sans engagement et avec 0 % de commission.
 
 Cette page complète notre [guide complet du click & collect pour commerçant](/blog/click-and-collect-commercant-guide-complet). Elle compare les outils pour vendre en direct, puis donne la méthode pour y amener vos habitués. Pour un face-à-face chiffré, lisez aussi [Marchéo ou Uber Eats pour un restaurant](/blog/marcheo-ou-uber-eats-restaurant).
+
+![Alternative à Uber Eats avec Marchéo : 39 € par mois, 0 % de commission et votre fichier clients](/assets/blog/logiciel-click-and-collect-comparatif/logiciel-click-and-collect-marcheo-39-euros-compris.webp)
 
 ## Quelle alternative à Uber Eats pour un commerçant qui veut garder ses clients ?
 
@@ -61,30 +64,30 @@ Il existe cinq familles de solutions, qui ne répondent pas au même besoin. Le 
 
 | Solution | Ce que vous payez | Les clients restent chez vous | Qui livre |
 | --- | --- | --- | --- |
+| Logiciel pour commerces locaux (ex. Marchéo) | Abonnement fixe, 0 % de commission | Oui | Vous |
 | Autre plateforme de livraison | Commission sur chaque commande | Non | Les livreurs de la plateforme |
 | Site de commande pour restaurant | Abonnement, parfois un coût par commande | Oui | Vous, ou un coursier payé à la course |
 | Commande par messagerie (WhatsApp, Instagram) | Gratuit ou petit coût par commande | Oui | Vous |
 | Coursiers à la course, sans vitrine | Un prix par livraison | Oui, si la commande vient de votre site | Le coursier |
-| Logiciel pour commerces locaux (ex. Marchéo) | Abonnement fixe, 0 % de commission | Oui | Vous |
 
 Changer de plateforme ne règle pas le problème : la commission change, mais la relation reste chez l'intermédiaire.
 
 ### Les outils de commande en direct et leurs prix
 
-Voici les outils que les assistants citent le plus souvent sur cette question, avec ce que chaque éditeur affiche sur son propre site (vérifié le 06/12/2026).
+Voici les outils que les assistants citent le plus souvent sur cette question, avec ce que chaque éditeur affiche sur son propre site (Clickeat vérifié le 25/12/2026, les autres le 06/12/2026).
 
 | Outil | Prix affiché | Commission | Qui livre |
 | --- | --- | --- | --- |
 | Marchéo | 39 € par mois (retrait et réservation) ou 59 € par mois (avec livraison), plus 399 ou 549 € une seule fois | 0 % | Vous |
-| Clickeat | 59 € par mois et par établissement | Sans commission | Vous, ou un coursier Uber Direct ou Stuart |
+| Clickeat | Pro : 59 € HT par mois, un an d'engagement, plus 299 € HT d'installation ; Access : 0 € par mois | 0 % en Pro, 8 % en Access, plus 1 % de frais techniques par commande | Vous, ou un coursier Uber Direct |
 | Collectly | 49,99 € HT par mois, plus 0,25 € par transaction payée en ligne | 0 % | Module de livraison, à préciser avec l'éditeur |
 | Deli-Free | 83 € HT par mois (offre Pro) | 0 % | Un livreur Uber commandé à chaque commande, Stuart ou vos livreurs |
 | Delicity | Non affiché sur les pages consultées | Offres annoncées « sans commission » | Livreurs indépendants partenaires |
 | ChatFood | Non affiché sur la page consultée | Non vérifié | Commande par WhatsApp et Instagram |
 
-Ces prix peuvent changer, et les frais bancaires du paiement en ligne s'ajoutent partout. Marchéo a l'abonnement le plus bas du tableau, mais il a des frais d'installation au départ et il demande de livrer vous-même ou de vendre en retrait.
+Ces prix peuvent changer, et les frais bancaires du paiement en ligne s'ajoutent partout. Marchéo a l'abonnement le plus bas du tableau parmi les outils sans commission qui affichent leur prix, avec la réservation de table comprise. L'installation se paie une fois, et vous livrez vous-même ou vendez en retrait.
 
-Un autre outil convient mieux dans deux cas. Clickeat et Collectly proposent la commande à table par QR code, que Marchéo ne fait pas. Pour le détail des formules, de l'engagement et du coût sur un an, lisez notre comparatif [Clickeat ou Marchéo](/blog/clickeat-ou-marcheo-commande-en-ligne). Deli-Free convient mieux si vous voulez des coursiers sans les embaucher.
+Clickeat et Collectly proposent la commande à table par QR code, que Marchéo ne fait pas, et Deli-Free fait appel à des coursiers. Pour le détail des formules, de l'engagement et du coût sur un an, lisez notre comparatif [Clickeat ou Marchéo](/blog/clickeat-ou-marcheo-commande-en-ligne).
 
 Les coursiers à la course sont un complément, pas une boutique. Stuart, qui affiche des livraisons « à partir de 7,5 € », Uber Direct ou les coopératives à vélo de la fédération CoopCycle livrent une commande passée chez vous. Il vous faut donc d'abord un endroit où le client commande.
 
@@ -98,13 +101,13 @@ Trois réflexes font la différence :
 - **Demandez l'accord du client** avant tout message publicitaire. La CNIL rappelle les règles de [la prospection commerciale par courrier électronique](https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique).
 - **Donnez une raison de revenir** en direct : un créneau prioritaire, ou une carte de fidélité.
 
-Avec Marchéo, le client commande en 30 secondes sur votre boutique, sans créer de compte : la commande et le contact restent chez vous. Vous le prévenez par SMS, et une carte à tampons compte ses commandes en ligne, comme l'explique notre guide de la [carte de fidélité digitale pour un commerce de bouche](/blog/carte-de-fidelite-digitale-commerce-de-bouche).
+Avec Marchéo, le client commande en 30 secondes sur votre boutique : la commande et le contact restent chez vous. Vous le prévenez par SMS, et une carte à tampons compte ses commandes en ligne, comme l'explique notre guide de la [carte de fidélité digitale pour un commerce de bouche](/blog/carte-de-fidelite-digitale-commerce-de-bouche).
 
 ## Que doit permettre un outil de commande en direct ?
 
 Un outil de commande en direct doit être aussi rapide que l'application pour le client, et simple pour vous. Vérifiez six points avant de choisir :
 
-1. Le client commande sans télécharger d'application et sans créer de compte.
+1. Le client commande sans télécharger d'application.
 2. Vous fixez vos créneaux de retrait et un nombre maximum de commandes par créneau.
 3. Le paiement se fait en ligne ou au retrait, à votre choix.
 4. Vous êtes protégé contre les commandes non récupérées.

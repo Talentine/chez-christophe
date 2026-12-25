@@ -16,7 +16,7 @@ Garde-fou : le [guide de Google](https://developers.google.com/search/docs/funda
 | creation-site-internet-traiteur | 99 | 0 | 285 | 0 | 8,1 |
 | commande-plateau-de-fromage-noel-fromagerie | 84 | 0 | 372 | 1 | 7,6 |
 | precommandes-fetes-noel-commerce-bouche | 77 | 2 | 472 | 7 | 6,7 |
-| logiciel-click-and-collect-comparatif-2026 | 66 | 0 | 145 | 0 | 4,4 |
+| logiciel-click-and-collect-comparatif | 66 | 0 | 145 | 0 | 4,4 |
 | accueil | 56 | 4 | 190 | 39 | 6,8 |
 | logiciel-vendre-en-ligne-sans-commission | 22 | 0 | 178 | 1 | 8,3 |
 | click-and-collect-sans-commission-alternative-uber-eats-deliveroo | 9 | 0 | 34 | 0 | 9,0 |

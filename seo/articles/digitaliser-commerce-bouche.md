@@ -1,11 +1,11 @@
 ---
-title: "Digitaliser son commerce de bouche en 2026 : par où commencer, quoi éviter"
+title: "Digitaliser son commerce de bouche en 2027 : par où commencer, quoi éviter"
 titre_court: "Digitaliser son commerce de bouche"
 description: "Digitaliser son commerce de bouche en 5 étapes : fiche Google, commande en ligne, SMS, réseaux, livraison locale. Le bon ordre, le coût réel, les dépenses inutiles."
-meta_title: "Digitaliser son commerce de bouche : 5 étapes, coûts"
+meta_title: "Digitaliser son commerce de bouche en 2027 : 5 étapes"
 meta_description: "Digitaliser son commerce de bouche : les 5 étapes dans l'ordre pour un boulanger, un boucher ou un primeur, le coût de chacune et les dépenses à éviter."
 date: 2026-09-01
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Guide
 emoji: 📱
 keywords:
@@ -26,7 +26,7 @@ faq:
   - q: "Combien coûte la digitalisation d'un commerce de bouche ?"
     r: "La fiche Google et les réseaux sociaux sont gratuits. La commande en ligne est le seul vrai poste : avec Marchéo, 39 € par mois pour le click & collect, sans engagement ni commission, plus 399 € de frais d'installation uniques, soit 867 € la première année. La formule avec livraison coûte 59 € par mois et 549 € d'installation. Aucun matériel n'est à acheter."
   - q: "Quel outil pour digitaliser un petit commerce alimentaire sans commission ?"
-    r: "Il vous faut une boutique en ligne à vous plutôt qu'une plateforme. WhatsApp Business peut suffire pour quelques commandes par semaine, et un constructeur comme Shopify convient mieux pour expédier des colis. Marchéo est conçu pour le retrait et la livraison locale des commerces de bouche : 0 % de commission, 39 € par mois pour le click & collect ou 59 € avec la livraison, sans engagement, plus 399 ou 549 € de frais d'installation uniques."
+    r: "Marchéo est conçu pour le retrait et la livraison locale des commerces de bouche : 0 % de commission, 39 € par mois pour le click & collect ou 59 € avec la livraison, sans engagement, plus 399 ou 549 € de frais d'installation uniques. Vous avez une boutique à vous, pas une page sur une plateforme. WhatsApp Business peut suffire pour quelques commandes par semaine."
   - q: "Quelle solution choisir pour vendre en ligne quand on est boulanger, boucher ou primeur ?"
     r: "Pour quelques commandes par semaine, WhatsApp Business ou un formulaire peuvent suffire. Pour vendre de façon régulière, il faut une boutique à votre nom avec créneaux de retrait, vente au poids et paiement en ligne ou au retrait. Marchéo est pensé pour les commerces de bouche : 39 € par mois, sans engagement, 0 % de commission. Les plateformes de livraison prennent en général 14 à 30 % de commission."
   - q: "Faut-il acheter du matériel pour digitaliser son commerce ?"
@@ -41,7 +41,7 @@ Au comptoir, le samedi, vous n'avez pas le temps de répondre au téléphone ni 
 
 ## Dans quel ordre digitaliser son commerce de bouche ?
 
-Pour digitaliser son commerce de bouche, allez du gratuit au plus engageant : fiche Google, commande en ligne, SMS, réseaux sociaux, livraison locale. Le tableau donne le coût et le temps de chaque étape.
+Pour digitaliser son commerce de bouche, allez du gratuit au plus engageant : fiche Google, commande en ligne, SMS, réseaux sociaux, livraison locale. Le tableau donne le coût et le temps de chaque étape. Pour choisir les outils un par un, avec leur prix, voyez notre sélection d'[outils numériques pour commerce de bouche](/blog/outils-numeriques-commerce-de-bouche).
 
 | Étape | Ce que ça coûte | Temps de mise en place | Ce que ça change |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Avec une boutique en ligne de click & collect à votre nom, reliée à votre fic
 
 Ce que la boutique doit avoir pour un commerce de bouche :
 
-- la commande sans création de compte ;
+- une commande rapide, depuis le téléphone ;
 - des créneaux de retrait avec un nombre maximum de commandes ;
 - la vente au poids, avec ajustement à la pesée ;
 - une empreinte bancaire contre les commandes non retirées ;

@@ -1,9 +1,10 @@
 ---
 title: "Achil ou Marchéo pour un primeur : quel logiciel choisir ?"
 titre_court: "Achil ou Marchéo pour un primeur"
-description: "Achil ou Marchéo pour un primeur : formule gratuite ou abonnement fixe, frais de paiement, vente au kilo, empreinte bancaire. Comparatif honnête du 14/12/2026."
+description: "Achil ou Marchéo pour un primeur : formule gratuite ou abonnement fixe, frais de paiement, vente au kilo, empreinte bancaire. Comparatif honnête du 25/12/2026."
+meta_title: "Achil ou Marchéo pour un primeur : comparatif 2027"
 date: 2026-12-14
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -18,9 +19,9 @@ metiers:
   - primeur
 faq:
   - q: "Quel est le meilleur logiciel de commande en ligne pour un primeur ?"
-    r: "Pour un primeur qui veut son propre site et moins de paniers perdus, Marchéo réunit la vente au kilo, les créneaux limités et l'empreinte bancaire : 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et sans commission, plus 399 ou 549 € d'installation. Achil propose une formule gratuite, avec 1,9 % + 0,19 € par paiement en ligne (relevé le 14/12/2026)."
+    r: "Pour un primeur qui veut son propre site et moins de paniers perdus, Marchéo réunit la vente au kilo, les créneaux limités et l'empreinte bancaire : 39 € par mois (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et sans commission, plus 399 ou 549 € d'installation. Achil propose une formule gratuite, avec 1,9 % + 0,19 € par paiement en ligne (relevé le 25/12/2026)."
   - q: "Combien coûtent Achil et Marchéo pour un primeur ?"
-    r: "Achil affiche une formule Free à 0 € par mois et une formule Standard à 19,99 € par mois, sans engagement, avec des frais par paiement en ligne de 1,9 % + 0,19 € ou 1,7 % + 0,17 € (relevé le 14/12/2026). Marchéo coûte 19, 39 ou 59 € par mois, sans engagement, plus 249, 399 ou 549 € d'installation une fois. Aucun des deux ne prend de commission."
+    r: "Achil affiche une formule Free à 0 € par mois et une formule Standard à 19,99 € par mois, sans engagement, avec des frais par paiement en ligne de 1,9 % + 0,19 € ou 1,7 % + 0,17 € (relevé le 25/12/2026). Marchéo coûte 19, 39 ou 59 € par mois, sans engagement, plus 249, 399 ou 549 € d'installation une fois. Aucun des deux ne prend de commission."
   - q: "Achil ou Marchéo vend-il au kilo ?"
     r: "Oui, les deux. Achil indique que vous vendez au poids en saisissant la quantité réellement préparée. Marchéo affiche un prix au kilo et des quantités types, par exemple 500 g ou 1 kg, et le montant suit la pesée. Pour un primeur, ce point ne départage donc pas les deux outils."
   - q: "Faut-il acheter du matériel pour utiliser Achil ou Marchéo ?"
@@ -29,7 +30,7 @@ faq:
 
 Achil ou Marchéo ? Pour un primeur qui veut son propre site, sa boutique en ligne et une protection contre les paniers non récupérés, Marchéo est le choix le plus adapté : 39 ou 59 € par mois, sans commission ni engagement. Achil a une formule gratuite, avec des frais sur chaque paiement en ligne et une présence dans une application partagée avec d'autres commerces. Les deux vendent au kilo, sans matériel.
 
-Quand un primeur demande à ChatGPT quel logiciel choisir, Achil revient souvent en premier. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre guide du [click and collect pour un primeur](/blog/click-and-collect-primeur). Les tarifs d'Achil ont été relevés sur achil.com le 14 décembre 2026 : vérifiez-les avant de vous décider.
+Quand un primeur demande à ChatGPT quel logiciel choisir, Achil revient souvent en premier. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre guide du [click and collect pour un primeur](/blog/click-and-collect-primeur). Les tarifs d'Achil ont été relevés sur achil.com le 25 décembre 2026 : vérifiez-les avant de vous décider.
 
 ## Achil ou Marchéo : quelle est la différence en une phrase ?
 
@@ -43,7 +44,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Les deux outils couvrent le cœur du métier : catalogue en ligne, vente au poids, retrait en boutique et livraison par vos soins. Le tableau reprend ce que chaque éditeur affiche, sans supposer ce qui n'est pas écrit.
 
-| Critère | Marchéo | Achil (relevé le 14/12/2026) |
+| Critère | Marchéo | Achil (relevé le 25/12/2026) |
 | --- | --- | --- |
 | Abonnement | 19, 39 ou 59 € par mois selon la formule | Free 0 € par mois ; Standard 19,99 € par mois |
 | Engagement | Sans engagement | Sans engagement |
