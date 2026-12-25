@@ -599,8 +599,8 @@ const bonne=p=>{const l=prises.filter(x=>x.scene===p.scene);return (l.find(x=>x.
 
 /* ---------- Accueil ---------- */
 /* « Reste à filmer » : les phrases face cam pas encore faites, par urgence et non par lieu (choix du 24/12, le fond est changé au montage). */
-/* La galette, puis les réels de conseils (R64 à R72, dans l'ordre choisi le 25/12), puis le reste. */
-const URGENCE=[55,69,64,70,71,66,72,67,65,68,56,60,57,58,50,3,10,15,4,40,63,36,37,38,41,42,49,52,53,62,14,16,19,21,22,24,26,27,34].map(n=>'R'+n);
+/* La galette, puis les réels de conseils (R64 à R72, dans l'ordre choisi le 25/12), les nouveaux appels (R74), puis le reste. */
+const URGENCE=[55,69,64,70,71,66,72,67,65,68,74,56,60,57,58,50,3,10,15,4,40,63,36,37,38,41,42,49,52,53,62,14,16,19,21,22,24,26,27,34].map(n=>'R'+n);
 const rangUrgence=s=>(URGENCE.indexOf(s.theme.id)+1)||99;
 /* Une phrase filmée depuis l'ouverture garde sa place dans la file : sinon « Suivante » perdrait l'ordre juste après chaque prise. */
 const vues=new Set();
@@ -656,7 +656,7 @@ function peindre(){
   const l=file().includes(s)?file():scenes[S.onglet], i=l.indexOf(s), sous=scenes[S.onglet].filter(x=>x.theme===s.theme), n=nb(s.id);
   $('ou').textContent=s.nom+', '+(sous.indexOf(s)+1)+' sur '+sous.length+(s.theme.id==='R0'?'':'. '+s.theme.titre);
   if($('texte').textContent!==texte(s)){$('texte').textContent=texte(s);$('texte').scrollTop=0}
-  $('texte').style.fontSize=(+S.taille+(voix()&&S.taille<30?1:0))+'px';
+  const T=$('texte');let taille=+S.taille+(voix()&&S.taille<30?1:0);T.style.fontSize=taille+'px';
   $('decor').textContent=voix()||enReste()||s.theme.id==='R0'||!s.theme.decor?'':'Décor : '+s.theme.decor;
   $('decor').hidden=!$('decor').textContent;
   $('film').classList.toggle('sansvue',voix()||S.seul);
@@ -665,6 +665,8 @@ function peindre(){
   $('tourner').hidden=$('qualite').hidden=voix()||S.seul; $('decompte').hidden=S.seul;
   const vraie=Math.min($('vue').videoWidth,$('vue').videoHeight);$('qualite').firstChild.textContent=flux&&vraie?(vraie>=2000?'4K':vraie):(S.res==='4k'?'4K':'1080'); $('decompte').firstChild.textContent=S.decompte+' s';
   $('seul').setAttribute('aria-pressed',S.seul);
+  /* Texte long (les appels) : il rétrécit juste assez pour tenir en entier, jamais sous 18. */
+  if(!voix()&&texte(s).length>160)while(taille>18&&T.scrollHeight>T.clientHeight+1)T.style.fontSize=--taille+'px';
   $('prec').disabled=i<=0; $('prec').style.opacity=i<=0?.35:1; $('suiv').disabled=i>=l.length-1; $('suiv').style.opacity=i>=l.length-1?.35:1;
   const r=$('rec'); r.classList.toggle('fait',S.seul);
   if(etat!=='enr')r.textContent=S.seul?'Fait':(n||'');
@@ -926,7 +928,8 @@ let questions=Promise.resolve();
 const demander=(titre,txt,oui)=>questions=questions.catch(()=>{}).then(()=>new Promise(ok=>{const d=$('demande');d.querySelector('h2').textContent=titre;d.querySelector('p').textContent=txt;d.querySelector('[data-r=oui]').textContent=oui;d.onclick=e=>{if(e.target.dataset.r)d.close(e.target.dataset.r)};d.returnValue='';d.onclose=()=>ok(d.returnValue==='oui');d.showModal()}));
 const ext=p=>p.genre==='voix'?(p.blob.type.includes('mp4')?'m4a':'webm'):(p.blob.type.includes('mp4')?'mp4':'webm');
 const propre=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const nomClip=p=>{const s=parId[p.scene];const [r]=p.scene.split('-');return 'R'+r.slice(1).padStart(2,'0')+'_'+(p.genre==='voix'?'voix-':'')+propre(s?.nom||p.scene)+'_prise-'+p.n+(bonne(p)?'_BONNE':'')+'.'+ext(p)};
+/* Hors R0, une phrase face cam s'appelle toujours « accroche-N » dans le nom du fichier, même si l'appli l'affiche autrement : le montage s'appuie dessus. */
+const nomClip=p=>{const s=parId[p.scene];const [r,code]=p.scene.split('-');return 'R'+r.slice(1).padStart(2,'0')+'_'+(p.genre==='voix'?'voix-':'')+propre(s?.theme.noms&&r!=='R0'?'Accroche '+code.slice(1):s?.nom||p.scene)+'_prise-'+p.n+(bonne(p)?'_BONNE':'')+'.'+ext(p)};
 function lireClip(p){
   const d=$('lecteur'),u=URL.createObjectURL(p.blob),v=el(p.genre==='voix'?'audio':'video',{src:u,controls:true,playsInline:true});
   d.querySelector('h2').textContent=(parId[p.scene]?.nom||p.scene)+', prise '+p.n;d.children[1].replaceChildren(v);
