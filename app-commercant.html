@@ -3269,7 +3269,7 @@ async function chargerCRM() {
   // 1. Stats globales + clients — vue clients_crm en security_invoker, RLS = authenticated
   try {
     const token = await getValidToken();
-    const r = await fetch(SUPABASE_URL + '/rest/v1/clients_crm?commercant_id=eq.' + commercantId + '&order=derniere_commande_at.desc.nullslast&limit=500', {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/clients_crm?commercant_id=eq.' + commercantId + '&order=derniere_activite_at.desc.nullslast&limit=500', {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_KEY) }
     });
     crmClients = await r.json();
@@ -3364,13 +3364,18 @@ function filtrerClientsCRM() {
       + '<div style="text-align:right;flex-shrink:0;">'
       +   '<div style="font-size:14px;font-weight:700;color:var(--vert);">' + ((c.total_depense_cents || 0)/100).toFixed(0) + '€</div>'
       +   '<div style="font-size:11px;color:var(--texte-doux);">' + (c.nb_commandes || 0) + ' cmd</div>'
-      +   '<div style="font-size:10px;color:var(--texte-doux);margin-top:2px;">' + derniere + '</div>'
+      +   (c.nb_reservations ? '<div style="font-size:11px;color:var(--texte-doux);">' + libelleReservations(c.nb_reservations) + '</div>' : '')
+      +   (c.nb_reservations && !c.derniere_commande_at ? '' : '<div style="font-size:10px;color:var(--texte-doux);margin-top:2px;">' + derniere + '</div>')
       + '</div>'
       + '</div>'
       + '</div>';
   }).join('');
 }
 window.filtrerClientsCRM = filtrerClientsCRM;
+
+function libelleReservations(n) {
+  return '🍽️ ' + n + ' réservation' + (n > 1 ? 's' : '');
+}
 
 function libelleSegment(s) {
   return ({
@@ -3429,6 +3434,7 @@ window.ouvrirFicheClient = function(id) {
     +     '<div style="background:var(--creme);border-radius:10px;padding:10px;"><div style="font-size:11px;color:var(--texte-doux);">Panier moyen</div><div style="font-size:16px;font-weight:700;">' + ((c.panier_moyen_cents||0)/100).toFixed(2).replace('.',',') + '€</div></div>'
     +     '<div style="background:var(--creme);border-radius:10px;padding:10px;"><div style="font-size:11px;color:var(--texte-doux);">Inactif depuis</div><div style="font-size:16px;font-weight:700;">' + (c.jours_depuis_derniere_cmd != null ? c.jours_depuis_derniere_cmd + ' j' : '—') + '</div></div>'
     +   '</div>'
+    +   (c.nb_reservations ? '<div style="background:var(--creme);border-radius:10px;padding:10px;margin-bottom:16px;font-size:13px;"><strong>' + libelleReservations(c.nb_reservations) + '</strong> · dernière date : ' + new Date(c.derniere_reservation_at).toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Paris'}) + '</div>' : '')
     +   (produits ? '<div style="margin-bottom:14px;"><div style="font-size:13px;font-weight:700;margin-bottom:6px;">⭐ Produits préférés</div><ul style="margin:0;padding-left:20px;font-size:13px;color:var(--texte);">' + produits + '</ul></div>' : '')
     +   (tel ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">'
     +     '<a href="tel:' + telDigits + '" style="background:#5BBE3A;color:white;text-align:center;padding:11px;border-radius:50px;font-weight:600;font-size:13px;text-decoration:none;">📞 Appeler</a>'
