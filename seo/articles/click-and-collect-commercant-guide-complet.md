@@ -5,7 +5,7 @@ description: "Click and collect, ça veut dire quoi pour un commerçant ? La dé
 meta_title: "Click and collect, ça veut dire quoi ? Définition, exemple"
 meta_description: "Click and collect, ça veut dire quoi ? Le client commande en ligne et retire en boutique. Les 5 étapes, un exemple chiffré en boucherie et les prix."
 date: 2026-10-21
-modified: 2026-12-24
+modified: 2026-12-25
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -197,7 +197,7 @@ Pour comparer avec les autres solutions du marché, lisez [combien coûte un sit
 
 Chaque métier a ses produits qui se commandent naturellement en retrait. Un logiciel métier les prévoit déjà dans le catalogue de départ.
 
-- **Boulangerie.** Gâteaux sur commande, pains spéciaux, viennoiseries du dimanche. Voir [la solution pour boulangerie](/solutions/boulangerie), le guide du [site internet de boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne), notre comparatif des [logiciels de commande pour boulangerie](/blog/logiciel-commande-boulangerie) et notre méthode pour [prendre les commandes de bûches de Noël en ligne](/blog/commande-buche-de-noel-en-ligne).
+- **Boulangerie.** Gâteaux sur commande, pains spéciaux, viennoiseries du dimanche. Voir [la solution pour boulangerie](/solutions/boulangerie), le guide du [site internet de boulangerie](/blog/site-internet-boulangerie-commandes-en-ligne), notre comparatif des [logiciels de commande pour boulangerie](/blog/logiciel-commande-boulangerie), notre [exemple de bon de commande boulangerie](/blog/exemple-bon-de-commande-boulangerie) et notre méthode pour [prendre les commandes de bûches de Noël en ligne](/blog/commande-buche-de-noel-en-ligne).
 - **Boucherie.** Colis, rôtis, découpes à la demande, vente au kilo. Lire notre guide de la [commande de boucherie à Noël](/blog/commande-boucherie-noel-en-ligne) et voir [la solution pour boucherie](/solutions/boucherie).
 - **Primeur.** Paniers de la semaine, vente au kilo, fruits de saison. Voir [la solution pour primeur](/solutions/primeur) et le guide du [click and collect primeur](/blog/click-and-collect-primeur). Si vous hésitez avec une formule gratuite, lisez notre comparatif [Achil ou Marchéo pour un primeur](/blog/achil-ou-marcheo-primeur).
 - **Poissonnerie.** Poisson préparé, plateaux de fruits de mer. Lire notre article [click and collect poissonnerie](/blog/click-and-collect-poissonnerie) et voir [la solution pour poissonnerie](/solutions/poissonnerie).

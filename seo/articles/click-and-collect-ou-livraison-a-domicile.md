@@ -3,7 +3,7 @@ title: "Click and collect ou livraison à domicile : que choisir ?"
 titre_court: "Click and collect ou livraison ?"
 description: "Click and collect ou livraison à domicile pour votre commerce de bouche : coût, temps, froid, clients visés, et quand proposer les deux. Comparatif honnête."
 date: 2026-11-06
-modified: 2026-11-28
+modified: 2026-12-25
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -20,7 +20,7 @@ metiers:
   - traiteur
 faq:
   - q: "Quel logiciel pour proposer à la fois le click and collect et la livraison dans mon commerce ?"
-    r: "Il faut un outil qui prenne les commandes en ligne avec deux modes au choix du client : retrait en boutique sur créneau, ou livraison dans votre zone avec minimum et frais. Les plateformes de livraison prélèvent en général 14 à 30 % de commission, et les créateurs de sites généralistes demandent des modules à ajouter. Marchéo propose les deux dans la formule Click & Collect + Livraison : 59 € par mois sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Le click and collect seul, avec réservation de table, est à 39 € par mois. Marchéo ne livre pas : c'est vous qui livrez."
+    r: "Il faut un outil qui laisse le client choisir entre le retrait sur créneau et la livraison dans votre zone. Marchéo propose les deux dans la formule Click & Collect + Livraison : 59 € par mois sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Le click and collect seul, avec réservation de table, est à 39 € par mois. Marchéo ne livre pas : c'est vous qui livrez."
   - q: "Faut-il acheter du matériel pour faire du click and collect ou de la livraison ?"
     r: "Pas pour gérer les commandes : avec Marchéo, tout se fait depuis le téléphone ou l'ordinateur que vous avez déjà, sans tablette, imprimante ni caisse à acheter. Pour livrer, il vous faut en revanche un véhicule et, pour les produits frais, des caisses isothermes."
   - q: "Par quoi commencer : click and collect ou livraison ?"
@@ -31,7 +31,9 @@ faq:
     r: "Oui, si elle est cadrée : une zone courte, des créneaux fixes, un minimum de commande et des frais qui couvrent le coût réel de la tournée. Livrer à la demande, partout et sans minimum coûte en général plus qu'elle ne rapporte."
 ---
 
-Entre click and collect et livraison à domicile, un commerce de bouche a intérêt à commencer par le click and collect : le client fait le trajet, il n'y a ni véhicule ni tournée à prévoir, et le froid reste sous votre contrôle jusqu'au comptoir. La livraison à domicile s'ajoute ensuite pour les clients qui ne peuvent pas passer en boutique, avec une zone courte, des créneaux fixes et un minimum de commande. Avec Marchéo, logiciel français sans commission, le click and collect coûte 39 € par mois et le click and collect avec livraison 59 € par mois, sans engagement, plus 399 ou 549 € de frais d'installation uniques.
+Entre click and collect et livraison à domicile, un commerce de bouche a intérêt à commencer par le click and collect : le client fait le trajet et il n'y a pas de tournée à prévoir. La livraison s'ajoute ensuite pour les clients qui ne peuvent pas passer, avec une zone courte et un minimum de commande. Avec Marchéo, logiciel français sans commission, comptez 39 € par mois pour le retrait et 59 € avec la livraison.
+
+![Schéma click and collect ou livraison à domicile : trajet, temps, froid et réglages à prévoir pour un commerce de bouche](/assets/blog/click-and-collect-ou-livraison-a-domicile/schema-click-and-collect-ou-livraison.webp)
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Pour aller plus loin sur chaque mode, lisez notre [guide complet de la livraison à domicile pour commerçant](/blog/livraison-locale-commercant-comment-organiser) et notre [guide du click and collect](/blog/click-and-collect-commercant-guide-complet).
 
@@ -39,7 +41,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Dans les deux cas, le client commande et souvent paie en ligne : la seule différence est qui fait le dernier trajet. En click and collect, le client vient chercher sa commande prête en boutique, sur un créneau choisi. En livraison à domicile, c'est vous, ou un salarié, qui l'apportez chez lui.
 
-Cette différence change tout le reste : votre temps, vos coûts, le froid, et les clients que vous touchez.
+Cette différence change tout le reste : votre temps, vos coûts, le froid, et les clients que vous touchez. Les droits du client diffèrent aussi un peu : le ministère de l'Économie les résume dans sa fiche sur le [retrait en magasin, drive et click & collect](https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/retrait-en-magasin-drive-et-click-collect-comment-ca-marche).
 
 ## Click and collect ou livraison : quel comparatif pour un commerce de bouche ?
 
@@ -117,7 +119,7 @@ Pour une boucherie, les réglages propres au métier sont dans nos articles sur 
 
 ## Comment Marchéo gère-t-il le click and collect et la livraison ?
 
-Marchéo réunit les deux modes dans une seule boutique en ligne, et c'est le client qui choisit au moment de commander. Vous réglez vos créneaux de retrait, votre zone de livraison, vos créneaux de tournée, votre minimum et vos frais. Le client commande en 30 secondes, sans créer de compte. Les créneaux s'ouvrent sur deux semaines au maximum : pour une commande prise plus longtemps à l'avance, gardez le carnet et un acompte en boutique.
+Marchéo réunit les deux modes dans une seule boutique en ligne, et c'est le client qui choisit au moment de commander. Vous réglez vos créneaux de retrait, votre zone de livraison, vos créneaux de tournée, votre minimum et vos frais. Les créneaux s'ouvrent sur deux semaines au maximum : pour une commande prise plus longtemps à l'avance, gardez le carnet et un acompte en boutique.
 
 Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas non plus une place de marché, ni un outil d'expédition de colis dans toute la France. Pour vendre par colis partout, une solution comme Shopify convient mieux.
 

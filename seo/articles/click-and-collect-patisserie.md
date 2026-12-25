@@ -4,6 +4,7 @@ titre_court: "Le click & collect pour une pâtisserie"
 description: "Mettre en place le click and collect en pâtisserie : entremets par nombre de parts, délai de commande, paiement à la commande, créneaux de retrait et prix."
 meta_title: "Click and collect pâtisserie : le guide du pâtissier"
 date: 2026-12-10
+modified: 2026-12-25
 rubrique: Métier
 emoji: 🍰
 keywords:
@@ -108,7 +109,7 @@ Les banques limitent en général une empreinte à environ 7 jours. Pour un gât
 
 Les pièces sur mesure se traitent mieux en direct, sur devis. Un gâteau à étages, un décor d'après une photo ou une pièce montée pour quatre-vingts invités demandent un échange, un prix calculé et souvent un rendez-vous.
 
-Soyons honnêtes sur les limites. Sur Marchéo, le client écrit une note courte avec sa commande : un prénom, un âge, « sans alcool ». Il ne peut pas envoyer de photo ni de modèle, et il n'existe pas de gâteau à composer étage par étage. Pour le sur-mesure, gardez le téléphone, le courriel ou un formulaire, et réservez la page de commande à votre carte.
+Soyons honnêtes sur les limites. Sur Marchéo, le client écrit une note courte avec sa commande : un prénom, un âge, « sans alcool ». Il ne peut pas envoyer de photo ni de modèle, et il n'existe pas de gâteau à composer étage par étage. Pour le sur-mesure, gardez le téléphone, le courriel ou un [bon de commande pâtisserie à imprimer](/blog/exemple-bon-de-commande-boulangerie), et réservez la page de commande à votre carte.
 
 C'est d'ailleurs une bonne répartition. La carte, qui représente le gros des commandes, se vend toute seule. Vous gardez votre temps pour les pièces qui méritent une vraie discussion.
 

@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/exemple-bon-de-commande-boulangerie",
   "/blog/ordrafood-ou-marcheo-pizzeria",
   "/blog/tva-vente-a-emporter-restaurant",
   "/blog/message-retard-de-livraison-client",
