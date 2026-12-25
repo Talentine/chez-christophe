@@ -252,7 +252,7 @@ const texte=s=>textes[s.id]||s.origine;
 let faits=lire('faits',{}), textes=lire('textes',{}), attente=lire('attente',{}), db=null, sur=false, connus=new Set(), envoi=false;
 const nb=id=>prises.filter(p=>p.scene===id&&p.retrouvee!=='coupee').length;
 /* Phrases à refaire (texte dit avec une erreur, téléphone qui vibre) : leurs vieux clips sont encore sur le téléphone, seule une prise faite après cette date compte. */
-const REPRISES=new Set(['R3-A2','R10-A2','R4-A4']), DEPUIS=Date.parse('2026-12-24T12:00:00+01:00'), reprises=new Set(lire('reprises',[]));
+const REPRISES=new Set(['R3-A2','R10-A2','R4-A4','R40-A3']), DEPUIS=Date.parse('2026-12-24T12:00:00+01:00'), reprises=new Set(lire('reprises',[]));
 const neuve=id=>prises.some(p=>p.scene===id&&p.retrouvee!=='coupee'&&p.quand>=DEPUIS);
 const fait=id=>REPRISES.has(id)?reprises.has(id)||neuve(id):nb(id)>0||(faits[id]||0)>0;
 function retenir(id,oui){if(REPRISES.has(id)&&reprises.has(id)!==oui){reprises[oui?'add':'delete'](id);ecrire('reprises',[...reprises])}}
@@ -599,7 +599,8 @@ const bonne=p=>{const l=prises.filter(x=>x.scene===p.scene);return (l.find(x=>x.
 
 /* ---------- Accueil ---------- */
 /* « Reste à filmer » : les phrases face cam pas encore faites, par urgence et non par lieu (choix du 24/12, le fond est changé au montage). */
-const URGENCE=[55,56,60,57,58,50,3,10,15,4,63,36,37,38,41,42,49,52,53,62,14,16,19,21,22,24,26,27,34].map(n=>'R'+n);
+/* La galette, puis les réels de conseils (R64 à R72, dans l'ordre choisi le 25/12), puis le reste. */
+const URGENCE=[55,69,64,70,71,66,72,67,65,68,56,60,57,58,50,3,10,15,4,40,63,36,37,38,41,42,49,52,53,62,14,16,19,21,22,24,26,27,34].map(n=>'R'+n);
 const rangUrgence=s=>(URGENCE.indexOf(s.theme.id)+1)||99;
 /* Une phrase filmée depuis l'ouverture garde sa place dans la file : sinon « Suivante » perdrait l'ordre juste après chaque prise. */
 const vues=new Set();
@@ -628,7 +629,7 @@ function accueil(){
       const cases=enReste()?scenes.cam.filter(s=>s.theme===t):ss;
       cases.forEach(s=>c.append(el('i',{className:fait(s.id)?'ok':''})));
       const b=el('button',{className:'theme',onclick(){filmer((ss.find(s=>!fait(s.id))||ss[0]).id)}},el('b',{textContent:(t.id==='R0'?'':t.id.slice(1)+'. ')+t.titre}),c);
-      const sous=enReste()?(ss.length<cases.length?plusieurs(ss.map(s=>s.nom)):plur(ss.length,'phrase')):S.onglet==='cam'?t.decor:(t.sansCam?'Accroches et corps en voix off':ss.length+' corps');
+      const sous=enReste()?(ss.length<cases.length?plusieurs(ss.map(s=>s.nom)):plur(ss.length,'phrase')):S.onglet==='cam'?t.decor||plur(ss.length,'phrase'):(t.sansCam?'Accroches et corps en voix off':ss.length+' corps');
       if(sous)b.append(el('small',{textContent:sous[0].toUpperCase()+sous.slice(1)}));
       b.setAttribute('aria-label',t.titre+', '+cases.filter(s=>fait(s.id)).length+' sur '+cases.length);
       sortie.push(b);
@@ -656,7 +657,7 @@ function peindre(){
   $('ou').textContent=s.nom+', '+(sous.indexOf(s)+1)+' sur '+sous.length+(s.theme.id==='R0'?'':'. '+s.theme.titre);
   if($('texte').textContent!==texte(s)){$('texte').textContent=texte(s);$('texte').scrollTop=0}
   $('texte').style.fontSize=(+S.taille+(voix()&&S.taille<30?1:0))+'px';
-  $('decor').textContent=voix()||enReste()||s.theme.id==='R0'?'':'Décor : '+s.theme.decor;
+  $('decor').textContent=voix()||enReste()||s.theme.id==='R0'||!s.theme.decor?'':'Décor : '+s.theme.decor;
   $('decor').hidden=!$('decor').textContent;
   $('film').classList.toggle('sansvue',voix()||S.seul);
   $('vue').hidden=voix()||S.seul; $('niveau').style.visibility=S.seul?'hidden':'';
