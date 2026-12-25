@@ -4544,7 +4544,8 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
         var heureStr = (l.heure_reservation || '').slice(0,5);
         var eur = ((l.empreinte_montant_cents||0)/100).toFixed(0);
         var policyHours = l.cancellation_policy_hours || 24;
-        var peutGratuit = l.peut_annuler_gratuit;
+        var sansCarte = !Number(l.empreinte_montant_cents);
+        var peutGratuit = sansCarte || l.peut_annuler_gratuit;
 
         return ''
           + '<div style="background:#F7F2E8;border-radius:14px;padding:14px;">'
@@ -4554,11 +4555,11 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
           +   '</div>'
           +   '<div style="font-size:13px;color:#0F2C52;line-height:1.6;">'
           +     '📅 ' + dateStr + ' à <strong>' + heureStr + '</strong><br>'
-          +     '👥 ' + l.nb_couverts + ' couvert' + (l.nb_couverts>1?'s':'') + ' · 💳 ' + eur + '€ empreinte'
+          +     '👥 ' + l.nb_couverts + ' couvert' + (l.nb_couverts>1?'s':'') + (sansCarte ? '' : ' · 💳 ' + eur + '€ empreinte')
           +   '</div>'
           +   (canCancel ? (
               '<div style="margin-top:10px;font-size:11.5px;color:' + (peutGratuit ? '#207d4a' : '#9a2d24') + ';">'
-              + (peutGratuit ? '✅ Annulation gratuite jusqu\'à ' + policyHours + 'h avant' : '⚠️ Hors délai d\'annulation gratuite — l\'empreinte sera débitée')
+              + (sansCarte ? '✅ Annulation gratuite' : peutGratuit ? '✅ Annulation gratuite jusqu\'à ' + policyHours + 'h avant' : '⚠️ Hors délai d\'annulation gratuite — l\'empreinte sera débitée')
               + '</div>'
               + '<div style="display:flex;gap:8px;margin-top:10px;">'
               +   '<button onclick="annulerMaResa(\'' + l.cancel_token + '\',this)" style="flex:1;background:' + (peutGratuit ? '#5BBE3A' : '#E65533') + ';color:#fff;border:none;border-radius:50px;padding:10px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;">'
@@ -4645,7 +4646,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
         <label style="margin-top:14px">Demandes spéciales / allergies</label>
         <textarea id="m-resa-notes" placeholder="Allergies, accès PMR, table calme…"></textarea>
 
-        <div class="m-resa-info">
+        <div class="m-resa-info" id="m-resa-info-carte">
           🔒 <strong>Empreinte bancaire anti no-show</strong> : <span id="m-resa-montant">10€</span> par couvert.
           <br>Aucun débit si tu viens. Carte demandée juste après.
         </div>
@@ -4933,6 +4934,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
   };
 
   window.ouvrirReservation = function() {
+    majAnnonceCarte();
     document.getElementById('m-resa-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
     creneauxResaCache = null; // Force reload
@@ -4985,7 +4987,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
         body: JSON.stringify(Object.assign({ action: 'create' }, resaCtx))
       });
       var data = await r.json();
-      if (!r.ok || (!data.client_secret && !data.demo)) throw new Error(data.error || 'Erreur HTTP ' + r.status);
+      if (!r.ok || (!data.client_secret && !data.demo && !data.sans_carte)) throw new Error(data.error || 'Erreur HTTP ' + r.status);
 
       resaCtx.client_secret = data.client_secret;
       resaCtx.setup_intent_id = data.setup_intent_id;
@@ -4993,10 +4995,10 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       resaCtx.cancel_token = data.cancel_token;
       resaCtx.policy_hours = data.cancellation_policy_hours || 24;
       resaCtx.montant_cents = data.montant_cents;
-      resaCtx.demo = !!data.demo;
+      resaCtx.sans_carte = !!(data.demo || data.sans_carte);
 
-      // Boutique démo : réservation de test confirmée sans carte
-      if (data.demo) {
+      // Boutique démo, ou réglée « sans carte » par Marchéo : réservation confirmée sans carte
+      if (resaCtx.sans_carte) {
         document.getElementById('m-resa-step1').style.display = 'none';
         afficherResaConfirmee();
         return;
@@ -5047,8 +5049,24 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
       document.getElementById('m-resa-status').textContent = '';
     } catch (e) {
       document.getElementById('m-resa-status').textContent = '⚠️ ' + e.message;
+      // La zone de message est dans l'étape carte : à l'étape 1, elle ne se voit pas
+      if (document.getElementById('m-resa-step1').style.display !== 'none') alert('⚠️ ' + e.message);
     }
   };
+
+  // Boutique réglée « sans carte » par Marchéo : on retire l'annonce de la carte.
+  // En cas d'échec de lecture, l'annonce reste affichée.
+  async function majAnnonceCarte() {
+    var b = (window.__CONFIG__ && window.__CONFIG__.business) || {};
+    if (!b.id) return;
+    try {
+      var r = await fetch(SUPABASE_URL + '/rest/v1/commercants?id=eq.' + b.id + '&select=reservation_sans_carte', {
+        headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
+      });
+      var d = r.ok ? await r.json() : [];
+      document.getElementById('m-resa-info-carte').style.display = (d[0] && d[0].reservation_sans_carte) ? 'none' : '';
+    } catch (e) {}
+  }
 
   function afficherResaConfirmee() {
     document.getElementById('m-resa-step2').style.display = 'none';
@@ -5059,7 +5077,7 @@ body.mode-vitrine.mode-demo #m-demo-banner { display: none !important; }
     // Politique d'annulation + lien magique
     document.getElementById('m-resa-policy-hours').textContent = resaCtx.policy_hours;
     document.getElementById('m-resa-policy-montant').textContent = ((resaCtx.montant_cents || 1500*resaCtx.nb_couverts)/100).toFixed(0) + '€';
-    document.getElementById('m-resa-policy').style.display = resaCtx.demo ? 'none' : '';
+    document.getElementById('m-resa-policy').style.display = resaCtx.sans_carte ? 'none' : '';
     var cancelUrl = location.origin + '/annuler-reservation.html?t=' + resaCtx.cancel_token;
     var link = document.getElementById('m-resa-cancel-link');
     link.href = cancelUrl;
