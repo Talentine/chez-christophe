@@ -5,7 +5,7 @@ description: "Créer sa boutique en ligne sans caisse, sans tablette, sans termi
 meta_title: "Créer sa boutique en ligne : 7 étapes, prix, sans matériel"
 meta_description: "Créer sa boutique en ligne en 7 étapes, sans caisse ni tablette à acheter. Prix vérifiés : Shopify 27 €, Wix 30 €, Marchéo 39 € par mois, 0 % de commission."
 date: 2026-10-20
-modified: 2026-12-18
+modified: 2026-12-25
 rubrique: Guide complet
 emoji: 🛍️
 keywords:
@@ -57,7 +57,7 @@ C'est très différent d'un site d'e-commerce classique. Une boutique de vêteme
 - **la vente au poids** pour la viande, le poisson, le fromage, les fruits et légumes ;
 - **une protection contre les commandes non récupérées**, car un produit frais préparé pour rien est perdu ;
 - **une zone de livraison courte**, si vous livrez vous-même ;
-- **une commande sans création de compte**, car votre client commande souvent depuis son téléphone, entre deux rendez-vous.
+- **une commande rapide**, car votre client commande souvent depuis son téléphone, entre deux rendez-vous.
 
 C'est pour cela que les outils pensés pour l'expédition de colis obligent souvent à ajouter des extensions, alors qu'un outil pensé pour les commerces de bouche intègre ces fonctions dès le départ.
 
@@ -109,6 +109,21 @@ Si vous hésitez entre les deux grands constructeurs, lisez [Shopify, Wix ou log
 
 Si l'on vous propose de rejoindre un site qui regroupe plusieurs vendeurs, notre comparatif [place de marché ou boutique en ligne](/blog/place-de-marche-ou-boutique-en-ligne-commerce-de-bouche) fait le calcul sur un exemple chiffré. Et si l'on vous promet un site fait en deux minutes, notre comparatif pour [créer un site de vente en ligne avec une IA](/blog/creer-site-vente-en-ligne-avec-ia) montre ce que l'IA fait bien et ce qu'elle laisse à régler pour vendre du frais.
 
+## Comment créer la boutique en ligne de mon commerce de proximité pas cher ?
+
+Pour créer la boutique en ligne d'un commerce de proximité pas cher, choisissez un outil à abonnement fixe, sans commission, et montez-la vous-même avec trente produits. Marchéo coûte 39 € par mois avec le retrait en boutique, sans engagement, plus 399 € d'installation, soit 867 € la première année et 468 € les suivantes.
+
+| Solution | Budget indicatif | Pour qui |
+|---|---|---|
+| **Marchéo** | 39 € par mois, plus 399 € une fois | Commerces de bouche et fleuristes qui vendent en retrait ou autour de chez eux |
+| WhatsApp Business et Facebook | 0 € | Tester la demande, jusqu'à quelques commandes par semaine |
+| PrestaShop Hosted | Dès 24 € HT par mois en paiement annuel | Grand catalogue expédié, avec du temps pour les réglages |
+| Shopify Basic | 27 € par mois en paiement annuel, 36 € au mois | Vente de colis dans toute la France |
+| Wix Essentiel | 30 € par mois en paiement annuel | Site vitrine soigné avec une petite boutique |
+| WooCommerce | Extension gratuite, hébergement et extensions à payer | Commerçant à l'aise avec WordPress |
+
+Démarrer par messagerie n'est pas une mauvaise idée : vous apprenez ce que vos clients commandent. Le jour où vous passez vos soirées à recopier des messages, le gratuit vous coûte plus cher qu'un abonnement. Notre comparatif [WhatsApp ou boutique en ligne](/blog/whatsapp-ou-boutique-en-ligne-commerce) aide à repérer ce moment.
+
 ## Combien coûte une boutique en ligne pas chère et sérieuse ?
 
 Une boutique en ligne pas chère pour un commerce coûte en général entre 24 et 60 € par mois, plus d'éventuels frais de mise en place et les frais de carte bancaire. Le vrai piège n'est pas l'abonnement, c'est la commission : sur un mois de ventes en ligne, un pourcentage prélevé sur chaque commande coûte vite plus qu'un abonnement fixe.
@@ -134,9 +149,9 @@ Pour créer sa boutique en ligne, il vous faut un téléphone, vos produits et u
 | Cinq ou six photos prises au téléphone | Pas de photographe professionnel au départ |
 | Vos horaires et vos créneaux de retrait | Pas de commission sur chaque vente |
 | Un lien et un QR code à afficher | Pas d'application à faire télécharger à vos clients |
-| Une heure pour tout régler | Pas de compte à créer pour vos clients |
+| Une heure pour tout régler | Pas d'engagement de longue durée |
 
-Avec Marchéo, la commande se passe en 30 secondes, sans compte client : le client choisit, donne son nom et son téléphone, choisit son créneau et valide. S'il paie au retrait, vous l'encaissez avec la caisse et le terminal que vous avez déjà.
+Avec Marchéo, la commande se passe en 30 secondes : le client choisit ses produits, son créneau, et valide. S'il paie au retrait, vous l'encaissez avec la caisse et le terminal que vous avez déjà.
 
 ## Que mettre dans la boutique en ligne de son commerce ?
 

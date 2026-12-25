@@ -3,7 +3,7 @@ title: "Créer un site internet pour son restaurant : les 7 étapes"
 titre_court: "Créer le site internet de son restaurant"
 description: "Créer un site internet pour son restaurant en 7 étapes : carte en ligne, réservation, vente à emporter, photos, fiche Google. Sans développeur ni commission."
 date: 2026-12-04
-modified: 2026-12-19
+modified: 2026-12-25
 rubrique: Métier
 emoji: 🍽️
 keywords:
@@ -76,7 +76,9 @@ Réglez trois choses avant d'ouvrir : vos services et vos horaires, le nombre de
 
 Oui si vos clients vous le demandent déjà par téléphone, non si votre cuisine est pleine à chaque service. La vente à emporter sur votre propre site ne coûte aucune commission, alors que les plateformes de livraison retiennent en général 14 à 30 % de chaque commande.
 
-Ne mettez pas toute la carte : gardez les plats qui voyagent bien. Fixez des créneaux de retrait et un nombre de commandes par créneau, pour que la salle ne soit pas pénalisée. Sur Marchéo, le client commande en 30 secondes, sans créer de compte. Si vous voulez livrer, sachez que Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour fixer votre zone, vos créneaux, votre minimum et vos frais. Notre guide de l'[application click and collect pour restaurant](/blog/application-click-and-collect-restaurant) détaille le fonctionnement.
+Si la vente à emporter est votre seule urgence, un [restaurant sans site internet](/blog/restaurant-sans-site-internet-commande-en-ligne) peut commencer par une simple page de commande.
+
+Ne mettez pas toute la carte : gardez les plats qui voyagent bien. Fixez des créneaux de retrait et un nombre de commandes par créneau, pour que la salle ne soit pas pénalisée. Sur Marchéo, le client commande en 30 secondes. Si vous voulez livrer, sachez que Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour fixer votre zone, vos créneaux, votre minimum et vos frais. Notre guide de l'[application click and collect pour restaurant](/blog/application-click-and-collect-restaurant) détaille le fonctionnement.
 
 ## Étape 6 : quelles photos et quelles mentions prévoir ?
 

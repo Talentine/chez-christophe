@@ -3,6 +3,7 @@ title: "Nom de domaine pour un commerce : faut-il en acheter un ?"
 titre_court: "Nom de domaine pour un commerce"
 description: "Nom de domaine pour un commerce : est-il obligatoire, comment le choisir, .fr ou .com, avec ou sans accent, combien ça coûte par an et à quoi il sert."
 date: 2026-11-25
+modified: 2026-12-25
 rubrique: Guide
 emoji: 🌐
 keywords:
@@ -27,6 +28,8 @@ metiers:
 faq:
   - q: "Un commerçant a-t-il besoin d'un nom de domaine pour vendre en ligne ?"
     r: "Non, ce n'est pas obligatoire. Beaucoup d'outils donnent une adresse prête à l'emploi. Sur Marchéo, votre boutique a son adresse de la forme marchéo.fr/nom-du-commerce dès la création, pour 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €. Un nom de domaine à vous reste utile pour avoir une adresse courte à imprimer et que vous gardez si vous changez d'outil."
+  - q: "Quelle adresse internet pour mon commerce si je n'ai pas de nom de domaine ?"
+    r: "Utilisez l'adresse fournie par votre outil. Avec Marchéo, c'est marchéo.fr/nom-du-commerce, active dès la création de la boutique et sans supplément. Vous la mettez sur votre fiche Google, votre profil Instagram et un QR code en vitrine. Si vous achetez un nom de domaine plus tard, vous le redirigez vers cette adresse."
   - q: "Combien coûte un nom de domaine pour un commerce ?"
     r: "En général d'une dizaine à une vingtaine d'euros par an pour un .fr ou un .com, hors promotions de première année. Le prix se paie chaque année : regardez le tarif de renouvellement, pas seulement le prix d'appel. Les options vendues en plus (adresses e-mail, hébergement, protection) font vite monter la facture, prenez seulement ce qui vous sert."
   - q: "Faut-il choisir un nom de domaine en .fr ou en .com pour un commerce de proximité ?"
@@ -35,7 +38,7 @@ faq:
     r: "Non. Un nom de domaine s'achète en ligne en quelques minutes, et une redirection vers votre boutique se règle dans l'espace client du vendeur du nom, sans développeur. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur que vous avez déjà."
 ---
 
-Un nom de domaine pour un commerce n'est pas obligatoire, mais il est utile : c'est une adresse internet à votre nom, que vous gardez même si vous changez d'outil. Il coûte en général d'une dizaine à une vingtaine d'euros par an. Pour un commerce de proximité, choisissez-le court, proche de votre enseigne, en .fr, et facile à dire au téléphone.
+Un nom de domaine pour un commerce n'est pas obligatoire : un logiciel comme Marchéo vous donne une adresse prête à l'emploi, de la forme marchéo.fr/nom-du-commerce, dès 19 € par mois. Il devient utile pour une adresse courte à imprimer, que vous gardez si vous changez d'outil. Comptez une dizaine à une vingtaine d'euros par an, en .fr, avec un nom proche de votre enseigne.
 
 Cet article détaille un point de notre guide complet de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Il répond aux questions qu'un boulanger, un boucher, un fleuriste ou un restaurateur se pose avant de payer : en ai-je vraiment besoin, lequel prendre, combien ça coûte et que faire avec.
 
@@ -53,7 +56,7 @@ Trois choses sont souvent confondues :
 
 Non, aucune règle n'oblige un commerce à posséder son nom de domaine. La plupart des outils fournissent une adresse prête à l'emploi, et beaucoup de clients arrivent par un lien, un QR code ou votre fiche Google, sans jamais taper l'adresse.
 
-Sur Marchéo, par exemple, votre boutique a son adresse dès la création, de la forme marchéo.fr/nom-du-commerce. Vous la partagez par lien, sur vos réseaux et par QR code en boutique. Cela suffit pour démarrer et prendre des commandes.
+Sur Marchéo, par exemple, votre boutique a son adresse dès la création, de la forme marchéo.fr/nom-du-commerce. Vous la partagez par lien, sur vos réseaux et par QR code en boutique. Cela suffit pour démarrer et prendre des commandes : notre guide du [restaurant sans site internet](/blog/restaurant-sans-site-internet-commande-en-ligne) montre comment une seule adresse remplace un site.
 
 Un nom de domaine à vous apporte trois avantages :
 
@@ -75,7 +78,7 @@ Prenez le nom de votre enseigne, tel que vos clients le prononcent. Si ce nom es
 
 Faites le test du téléphone : dites l'adresse à voix haute à quelqu'un, et demandez-lui de l'écrire. S'il se trompe, vos clients se tromperont aussi.
 
-Les noms de domaine sont attribués au premier qui les réserve. Avant de payer, vérifiez sur le site de l'INPI que le nom n'est pas une marque déposée par un autre dans votre activité : cela vous évite un litige plus tard.
+Les noms de domaine sont attribués au premier qui les réserve. Avant de payer, vérifiez sur le site de l'INPI que le nom n'est pas une marque déposée par un autre dans votre activité : cela vous évite un litige plus tard. Bpifrance Création donne le même conseil dans sa fiche sur le [nom de domaine](https://bpifrance-creation.fr/encyclopedie/trouver-proteger-tester-son-idee/proteger-son-idee/nom-domaine).
 
 ## Faut-il prendre un .fr ou un .com ?
 
@@ -104,7 +107,7 @@ Un nom de domaine en .fr ou en .com coûte en général d'une dizaine à une vin
 
 Le nom de domaine est donc la plus petite ligne du budget d'un site. Le détail des autres coûts est dans notre article sur le [site internet pas cher pour un commerce](/blog/site-internet-pas-cher-commerce-de-proximite).
 
-Un conseil qui évite bien des soucis : achetez le nom vous-même, à votre nom, avec votre adresse e-mail. Si une agence ou un proche l'achète pour vous, demandez à en être le titulaire. Sinon, récupérer l'adresse le jour où vous changez de prestataire peut devenir compliqué.
+Un conseil qui évite bien des soucis : achetez le nom vous-même, au nom de votre entreprise, avec votre adresse e-mail. Si une agence ou un proche l'achète pour vous, demandez à en être le titulaire. Sinon, récupérer l'adresse le jour où vous changez de prestataire peut devenir compliqué.
 
 ## Que faire de son nom de domaine une fois acheté ?
 

@@ -2,12 +2,11 @@
 
 Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/regles-articles.md`). Règle : au moins 90/100 et aucun point bloquant. Chaque jour, la routine SEO corrige l'article le plus bas de cette liste.
 
-**Moyenne : 95/100. Articles conformes : 108/121.**
+**Moyenne : 96/100. Articles conformes : 111/123.**
 
 | Article | Score | Bloquants | Principes à corriger |
 | --- | --- | --- | --- |
 | livraison-locale-commercant-comment-organiser | 87 | n°11 | n°11 mot-clé dans le titre (Livraison à domicile pour commerçant : le guide complet); n°16 adresse courte, sans accents, avec le mot-clé (livraison-locale-commercant-comment-organiser); n°37 paragraphes de 90 mots au plus (2 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
-| click-and-collect-ou-livraison-a-domicile | 87 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (106 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
 | coffret-epicerie-fine-noel-precommande | 87 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.0 %); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
 | commande-buche-de-noel-en-ligne | 87 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (83 mots); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°85 une question de FAQ sur le prix ou le coût; n°88 question IA visée reprise en H2 ou FAQ (Comment prendre les commandes de bûches de Noël en ligne ?) |
 | site-internet-fromagerie | 87 | - | n°23 réponse directe en 40 à 80 mots au 1er paragraphe (89 mots); n°37 paragraphes de 90 mots au plus (1 trop longs); n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image; n°83 réponses de FAQ de 25 à 90 mots (1 hors limites) |
@@ -40,11 +39,11 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | comment-organiser-une-tournee-de-livraison-commercant | 95 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.4 %); n°75 au moins une image |
 | fiche-google-business-commerce-bouche | 95 | - | n°60 au moins un lien vers une source fiable (3 liens sortants); n°75 au moins une image |
 | lien-de-commande-instagram-commerce | 95 | - | n°60 au moins un lien vers une source fiable (1 liens sortants); n°75 au moins une image |
+| logiciel-commande-boulangerie | 95 | - | n°37 paragraphes de 90 mots au plus (1 trop longs); n°75 au moins une image |
 | logiciel-vendre-en-ligne-sans-commission | 95 | - | n°37 paragraphes de 90 mots au plus (1 trop longs); n°75 au moins une image |
 | marcheo-ou-uber-eats-restaurant | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | meilleur-logiciel-reservation-restaurant | 95 | - | n°60 au moins un lien vers une source fiable (1 liens sortants); n°75 au moins une image |
 | message-commande-prete-modeles-sms-commerce | 95 | - | n°60 au moins un lien vers une source fiable (1 liens sortants); n°75 au moins une image |
-| nom-de-domaine-commerce | 95 | - | n°60 au moins un lien vers une source fiable (0 liens sortants); n°75 au moins une image |
 | precommandes-fetes-noel-commerce-bouche | 95 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.0 %); n°75 au moins une image |
 | reglementation-livraison-alimentaire-commercant | 95 | - | n°55 mot-clé (ou forme proche) 3 fois au moins, densité exacte ≤ 2,5 % (2 phrases, 0.0 %); n°75 au moins une image |
 | saint-valentin-fleuriste-commandes-bouquets | 95 | - | n°83 réponses de FAQ de 25 à 90 mots (1 hors limites); n°85 une question de FAQ sur le prix ou le coût |
@@ -96,13 +95,13 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | livraison-petit-dejeuner-entreprise-boulangerie | 97 | - | n°75 au moins une image |
 | livraison-plateau-repas-entreprise-traiteur | 97 | - | n°75 au moins une image |
 | logiciel-click-and-collect-comparatif-2026 | 97 | - | n°75 au moins une image |
-| logiciel-commande-boulangerie | 97 | - | n°75 au moins une image |
 | logiciel-commande-traiteur | 97 | - | n°75 au moins une image |
 | logiciel-livraison-pizza | 97 | - | n°75 au moins une image |
 | logiciel-pour-livrer-ses-clients-soi-meme | 97 | - | n°75 au moins une image |
 | menu-noel-a-emporter-restaurant | 97 | - | n°75 au moins une image |
 | menu-restaurant-en-ligne-gratuit | 97 | - | n°75 au moins une image |
 | mon-petit-drive-ou-marcheo | 97 | - | n°75 au moins une image |
+| nom-de-domaine-commerce | 97 | - | n°75 au moins une image |
 | obligations-legales-boutique-en-ligne-commercant | 97 | - | n°75 au moins une image |
 | place-de-marche-ou-boutique-en-ligne-commerce-de-bouche | 97 | - | n°75 au moins une image |
 | prix-site-internet-restaurant | 97 | - | n°75 au moins une image |
@@ -119,11 +118,14 @@ Généré par `python seo/audit_articles.py` (contrôles automatiques de `seo/re
 | vente-en-ligne-alimentaire-reglementation | 97 | - | n°75 au moins une image |
 | application-click-and-collect-gratuite | 100 | - | - |
 | boucherie-livraison-a-domicile | 100 | - | - |
+| click-and-collect-ou-livraison-a-domicile | 100 | - | - |
 | drive-ou-click-and-collect-commercant | 100 | - | - |
+| exemple-bon-de-commande-boulangerie | 100 | - | - |
 | fast-food-livraison-a-domicile | 100 | - | - |
 | fleuriste-livraison-a-domicile | 100 | - | - |
 | message-retard-de-livraison-client | 100 | - | - |
 | ordrafood-ou-marcheo-pizzeria | 100 | - | - |
 | photo-produit-site-internet-commerce | 100 | - | - |
 | primeur-livraison-a-domicile | 100 | - | - |
+| restaurant-sans-site-internet-commande-en-ligne | 100 | - | - |
 | tva-vente-a-emporter-restaurant | 100 | - | - |

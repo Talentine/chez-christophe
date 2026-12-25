@@ -4,6 +4,7 @@ titre_court: "Menu de restaurant en ligne"
 meta_title: "Menu de restaurant en ligne gratuit : le créer"
 description: "Créer le menu de son restaurant en ligne gratuitement : PDF, Canva, fiche Google ou vraie page de carte. Ce qui est gratuit, ce qui ne l'est pas, et le QR code."
 date: 2026-12-19
+modified: 2026-12-25
 rubrique: Métier
 emoji: 📋
 keywords:
@@ -50,6 +51,8 @@ Il existe quatre familles d'outils, et la plupart ont une version gratuite. Le b
 | Canva ou un autre éditeur graphique | Un joli menu à imprimer ou à exporter en image ou en PDF | Pas une page web lisible : il faut tout refaire à chaque prix |
 | Version gratuite d'un constructeur de site | Une page avec votre carte | Publicité de l'outil, adresse peu lisible, réservation et commande payantes |
 | Logiciel métier comme Marchéo | La démo, pour voir sa carte en 30 secondes | Un abonnement de 19 à 59 € par mois, sans commission |
+
+Si votre carte doit aussi servir à commander, notre guide du [restaurant sans site internet](/blog/restaurant-sans-site-internet-commande-en-ligne) compare les cinq façons de prendre des commandes.
 
 Pour démarrer sans dépenser un euro, la fiche Google est la meilleure option : c'est elle qui s'affiche quand on cherche un restaurant près de soi. Son réglage est expliqué dans notre guide de la [fiche Google Business](/blog/fiche-google-business-commerce-bouche).
 

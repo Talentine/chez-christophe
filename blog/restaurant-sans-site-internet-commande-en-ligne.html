@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant sans site internet : prendre des commandes · Marchéo</title>
+<meta name="description" content="Restaurant sans site internet : 5 façons de prendre des commandes en ligne, leur prix réel, où mettre votre lien et à partir de quand une page de commande suffit.">
+<link rel="canonical" href="https://marchéo.fr/blog/restaurant-sans-site-internet-commande-en-ligne">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="Restaurant sans site internet : prendre des commandes · Marchéo"><meta property="og:description" content="Restaurant sans site internet : 5 façons de prendre des commandes en ligne, leur prix réel, où mettre votre lien et à partir de quand une page de commande suffit.">
+<meta property="og:url" content="https://marchéo.fr/blog/restaurant-sans-site-internet-commande-en-ligne"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/",
+    "https://www.instagram.com/marcheo.fr/",
+    "https://www.youtube.com/@March%C3%A9opro"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Restaurant sans site : prendre des commandes",
+     "item": "https://marchéo.fr/blog/restaurant-sans-site-internet-commande-en-ligne"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Restaurant sans site internet : prendre des commandes en ligne",
+   "description": "Restaurant sans site internet : 5 façons de prendre des commandes en ligne, leur prix réel, où mettre votre lien et à partir de quand une page de commande suffit.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/restaurant-sans-site-internet-commande-en-ligne",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "restaurant sans site internet, prendre des commandes en ligne sans site internet, page de commande restaurant, commande en ligne restaurant sans site, lien de commande restaurant, commande à emporter restaurant sans commission",
+   "articleSection": "Guide"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quel outil pour prendre des commandes en ligne quand mon restaurant n'a pas de site ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Marchéo donne au restaurant une page à son nom avec sa carte, la commande à emporter et la réservation de table : 39 € par mois sans engagement, 0 % de commission, plus 399 € d'installation unique. Pour moins de cinq commandes par semaine, WhatsApp Business est gratuit. OrdraFood a aussi une formule à 0 €, limitée à 20 commandes par mois (relevé le 25/12/2026)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte une page de commande pour un restaurant sans site internet ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "De 0 € à quelques dizaines d'euros par mois. Une messagerie est gratuite, mais tout se note à la main. Marchéo coûte 39 € par mois avec le retrait et la réservation, ou 59 € avec le retrait et la livraison par vos soins, plus 399 ou 549 € d'installation unique. Une plateforme n'a souvent pas d'abonnement, mais garde 14 à 30 % de chaque commande."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il acheter du matériel pour recevoir des commandes en ligne au restaurant ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client préfère payer au retrait, vous l'encaissez avec la caisse et le terminal habituels. En contrepartie, aucun ticket ne s'imprime automatiquement en cuisine."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Peut-on mettre un lien de commande sur Google sans avoir de site internet ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Le champ « site web » de votre fiche Google accepte l'adresse d'une page de commande : vous n'avez pas besoin d'un autre site. Le client qui vous trouve sur Google Maps ouvre alors directement votre carte et peut commander. Mettez la même adresse dans votre profil Instagram et sur un QR code en vitrine."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+article{max-width:720px}article img{max-width:100%;height:auto}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.exemple{display:flex;gap:20px;align-items:center}.exemple>p:first-child{flex:0 0 160px;margin:0}.exemple img{display:block;width:160px;height:auto;border-radius:18px;box-shadow:0 6px 20px rgba(14,30,60,.15)}.exemple p{margin:0 0 10px}.exemple p:last-child{margin:0}@media(max-width:560px){.exemple{flex-direction:column;align-items:flex-start}.exemple>p:first-child{flex:none}}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › Restaurant sans site : prendre des commandes</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Guide</p>
+<h1>Restaurant sans site internet : prendre des commandes en ligne</h1>
+<p class="lead">Restaurant sans site internet : 5 façons de prendre des commandes en ligne, leur prix réel, où mettre votre lien et à partir de quand une page de commande suffit.</p>
+<p class="meta">Par Paul Merieult · 25/12/2026 · 7 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Vos clients commandent à toute heure, même boutique fermée, et passent récupérer. L'empreinte bancaire sécurise chaque commande et vous ne payez aucune commission : chaque euro vendu reste dans votre caisse.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Votre commerce a son propre site, trouvé sur Google avec votre nom et votre ville. Un lien à mettre sur Instagram, Facebook et votre fiche Google, et des SMS pour annoncer vos nouveautés à vos clients.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Fini les commandes au téléphone pendant le rush : elles arrivent par écrit, avec le créneau de retrait. Vous préparez au calme, le client passe en deux minutes.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#comment-un-restaurant-peut-il-prendre-des-commandes-en-ligne">Comment un restaurant peut-il prendre des commandes en ligne sans site internet ?</a></li><li><a href="#qu-est-ce-qu-une-page-de-commande-pour-restaurant">Qu&rsquo;est-ce qu&rsquo;une page de commande pour restaurant ?</a></li><li><a href="#combien-coute-la-commande-en-ligne-sans-site-internet">Combien coûte la commande en ligne sans site internet ?</a></li><li><a href="#quels-outils-proposent-une-page-de-commande-sans-site">Quels outils proposent une page de commande sans site ?</a></li><li><a href="#ou-mettre-le-lien-de-commande-quand-on-n-a-pas-de-site">Où mettre le lien de commande quand on n&rsquo;a pas de site ?</a></li><li><a href="#comment-eviter-les-plats-prepares-pour-rien">Comment éviter les plats préparés pour rien ?</a></li><li><a href="#que-doit-afficher-la-page-meme-sans-site">Que doit afficher la page, même sans site ?</a></li><li><a href="#une-page-de-commande-suffit-elle-ou-faut-il-un-vrai-site">Une page de commande suffit-elle, ou faut-il un vrai site ?</a></li><li><a href="#que-faut-il-savoir-avant-de-choisir-marcheo">Que faut-il savoir avant de choisir Marchéo ?</a></li><li><a href="#par-ou-commencer-cette-semaine">Par où commencer cette semaine ?</a></li></ol></nav><p>Un restaurant sans site internet peut prendre des commandes en ligne grâce à une page de commande à son nom : le client ouvre un lien, choisit ses plats et son heure de retrait, puis valide. Marchéo fournit cette page pour 39 € par mois, sans commission et sans engagement, plus 399 € d&rsquo;installation. Pour quelques commandes par semaine, WhatsApp Business suffit et il est gratuit.</p>
+<p>Un vendredi à 19 h 30, la salle se remplit et le téléphone sonne pour deux plats à emporter. Vous décrochez, vous notez, vous faites répéter. Ce guide compare les solutions qui évitent cet appel sans vous lancer dans un projet de site. Pour comprendre d&rsquo;abord le principe du retrait, lisez notre <a href="/blog/click-and-collect-commercant-guide-complet">guide complet du click and collect</a>.</p>
+<p><img alt="Schéma pour un restaurant sans site internet : la fiche Google, Instagram, le QR code et le SMS mènent à une seule page de commande, puis la commande arrive écrite sur le téléphone du restaurateur avec l'heure de retrait" src="/assets/blog/restaurant-sans-site-internet-commande-en-ligne/restaurant-sans-site-internet-page-de-commande.webp"></p>
+<h2 id="comment-un-restaurant-peut-il-prendre-des-commandes-en-ligne">Comment un restaurant peut-il prendre des commandes en ligne sans site internet ?</h2>
+<p>Un restaurant a cinq solutions pour prendre des commandes en ligne sans site internet : la messagerie, le formulaire, la page de commande à son nom, la plateforme de livraison et le lien de paiement. Elles se distinguent par le temps qu&rsquo;elles vous prennent et par ce qu&rsquo;elles prélèvent.</p>
+<table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Prix</th>
+<th>Commission</th>
+<th>Heure de retrait</th>
+<th>Ce que vous faites à la main</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Page de commande à votre nom</strong> (Marchéo)</td>
+<td>39 € par mois, plus 399 € d&rsquo;installation</td>
+<td>0 %</td>
+<td>Choisie par le client, avec un nombre maximum par créneau</td>
+<td>Préparer</td>
+</tr>
+<tr>
+<td>Messagerie (WhatsApp Business, Instagram)</td>
+<td>Gratuit</td>
+<td>Aucune</td>
+<td>À convenir par message</td>
+<td>Répondre, calculer, noter</td>
+</tr>
+<tr>
+<td>Formulaire en ligne</td>
+<td>Gratuit au départ</td>
+<td>Aucune en général</td>
+<td>Champ libre, sans limite par créneau</td>
+<td>Recopier, compter, confirmer</td>
+</tr>
+<tr>
+<td>Lien de paiement envoyé par SMS</td>
+<td>Frais bancaires</td>
+<td>Aucune en général</td>
+<td>À convenir par téléphone</td>
+<td>Prendre la commande, envoyer le lien</td>
+</tr>
+<tr>
+<td>Plateforme (Uber Eats, Deliveroo)</td>
+<td>Souvent sans abonnement</td>
+<td>14 à 30 %</td>
+<td>Gérée par la plateforme</td>
+<td>Préparer, suivre une tablette de plus</td>
+</tr>
+</tbody>
+</table>
+<p>Seules la page de commande et la plateforme prennent la commande à votre place. La différence tient au client : sur votre page, son nom et son téléphone sont dans votre fichier.</p>
+<h2 id="qu-est-ce-qu-une-page-de-commande-pour-restaurant">Qu&rsquo;est-ce qu&rsquo;une page de commande pour restaurant ?</h2>
+<p>Une page de commande est une adresse internet unique qui montre votre carte et laisse le client commander. Elle est hébergée par l&rsquo;éditeur du logiciel : vous n&rsquo;achetez ni hébergement, ni nom de domaine.</p>
+<p>Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Votre restaurant reçoit une adresse de la forme marchéo.fr/nom-du-restaurant.</p>
+<p>Cette page fait donc aussi office de site : carte, horaires, adresse, photos, commande et réservation de table au même endroit. Vous partez de zéro et vous n&rsquo;avez rien à relier. Si vous voulez plus tard une adresse courte à imprimer, notre article sur le <a href="/blog/nom-de-domaine-commerce">nom de domaine d&rsquo;un commerce</a> explique quand cela vaut la peine.</p>
+<h2 id="combien-coute-la-commande-en-ligne-sans-site-internet">Combien coûte la commande en ligne sans site internet ?</h2>
+<p>La commande en ligne sans site coûte de 0 € à quelques dizaines d&rsquo;euros par mois, mais le vrai poste à surveiller est la commission. Prenons un exemple calculé, pas une moyenne constatée : 120 commandes à emporter par mois, avec un panier de 22 €, soit 2 640 € de ventes.</p>
+<table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Calcul</th>
+<th>Coût par mois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Marchéo, dès la 2e année</strong></td>
+<td>Abonnement seul</td>
+<td><strong>39 €</strong></td>
+</tr>
+<tr>
+<td><strong>Marchéo, la 1re année</strong></td>
+<td>(12 x 39 € + 399 €) / 12</td>
+<td><strong>72,25 €</strong></td>
+</tr>
+<tr>
+<td>Plateforme, client qui retire</td>
+<td>14 % de 2 640 €</td>
+<td>369,60 €</td>
+</tr>
+<tr>
+<td>Plateforme, livraison par ses coursiers</td>
+<td>30 % de 2 640 €</td>
+<td>792 €</td>
+</tr>
+</tbody>
+</table>
+<p>Les frais de carte bancaire ne sont pas comptés pour Marchéo : ils vont au prestataire de paiement, et seulement si le client paie en ligne. La livraison à 30 % comprend le travail du coursier, que Marchéo n&rsquo;assure pas.</p>
+<p>À l&rsquo;inverse, avec cinq commandes par semaine, un abonnement ne se justifie pas encore. Restez sur la messagerie et comptez vos commandes pendant un mois.</p>
+<h2 id="quels-outils-proposent-une-page-de-commande-sans-site">Quels outils proposent une page de commande sans site ?</h2>
+<p>Plusieurs outils français proposent une page de commande sans site, avec des modèles de prix différents. Les prix des deux autres ont été lus le 25 décembre 2026 sur leurs pages tarifs, chez <a href="https://www.ordrafood.fr/tarifs-commande-en-ligne-restaurant">OrdraFood</a> et chez <a href="https://www.click-eat.fr/tarifs">Clickeat</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Marchéo</th>
+<th>OrdraFood</th>
+<th>Clickeat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site internet</td>
+<td>Compris</td>
+<td>Option à 15,99 € HT par mois</td>
+<td>Non relevé</td>
+</tr>
+<tr>
+<td>Réservation de table</td>
+<td>Comprise à 39 €</td>
+<td>Option à 8,99 € HT par mois</td>
+<td>Non relevée</td>
+</tr>
+<tr>
+<td>Paiement en ligne</td>
+<td>Compris, frais bancaires à part</td>
+<td>Option à 19,99 € HT, ou compris à 49,99 € HT</td>
+<td>Oui, 1 % + 0,10 € par paiement</td>
+</tr>
+<tr>
+<td>Commandes par mois</td>
+<td>Sans plafond</td>
+<td>20 à 0 €, 350 à 19,99 € HT, 600 à 49,99 € HT</td>
+<td>Pas de plafond indiqué</td>
+</tr>
+<tr>
+<td>Commission</td>
+<td>0 %</td>
+<td>0 %</td>
+<td>0 % à 59 € HT, 8 % sans abonnement, plus 1 % de frais techniques</td>
+</tr>
+<tr>
+<td>Engagement</td>
+<td>Aucun</td>
+<td>Aucun</td>
+<td>Un an à 59 € HT</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>399 €, une fois</td>
+<td>Aucune</td>
+<td>299 € HT à 59 € HT par mois</td>
+</tr>
+</tbody>
+</table>
+<p>Pour un tout petit volume, la formule à 0 € d&rsquo;OrdraFood peut suffire, jusqu&rsquo;à 20 commandes par mois. Le détail, options comprises, est dans notre comparatif <a href="/blog/ordrafood-ou-marcheo-pizzeria">OrdraFood ou Marchéo</a>.</p>
+<h2 id="ou-mettre-le-lien-de-commande-quand-on-n-a-pas-de-site">Où mettre le lien de commande quand on n&rsquo;a pas de site ?</h2>
+<p>Mettez votre lien là où vos clients vous cherchent déjà : Google d&rsquo;abord, puis les réseaux, puis le papier. Sans site, ces emplacements remplacent la page d&rsquo;accueil.</p>
+<ol>
+<li><strong>La fiche Google.</strong> Collez l&rsquo;adresse dans le champ « site web ». C&rsquo;est l&rsquo;emplacement le plus utile, car le client y arrive avec faim. Les réglages sont dans notre guide de la <a href="/blog/fiche-google-business-commerce-bouche">fiche Google Business</a>.</li>
+<li><strong>Le profil Instagram et Facebook.</strong> Un seul lien, et une phrase claire : « Commandez à emporter ici ».</li>
+<li><strong>La vitrine et l&rsquo;addition.</strong> Un QR code avec « À emporter : commandez sans attendre ». Marchéo vous le fournit dans l&rsquo;application.</li>
+<li><strong>Le répondeur.</strong> Une phrase suffit : « Pour commander à emporter, le lien est sur notre fiche Google. »</li>
+<li><strong>Le sac à emporter.</strong> Glissez une carte avec le QR code : le client a déjà goûté, il est le plus facile à faire revenir.</li>
+</ol>
+<h2 id="comment-eviter-les-plats-prepares-pour-rien">Comment éviter les plats préparés pour rien ?</h2>
+<p>Faites payer en ligne ou demandez une empreinte bancaire, surtout pour les grosses commandes. Un plat cuisiné et jamais retiré est perdu, et un simple message ne vous protège pas.</p>
+<p>L&rsquo;empreinte bancaire bloque une somme sur la carte du client sans la débiter. Avec Marchéo, elle est optionnelle : vous choisissez de 10 à 100 % du panier (75 % conseillé), et elle est libérée 24 h après le retrait. Notre article sur l&rsquo;<a href="/blog/empreinte-bancaire-no-show-commerce-restaurant">empreinte bancaire et le no-show</a> détaille son fonctionnement.</p>
+<p>Limitez aussi le nombre de commandes par créneau. Un restaurant qui sert en salle peut accepter quatre commandes à emporter entre 20 h et 20 h 15, pas quinze.</p>
+<h2 id="que-doit-afficher-la-page-meme-sans-site">Que doit afficher la page, même sans site ?</h2>
+<p>La page de commande doit donner les mêmes informations qu&rsquo;une carte complète, car c&rsquo;est là que le client décide. Prévoyez :</p>
+<ul>
+<li>le nom de chaque plat, une ligne de description et le prix TTC ;</li>
+<li>les allergènes, que vous devez signaler aussi pour la vente à emporter, comme le rappelle <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32192">Service Public Entreprendre</a> ;</li>
+<li>vos heures de retrait et le délai de préparation ;</li>
+<li>votre adresse, votre téléphone et vos mentions légales.</li>
+</ul>
+<p>Commencez par dix plats qui voyagent bien. Un gratin ou un curry supporte vingt minutes de trajet, une friture beaucoup moins.</p>
+<h2 id="une-page-de-commande-suffit-elle-ou-faut-il-un-vrai-site">Une page de commande suffit-elle, ou faut-il un vrai site ?</h2>
+<p>Une page de commande suffit à la plupart des restaurants indépendants, si elle affiche aussi la carte, les horaires et la réservation. Un site séparé devient utile si vous voulez raconter la maison, publier des articles ou vendre des séminaires.</p>
+<p>Dans ce cas, suivez nos étapes pour <a href="/blog/creer-site-internet-restaurant">créer le site internet de son restaurant</a>. Et si vous avez déjà un site, gardez-le : ajoutez-y un bouton vers la page de commande.</p>
+<h2 id="que-faut-il-savoir-avant-de-choisir-marcheo">Que faut-il savoir avant de choisir Marchéo ?</h2>
+<p>Marchéo n&rsquo;est pas une plateforme : il ne vous apporte ni coursiers, ni clients de passage. C&rsquo;est vous qui partagez le lien et qui livrez, si vous choisissez la formule à 59 €. Les commandes s&rsquo;affichent à l&rsquo;écran, sans impression automatique de ticket. Il n&rsquo;y a pas de formule gratuite, mais la démo l&rsquo;est. La page <a href="/solutions/restaurant">Marchéo pour les restaurants</a> montre ce qui est prévu pour votre métier.</p>
+<h2 id="par-ou-commencer-cette-semaine">Par où commencer cette semaine ?</h2>
+<p>Commencez par regarder votre restaurant en ligne avant de payer quoi que ce soit. La <a href="/inscription">démo gratuite de Marchéo</a> prend 30 secondes : choisissez « Restaurant », tapez le nom de l&rsquo;établissement, et la page s&rsquo;affiche.</p>
+<p>Notez ensuite, pendant une semaine, chaque appel pour une commande à emporter. Au-delà de cinq, une page de commande vous rendra du temps dès le vendredi suivant.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quel outil pour prendre des commandes en ligne quand mon restaurant n'a pas de site ?</summary><p>Marchéo donne au restaurant une page à son nom avec sa carte, la commande à emporter et la réservation de table : 39 € par mois sans engagement, 0 % de commission, plus 399 € d'installation unique. Pour moins de cinq commandes par semaine, WhatsApp Business est gratuit. OrdraFood a aussi une formule à 0 €, limitée à 20 commandes par mois (relevé le 25/12/2026).</p></details><details><summary>Combien coûte une page de commande pour un restaurant sans site internet ?</summary><p>De 0 € à quelques dizaines d'euros par mois. Une messagerie est gratuite, mais tout se note à la main. Marchéo coûte 39 € par mois avec le retrait et la réservation, ou 59 € avec le retrait et la livraison par vos soins, plus 399 ou 549 € d'installation unique. Une plateforme n'a souvent pas d'abonnement, mais garde 14 à 30 % de chaque commande.</p></details><details><summary>Faut-il acheter du matériel pour recevoir des commandes en ligne au restaurant ?</summary><p>Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client préfère payer au retrait, vous l'encaissez avec la caisse et le terminal habituels. En contrepartie, aucun ticket ne s'imprime automatiquement en cuisine.</p></details><details><summary>Peut-on mettre un lien de commande sur Google sans avoir de site internet ?</summary><p>Oui. Le champ « site web » de votre fiche Google accepte l'adresse d'une page de commande : vous n'avez pas besoin d'un autre site. Le client qui vous trouve sur Google Maps ouvre alors directement votre carte et peut commander. Mettez la même adresse dans votre profil Instagram et sur un QR code en vitrine.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/alternative-thefork-restaurant">Alternative à TheFork</a><a href="/blog/service-livraison-restaurant">Lancer la livraison dans son restaurant</a><a href="/blog/meilleur-logiciel-reservation-restaurant">Logiciel de réservation pour restaurant</a><a href="/blog/click-and-collect-restauration-rapide">Le click and collect en restauration rapide</a><a href="/solutions/pizzeria">Site et click &amp; collect pour pizzerias</a><a href="/solutions/restaurant">Site et click &amp; collect pour restaurants</a><a href="/solutions/fastfood">Site et click &amp; collect pour fast-foods et food-trucks</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif-2026">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>
