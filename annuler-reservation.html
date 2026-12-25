@@ -85,7 +85,8 @@ async function init() {
     document.getElementById('r-date').textContent = new Date(resa.date_reservation).toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
     document.getElementById('r-heure').textContent = resa.heure_reservation.slice(0,5);
     document.getElementById('r-couverts').textContent = resa.nb_couverts;
-    document.getElementById('r-montant').textContent = ((resa.empreinte_montant_cents||0)/100).toFixed(0) + ' €';
+    const sansCarte = !Number(resa.empreinte_montant_cents);
+    document.getElementById('r-montant').textContent = sansCarte ? 'Aucune' : (resa.empreinte_montant_cents/100).toFixed(0) + ' €';
 
     const peut = resa.peut_annuler_gratuit;
     const dlBox = document.getElementById('deadlineBox');
@@ -97,7 +98,9 @@ async function init() {
       showError('Cette réservation a déjà été traitée par le restaurant.');
       return;
     }
-    if (peut) {
+    if (sansCarte) {
+      dlBox.innerHTML = '<div class="deadline-ok">✅ <strong>Annulation gratuite</strong>. Aucune carte n\'a été demandée pour cette réservation.</div>';
+    } else if (peut) {
       dlBox.innerHTML = '<div class="deadline-ok">✅ <strong>Annulation gratuite</strong> — Tu es dans les délais. La carte ne sera pas débitée.</div>';
     } else {
       const m = ((resa.empreinte_montant_cents||0)/100).toFixed(0);

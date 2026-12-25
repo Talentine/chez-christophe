@@ -5,6 +5,8 @@
 // d'une réservation de table (anti no-show).
 // Boutique démo (abonnement non actif) : réservation de test confirmée
 // directement, sans carte ni Stripe.
+// Boutique réglée « sans carte » par Marchéo (commercants.reservation_sans_carte) :
+// vraie réservation, confirmée directement, sans carte ni Stripe.
 // ============================================================
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
@@ -221,7 +223,7 @@ serve(async (req) => {
       // ── Lit les paramètres du commerçant : montant par couvert + politique d'annulation
       const { data: biz, error: bizErr } = await supabase
         .from('commercants')
-        .select('empreinte_couvert_cents, cancellation_policy_hours, abonnement_actif')
+        .select('empreinte_couvert_cents, cancellation_policy_hours, abonnement_actif, reservation_sans_carte')
         .eq('id', commercant_id)
         .single();
       if (bizErr || !biz) {
@@ -230,8 +232,18 @@ serve(async (req) => {
       }
       const cancellation_policy_hours = Number(biz.cancellation_policy_hours) || 24;
 
-      // ── Boutique démo : réservation de test, aucune carte demandée, aucun débit possible
-      if (biz.abonnement_actif !== true) {
+      // ── Boutique démo (réservation de test) ou boutique réglée « sans carte » :
+      // aucune carte demandée, aucun débit possible
+      const demo = biz.abonnement_actif !== true;
+      if (demo || biz.reservation_sans_carte === true) {
+        // Sans carte, rien ne freine les réservations en série : 10 par heure et par téléphone
+        if (!demo) {
+          const { data: ok, error: limErr } = await supabase.rpc('limite_frequence', {
+            p_cle: 'resa:' + normaliserTel(telephone), p_max: 10, p_secondes: 3600,
+          });
+          if (limErr) console.error('[reservation] limite err:', limErr);
+          else if (ok === false) return json({ error: 'Trop de réservations en peu de temps. Réessayez dans une heure.' }, 429);
+        }
         const { data: resaDemo, error: demoErr } = await supabase.from('reservations').insert({
           commercant_id,
           nom_client, prenom_client, telephone, email,
@@ -245,12 +257,13 @@ serve(async (req) => {
           empreinte_status: 'none',
         }).select().single();
         if (demoErr) {
-          console.error('[reservation] demo insert err:', demoErr);
+          console.error('[reservation] insert sans carte err:', demoErr);
           return json({ error: 'Erreur DB' }, 500);
         }
         try { await notifierReservation(resaDemo.id); } catch (e) { console.error('[reservation] notif err:', e); }
         return json({
-          demo: true,
+          demo,
+          sans_carte: true,
           reservation_id: resaDemo.id,
           cancel_token: resaDemo.cancel_token,
           montant_cents: 0,
@@ -445,6 +458,15 @@ serve(async (req) => {
       if (!reservation_id) return json({ error: 'reservation_id requis' }, 400);
 
       const { data: r } = await supabase.from('reservations').select('*').eq('id', reservation_id).single();
+
+      // Réservation prise sans carte : on note l'absence, il n'y a rien à débiter
+      if (r && r.empreinte_status === 'none') {
+        await supabase.from('reservations').update({
+          statut: 'no_show',
+          date_no_show: new Date().toISOString(),
+        }).eq('id', reservation_id);
+        return json({ ok: true, captured: false, sans_carte: true, amount: 0 });
+      }
       if (!r || !r.stripe_customer_id || !r.stripe_payment_intent_id) return json({ error: 'Empreinte non trouvée' }, 404);
 
       const pi = await stripe.paymentIntents.create({
