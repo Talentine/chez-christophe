@@ -30,8 +30,8 @@ Chaque dimanche, la routine SEO (navigateur intégré, sans compte, une seule te
 
 | Source | Qui l'a déjà | Pour Marchéo | Qui |
 | --- | --- | --- | --- |
-| Annuaire public France Num (réseau « Activateurs ») | Heustach (francenum.gouv.fr/activateurs/heustach) | [S'inscrire comme activateur](https://www.francenum.gouv.fr/experts-du-numerique/experts-du-numerique-rejoignez-le-reseau-des-activateurs-france-num). D'après un tutoriel public : SIRET, charte et lettre d'engagement signée. Conditions exactes à lire sur place | Paul (compte et signature) |
-| Fiches des commerçants clients : mairie, office de tourisme, site du métier, presse locale | Casamiam (principale source de ses liens) | Demander à Arnaud Givry et à la Boucherie Pantalacci d'indiquer leur boutique Marchéo dans ces fiches, puis à chaque nouveau client | Paul demande, Claude rédige |
+| Annuaire public France Num (réseau « Activateurs ») | Heustach (francenum.gouv.fr/activateurs/heustach) | [S'inscrire comme activateur](https://www.francenum.gouv.fr/experts-du-numerique/experts-du-numerique-rejoignez-le-reseau-des-activateurs-france-num). D'après un tutoriel public : SIRET, charte et lettre d'engagement signée. Conditions exactes à lire sur place | Inscription faite par Paul le 26/12/2026. Reste à vérifier que la fiche publique fait un lien vers marchéo.fr |
+| Fiches des commerçants clients : mairie, office de tourisme, site du métier, presse locale | Casamiam (principale source de ses liens) | Boucherie Pantalacci : fiche Google déjà reliée à sa boutique (vérifié le 26/12/2026). Arnaud Givry : pas de fiche Google d'après Paul, lui proposer d'en créer une avec le lien de sa boutique. Puis à chaque nouveau client | Paul demande, Claude rédige |
 | Pages « solutions numériques » des CCI | Mon Petit Drive (cote-azur.cci.fr), Casamiam (CCI Hauts-de-France) | Voir action 7 ci-dessous | Paul |
 | Presse professionnelle | Mon Petit Drive (lemagit.fr, lechommerces.fr) | Article invité déjà proposé le 12/12 à L'Écho des Commerces | en attente |
 
@@ -49,7 +49,7 @@ Chaque outil : page dans le sitemap et `llms.txt`, une FAQ, et une ligne dans le
 ### Liens « partenaires » que Paul peut obtenir vite (aucun achat, aucun échange de liens artificiel)
 
 - **Grossistes, CMA, associations de commerçants et gestionnaires de marchés partenaires** (déjà démarchés par Paul) : leur demander une ligne « Partenaire : Marchéo, commande en ligne sans commission pour les commerçants » avec le lien, sur leur page partenaires ou avantages adhérents. C'est le levier le plus rapide et le plus propre.
-- **Commerçants clients** : leur demander d'ajouter le lien de leur boutique Marchéo dans le champ « site web » de leur fiche Google et de leur page Facebook (Arnaud Givry Primeur, Boucherie Pantalacci, puis chaque nouveau client le jour de l'activation).
+- **Commerçants clients** : leur demander d'ajouter le lien de leur boutique Marchéo dans le champ « site web » de leur fiche Google et de leur page Facebook (fait pour la fiche Google de la Boucherie Pantalacci ; Arnaud Givry Primeur doit d'abord créer la sienne ; puis chaque nouveau client le jour de l'activation).
 - **Presse locale normande** (Ouest-France, Liberté Caen, Tendance Ouest, Le Pays d'Auge) : l'histoire du jeune primeur normand qui aide les commerçants à garder leurs commissions. Un article = un lien fort et une source que les IA lisent.
 
 Interdit (même si des outils comme Sorank le proposent) : réseaux d'échange de liens, achat de liens, articles sponsorisés non signalés, annuaires de masse. Google pénalise ces liens et une pénalité ferait perdre tout le trafic acquis.
@@ -90,3 +90,19 @@ Interdit (même si des outils comme Sorank le proposent) : réseaux d'échange d
 - Article invité « ce que coûtent vraiment les plateformes à un commerçant de proximité » proposé à L'Écho des Commerces (redaction@lechommerces.fr).
 - Ne pas renvoyer aux mêmes adresses. Sans adresse publique fiable (formulaire à passer) : Ouest-France, Le Pays d'Auge (actu.fr), Rungis Actualités, Le Journal des Entreprises Normandie, La Gazette Normandie.
 - Relance possible une seule fois, une semaine plus tard, si aucune réponse.
+
+## Demandes envoyées le 26/12/2026 (accord de Paul)
+
+Ne pas les recontacter comme un premier contact. Réponses à relever le 05/01/2027.
+
+| Site | Proposition | État |
+| --- | --- | --- |
+| Snacking.fr | Article sur la fin de GloriaFood | Envoyé |
+| L'Hôtellerie Restauration | Information sur la fin de GloriaFood | Envoyé |
+| Fromage.fr | Article sur la vente à la coupe en ligne | Envoyé |
+| Le Blog du Dirigeant | Article sur le coût des plateformes | Envoyé |
+| Dynamique Mag | Portrait de Paul | Envoyé |
+| La Caisse Idéale | Étudier Marchéo pour son guide click and collect | Envoyé par formulaire |
+| Info-Ecommerce | Article sur le retrait en boutique | Non reçu : l'adresse affichée sur le site est refusée |
+
+Écartés car payants : Fournisseurs CHR (39 € HT par mois) et les comparatifs de Tool Advisor. La fiche d'annuaire de Tool Advisor est gratuite, mais son formulaire a une vérification anti-robot (à faire par Paul).
