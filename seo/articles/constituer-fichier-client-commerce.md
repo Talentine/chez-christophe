@@ -1,13 +1,16 @@
 ---
-title: "Constituer un fichier client pour son commerce : guide et règles RGPD"
-titre_court: "Constituer un fichier client"
-meta_title: "Constituer un fichier client pour son commerce (RGPD)"
-description: "Comment constituer un fichier client quand on tient un commerce de bouche : quelles données garder, accord du client pour les SMS, registre RGPD, outil sans commission."
-meta_description: "Constituer un fichier client pour son commerce : données utiles, accord pour les SMS et e-mails, registre RGPD, durée de conservation et outil sans commission."
+title: "Fichier client : modèle Excel gratuit et règles pour un commerce"
+titre_court: "Fichier client : modèle et règles"
+meta_title: "Fichier client : modèle Excel gratuit et règles RGPD"
+description: "Fichier client pour un commerce : modèle Excel gratuit à télécharger, colonnes à remplir, accord du client pour les SMS, règles RGPD et outil sans commission."
 date: 2026-12-18
+modified: 2026-12-26
 rubrique: Guide
 emoji: 📇
 keywords:
+  - fichier client
+  - fichier client excel
+  - modèle fichier client gratuit
   - constituer un fichier client
   - comment constituer un fichier client
   - créer un fichier client commerce
@@ -35,6 +38,24 @@ faq:
 Pour constituer un fichier client, un commerce de bouche note à chaque commande le nom, le téléphone et l'adresse e-mail du client, avec son accord écrit s'il veut recevoir des offres. Le plus simple est de faire remplir ce fichier par la commande en ligne. Il faut ensuite respecter trois règles du RGPD : informer, limiter les données, tenir un registre.
 
 Ce guide complète notre [guide pour créer la boutique en ligne de son commerce](/blog/creer-sa-boutique-en-ligne-commerce), car c'est souvent la boutique en ligne qui fait naître le fichier. Au comptoir, vous connaissez vos habitués de vue, rarement leur numéro. Le jour où vous recevez des huîtres ou un arrivage de mont d'or, vous ne pouvez prévenir personne.
+
+![Modèle de fichier client pour un commerce : colonnes nom, téléphone, e-mail, accord SMS, date de l'accord, dernière commande et notes](/assets/blog/constituer-fichier-client-commerce/modele-fichier-client-commerce.webp)
+
+## Qu'est-ce qu'un fichier client ?
+
+Un fichier client est la liste des personnes qui achètent chez vous, avec de quoi les reconnaître et les recontacter : nom, téléphone, e-mail, commandes passées et accord pour recevoir vos messages. Il peut tenir dans un cahier, un tableur ou un logiciel. Ce qui compte, c'est qu'il soit à jour et que chaque client sache qu'il y figure.
+
+## Comment faire un fichier client sur Excel ?
+
+Créez une ligne par client et une colonne par information utile, sans aller au-delà de ce qui vous sert. Pour gagner du temps, téléchargez notre [modèle de fichier client Excel gratuit](/assets/blog/constituer-fichier-client-commerce/modele-fichier-client-commerce.xlsx), sans inscription. Il s'ouvre aussi dans Google Sheets et LibreOffice.
+
+1. **Remplissez une ligne par client**, avec le téléphone en premier : c'est lui qui évite les doublons.
+2. **Notez l'accord** dans la colonne prévue : oui ou non, avec la date. Sans accord, pas de message publicitaire.
+3. **Mettez à jour la dernière commande** à chaque passage : vous verrez qui ne vient plus.
+4. **Triez la liste une fois par mois** et supprimez les clients sans nouvelles depuis trois ans.
+5. **Protégez le fichier** par un mot de passe et faites une copie de sauvegarde.
+
+Le modèle contient trois exemples fictifs à effacer et un second onglet pour votre registre RGPD. Excel convient jusqu'à une centaine de clients. Au-delà, la recopie prend trop de temps le soir.
 
 ## Pourquoi constituer un fichier client quand on est commerçant ?
 

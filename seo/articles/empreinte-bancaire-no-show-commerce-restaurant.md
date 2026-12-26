@@ -1,14 +1,16 @@
 ---
-title: "Empreinte bancaire et no-show : éviter les commandes non récupérées"
-titre_court: "Empreinte bancaire contre les no-shows"
-description: "Gâteau jamais récupéré, plateau oublié, table vide un samedi soir : comment marche l'empreinte bancaire, ce que dit la loi et les 9 leviers contre les no-shows."
-meta_title: "Empreinte bancaire et no-show : le guide"
-meta_description: "Empreinte bancaire au restaurant ou en click and collect : comment elle marche, ce que dit la loi, quel montant bloquer et 9 leviers contre les no-shows."
+title: "Empreinte bancaire : définition, durée et règles pour un commerçant"
+titre_court: "Empreinte bancaire : le guide du commerçant"
+description: "Empreinte bancaire : ce que c'est, combien de temps elle dure, quand elle disparaît, ce que dit la loi et comment un commerçant s'en sert contre les no-shows."
+meta_title: "Empreinte bancaire : définition, durée, règles"
 date: 2026-09-03
-modified: 2026-12-21
+modified: 2026-12-26
 rubrique: Guide
 emoji: 🛡️
 keywords:
+  - empreinte bancaire
+  - empreinte bancaire définition
+  - durée empreinte bancaire
   - empreinte bancaire restaurant
   - no-show restaurant
   - commande non retirée
@@ -30,8 +32,8 @@ faq:
     r: "Non. C'est une pré-autorisation : la banque du client réserve le montant sur sa carte sans le débiter. Si la commande est retirée ou la table honorée, la réservation est libérée et rien n'est prélevé. En cas d'absence, le commerçant peut capturer tout ou partie du montant."
   - q: "L'empreinte bancaire est-elle légale en France ?"
     r: "Oui, à condition d'informer clairement le client avant la commande ou la réservation : montant retenu en cas d'absence, délai d'annulation gratuite, conditions. Cette information doit être visible au moment de la validation."
-  - q: "Combien de temps dure une empreinte bancaire ?"
-    r: "Les banques limitent une empreinte à environ 7 jours. Elle convient donc aux commandes et aux réservations des jours qui viennent, pas à une commande de fête prise un mois à l'avance, pour laquelle l'acompte en boutique reste plus adapté. Sur Marchéo, l'empreinte est libérée automatiquement 24 heures après le retrait."
+  - q: "Quand disparaît une empreinte bancaire ?"
+    r: "Dès que le commerçant la libère, ou à la fin du délai de la banque, en général environ 7 jours. Le montant peut rester affiché encore quelques jours dans l'application du client, selon sa banque. Elle convient donc aux commandes et aux réservations des jours qui viennent, pas à une commande de fête prise un mois à l'avance, pour laquelle l'acompte en boutique reste plus adapté. Sur Marchéo, l'empreinte est libérée automatiquement 24 heures après le retrait."
 ---
 
 L'empreinte bancaire est une pré-autorisation sur la carte du client : un montant est réservé à la commande ou à la réservation, sans être débité, et il n'est prélevé que si le client ne vient pas. Dans un restaurant comme en click and collect, l'empreinte bancaire est la garantie la plus simple contre le no-show. Avec Marchéo, elle est facultative et réglable de 10 à 100 % du panier, dans les offres à 39 € et 59 € par mois.
@@ -39,6 +41,34 @@ L'empreinte bancaire est une pré-autorisation sur la carte du client : un monta
 Un chapon à 80 € commandé pour le 24 décembre et jamais récupéré. Un plateau de fruits de mer pour six préparé le samedi à 16 h, encore au frais le dimanche. Une table de huit réservée pour 20 h 30, restée vide pendant que dix personnes étaient refusées. Le no-show, c'est la commande ou la réservation que le client ne vient pas honorer. Pour un commerce de bouche, c'est une perte sèche : le produit est préparé, la place est prise, l'argent ne vient pas.
 
 L'hôtellerie règle ce problème avec l'empreinte bancaire depuis longtemps. Elle arrive maintenant chez les commerçants indépendants.
+
+## Qu'est-ce qu'une empreinte bancaire ?
+
+Une empreinte bancaire est une autorisation donnée par la banque du client : elle confirme que la carte est valide et met un montant de côté, sans le débiter. Le commerçant peut ensuite prélever tout ou partie de cette somme, ou l'annuler. On parle aussi de pré-autorisation ou, dans le langage courant, de caution par carte.
+
+![Les étapes d'une empreinte bancaire : le client commande, la banque met 45 € de côté, puis l'empreinte est libérée s'il vient ou prélevée s'il ne vient pas](/assets/blog/empreinte-bancaire-no-show-commerce-restaurant/empreinte-bancaire-etapes.webp)
+
+Trois mots se ressemblent et n'ont pas le même effet :
+
+| Terme | L'argent quitte-t-il le compte ? | Ce qui se passe ensuite |
+| --- | --- | --- |
+| Empreinte bancaire | Non, il est mis de côté | Libérée si tout va bien, prélevée en cas d'absence |
+| Paiement | Oui, tout de suite | Remboursement nécessaire si la vente est annulée |
+| Acompte | Oui, pour une partie | Déduit du prix final |
+
+## Combien de temps dure une empreinte bancaire et quand disparaît-elle ?
+
+Une empreinte bancaire tient en général environ 7 jours, selon la banque et le type de carte. Elle disparaît dans trois cas : le commerçant la libère, il prélève la somme, ou le délai expire sans action de sa part.
+
+Le client peut voir l'opération « en attente » dans son application bancaire. Une fois l'empreinte libérée, l'affichage met parfois quelques jours à se mettre à jour : cela dépend de sa banque, pas de vous. Dites-le-lui à la commande, vous éviterez un appel inquiet.
+
+Pour vous, la conséquence est simple : une empreinte prise le 2 décembre ne protège plus une commande du 24. Pour une date lointaine, prenez un acompte.
+
+## Que se passe-t-il si le client n'a pas assez d'argent sur son compte ?
+
+L'empreinte est refusée, comme un paiement, et la commande n'est pas validée. La banque du client vérifie en général la carte et le montant disponible avant d'accepter. C'est justement ce qui rend la garantie utile : une empreinte acceptée vous assure que la somme a été mise de côté.
+
+Le montant réservé réduit aussi ce que le client peut dépenser jusqu'à sa libération. C'est une bonne raison de rester raisonnable : 45 € bloqués pour un plateau passent bien, 300 € pour une table de deux font fuir.
 
 ## Combien coûte un no-show à un commerçant ?
 

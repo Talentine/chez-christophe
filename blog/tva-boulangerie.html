@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- WeeglAd : 2 balises (la 1re synchrone, la 2de async), écrites ici seulement si le consentement publicitaire est déjà donné
+     (bandeau et chargement après « Accepter » : /assets/core/meta-pixel.js) -->
+<script data-weeglad-gate>(function(){try{
+  if(window.__weeglad||/bot|crawler|spider|crawling|HeadlessChrome|Lighthouse/i.test(navigator.userAgent))return;
+  var v=JSON.parse(localStorage.getItem('marcheo_consent_pub')||'null');
+  if(!v||v.choix!=='oui'||v.w!==1||!v.t||Date.now()-v.t>=33696000000)return;
+  window.__weeglad='head';
+  document.write('<script src="https://www.weeglad.com/api/tracking/pixel-inline.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613"><\/script>'
+    +'<script src="https://www.weeglad.com/api/tracking/pixel.js?vk=c59682c734c7112d14c7dd98d22fb4fd60871d07292ac613" async><\/script>');
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVA boulangerie : taux par produit (5,5, 10, 20 %) · Marchéo</title>
+<meta name="description" content="TVA boulangerie : 5,5 % sur le pain et la pâtisserie à emporter, 10 % sur le sandwich et sur place, 20 % sur l'alcool et les bonbons. Tableau par produit.">
+<link rel="canonical" href="https://marchéo.fr/blog/tva-boulangerie">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marchéo">
+<meta property="og:title" content="TVA boulangerie : taux par produit (5,5, 10, 20 %) · Marchéo"><meta property="og:description" content="TVA boulangerie : 5,5 % sur le pain et la pâtisserie à emporter, 10 % sur le sandwich et sur place, 20 % sur l'alcool et les bonbons. Tableau par produit.">
+<meta property="og:url" content="https://marchéo.fr/blog/tva-boulangerie"><meta property="og:image" content="https://marchéo.fr/assets/brand/logo-marcheo.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2C52">
+<link rel="icon" href="/assets/brand/monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://marchéo.fr/#org",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "logo": "https://marchéo.fr/assets/brand/logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/146944714/",
+    "https://www.instagram.com/marcheo.fr/",
+    "https://www.youtube.com/@March%C3%A9opro"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Paul Merieult"
+   },
+   "email": "marcheo.contact@gmail.com",
+   "areaServed": "FR",
+   "slogan": "La boutique en ligne des commerçants indépendants, sans matériel et sans commission",
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://marchéo.fr/#logiciel",
+   "name": "Marchéo",
+   "url": "https://marchéo.fr/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web, iOS, Android (navigateur)",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "description": "Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. 0 % de commission, sans engagement. Marchéo ne livre pas : il fournit l'outil pour que le commerçant organise sa propre livraison.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Vitrine",
+     "price": "19",
+     "priceCurrency": "EUR",
+     "description": "Site internet du commerce, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Réservation",
+     "price": "39",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait en boutique et réservation de table, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Click & Collect + Livraison",
+     "price": "59",
+     "priceCurrency": "EUR",
+     "description": "Commande en ligne avec retrait et livraison à domicile organisée par le commerçant, abonnement mensuel sans engagement, 0 % de commission",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "59",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://marchéo.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://marchéo.fr/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "La TVA en boulangerie",
+     "item": "https://marchéo.fr/blog/tva-boulangerie"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "TVA en boulangerie : quel taux pour chaque produit ?",
+   "description": "TVA boulangerie : 5,5 % sur le pain et la pâtisserie à emporter, 10 % sur le sandwich et sur place, 20 % sur l'alcool et les bonbons. Tableau par produit.",
+   "inLanguage": "fr-FR",
+   "datePublished": "2026-12-26",
+   "dateModified": "2026-12-26",
+   "author": {
+    "@type": "Person",
+    "name": "Paul Merieult",
+    "jobTitle": "Fondateur de Marchéo",
+    "url": "https://marchéo.fr/a-propos",
+    "description": "Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne.",
+    "knowsAbout": [
+     "commerce de bouche",
+     "primeur",
+     "click and collect",
+     "vente en ligne pour commerçants"
+    ]
+   },
+   "publisher": {
+    "@id": "https://marchéo.fr/#org"
+   },
+   "mainEntityOfPage": "https://marchéo.fr/blog/tva-boulangerie",
+   "image": "https://marchéo.fr/assets/brand/logo-marcheo.png",
+   "keywords": "tva boulangerie, taux tva boulangerie, tva pain, tva viennoiserie, tva pâtisserie, tva sandwich boulangerie, tva chocolat, tva boulangerie sur place ou à emporter",
+   "articleSection": "Guide"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quel est le taux de TVA d'une baguette de pain ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "5,5 % quand le client l'emporte, ce qui est le cas presque toujours. Le même pain mangé sur place, à une table de votre coin salon de thé, passe à 10 %. La baguette tradition, le pain spécial et le pain de mie suivent la même règle que la baguette ordinaire."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quel taux de TVA pour un sandwich vendu en boulangerie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "10 %, froid ou chaud, à emporter ou sur place : l'administration considère qu'un sandwich est fait pour être mangé tout de suite. Seul un sandwich vendu surgelé est à 5,5 %. Dans une formule avec boisson, séparez les produits, car la canette ou la bouteille à emporter est à 5,5 %."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quelle TVA sur les chocolats vendus en boulangerie ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cela dépend du chocolat. Le chocolat noir en tablette ou en moulage et le bonbon de chocolat de la taille d'une bouchée (5 cm et 20 g au plus) sont à 5,5 %. Le chocolat au lait et le chocolat blanc sont en principe à 20 %, comme les bonbons et les caramels."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "La TVA change-t-elle quand le client commande en ligne ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Une commande passée en ligne et retirée en boutique suit les mêmes taux qu'une vente au comptoir. Le taux dépend du produit et de la façon dont il est consommé, pas du moyen de commander. Un gâteau commandé en ligne et emporté reste donc à 5,5 %."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte un logiciel de commande en ligne pour une boulangerie, et gère-t-il la TVA ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Un module relié à votre caisse peut répartir la TVA. Marchéo, lui, prend les commandes et les réservations de retrait pour 39 € par mois, sans commission ni engagement, plus 399 € d'installation unique, mais il ne calcule pas la TVA : elle se règle dans votre caisse ou avec votre comptable."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--bleu:#0F2C52;--bleu-fonce:#0A1428;--vert:#5BBE3A;--vert-fonce:#46A02A;--soleil:#F4B942;--creme:#F7F2E8;--creme-fonce:#E5E2D8;--gris:#5B6472;--blanc:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bleu-fonce);background:var(--blanc);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu);text-decoration-thickness:1px;text-underline-offset:3px}
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-fonce)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--bleu);text-decoration:none;letter-spacing:-.01em}.logo img{height:34px;width:auto}
+.logo span{color:var(--vert)}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--bleu);font-weight:600;font-size:14px;padding:8px 12px;border-radius:50px}
+.nav a:hover{background:var(--creme)}.nav a.cta{background:var(--vert);color:#fff;padding:9px 16px}.nav a.cta:hover{background:var(--vert-fonce)}.nav a.offres{border:2px solid var(--bleu);padding:7px 14px;font-weight:700;white-space:nowrap}.nav a.offres:hover{background:var(--bleu);color:#fff}
+.hide-m{display:inline}@media(max-width:640px){.hide-m{display:none}.nav{flex-wrap:nowrap;gap:5px}.nav a{padding:8px 9px;font-size:12.5px;white-space:nowrap}.nav a.offres{padding:6px 9px}.nav a.cta{padding:8px 10px}.header-in{padding:10px 10px;gap:6px}.logo{font-size:16px;gap:6px}.logo img{height:30px}}@media(max-width:400px){.logo span{display:none}}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 18px}.crumbs a{color:var(--gris);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-fonce);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:var(--bleu)}
+.sous-titre{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:var(--bleu);margin:-4px 0 12px;max-width:760px;line-height:1.3}
+.lead{font-size:20px;color:#2b3a52;margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--gris);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+article{max-width:720px}article img{max-width:100%;height:auto}
+article h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.2;margin:40px 0 12px;color:var(--bleu);text-wrap:balance}
+article h3{font-size:19px;margin:28px 0 8px;color:var(--bleu)}
+article p{margin:0 0 16px}article ul,article ol{padding-left:22px;margin:0 0 16px}article li{margin:0 0 6px}
+article strong{color:var(--bleu)}
+article table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--creme-fonce);padding:9px 12px;text-align:left;vertical-align:top}article th{background:var(--creme);font-weight:700}
+article blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--soleil);background:var(--creme);border-radius:0 10px 10px 0}
+.encart{background:var(--creme);border-radius:14px;padding:18px 20px;margin:24px 0}.encart h3{margin:0 0 8px}
+.exemple{display:flex;gap:20px;align-items:center}.exemple>p:first-child{flex:0 0 160px;margin:0}.exemple img{display:block;width:160px;height:auto;border-radius:18px;box-shadow:0 6px 20px rgba(14,30,60,.15)}.exemple p{margin:0 0 10px}.exemple p:last-child{margin:0}@media(max-width:560px){.exemple{flex-direction:column;align-items:flex-start}.exemple>p:first-child{flex:none}}
+.faq details{border-top:1px solid var(--creme-fonce);padding:12px 0}.faq details:last-child{border-bottom:1px solid var(--creme-fonce)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--vert);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
+.sommaire{background:var(--creme);border-radius:14px;padding:14px 18px;margin:18px 0 26px;max-width:760px}
+.sommaire p{margin:0 0 6px;font-weight:800;color:var(--bleu)}.sommaire ol{margin:0;padding-left:20px}.sommaire li{margin:3px 0}
+.sommaire a{color:var(--bleu);text-decoration:none}.sommaire a:hover{text-decoration:underline}
+.auteur{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--creme-fonce);border-radius:14px;padding:16px 18px;margin:30px 0 10px;max-width:760px}
+.auteur .ini{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.auteur p{margin:0;font-size:15.5px;color:#2b3a52}.auteur strong{color:var(--bleu)}
+aside{position:sticky;top:76px}
+.card{background:var(--bleu);color:#fff;border-radius:16px;padding:22px;margin:0 0 16px}.card h3{margin:0 0 6px;font-size:18px;color:#fff}.card p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.82)}
+.btn{display:inline-block;background:var(--vert);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:50px;font-size:15px}.btn:hover{background:var(--vert-fonce)}
+.btn.soleil{background:var(--soleil);color:var(--bleu)}
+.lien-liste{background:var(--creme);border-radius:16px;padding:18px 20px}.lien-liste h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.lien-liste a{display:block;padding:6px 0;font-size:15px;text-decoration:none;font-weight:600}.lien-liste a:hover{text-decoration:underline}
+.cta-final{margin:48px 0 0;background:linear-gradient(135deg,var(--bleu),#1B3F6E);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+.cta-final h2{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px;font-size:28px;color:#fff}.cta-final p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0}
+.tuile{border:1px solid var(--creme-fonce);border-radius:14px;padding:18px;text-decoration:none;color:inherit;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tuile:hover{border-color:var(--vert);box-shadow:0 6px 18px rgba(15,44,82,.08)}.tuile .e{font-size:26px}.tuile h3{margin:0;font-size:17px;color:var(--bleu)}.tuile p{margin:0;font-size:14px;color:var(--gris)}
+.tuile .d{font-size:12px;color:var(--gris)}
+.gains{background:var(--creme);border:1px solid var(--creme-fonce);border-radius:18px;padding:22px 22px 20px;margin:6px 0 30px}
+.gains h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 14px;color:var(--bleu)}
+.gains ol{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:12px}
+.gains li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:0}
+.gains li:first-child{border:2px solid var(--vert)}
+.gains .gi{font-size:24px;line-height:1.2;flex:none}
+.gains li strong{display:block;font-size:17px;color:var(--bleu);margin:0 0 2px}
+.gains li p{margin:0;font-size:15px;color:#2b3a52}
+.gains-plus{font-size:14px;color:var(--gris);margin:0 0 14px}
+@media(max-width:640px){.gains{padding:18px 14px;margin:4px -6px 26px}.gains h2{font-size:21px}.gains li{padding:12px;gap:10px}.gains .gi{font-size:20px}}
+footer{border-top:1px solid var(--creme-fonce);padding:26px 20px 40px;font-size:13px;color:var(--gris);text-align:center}footer a{color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a href="/" class="logo" aria-label="Marchéo, accueil"><img src="/assets/brand/logo-square.svg" alt="" width="34" height="34">Marchéo<span>.fr</span></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="/solutions" class="hide-m">Par métier</a>
+    <a href="/#tarifs" class="offres">Voir les offres</a>
+    <a href="/faq" class="hide-m">FAQ</a>
+    <a href="/inscription" class="cta">Créer ma boutique</a>
+  </nav></div></header>
+<main>
+<p class="crumbs"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › La TVA en boulangerie</p>
+<div class="grid">
+<article>
+<p class="eyebrow">Guide</p>
+<h1>TVA en boulangerie : quel taux pour chaque produit ?</h1>
+<p class="lead">TVA boulangerie : 5,5 % sur le pain et la pâtisserie à emporter, 10 % sur le sandwich et sur place, 20 % sur l'alcool et les bonbons. Tableau par produit.</p>
+<p class="meta">Par Paul Merieult · 26/12/2026 · 7 min de lecture</p>
+<section class="gains" aria-label="Ce que Marchéo vous rapporte"><h2>Ce que ça vous rapporte pour votre boulangerie</h2><ol><li><span class="gi">📈</span><div><strong>Plus de commandes, plus de chiffre d'affaires</strong><p>Gâteaux, viennoiseries du dimanche, bûches et galettes : les commandes arrivent jour et nuit, vous vendez plus de commandes spéciales et produisez le juste nécessaire. Zéro commission.</p></div></li><li><span class="gi">📣</span><div><strong>Plus de visibilité</strong><p>Les clients qui cherchent une boulangerie où commander en ligne près de chez eux vous trouvent sur Google. Un lien pour Instagram, des SMS pour annoncer la galette ou la bûche.</p></div></li><li><span class="gi">⏱️</span><div><strong>Plus de temps</strong><p>Plus de cahier de commandes ni d'appels pendant la file du matin : tout est écrit, avec l'heure de retrait, et le client récupère sans attendre.</p></div></li></ol><p class="gains-plus"><strong>Et aussi :</strong> 0 % de commission · sans engagement · aucun matériel à acheter · site livré clé en main avec vos produits et vos photos · accompagnement au lancement.</p><a class="btn" href="/inscription?metier=boulangerie">Voir ma démo gratuite</a></section>
+<nav class="sommaire" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#quel-taux-de-tva-pour-chaque-produit-de-boulangerie">Quel taux de TVA pour chaque produit de boulangerie ?</a></li><li><a href="#pourquoi-le-sandwich-est-il-a-10-et-la-baguette-a-5-5">Pourquoi le sandwich est-il à 10 % et la baguette à 5,5 % ?</a></li><li><a href="#quelle-tva-sur-les-chocolats-et-les-confiseries">Quelle TVA sur les chocolats et les confiseries ?</a></li><li><a href="#comment-calculer-la-tva-d-une-formule-du-midi">Comment calculer la TVA d&rsquo;une formule du midi ?</a></li><li><a href="#comment-regler-sa-caisse-pour-ne-plus-se-tromper">Comment régler sa caisse pour ne plus se tromper ?</a></li><li><a href="#quelle-tva-quand-la-boulangerie-livre-ou-vend-a-une-entrepri">Quelle TVA quand la boulangerie livre ou vend à une entreprise ?</a></li><li><a href="#la-commande-en-ligne-change-t-elle-quelque-chose-a-la-tva">La commande en ligne change-t-elle quelque chose à la TVA ?</a></li><li><a href="#et-si-vous-etes-en-franchise-de-tva">Et si vous êtes en franchise de TVA ?</a></li><li><a href="#que-faire-des-demain-matin">Que faire dès demain matin ?</a></li></ol></nav><p>En boulangerie, la TVA est de 5,5 % sur le pain, la viennoiserie et la pâtisserie vendus à emporter, de 10 % sur les sandwichs et sur tout ce qui se mange sur place, et de 20 % sur l&rsquo;alcool, les bonbons et une partie des chocolats. La même part de flan peut donc avoir deux taux dans la journée : 5,5 % dans un sachet, 10 % sur une assiette.</p>
+<p>Au comptoir, le midi, personne n&rsquo;a le temps d&rsquo;y penser. Un client prend une formule, le suivant deux croissants à manger à la petite table du fond, et tout passe sur le même bouton. Ce guide donne le taux de chaque produit, puis la façon de régler la caisse une fois pour toutes.</p>
+<p><img alt="TVA en boulangerie : 5,5 % pour le pain, la viennoiserie et la pâtisserie à emporter, 10 % pour le sandwich et la consommation sur place, 20 % pour l'alcool, les bonbons et le chocolat au lait" src="/assets/blog/tva-boulangerie/tva-boulangerie-taux-par-produit.webp"></p>
+<h2 id="quel-taux-de-tva-pour-chaque-produit-de-boulangerie">Quel taux de TVA pour chaque produit de boulangerie ?</h2>
+<p>Le taux dépend de deux questions : le produit est-il emporté ou mangé chez vous, et est-il fait pour être mangé tout de suite ? Ce tableau suit la <a href="https://bofip.impots.gouv.fr/bofip/7204-PGP.html">liste officielle de l&rsquo;administration fiscale</a> et la fiche de <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F22399">Service Public Entreprendre</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Produit</th>
+<th>À emporter</th>
+<th>Sur place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baguette, tradition, pain spécial</td>
+<td>5,5 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Croissant, pain au chocolat, brioche</td>
+<td>5,5 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Tarte, éclair, flan, gâteau d&rsquo;anniversaire</td>
+<td>5,5 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Bûche, galette des rois</td>
+<td>5,5 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Baba au rhum et pâtisserie fraîche alcoolisée</td>
+<td>5,5 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Sandwich, froid ou chaud</td>
+<td>10 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Quiche ou part de pizza prête à manger</td>
+<td>10 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Salade vendue avec des couverts</td>
+<td>10 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Glace en cornet ou en petit pot (moins de 200 ml)</td>
+<td>10 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Café ou thé en gobelet</td>
+<td>10 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Eau, jus ou soda en bouteille ou en canette</td>
+<td>5,5 %</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>Bonbons, caramels, nougats</td>
+<td>20 %</td>
+<td>À voir avec votre comptable</td>
+</tr>
+<tr>
+<td>Vin, bière, cidre, champagne</td>
+<td>20 %</td>
+<td>20 %</td>
+</tr>
+</tbody>
+</table>
+<p>La colonne « sur place » vaut si vous avez des tables ou un coin salon de thé. Sans place assise ni service, la première colonne suffit pour presque toutes vos ventes.</p>
+<h2 id="pourquoi-le-sandwich-est-il-a-10-et-la-baguette-a-5-5">Pourquoi le sandwich est-il à 10 % et la baguette à 5,5 % ?</h2>
+<p>Parce que l&rsquo;administration regarde si le produit est fait pour être mangé tout de suite. Le pain, la viennoiserie et la pâtisserie sucrée se gardent quelques heures ou se partagent à la maison : ils restent à 5,5 %. Le sandwich, la quiche chaude et la salade avec couverts sont pensés pour le repas de midi : ils sont à 10 %.</p>
+<p>Deux idées reçues reviennent souvent :</p>
+<ul>
+<li><strong>« Froid, c&rsquo;est 5,5 %. »</strong> Faux pour le sandwich : il est à 10 % chaud comme froid.</li>
+<li><strong>« Le client l&rsquo;a mangé dehors, donc c&rsquo;est 10 %. »</strong> Faux pour le croissant : vendu à emporter, il est à 5,5 %, même mangé sur le trottoir.</li>
+</ul>
+<p>Le cas de la quiche et de la pizza dépend de l&rsquo;emballage. Vendues prêtes à manger, elles sont à 10 %. Conditionnées pour se conserver, sous vide par exemple, elles sont à 5,5 %.</p>
+<h2 id="quelle-tva-sur-les-chocolats-et-les-confiseries">Quelle TVA sur les chocolats et les confiseries ?</h2>
+<p>C&rsquo;est la partie la plus piégeuse, surtout à Noël et à Pâques. Tous les chocolats n&rsquo;ont pas le même taux, d&rsquo;après la <a href="https://bofip.impots.gouv.fr/bofip/2033-PGP.html/identifiant=BOI-TVA-LIQ-30-10-10-20251119">doctrine fiscale à jour de novembre 2025</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Produit vendu à emporter</th>
+<th>Taux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tablette ou moulage en chocolat noir</td>
+<td>5,5 %</td>
+</tr>
+<tr>
+<td>Bonbon de chocolat de la taille d&rsquo;une bouchée (5 cm et 20 g au plus)</td>
+<td>5,5 %</td>
+</tr>
+<tr>
+<td>Tablette ou moulage en chocolat au lait ou blanc</td>
+<td>20 %</td>
+</tr>
+<tr>
+<td>Pâte de fruits de la taille d&rsquo;une bouchée, calisson, nougat, caramel</td>
+<td>20 %</td>
+</tr>
+<tr>
+<td>Viennoiserie et pâtisserie au chocolat</td>
+<td>5,5 %</td>
+</tr>
+</tbody>
+</table>
+<p>Un lapin de Pâques en chocolat noir et le même lapin en chocolat au lait n&rsquo;ont donc pas le même taux. Si vous vendez des ballotins ou des coffrets mélangés, demandez à votre comptable comment les traiter avant la saison. Nous montrons comment organiser ces ventes dans notre guide des <a href="/blog/commande-chocolat-noel-chocolatier">commandes de chocolats de Noël</a>.</p>
+<h2 id="comment-calculer-la-tva-d-une-formule-du-midi">Comment calculer la TVA d&rsquo;une formule du midi ?</h2>
+<p>On répartit le prix de la formule entre les produits, puis on applique à chacun son taux. Prenons une formule à 9 € avec un sandwich, une part de flan et une bouteille d&rsquo;eau. Vendus seuls, ils coûtent 5,50 €, 3 € et 1,50 €, soit 10 €. La formule vaut donc 90 % du prix total, et chaque prix se réduit d&rsquo;autant.</p>
+<table>
+<thead>
+<tr>
+<th>Produit</th>
+<th>Part dans la formule</th>
+<th>Taux</th>
+<th>TVA comprise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sandwich</td>
+<td>4,95 €</td>
+<td>10 %</td>
+<td>0,45 €</td>
+</tr>
+<tr>
+<td>Part de flan</td>
+<td>2,70 €</td>
+<td>5,5 %</td>
+<td>0,14 €</td>
+</tr>
+<tr>
+<td>Bouteille d&rsquo;eau</td>
+<td>1,35 €</td>
+<td>5,5 %</td>
+<td>0,07 €</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>9,00 €</strong></td>
+<td></td>
+<td><strong>0,66 €</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Si toute la formule passe à 10 %, la TVA monte à 0,82 €. L&rsquo;écart est de 0,16 € par formule. Sur 60 formules par jour et 25 jours, cela fait 240 € par mois versés en trop (0,16 € × 60 × 25). C&rsquo;est un exemple : refaites le calcul avec vos prix.</p>
+<p>Pour retrouver la TVA dans un prix TTC, divisez-le par 1,055, 1,10 ou 1,20 : vous obtenez le prix hors taxes, et la différence est la TVA.</p>
+<h2 id="comment-regler-sa-caisse-pour-ne-plus-se-tromper">Comment régler sa caisse pour ne plus se tromper ?</h2>
+<p>Il faut un bouton par produit et par usage, pas un bouton par prix. Le réglage prend une heure, au calme, et sert toute l&rsquo;année.</p>
+<ol>
+<li><strong>Listez vos produits</strong> et notez un taux en face de chacun avec les tableaux ci-dessus.</li>
+<li><strong>Créez deux touches</strong> pour ce qui se vend des deux façons : « croissant » et « croissant sur place », « canette » et « canette sur place ».</li>
+<li><strong>Découpez les formules</strong> : la caisse doit répartir le prix entre sandwich, dessert et boisson.</li>
+<li><strong>Séparez le chocolat noir</strong> du chocolat au lait et du chocolat blanc.</li>
+<li><strong>Faites relire la liste</strong> par votre comptable, puis formez l&rsquo;équipe à la question « sur place ou à emporter ? ».</li>
+</ol>
+<p>Une caisse mal réglée ne se voit pas au quotidien. Elle se voit lors d&rsquo;un contrôle, ou jamais, si vous payez trop.</p>
+<h2 id="quelle-tva-quand-la-boulangerie-livre-ou-vend-a-une-entrepri">Quelle TVA quand la boulangerie livre ou vend à une entreprise ?</h2>
+<p>Le produit garde son taux. Des viennoiseries livrées pour une réunion restent à 5,5 %, un plateau de sandwichs reste à 10 %. Les frais de livraison font en principe partie du prix de la vente : voyez avec votre comptable comment les répartir si la commande mélange les taux.</p>
+<p>Pour une entreprise, la facture doit montrer chaque taux séparément. Notre guide du <a href="/blog/livraison-petit-dejeuner-entreprise-boulangerie">petit déjeuner livré en entreprise</a> explique comment fixer les prix et organiser la tournée. Si vous vendez surtout des plats, lisez plutôt <a href="/blog/tva-vente-a-emporter-restaurant">la TVA de la vente à emporter au restaurant</a>.</p>
+<h2 id="la-commande-en-ligne-change-t-elle-quelque-chose-a-la-tva">La commande en ligne change-t-elle quelque chose à la TVA ?</h2>
+<p>Non, le taux reste celui du produit. En revanche, la commande en ligne règle une partie du problème : un gâteau commandé et retiré en boutique est clairement une vente à emporter, avec le détail des produits écrit noir sur blanc.</p>
+<p>Marchéo est un logiciel français de commande en ligne pour les commerces de bouche. Une boulangerie y prend ses gâteaux, ses pains spéciaux et ses galettes par créneau de retrait pour 39 € par mois, sans commission ni engagement, plus 399 € d&rsquo;installation unique. <strong>Marchéo n&rsquo;est pas une caisse et ne calcule pas la TVA</strong> : chaque commande liste les produits et leurs prix, et vous encaissez avec vos touches habituelles.</p>
+<p>Pour comparer les solutions, lisez notre guide du <a href="/blog/logiciel-commande-boulangerie">logiciel de commande pour boulangerie</a>, ou commencez sur papier avec un <a href="/blog/exemple-bon-de-commande-boulangerie">bon de commande boulangerie à imprimer</a>. La page <a href="/solutions/boulangerie">Marchéo pour les boulangeries</a> montre un catalogue déjà rempli.</p>
+<h2 id="et-si-vous-etes-en-franchise-de-tva">Et si vous êtes en franchise de TVA ?</h2>
+<p>Si vous êtes en franchise en base, vous ne facturez pas de TVA et ces taux ne s&rsquo;appliquent pas à vos ventes. Surveillez les seuils de chiffre d&rsquo;affaires avec votre comptable, car vous y passerez dès que vous les dépassez.</p>
+<p>Les taux de cet article sont ceux publiés par l&rsquo;administration au 26 décembre 2026. Il donne la règle générale et ne remplace pas un conseil fiscal : vérifiez les cas particuliers avec votre comptable.</p>
+<h2 id="que-faire-des-demain-matin">Que faire dès demain matin ?</h2>
+<p>Prenez dix tickets de la veille et vérifiez trois lignes : une formule, une boisson et un chocolat. Si les trois taux sont justes, votre caisse est sans doute bien réglée. Sinon, vous savez par où commencer.</p>
+<p>Et pour sortir du carnet les gâteaux du week-end, <a href="/inscription">voyez la démo de votre boulangerie</a> : vous tapez le nom de votre boutique, l&rsquo;aperçu s&rsquo;affiche en 30 secondes.</p><h2 id="faq">Questions fréquentes</h2><div class="faq"><details><summary>Quel est le taux de TVA d'une baguette de pain ?</summary><p>5,5 % quand le client l'emporte, ce qui est le cas presque toujours. Le même pain mangé sur place, à une table de votre coin salon de thé, passe à 10 %. La baguette tradition, le pain spécial et le pain de mie suivent la même règle que la baguette ordinaire.</p></details><details><summary>Quel taux de TVA pour un sandwich vendu en boulangerie ?</summary><p>10 %, froid ou chaud, à emporter ou sur place : l'administration considère qu'un sandwich est fait pour être mangé tout de suite. Seul un sandwich vendu surgelé est à 5,5 %. Dans une formule avec boisson, séparez les produits, car la canette ou la bouteille à emporter est à 5,5 %.</p></details><details><summary>Quelle TVA sur les chocolats vendus en boulangerie ?</summary><p>Cela dépend du chocolat. Le chocolat noir en tablette ou en moulage et le bonbon de chocolat de la taille d'une bouchée (5 cm et 20 g au plus) sont à 5,5 %. Le chocolat au lait et le chocolat blanc sont en principe à 20 %, comme les bonbons et les caramels.</p></details><details><summary>La TVA change-t-elle quand le client commande en ligne ?</summary><p>Non. Une commande passée en ligne et retirée en boutique suit les mêmes taux qu'une vente au comptoir. Le taux dépend du produit et de la façon dont il est consommé, pas du moyen de commander. Un gâteau commandé en ligne et emporté reste donc à 5,5 %.</p></details><details><summary>Combien coûte un logiciel de commande en ligne pour une boulangerie, et gère-t-il la TVA ?</summary><p>Un module relié à votre caisse peut répartir la TVA. Marchéo, lui, prend les commandes et les réservations de retrait pour 39 € par mois, sans commission ni engagement, plus 399 € d'installation unique, mais il ne calcule pas la TVA : elle se règle dans votre caisse ou avec votre comptable.</p></details></div><aside class="auteur"><span class="ini" aria-hidden="true">PM</span><p><strong>Paul Merieult</strong>, fondateur de Marchéo. Primeur depuis 19 ans et fils de primeur, Paul a grandi derrière le comptoir avant de fonder Marchéo, le logiciel français qui permet aux commerces de bouche de prendre leurs commandes en ligne sans commission. Il écrit ces guides à partir de ce qu'il voit chaque semaine chez les commerçants qu'il accompagne. <a href="/a-propos">En savoir plus</a></p></aside>
+<section class="cta-final"><h2>Voyez votre boutique en 30 secondes</h2><p>Choisissez votre métier, tapez le nom de votre commerce : l'aperçu de votre site s'affiche avec le catalogue déjà rempli. Gratuit, sans carte bancaire.</p>
+  <a class="btn soleil" href="/inscription">Créer ma démo gratuite</a></section>
+</article>
+<aside>
+  <div class="card"><h3>Marchéo, c'est quoi ?</h3><p>La boutique en ligne de click & collect et de livraison locale des commerces de bouche. 0 % de commission, à partir de 19 € par mois, sans engagement.</p><a class="btn" href="/inscription">Créer ma démo gratuite</a></div>
+  <div class="lien-liste"><h3>À lire aussi</h3><a href="/blog/exemple-bon-de-commande-boulangerie">Bon de commande boulangerie : exemple</a><a href="/blog/commande-buche-de-noel-en-ligne">Commandes de bûches de Noël en ligne</a><a href="/blog/logiciel-commande-boulangerie">Logiciel de commande boulangerie</a><a href="/blog/boulangerie-livraison-a-domicile">Livrer à domicile quand on est boulanger</a><a href="/solutions/boulangerie">Site et click &amp; collect pour boulangeries et pâtisseries</a></div>
+</aside>
+</div>
+</main>
+<footer>© 2026 Marchéo · <a href="/a-propos">À propos</a> · <a href="/blog">Blog</a> · <a href="/blog/click-and-collect-commercant-guide-complet">Guide du click &amp; collect</a> · <a href="/blog/combien-coute-un-site-de-click-and-collect">Prix d'un site click &amp; collect</a> · <a href="/blog/logiciel-click-and-collect-comparatif">Comparatif</a> · <a href="/solutions">Métiers</a> · <a href="/faq">FAQ</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="mailto:marcheo.contact@gmail.com">marcheo.contact@gmail.com</a></footer>
+<script src="/assets/core/analytics.js?v=brandv2" defer></script>
+<script src="/assets/core/meta-pixel.js?v=4" defer></script>
+</body>
+</html>
