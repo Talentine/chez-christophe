@@ -168,6 +168,14 @@
       "destination": "/contester.html"
     },
     {
+      "source": "/a/:code",
+      "destination": "/api/lien-avis?type=avis&code=:code"
+    },
+    {
+      "source": "/s/:code",
+      "destination": "/api/lien-avis?type=stop&code=:code"
+    },
+    {
       "source": "/avis/:token",
       "destination": "/avis.html?token=:token"
     },

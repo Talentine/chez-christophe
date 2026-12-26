@@ -304,6 +304,12 @@
     <div style="font-size:11px;color:var(--texte-doux);margin-top:10px;padding-top:10px;border-top:1px solid var(--creme-fonce);line-height:1.5;">
       ℹ️ Vous recevrez de toute façon les <strong>SMS de confirmation et de retrait</strong> de votre commande (nécessaires à l'exécution du service).
     </div>
+    <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:11px;line-height:1.5;color:var(--texte-doux);margin-top:8px;">
+      <input type="checkbox" id="avisSmsRefus" style="margin-top:1px;flex-shrink:0;cursor:pointer;width:16px;height:16px;accent-color:var(--vert);">
+      <span>
+        Après votre commande, la boutique peut vous demander votre avis par SMS ou par email. Cochez cette case pour ne pas recevoir ce SMS.
+      </span>
+    </label>
   </div>
 
   <!-- Acceptation CGV -->
@@ -1796,6 +1802,15 @@ async function confirmerCommande() {
       if (btnTxtEl) btnTxtEl.textContent = 'Confirmer la commande →';
       return;
     }
+  }
+
+  // Refus du SMS de demande d'avis (ne bloque jamais la commande)
+  if (commandeId && document.getElementById('avisSmsRefus')?.checked) {
+    fetch(SUPABASE_URL + '/rest/v1/rpc/refuser_avis_sms_commande', {
+      method: 'POST', keepalive: true,
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_commande_id: commandeId })
+    }).catch(() => {});
   }
 
   // EMAIL de confirmation

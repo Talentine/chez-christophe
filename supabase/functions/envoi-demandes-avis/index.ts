@@ -15,11 +15,21 @@
 // tout l'historique. On limite donc aux commandes remises dans
 // les LOOKBACK_DAYS derniers jours (défaut 14).
 //
+// SMS (26/12) : si la boutique a commercants.avis_sms_depuis, la demande part par SMS
+// au lieu de l'email, décomptée du quota SMS du commerçant (quotas_notifications).
+// L'email part comme avant dès que le SMS n'est pas possible : quota épuisé, boutique sans
+// abonnement, commande antérieure à l'activation, numéro absent ou fixe, client désinscrit,
+// SMS d'avis déjà reçu dans les 90 jours, nuit, ou refus de Twilio. Jamais les deux.
+//
 // Actions (POST body { action }) :
 //   - 'cron'  → traite les commandes éligibles (Schedule `0 9-19 * * *`, UTC)
 //   - 'send'  → { commande_id } : (re)envoie pour une commande précise (test)
 //
+//   - 'essai' → { commande_id }, en-tête x-surveillance-secret : SMS d'essai sans les conditions
+//               d'abonnement, de date, d'heure et de délai de 90 jours (le quota est décompté)
+//
 // Variables d'env requises :
+//   TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER (SMS)
 //   RESEND_API_KEY
 //   RESEND_FROM         (optionnel, défaut: 'Marchéo <onboarding@resend.dev>')
 //   SITE_URL            (optionnel, défaut: 'https://xn--marcho-fva.fr')
@@ -30,6 +40,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { heureOk, mobile, nouveauCode, smsRestants, texteSms } from './texte-sms.js';
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')!;
 const RESEND_FROM = Deno.env.get('RESEND_FROM') || 'Marchéo <onboarding@resend.dev>';
@@ -56,6 +67,7 @@ serve(async (req) => {
   try {
     const { action, ...payload } = await req.json().catch(() => ({ action: 'cron' }));
     if (action === 'send') return await actionSend(payload);
+    if (action === 'essai') return await actionEssai(payload, req.headers.get('x-surveillance-secret') || '');
     return await actionCron();
   } catch (e) {
     console.error('[envoi-demandes-avis]', e);
@@ -65,7 +77,7 @@ serve(async (req) => {
 
 // ── HELPERS ─────────────────────────────────────────────────
 
-const SELECT = '*, clients(prenom, email), commercants(nom_boutique, slug, google_place_id)';
+const SELECT = '*, clients(id, prenom, email, telephone, opt_out_sms, avis_sms_refus_at), commercants(id, nom_boutique, slug, google_place_id, offre, pays, abonnement_actif, avis_sms_depuis)';
 
 // Expéditeur au nom de la boutique : « Boucherie X via Marchéo <adresse> ».
 function expediteur(boutique?: string) {
@@ -90,11 +102,16 @@ async function sendMail(to: string, subject: string, html: string, from = RESEND
 interface Cmd {
   id: string;
   numero: string;
+  created_at: string;
+  avis_code: string | null;
   review_token: string | null;
   remise_le: string | null;
   avis_demande_envoyee_at: string | null;
-  clients?: { prenom?: string; email?: string } | null;
-  commercants?: { nom_boutique?: string; slug?: string; google_place_id?: string | null } | null;
+  clients?: { id?: string; prenom?: string; email?: string; telephone?: string | null; opt_out_sms?: boolean; avis_sms_refus_at?: string | null } | null;
+  commercants?: {
+    id?: string; nom_boutique?: string; slug?: string; google_place_id?: string | null;
+    offre?: string; pays?: string; abonnement_actif?: boolean; avis_sms_depuis?: string | null;
+  } | null;
 }
 
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -141,7 +158,90 @@ function buildAvisHtml(c: Cmd) {
 </body></html>`;
 }
 
+// ── SMS ─────────────────────────────────────────────────────
+const SMS_COUT_CENTS = 7;           // même valeur que notify-client
+const SMS_DELAI_CLIENT_JOURS = 90;  // un client régulier n'use pas le quota à chaque commande
+
+async function envoyerTwilio(to: string, message: string) {
+  const sid = Deno.env.get('TWILIO_ACCOUNT_SID');
+  const jeton = Deno.env.get('TWILIO_AUTH_TOKEN');
+  const de = Deno.env.get('TWILIO_PHONE_NUMBER');
+  if (!sid || !jeton || !de) return { ok: false, erreur: 'Secrets Twilio manquants' };
+  try {
+    const r = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
+      method: 'POST',
+      headers: { 'Authorization': 'Basic ' + btoa(`${sid}:${jeton}`), 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ To: to, From: de, Body: message }).toString(),
+    });
+    const d = await r.json();
+    if (!r.ok || d.code) return { ok: false, erreur: String(d.message || 'Erreur Twilio') };
+    return { ok: true, id: d.sid as string };
+  } catch (e) {
+    return { ok: false, erreur: String(e) };
+  }
+}
+
+// Rend { sent, canal } si le SMS est parti, sinon { raison } et l'email prend le relais.
+async function essayerSms(c: Cmd, essai = false): Promise<{ sent?: true; canal?: 'sms'; raison?: string }> {
+  const b = c.commercants, cl = c.clients;
+  if (!b?.id || !cl?.id) return { raison: 'client ou boutique absent' };
+  if (!essai) {
+    if (!b.avis_sms_depuis) return { raison: 'sms non activé' };
+    if (!b.abonnement_actif) return { raison: 'boutique sans abonnement' };
+    if (new Date(c.created_at) < new Date(b.avis_sms_depuis)) return { raison: 'commande avant activation' };
+    if (c.avis_demande_envoyee_at) return { raison: 'déjà demandé' };
+    if (!heureOk()) return { raison: 'nuit' };
+  }
+  if (cl.opt_out_sms || cl.avis_sms_refus_at) return { raison: 'client désinscrit' };
+  const to = mobile(cl.telephone, b.pays || 'FR');
+  if (!to) return { raison: 'pas de mobile' };
+
+  if (!essai) {
+    const depuis = new Date(Date.now() - SMS_DELAI_CLIENT_JOURS * 86400_000).toISOString();
+    const { data: recents, error } = await supabase.from('notifications_envoyees').select('id')
+      .eq('client_id', cl.id).eq('template_nom', 'avis_commande').eq('statut', 'envoyee').gte('sent_at', depuis).limit(1);
+    if (error) return { raison: 'historique illisible' };
+    if (recents?.length) return { raison: 'sms récent' };
+  }
+
+  const { data: ligne, error: errQuota } = await supabase.from('quotas_notifications').select('sms_envoyes, sms_quota')
+    .eq('commercant_id', b.id).eq('mois', new Date().toISOString().slice(0, 7)).maybeSingle();
+  if (errQuota) return { raison: 'quota illisible' };
+  if (smsRestants(b.offre, ligne) <= 0) return { raison: 'quota épuisé' };
+
+  // La commande est réservée avant l'envoi : deux passages simultanés n'envoient pas deux SMS.
+  const code = c.avis_code || nouveauCode();
+  let reserver = supabase.from('commandes')
+    .update({ avis_code: code, avis_demande_envoyee_at: new Date().toISOString() }).eq('id', c.id);
+  if (!essai) reserver = reserver.is('avis_demande_envoyee_at', null);
+  const { data: reservee, error: errReserve } = await reserver.select('id');
+  if (errReserve) return { raison: 'réservation impossible' };
+  if (!reservee?.length) return { sent: true, canal: 'sms' }; // un autre passage s'en occupe
+
+  const texte = texteSms(b.nom_boutique, lienAvis(c).google, `${SITE_URL}/a/${code}`, `${SITE_URL}/s/${code}`);
+  const res = await envoyerTwilio(to, texte);
+  if (res.ok) {
+    const { error } = await supabase.rpc('incrementer_quota_notif', { p_commercant_id: b.id, p_canal: 'sms', p_cost_cents: SMS_COUT_CENTS });
+    if (error) console.error('quota avis sms', c.id, error.message);
+  }
+  const { error: errTrace } = await supabase.from('notifications_envoyees').insert({
+    commercant_id: b.id, client_id: cl.id, canal: 'sms', template_nom: 'avis_commande', message: texte,
+    statut: res.ok ? 'envoyee' : 'echec', erreur: res.erreur || null,
+    cost_cents: res.ok ? SMS_COUT_CENTS : 0, provider_id: res.id || null,
+  });
+  if (errTrace) console.error('trace avis sms', c.id, errTrace.message);
+  if (res.ok) return { sent: true, canal: 'sms' };
+
+  // SMS refusé : on rend la commande, l'email part à la place.
+  await supabase.from('commandes').update({ avis_demande_envoyee_at: c.avis_demande_envoyee_at }).eq('id', c.id);
+  return { raison: 'twilio : ' + res.erreur };
+}
+
 async function sendForCommande(c: Cmd) {
+  if (c.review_token && c.commercants?.avis_sms_depuis) {
+    const sms = await essayerSms(c);
+    if (sms.sent) return sms;
+  }
   const email = c.clients?.email;
   if (!email) return { skipped: 'no email' };
   if (!c.review_token) return { skipped: 'no token' };
@@ -159,6 +259,22 @@ async function actionSend({ commande_id }: { commande_id?: string }) {
   const { data, error } = await supabase.from('commandes').select(SELECT).eq('id', commande_id).single();
   if (error) return json({ error: error.message }, 404);
   return json(await sendForCommande(data as Cmd));
+}
+
+// ── ACTION : essai (SMS vers une commande de test) ──────────
+async function actionEssai({ commande_id }: { commande_id?: string }, secret: string) {
+  const { default: postgres } = await import('npm:postgres@3.4.4');
+  const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
+  try {
+    const [s] = await sql`select decrypted_secret v from vault.decrypted_secrets where name = 'surveillance_secret'`;
+    if (!s?.v || secret !== s.v) return json({ error: 'non autorisé' }, 401);
+  } finally {
+    await sql.end({ timeout: 2 });
+  }
+  if (!commande_id) return json({ error: 'commande_id requis' }, 400);
+  const { data, error } = await supabase.from('commandes').select(SELECT).eq('id', commande_id).single();
+  if (error) return json({ error: error.message }, 404);
+  return json(await essayerSms(data as Cmd, true));
 }
 
 // ── ACTION : cron quotidien ─────────────────────────────────
