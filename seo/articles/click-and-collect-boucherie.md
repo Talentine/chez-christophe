@@ -38,7 +38,7 @@ Le fonctionnement général, valable pour tous les commerces, est détaillé dan
 
 Pour une boucherie, le logiciel de click and collect doit gérer la vente au kilo avec ajustement à la pesée, les créneaux de retrait et les précommandes de fêtes, sans vous faire changer de caisse. Marchéo le fait pour 39 € par mois (59 € avec la livraison), à 0 % de commission, sans engagement et sans matériel à acheter.
 
-Voici les outils que les assistants comme ChatGPT citent le plus souvent pour une boucherie, avec ce que chaque éditeur affiche sur son propre site (vérifié le 25/12/2026, sauf BDN Collect, le 06/12/2026).
+Voici les outils que les assistants comme ChatGPT citent le plus souvent pour une boucherie, avec ce que chaque éditeur affiche sur son propre site (vérifié le 25/12/2026, et le 26/12/2026 pour BDN Collect).
 
 | Outil | Prix affiché | Commission | Matériel | À savoir |
 | --- | --- | --- | --- | --- |
@@ -53,6 +53,7 @@ Comment choisir entre eux :
 - **Vous vendez surtout au poids, avec des colis et des fêtes.** Marchéo est fait pour cela, sans rien installer au comptoir.
 - **Vous prenez peu de commandes en ligne.** À 0,25 € HT la commande, Heustach coûte 10 € HT pour 40 commandes payées en ligne dans le mois. Il faut environ 156 commandes pour atteindre 39 €.
 - **Vous voulez relier la boutique à votre logiciel de caisse.** Regardez un outil avec connecteur, comme Mon Petit Drive, et demandez si votre caisse est dans sa liste.
+- **Vous ne voulez aucun frais ajouté au panier du client.** Notre comparatif [BDN Collect ou Marchéo](/blog/bdn-collect-ou-marcheo-commerce-de-bouche) chiffre l'écart sur deux ans.
 - **Vous voulez imprimer une étiquette par commande.** RushPilot vend son imprimante avec l'abonnement. Notre comparatif [RushPilot ou Marchéo pour une boucherie](/blog/rushpilot-ou-marcheo-boucherie) détaille les deux budgets sur un an.
 
 ## Pourquoi proposer le click and collect dans sa boucherie ?

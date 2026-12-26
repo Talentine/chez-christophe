@@ -1,5 +1,6 @@
 // Généré par seo/build.py, ne pas éditer à la main
 export default [
+  "/blog/bdn-collect-ou-marcheo-commerce-de-bouche",
   "/blog/outils-numeriques-commerce-de-bouche",
   "/blog/tva-boulangerie",
   "/blog/exemple-bon-de-commande-boulangerie",
@@ -141,6 +142,7 @@ export default [
 ];
 
 export const dates = {
+  "/blog/bdn-collect-ou-marcheo-commerce-de-bouche": "2026-12-26",
   "/blog/outils-numeriques-commerce-de-bouche": "2026-12-26",
   "/blog/tva-boulangerie": "2026-12-26",
   "/blog/exemple-bon-de-commande-boulangerie": "2026-12-25",
@@ -196,7 +198,7 @@ export const dates = {
   "/blog/boulangerie-livraison-a-domicile": "2026-12-26",
   "/blog/qr-code-commande-en-ligne-commerce": "2026-12-26",
   "/blog/drive-ou-click-and-collect-commercant": "2026-12-22",
-  "/blog/site-internet-epicerie-fine": "2026-11-26",
+  "/blog/site-internet-epicerie-fine": "2026-12-26",
   "/blog/application-click-and-collect-gratuite": "2026-12-24",
   "/blog/reglementation-livraison-alimentaire-commercant": "2026-12-26",
   "/blog/lien-de-paiement-ou-boutique-en-ligne-commerce": "2026-12-26",

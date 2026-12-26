@@ -4,7 +4,7 @@ titre_court: "Créer le site internet de son épicerie fine"
 meta_title: "Site internet épicerie fine : pages, coffrets et prix"
 description: "Site internet épicerie fine : quelles pages créer, comment montrer producteurs et coffrets, vendre en local ou expédier, et combien ça coûte vraiment."
 date: 2026-11-23
-modified: 2026-11-26
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🫒
 keywords:
@@ -18,18 +18,22 @@ metiers:
   - epicerie
 faq:
   - q: "Quel outil pour créer le site internet d'une épicerie fine ?"
-    r: "Tout dépend de l'endroit où vivent vos clients. Pour une clientèle locale qui vient chercher ses produits ou se fait livrer dans le quartier, un logiciel métier comme Marchéo suffit : 19 € par mois pour un site vitrine, 39 € avec le click & collect et la réservation, 59 € avec la livraison, sans engagement et avec 0 % de commission, plus des frais d'installation uniques de 249, 399 ou 549 €. Pour expédier des colis dans toute la France, une solution d'e-commerce généraliste comme Shopify ou WooCommerce est plus adaptée, car Marchéo ne gère pas les transporteurs."
+    r: "Pour une clientèle locale, Marchéo réunit le site et la boutique en ligne : 19 € par mois en vitrine, 39 € avec le click & collect et la réservation, 59 € avec le click & collect et la livraison, sans engagement ni commission, plus 249, 399 ou 549 € d'installation unique. Pour expédier des colis dans toute la France, Shopify ou WooCommerce conviennent mieux, car Marchéo ne gère pas les transporteurs."
   - q: "Faut-il acheter du matériel pour prendre les commandes sur le site d'une épicerie fine ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels."
   - q: "Combien coûte un site internet pour une épicerie fine ?"
     r: "De quelques dizaines d'euros par mois avec un constructeur généraliste à plusieurs milliers d'euros avec une agence. Un logiciel métier à abonnement fixe comme Marchéo coûte 19 à 59 € par mois, sans commission et sans engagement, avec des frais d'installation uniques de 249 à 549 € selon la formule."
+  - q: "Comment vendre les coffrets de mon épicerie fine en ligne sans commission ?"
+    r: "Avec une boutique en ligne à votre nom plutôt qu'une place de marché. Le client choisit son coffret, sa date et son créneau de retrait, puis paie en ligne ou au retrait. Marchéo le permet pour 39 € par mois, sans commission et sans engagement, plus 399 € d'installation unique. Seuls les frais de carte du prestataire de paiement s'ajoutent si le client règle en ligne."
   - q: "Peut-on vendre de l'alcool sur le site d'une épicerie fine ?"
     r: "Oui, si votre licence le permet. Vendre du vin ou des spiritueux à emporter, y compris par commande en ligne, suppose d'avoir la licence adaptée. Vérifiez votre situation auprès de votre mairie ou des douanes avant de mettre ces produits en ligne, et affichez la mention sur l'abus d'alcool."
 ---
 
-Un site internet d'épicerie fine sert à être trouvé par les clients du quartier, à montrer vos producteurs et vos coffrets, et à prendre les commandes à l'avance, surtout pour les fêtes. Pour une clientèle locale, quatre ou cinq pages et une commande avec retrait en boutique suffisent. Avec un logiciel métier comme Marchéo, cela coûte 19 à 59 € par mois, sans commission et sans matériel à acheter.
+Un site internet d'épicerie fine tient en cinq pages : accueil, sélection, coffrets, producteurs et infos pratiques, avec la commande et le retrait en boutique pour une clientèle locale. Avec Marchéo, il coûte 19 € par mois en vitrine, 39 € avec le click & collect ou 59 € avec la livraison, sans commission et sans matériel à acheter, plus une installation unique de 249 à 549 €.
 
 La méthode valable pour tous les commerces est dans notre guide complet de la [création du site internet d'un commerce](/blog/creation-site-internet-commerce). Ici, on parle de ce qui change dans une épicerie fine : des centaines de références, des producteurs à raconter, des coffrets cadeaux et une question clé, vendre en local ou expédier des colis.
+
+![Site internet épicerie fine, les cinq pages à créer : accueil, sélection de 30 à 50 produits, coffrets par budget, producteurs et infos pratiques](/assets/blog/site-internet-epicerie-fine/site-internet-epicerie-fine-cinq-pages.webp)
 
 ## Pourquoi une épicerie fine a-t-elle besoin d'un site internet ?
 
@@ -75,7 +79,7 @@ Quatre ou cinq pages suffisent. Le client veut savoir ce que vous vendez, d'où 
 - **Vos producteurs** : quelques portraits courts, c'est la page qui donne envie de pousser la porte.
 - **Infos pratiques** : paiement, zone de livraison si vous livrez, allergènes, mentions légales.
 
-Les mentions légales, les conditions de vente et l'information sur les allergènes sont détaillées dans notre article sur les [obligations légales d'une boutique en ligne](/blog/obligations-legales-boutique-en-ligne-commercant).
+Le prix doit être lisible toutes taxes comprises, avec le prix au kilo ou au litre quand il s'applique : le ministère de l'Économie rappelle les [règles d'affichage des prix](https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-un-commerce/professionnels-quelles-sont-vos-obligations-en-matiere-daffichage-des-prix). Les mentions légales, les conditions de vente et l'information sur les allergènes sont détaillées dans notre article sur les [obligations légales d'une boutique en ligne](/blog/obligations-legales-boutique-en-ligne-commercant).
 
 ## Faut-il mettre toutes ses références en ligne ?
 
@@ -87,7 +91,7 @@ Avec Marchéo, la démo de l'épicerie arrive avec un catalogue déjà rempli (�
 
 Par budget, c'est ainsi que le client raisonne. Proposez trois ou quatre formules, par exemple un petit coffret, un coffret dégustation et un grand panier garni, avec une photo réelle et la liste du contenu. Ajoutez un champ de commentaire pour le message à glisser dans le coffret.
 
-Pour les fêtes, ouvrez les commandes plusieurs semaines avant, avec des créneaux de retrait sur les jours les plus chargés. Pour limiter les coffrets jamais récupérés, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. La composition, les prix et le calendrier sont détaillés dans notre guide des [coffrets d'épicerie fine de Noël en précommande](/blog/coffret-epicerie-fine-noel-precommande). Les autres idées de saison sont dans notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche).
+Pour les fêtes, annoncez vos coffrets plusieurs semaines avant, puis ouvrez les retraits : avec Marchéo, le client choisit un créneau dans les deux semaines qui viennent. Pour limiter les coffrets jamais récupérés, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. La composition, les prix et le calendrier sont détaillés dans notre guide des [coffrets d'épicerie fine de Noël en précommande](/blog/coffret-epicerie-fine-noel-precommande). Les autres idées de saison sont dans notre guide des [précommandes de fêtes pour les commerces de bouche](/blog/precommandes-fetes-noel-commerce-bouche).
 
 ## Combien coûte un site internet pour une épicerie fine ?
 
@@ -97,9 +101,9 @@ Le prix dépend de qui fait le site et de ce qu'il doit faire. Voici les grandes
 | --- | --- | --- |
 | Constructeur généraliste (Wix, WordPress, Shopify) | Quelques dizaines d'euros par mois | Adapté à l'expédition, créneaux de retrait à configurer vous-même |
 | Agence ou freelance | De quelques centaines à plusieurs milliers d'euros | Sur mesure, mais chaque modification se paie |
-| Logiciel métier comme Marchéo | 19, 39 ou 59 € par mois, sans engagement | Pensé pour la vente locale, 0 % de commission |
+| **Marchéo** | 19, 39 ou 59 € par mois, sans engagement, plus l'installation | Pensé pour la vente locale, 0 % de commission |
 
-Chez Marchéo, les frais d'installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click & Collect avec Réservation, 549 € pour le Click & Collect avec Livraison. Le détail des postes de dépense est dans notre article sur [ce que coûte un site de click and collect](/blog/combien-coute-un-site-de-click-and-collect).
+Chez Marchéo, les frais d'installation sont uniques : 249 € pour la Vitrine, 399 € pour le Click & Collect avec Réservation, 549 € pour le Click & Collect avec Livraison. Le détail des postes de dépense est dans notre article sur [ce que coûte un site de click and collect](/blog/combien-coute-un-site-de-click-and-collect). Certains outils ajoutent aussi un frais au panier du client : le comparatif [BDN Collect ou Marchéo](/blog/bdn-collect-ou-marcheo-commerce-de-bouche) montre ce que cela change.
 
 ## Que faut-il pour démarrer, et que ne faut-il pas ?
 
@@ -118,4 +122,4 @@ Reliez d'abord le site à votre fiche Google Business, qui apparaît sur la cart
 
 ## Par où commencer cette semaine ?
 
-Commencez par voir à quoi ressemblerait votre site. Sur [la page d'inscription](/inscription), choisissez « épicerie », tapez le nom de votre boutique, et l'aperçu s'affiche en 30 secondes, gratuitement. Vous ajoutez ensuite vos produits et vos coffrets à votre rythme, à temps pour les commandes de fin d'année. Toutes les fonctions prévues pour votre métier sont sur la page [Marchéo pour les épiceries](/solutions/epicerie).
+Commencez par voir à quoi ressemblerait votre site. Sur [la page d'inscription](/inscription), choisissez « épicerie », tapez le nom de votre boutique, et l'aperçu s'affiche en 30 secondes, gratuitement. Vous ajoutez ensuite vos produits et vos coffrets à votre rythme, en commençant par vos dix meilleures ventes. Toutes les fonctions prévues pour votre métier sont sur la page [Marchéo pour les épiceries](/solutions/epicerie).
