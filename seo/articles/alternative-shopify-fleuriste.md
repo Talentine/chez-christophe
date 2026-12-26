@@ -3,7 +3,7 @@ title: "Alternative à Shopify pour un fleuriste : que choisir ?"
 titre_court: "Alternative à Shopify pour fleuriste"
 description: "Quelle alternative à Shopify pour un fleuriste de quartier ? Wix, WooCommerce ou Marchéo : coûts, retrait, livraison locale et cas où Shopify reste meilleur."
 date: 2026-10-31
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 💐
 keywords:
@@ -69,7 +69,7 @@ C'est par exemple adapté si vous vendez des fleurs séchées, des bougies, des 
 
 Un logiciel local est préférable si la plupart de vos clients habitent à quelques kilomètres de votre boutique. Vous n'avez pas besoin d'un transporteur, mais d'un moyen simple de prendre la commande et de savoir quand la préparer.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue fleuriste est déjà rempli, avec des bouquets par budget, des compositions et des plantes. Le client commande en 30 secondes sans créer de compte et écrit son message pour la carte dans la note de la commande.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue fleuriste est déjà rempli, avec des bouquets par budget, des compositions et des plantes. Le client commande en 30 secondes et écrit son message pour la carte dans la note de la commande.
 
 Pour une gerbe ou un bouquet de mariée, vous pouvez demander le paiement en ligne ou activer l'empreinte bancaire. Cette option bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis la somme est libérée 24 heures après le retrait.
 

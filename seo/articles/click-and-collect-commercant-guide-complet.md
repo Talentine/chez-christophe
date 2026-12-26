@@ -5,7 +5,7 @@ description: "Click and collect, ça veut dire quoi pour un commerçant ? La dé
 meta_title: "Click and collect, ça veut dire quoi ? Définition, exemple"
 meta_description: "Click and collect, ça veut dire quoi ? Le client commande en ligne et retire en boutique. Les 5 étapes, un exemple chiffré en boucherie et les prix."
 date: 2026-10-21
-modified: 2026-12-25
+modified: 2026-12-26
 rubrique: Guide complet
 emoji: 🛒
 keywords:
@@ -139,7 +139,7 @@ Pour faire du click and collect, il vous faut un téléphone, une liste de produ
 | Vos produits phares avec leurs prix | Pas de développeur ni d'agence |
 | Des créneaux de retrait et un nombre de commandes par créneau | Pas de commission sur chaque commande |
 | Un coin de la boutique pour les commandes prêtes | Pas d'application à faire télécharger à vos clients |
-| Un QR code et un lien à partager | Pas de compte à créer pour vos clients |
+| Un QR code et un lien à partager | Pas d'application à installer pour vos clients |
 
 Attention à une confusion fréquente : « sans matériel » veut dire que vous n'achetez pas d'équipement pour recevoir et gérer les commandes. Si un client paie par carte au retrait, il le fait avec le terminal de paiement que vous utilisez déjà en boutique. Et vous gardez votre caisse actuelle : notre article [faut-il changer de caisse pour faire du click and collect](/blog/click-and-collect-sans-changer-de-caisse) compare le module de caisse et l'outil séparé.
 

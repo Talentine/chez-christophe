@@ -5,7 +5,7 @@ description: "Ce qu'un site de boulangerie doit faire en 2026 : commandes de gâ
 meta_title: "Création site internet boulangerie : commandes en ligne"
 meta_description: "Création du site internet d'une boulangerie pâtisserie : pages, commandes de gâteaux et de bûches en ligne, créneaux de retrait et prix, sans commission."
 date: 2026-08-30
-modified: 2026-12-20
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🥖
 keywords:
@@ -57,7 +57,7 @@ Trois cas où un autre outil convient mieux que Marchéo : vous voulez une appli
 
 ## Application ou lien à votre nom : que faut-il vraiment ?
 
-Un lien et un QR code suffisent dans la plupart des boulangeries. Le client ouvre votre boutique dans son navigateur et commande en 30 secondes, sans créer de compte et sans rien télécharger. C'est le choix de Marchéo.
+Un lien et un QR code suffisent dans la plupart des boulangeries. Le client ouvre votre boutique dans son navigateur et commande en 30 secondes sans rien télécharger. C'est le choix de Marchéo.
 
 - **Ce que Marchéo fait.** Une boutique en ligne à l'adresse de votre boulangerie, un QR code pour le comptoir et la vitrine, des SMS aux clients.
 - **Ce qu'il ne fait pas.** Pas d'application mobile à télécharger au nom de votre boulangerie, donc pas de notifications envoyées par une application.
@@ -97,7 +97,7 @@ La méthode complète, valable pour tous les commerces, est dans notre guide de 
 
 Il doit prendre la commande sans vous interrompre, la garantir, respecter votre production et se gérer depuis le fournil. Le carnet, lui, coûte du temps au comptoir le samedi à 10 h, et un fraisier en vitrine à moitié prix quand la cliente ne vient pas.
 
-- **Prendre la commande sans vous interrompre.** La cliente choisit le fraisier, la taille et l'heure de retrait du dimanche, en 30 secondes, sans créer de compte.
+- **Prendre la commande sans vous interrompre.** La cliente choisit le fraisier, la taille et l'heure de retrait du dimanche, en 30 secondes.
 - **Respecter votre production.** Des créneaux de retrait avec une capacité : dix gâteaux au maximum le samedi, cinq le dimanche. Quand c'est complet, le client voit le créneau suivant.
 - **Se gérer depuis le fournil.** Masquer un produit épuisé, changer un prix, fermer un créneau, depuis le téléphone.
 - **Être trouvé sur Google.** Une adresse en ligne avec vos horaires et vos photos, reliée à votre fiche Google : les réglages sont dans notre guide de [la fiche Google Business pour un commerce de bouche](/blog/fiche-google-business-commerce-bouche).

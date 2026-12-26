@@ -5,7 +5,7 @@ description: "Boucherie et livraison à domicile : zone, créneaux, froid, colis
 meta_title: "Boucherie livraison à domicile : le guide du boucher"
 meta_description: "Lancer la livraison à domicile dans votre boucherie : froid, zone, créneaux, colis, poids réel et frais. Sans plateforme, sans commission, sans matériel."
 date: 2026-10-31
-modified: 2026-12-21
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -174,7 +174,7 @@ Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'
 
 Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au poids, colis de viande, créneaux, catalogue boucherie déjà rempli.
 
-Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes.
 
 Un exemple réel : la [Boucherie Pantalacci à Propriano](/blog/boucherie-pantalacci-propriano-commande-en-ligne) propose le retrait en boutique et la livraison à domicile autour de sa commune, depuis la même boutique en ligne.
 

@@ -3,7 +3,7 @@ title: "Faut-il une application mobile pour son commerce de bouche ?"
 titre_court: "Application mobile ou site de commande"
 description: "Application mobile ou site de commande en ligne pour un commerce ? Comparatif honnête : téléchargement, coût, notifications, fidélité, et quand chacun convient."
 date: 2026-11-25
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Guide
 emoji: 📱
 keywords:
@@ -25,7 +25,7 @@ faq:
   - q: "Faut-il acheter du matériel pour prendre des commandes en ligne ?"
     r: "Non. Avec un site de commande comme Marchéo, aucune tablette, imprimante ou caisse n'est à acheter. Les commandes arrivent par notification sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait par carte, vous encaissez avec la caisse et le terminal que vous avez déjà."
   - q: "Mes clients doivent-ils télécharger une application pour commander sur Marchéo ?"
-    r: "Non. La boutique Marchéo est un site : elle s'ouvre dans le navigateur du téléphone, par un lien, une recherche Google ou un QR code. Le client commande en 30 secondes sans créer de compte. S'il le souhaite, il peut ajouter la boutique à l'écran d'accueil de son téléphone pour la retrouver comme une icône, sans passer par l'App Store."
+    r: "Non. La boutique Marchéo est un site : elle s'ouvre dans le navigateur du téléphone, par un lien, une recherche Google ou un QR code. Le client commande en 30 secondes. S'il le souhaite, il peut ajouter la boutique à l'écran d'accueil de son téléphone pour la retrouver comme une icône, sans passer par l'App Store."
   - q: "Combien coûte une application mobile pour un commerce ?"
     r: "Une application développée sur mesure par une agence se chiffre souvent en milliers d'euros, avec de la maintenance chaque année. Une application proposée par un éditeur spécialisé se paie par abonnement mensuel, parfois avec des frais par commande. Un site de commande en ligne coûte en général moins cher : avec Marchéo, 39 ou 59 € par mois sans commission. Comparez toujours le coût total sur un an."
 ---
@@ -40,7 +40,7 @@ La différence tient à l'installation. Une application mobile se télécharge d
 
 Pour le client, les deux se ressemblent : une liste de produits, un panier, un créneau, un paiement. C'est le chemin pour y arriver qui change.
 
-- **Avec une application**, le client cherche votre commerce dans le magasin d'applications, télécharge, ouvre, crée souvent un compte, puis commande.
+- **Avec une application**, le client cherche votre commerce dans le magasin d'applications, télécharge, ouvre, puis commande.
 - **Avec un site de commande**, le client clique sur un lien (fiche Google, Instagram, SMS) ou scanne un QR code, puis commande.
 
 Quand un commerçant demande « une application de commande en ligne », il cherche souvent un outil pour prendre des commandes, pas forcément une icône dans l'App Store. Les deux mots sont utilisés l'un pour l'autre.
@@ -52,7 +52,7 @@ Le site de commande convient à la majorité des commerces de quartier, et l'app
 | Critère | Application mobile à votre nom | Site de commande en ligne (ex. Marchéo) |
 | --- | --- | --- |
 | Accès pour le client | Téléchargement dans l'App Store ou Google Play | Lien, recherche Google ou QR code, rien à installer |
-| Première commande | Plusieurs étapes, souvent un compte à créer | En 30 secondes, sans compte client |
+| Première commande | Plusieurs étapes, à commencer par le téléchargement | En 30 secondes, dans le navigateur |
 | Visible sur Google | Non, l'application n'apparaît pas dans les résultats | Oui, c'est aussi votre site internet |
 | Rappels aux habitués | Notifications de l'application | SMS et e-mails, notifications si le client les active |
 | Programme de fidélité | Souvent inclus | Selon l'outil |
@@ -82,7 +82,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Concrètement, avec Marchéo :
 
-- le client commande en 30 secondes, sans créer de compte et sans rien télécharger ;
+- le client commande en 30 secondes sans rien télécharger ;
 - il peut ajouter votre boutique à l'écran d'accueil de son téléphone, pour la retrouver comme une icône ;
 - vous recevez chaque commande par notification sur le téléphone ou l'ordinateur que vous avez déjà ;
 - une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège les grosses commandes et se libère 24 h après le retrait.

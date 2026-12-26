@@ -5,7 +5,7 @@ description: "Fromagerie et livraison à domicile : quoi livrer, plateaux et rac
 meta_title: "Fromagerie livraison à domicile : le guide du fromager"
 meta_description: "Lancer la livraison à domicile dans votre fromagerie : plateaux, raclettes, froid, zone, créneaux, frais et Noël. Sans plateforme et sans commission."
 date: 2026-11-17
-modified: 2026-12-17
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🧀
 keywords:
@@ -145,7 +145,7 @@ Concrètement, pour une fromagerie :
 - **59 € par mois** pour la formule Click & Collect + Livraison, sans engagement, avec 549 € de frais d'installation uniques.
 - **0 % de commission** sur vos ventes.
 - **Zone, créneaux, minimum et frais** réglés par vous, et une tournée qui regroupe les adresses.
-- **Le client commande en 30 secondes**, sans créer de compte.
+- **Le client commande en 30 secondes**, sans application à installer.
 - **Le retrait en boutique** reste possible dans la même boutique en ligne.
 
 Si vous n'avez pas encore de site, notre article sur le [site internet d'une fromagerie](/blog/site-internet-fromagerie) explique quelles pages créer.

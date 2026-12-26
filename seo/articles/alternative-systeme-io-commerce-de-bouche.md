@@ -3,6 +3,7 @@ title: "Alternative à Systeme.io pour un commerce de bouche : que choisir ?"
 titre_court: "Alternative à Systeme.io commerce de bouche"
 description: "Systeme.io convient-il à une boulangerie ou un boucher qui veut vendre en ligne ? Ce qu'il fait bien, ce qui manque pour le retrait et l'alternative locale."
 date: 2026-12-15
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🔀
 keywords:
@@ -76,7 +77,7 @@ C'est aussi un bon outil pour envoyer une lettre d'information à vos clients et
 
 Un logiciel de commande local est préférable quand vos ventes en ligne sont des retraits en boutique ou des livraisons dans votre quartier. Vous n'avez pas besoin d'un tunnel de vente, mais d'un carnet de commandes en ligne qui se remplit seul, créneau par créneau.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue de votre métier est déjà rempli : pains et viennoiseries pour une boulangerie, morceaux au kilo pour une boucherie, fruits et légumes pour un primeur. Le client commande en 30 secondes, sans créer de compte, et choisit son créneau.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue de votre métier est déjà rempli : pains et viennoiseries pour une boulangerie, morceaux au kilo pour une boucherie, fruits et légumes pour un primeur. Le client commande en 30 secondes, et choisit son créneau.
 
 Pour les grosses commandes, vous pouvez activer l'empreinte bancaire. Elle bloque une partie du panier sans débiter le client, puis la somme est libérée 24 heures après le retrait. Elle réduit les commandes jamais retirées.
 

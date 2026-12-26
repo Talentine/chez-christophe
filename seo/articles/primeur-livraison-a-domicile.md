@@ -5,7 +5,7 @@ description: "Primeur et livraison à domicile : paniers de légumes, zone, cré
 meta_title: "Primeur livraison à domicile : le guide des paniers livrés"
 meta_description: "Lancer la livraison à domicile chez un primeur : paniers de légumes, zone, créneaux, prix au poids et frais. Sans plateforme, sans commission, sans matériel."
 date: 2026-11-15
-modified: 2026-12-17
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🥕
 keywords:
@@ -152,7 +152,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au kilo, paniers à prix fixe, créneaux, catalogue primeur déjà rempli.
 
-Vous mettez en ligne vos paniers à prix fixe et vos produits au kilo, puis vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+Vous mettez en ligne vos paniers à prix fixe et vos produits au kilo, puis vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes.
 
 | Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
 | --- | --- | --- | --- |

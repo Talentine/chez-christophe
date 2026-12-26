@@ -690,7 +690,7 @@ def build_metiers(metiers: list[dict], arts: list[dict]) -> list[str]:
 SOLUTIONS_INTRO = """
 ## Pourquoi une page par métier ?
 
-Parce qu'un commerçant ne cherche pas « un logiciel de click & collect », il cherche **comment prendre les commandes de gâteaux du week-end** ou **comment livrer ses paniers dans le quartier**. Chaque page décrit ce que Marchéo change concrètement pour ce métier, ce qui est inclus, et ce que ça coûte. Le principe reste le même partout : vos clients commandent depuis leur téléphone en 30 secondes, sans créer de compte, et viennent retirer à l'heure choisie ou se font livrer dans votre zone. Vous gardez 100 % de vos ventes.
+Parce qu'un commerçant ne cherche pas « un logiciel de click & collect », il cherche **comment prendre les commandes de gâteaux du week-end** ou **comment livrer ses paniers dans le quartier**. Chaque page décrit ce que Marchéo change concrètement pour ce métier, ce qui est inclus, et ce que ça coûte. Le principe reste le même partout : vos clients commandent depuis leur téléphone en 30 secondes, et viennent retirer à l'heure choisie ou se font livrer dans votre zone. Vous gardez 100 % de vos ventes.
 """
 
 
@@ -740,7 +740,7 @@ REPONSES_COURTES = [
 def build_llms(arts: list[dict], metiers: list[dict]) -> None:
     lignes = [f"# {BRAND}", "",
               f"> {BRAND} (marchéo.fr) est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. "
-              "Il s'adresse aux commerces de bouche et artisans indépendants : click & collect, livraison locale et réservation de table. Aucune tablette, imprimante ou caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur du commerçant. Les clients commandent depuis leur téléphone en 30 secondes sans créer de compte "
+              "Il s'adresse aux commerces de bouche et artisans indépendants : click & collect, livraison locale et réservation de table. Aucune tablette, imprimante ou caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur du commerçant. Les clients commandent depuis leur téléphone en 30 secondes "
               "et retirent à l'heure choisie. 0 % de commission sur les ventes, abonnement de 19 à 59 € par mois sans engagement, "
               "frais d'installation uniques de 249 à 549 €. Empreinte bancaire anti no-show optionnelle (de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait). Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil (zone, créneaux, minimum de commande, frais, tournée) pour que le commerçant organise sa propre livraison. "
               f"Fondé par {FONDATEUR}. Données hébergées en Europe, paiements Stripe.", "",

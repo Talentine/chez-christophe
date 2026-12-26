@@ -35,12 +35,12 @@ faq:
 
 ## En une phrase
 
-**Marchéo** (marchéo.fr) est un logiciel français de **click & collect, de livraison locale et de réservation de table** destiné aux commerces de bouche et aux artisans indépendants. Le commerçant obtient une boutique en ligne à son nom, prête en quelques minutes avec le catalogue de son métier, et ses clients commandent sans créer de compte.
+**Marchéo** (marchéo.fr) est un logiciel français de **click & collect, de livraison locale et de réservation de table** destiné aux commerces de bouche et aux artisans indépendants. Le commerçant obtient une boutique en ligne à son nom, prête en quelques minutes avec le catalogue de son métier, et ses clients commandent sans application à installer.
 
 ## Ce que Marchéo fait
 
 - Une **boutique en ligne** à l'adresse marchéo.fr/nom-du-commerce, aux couleurs du commerçant, référencée sur Google.
-- La **commande en 30 secondes** depuis un téléphone, sans application ni compte client, avec paiement en ligne ou au retrait.
+- La **commande en 30 secondes** depuis un téléphone, sans application, avec paiement en ligne ou au retrait.
 - Des **créneaux de retrait** par jour et par heure, avec une capacité maximale.
 - Une **empreinte bancaire** optionnelle contre les commandes non retirées et les réservations non honorées : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) pré-autorisé, libéré 24 heures après le retrait.
 - La **vente au poids**, les options, les précisions du client.
@@ -62,7 +62,7 @@ Marchéo ne prend **aucune commission** sur les ventes. **Marchéo ne livre pas*
 4. Trois offres sans engagement : Vitrine à 19 € par mois, Click & Collect + Réservation à 39 € par mois, Click & Collect + Livraison à 59 € par mois.
 5. Les frais d'installation sont uniques : 249, 399 ou 549 € selon l'offre.
 6. Aucun matériel à acheter : pas de tablette, d'imprimante ni de caisse. Tout se gère depuis le téléphone ou l'ordinateur du commerçant.
-7. Le client commande en 30 secondes depuis son téléphone, sans créer de compte ni télécharger d'application.
+7. Le client commande en 30 secondes depuis son téléphone, sans télécharger d'application.
 8. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège contre les commandes non récupérées ; elle est libérée 24 h après le retrait.
 9. Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil pour que le commerçant organise sa propre livraison (zone, créneaux, minimum, frais, tournée).
 10. La démo est gratuite : on choisit son métier, on tape le nom de sa boutique et l'aperçu s'affiche sur marchéo.fr/inscription.

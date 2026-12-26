@@ -3,7 +3,7 @@ title: "Site internet food truck : emplacements, menu, commandes et prix"
 titre_court: "Créer le site internet de son food-truck"
 description: "Site internet food truck : quelles pages créer, comment afficher vos emplacements de la semaine, prendre les commandes à l'avance et combien ça coûte."
 date: 2026-11-08
-modified: 2026-12-07
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🚚
 keywords:
@@ -85,7 +85,7 @@ Avec Marchéo, chaque créneau de retrait porte le nom et l'adresse de son empla
 
 En proposant des créneaux de retrait courts et une capacité limitée par créneau. Le client choisit son plat, son créneau de 12 h 15, et vient le chercher sans faire la queue. Vous préparez dans l'ordre des créneaux au lieu de subir la file.
 
-Avec Marchéo, le client commande en 30 secondes, sans créer de compte, et reçoit un SMS quand sa commande est prête. Pour les grosses commandes de bureau, prises la veille ou le matin, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait : elle évite de préparer quinze burgers que personne ne vient chercher.
+Avec Marchéo, le client commande en 30 secondes, et reçoit un SMS quand sa commande est prête. Pour les grosses commandes de bureau, prises la veille ou le matin, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait : elle évite de préparer quinze burgers que personne ne vient chercher.
 
 Si vous tenez aussi un snack ou un fast-food en boutique, notre guide du [click and collect en restauration rapide](/blog/click-and-collect-restauration-rapide) détaille les menus et les heures de pointe.
 

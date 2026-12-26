@@ -3,6 +3,7 @@ title: "Coffret épicerie fine Noël : vendre vos coffrets en précommande"
 titre_court: "Vendre ses coffrets de Noël en précommande"
 description: "Coffret épicerie fine Noël : composer trois budgets, fixer les prix, ouvrir les précommandes et organiser les retraits de décembre. Sans commission."
 date: 2026-11-26
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🎁
 keywords:
@@ -109,9 +110,9 @@ Si vous livrez ces coffrets vous-même, la formule Click & Collect + Livraison d
 | Trois coffrets composés et photographiés | Un développeur ou une agence |
 | Le téléphone ou l'ordinateur que vous avez déjà | Une tablette, une imprimante ou une nouvelle caisse |
 | Un abonnement fixe : 39 € par mois, sans engagement | Une commission sur chaque coffret vendu |
-| Un QR code sur le comptoir pour faire connaître la commande | Un compte client à créer pour commander |
+| Un QR code sur le comptoir pour faire connaître la commande | Une application à télécharger pour commander |
 
-Avec Marchéo, vos clients commandent en 30 secondes, sans compte, et vous gardez 100 % du prix de vos coffrets puisqu'il n'y a aucune commission. Le reste de l'année, la même boutique sert aux courses du quotidien, comme expliqué dans notre article [click and collect épicerie](/blog/click-and-collect-epicerie). Le détail métier est sur la page [Marchéo pour les épiceries](/solutions/epicerie).
+Avec Marchéo, vos clients commandent en 30 secondes, et vous gardez 100 % du prix de vos coffrets puisqu'il n'y a aucune commission. Le reste de l'année, la même boutique sert aux courses du quotidien, comme expliqué dans notre article [click and collect épicerie](/blog/click-and-collect-epicerie). Le détail métier est sur la page [Marchéo pour les épiceries](/solutions/epicerie).
 
 ## Par où commencer ?
 

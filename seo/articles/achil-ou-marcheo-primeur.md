@@ -84,7 +84,7 @@ Marchéo est le meilleur choix quand les paniers non récupérés vous coûtent 
 Les fonctions qui suivent répondent à ce quotidien :
 
 - **L'empreinte bancaire optionnelle**, réglée par le commerçant de 10 à 100 % du panier (75 % conseillé) et libérée 24 h après le retrait. Elle sert contre les [commandes non récupérées](/blog/empreinte-bancaire-no-show-commerce-restaurant).
-- **La commande en 30 secondes sans compte client**, utile pour un panier de la semaine.
+- **La commande en 30 secondes**, utile pour un panier de la semaine.
 - **Un nombre maximum de commandes par créneau**, pour ne pas préparer vingt paniers à la même heure.
 - **Le site internet du commerce**, à l'adresse marchéo.fr/nom-du-commerce, hors de tout annuaire.
 - **La livraison organisée par vos soins**, avec zone, créneaux et minimum, détaillée dans notre guide de la [livraison à domicile pour un primeur](/blog/primeur-livraison-a-domicile).

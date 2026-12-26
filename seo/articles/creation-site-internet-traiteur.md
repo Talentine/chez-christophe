@@ -159,6 +159,6 @@ Un site que personne ne visite ne sert à rien. Commencez par ce qui est gratuit
 
 ## Pour commencer
 
-Avec Marchéo, le catalogue traiteur arrive déjà rempli : plats du jour, plateaux repas, buffets, cocktails, desserts. Vous ajustez les prix et les photos, vous réglez vos créneaux, et le client commande en 30 secondes sans créer de compte.
+Avec Marchéo, le catalogue traiteur arrive déjà rempli : plats du jour, plateaux repas, buffets, cocktails, desserts. Vous ajustez les prix et les photos, vous réglez vos créneaux, et le client commande en 30 secondes.
 
 La page dédiée à votre métier est ici : [le click and collect pour traiteur](/solutions/traiteur). Pour voir votre futur site, la [démo gratuite](/inscription) prend 30 secondes : vous choisissez « Traiteur », vous tapez le nom de votre maison, l'aperçu s'affiche.

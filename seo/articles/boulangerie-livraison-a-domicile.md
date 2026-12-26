@@ -5,7 +5,7 @@ description: "Boulangerie et livraison à domicile : quoi livrer, tournée du ma
 meta_title: "Boulangerie livraison à domicile : le guide du boulanger"
 meta_description: "Lancer la livraison à domicile dans votre boulangerie : pain du matin, viennoiseries, gâteaux, zone, créneaux et frais. Sans plateforme et sans commission."
 date: 2026-11-24
-modified: 2026-12-17
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🥖
 keywords:
@@ -140,7 +140,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : gâteaux sur commande, petits déjeuners, créneaux, catalogue boulangerie déjà rempli.
 
-Vous y réglez votre zone, vos créneaux, votre minimum et vos frais, et le client commande en 30 secondes sans créer de compte. Les créneaux s'ouvrent sur les deux semaines à venir. Pour limiter les commandes annulées au dernier moment, l'empreinte bancaire est facultative : elle bloque 75 % du panier sans le débiter et se libère 24 h après la remise.
+Vous y réglez votre zone, vos créneaux, votre minimum et vos frais, et le client commande en 30 secondes. Les créneaux s'ouvrent sur les deux semaines à venir. Pour limiter les commandes annulées au dernier moment, l'empreinte bancaire est facultative : elle bloque 75 % du panier sans le débiter et se libère 24 h après la remise.
 
 Marchéo a aussi ses limites : il ne livre pas, et il n'apporte pas de clients comme une place de marché. C'est à vous de faire connaître votre service, en boutique et sur votre fiche Google.
 

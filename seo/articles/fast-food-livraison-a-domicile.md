@@ -3,7 +3,7 @@ title: "Livraison fast food à domicile : livrer vous-même vos clients"
 titre_court: "La livraison à domicile en fast-food"
 description: "Livraison fast food à domicile : zone, créneaux du soir, frais, frites et sauces, paiement à la remise, et livrer vos clients vous-même sans commission."
 date: 2026-12-14
-modified: 2026-12-17
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🍔
 keywords:
@@ -128,7 +128,7 @@ Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'
 
 Je suis primeur depuis 19 ans, et j'ai créé Marchéo pour les commerçants comme moi. Au comptoir, j'ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : menus et options, créneaux, commande à emporter et livraison.
 
-Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes.
 
 | Formule | Prix par mois | Installation unique | Ce qu'elle couvre |
 | --- | --- | --- | --- |

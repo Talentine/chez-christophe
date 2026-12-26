@@ -3,7 +3,7 @@ title: "QR code pour commander en ligne : le guide du commerçant"
 titre_court: "QR code de commande en ligne"
 description: "QR code de commande en ligne : ce qu'il doit ouvrir, où l'afficher, combien il coûte et la différence avec la commande à table. Le guide du commerçant."
 date: 2026-11-24
-modified: 2026-12-19
+modified: 2026-12-26
 rubrique: Guide
 emoji: 📱
 keywords:
@@ -44,16 +44,16 @@ Tout repose donc sur la page qu'il ouvre. Si elle affiche seulement votre carte 
 
 ## Comment faire commander mes clients avec un QR code ?
 
-Faites pointer le QR code vers une boutique où l'on commande sans créer de compte, avec un créneau de retrait ou de livraison. Chaque étape en plus fait abandonner une partie des clients, surtout debout devant un comptoir.
+Faites pointer le QR code vers une boutique où l'on commande sans rien installer, avec un créneau de retrait ou de livraison. Chaque étape en plus fait abandonner une partie des clients, surtout debout devant un comptoir.
 
 Voici ce que la page doit permettre :
 
 - **choisir les produits** avec leurs prix, et les options utiles (taille de pizza, cuisson, poids pour la viande ou les légumes) ;
 - **choisir un créneau** de retrait ou de livraison, avec un nombre maximum de commandes par créneau ;
-- **valider sans compte client**, avec un nom et un numéro de téléphone ;
+- **valider en quelques gestes**, avec un nom et un numéro de téléphone ;
 - **recevoir une confirmation**, pour que le client sache que sa commande est prise.
 
-Avec Marchéo, le client commande en 30 secondes sans créer de compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, limite les commandes jamais récupérées.
+Avec Marchéo, le client commande en 30 secondes. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, limite les commandes jamais récupérées.
 
 ## Où afficher le QR code de commande ?
 

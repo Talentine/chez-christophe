@@ -5,7 +5,7 @@ description: "Chapons, plateaux de fruits de mer, plateaux de fromages, buffets 
 meta_title: "Précommandes de Noël : le guide du commerçant"
 meta_description: "Précommande de Noël en commerce de bouche : catalogue des fêtes, dates limites, acomptes, créneaux de retrait du 24 et du 31. Le guide pratique."
 date: 2026-09-07
-modified: 2026-12-07
+modified: 2026-12-26
 rubrique: Guide
 emoji: 🎄
 keywords:
@@ -127,13 +127,13 @@ Prenons un exemple. Si vous remettez 8 commandes par demi-heure de 9 h à 17 h l
 
 Un carnet papier tient jusqu'à une trentaine de commandes. Au-delà, il coûte des erreurs. Ce dont vous avez besoin pour les fêtes :
 
-- une **page de commande en ligne** accessible sans création de compte, où le client choisit ses produits, son créneau et paie ou laisse un acompte ;
+- une **page de commande en ligne** accessible sans application à installer, où le client choisit ses produits, son créneau et paie ou laisse un acompte ;
 - une **liste unique** qui regroupe les commandes en ligne et celles prises au téléphone ou au comptoir ;
 - un **planning de retraits** imprimable par heure, à afficher en labo le matin du 24 ;
 - une **liste de production** qui totalise les quantités par référence, pour commander juste chez le fournisseur ;
 - un **canal de rappel** (SMS ou notification) pour prévenir la veille.
 
-Une boutique Marchéo couvre l'essentiel : vos clients commandent depuis leur téléphone en 30 secondes, sans compte à créer, choisissent un créneau avec une capacité maximale, et vous gardez 100 % de vos ventes puisqu'il n'y a aucune commission. Elle coûte 39 € par mois, sans engagement et sans matériel à acheter.
+Une boutique Marchéo couvre l'essentiel : vos clients commandent depuis leur téléphone en 30 secondes, choisissent un créneau avec une capacité maximale, et vous gardez 100 % de vos ventes puisqu'il n'y a aucune commission. Elle coûte 39 € par mois, sans engagement et sans matériel à acheter.
 
 Un point à prévoir : les créneaux s'ouvrent sur les deux semaines à venir, donc vers le 11 décembre pour le 24. Pour les pièces à réserver plus tôt, gardez le téléphone jusqu'à cette date. Si vous n'avez encore rien, voyez d'abord [comment créer un site de click & collect pour son commerce](/blog/comment-creer-un-site-click-and-collect-pour-son-commerce), puis regardez la page dédiée à votre métier, par exemple [le click & collect pour une boucherie](/solutions/boucherie).
 

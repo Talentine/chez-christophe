@@ -3,6 +3,7 @@ title: "Alternative à PrestaShop pour un commerce de bouche : que choisir ?"
 titre_court: "Alternative à PrestaShop pour un commerce de bouche"
 description: "Alternative à PrestaShop pour une boucherie, une boulangerie ou un primeur : ce que PrestaShop fait bien, ses limites en retrait local, les options à comparer."
 date: 2026-12-04
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🧩
 keywords:
@@ -48,7 +49,7 @@ Trois points reviennent le plus souvent.
 
 - **Le temps technique.** Hébergement, mises à jour, sauvegardes, modules à faire tenir ensemble : quelqu'un doit s'en occuper. Si ce n'est pas vous, c'est un prestataire.
 - **Les modules à ajouter.** Le retrait en magasin existe, mais le créneau horaire, le nombre maximum de commandes par créneau et la vente au poids demandent en général des modules à part.
-- **Un parcours de commande long.** Un site marchand classique demande souvent au client de créer un compte et de passer plusieurs écrans. Pour une baguette tradition et deux éclairs, c'est beaucoup.
+- **Un parcours de commande long.** Un site marchand classique demande souvent au client de passer plusieurs écrans. Pour une baguette tradition et deux éclairs, c'est beaucoup.
 
 Ces limites ne sont pas des défauts de PrestaShop. Elles viennent du fait qu'il a été conçu pour un autre usage. Le même constat vaut pour son cousin, détaillé dans notre article [WooCommerce et click and collect](/blog/woocommerce-click-and-collect-commerce-de-bouche).
 
@@ -104,7 +105,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Concrètement, pour une boucherie ou un primeur :
 
-- le client commande en 30 secondes, sans créer de compte ;
+- le client commande en 30 secondes ;
 - il choisit un créneau de retrait parmi ceux que vous avez ouverts ;
 - les produits se vendent à la pièce ou au poids, comme l'explique notre guide pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne) ;
 - une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège des commandes non récupérées ; elle est libérée 24 h après le retrait ;

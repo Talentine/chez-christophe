@@ -5,7 +5,7 @@ meta_title: "Livraison galette des rois entreprise : guide boulanger"
 description: "Boulanger, organisez la livraison de galettes des rois en entreprise : offre, quantités par personne, minimum, délai, tournée du matin, facture et prix."
 meta_description: "Livraison de galette des rois en entreprise : offre, nombre de galettes par personne, minimum, délai de commande, tournée du matin et facture. Sans commission."
 date: 2026-12-12
-modified: 2026-12-17
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🚚
 keywords:
@@ -119,7 +119,7 @@ L'outil doit recevoir la commande par écrit, avec l'adresse, le jour, le créne
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
-La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d'installation uniques. Vous y réglez votre zone, vos créneaux, votre minimum de commande, vos frais et un stock par galette. Le client commande en 30 secondes, sans créer de compte.
+La formule Click & Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d'installation uniques. Vous y réglez votre zone, vos créneaux, votre minimum de commande, vos frais et un stock par galette. Le client commande en 30 secondes.
 
 Trois limites à connaître. Les créneaux s'ouvrent sur les deux semaines à venir : une livraison du mardi 5 janvier devient réservable vers le 22 décembre. Le délai minimal avant livraison se règle jusqu'à 24 heures, pas davantage, et vaut pour toute la boutique. Enfin, Marchéo n'apporte pas de clients : c'est à vous de faire connaître votre offre.
 

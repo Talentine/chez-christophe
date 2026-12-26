@@ -95,7 +95,7 @@ Au comptoir, le vrai coût d'une commande n'est pas seulement son prix de traite
 - **Le site internet du commerce**, avec vos horaires, votre adresse et votre boutique, sans autre outil à payer. Notre guide pour [créer sa boutique en ligne pour son commerce](/blog/creer-sa-boutique-en-ligne-commerce) détaille les étapes.
 - **La vente au poids**, pour la viande, le fromage ou les fruits, avec un prix au kilo.
 - **L'empreinte bancaire optionnelle**, réglée par le commerçant de 10 à 100 % du panier (75 % conseillé) et libérée 24 h après le retrait. Elle sert contre les [commandes non récupérées](/blog/empreinte-bancaire-no-show-commerce-restaurant).
-- **La commande en 30 secondes sans compte client**, utile pour un pain et deux éclairs.
+- **La commande en 30 secondes**, utile pour un pain et deux éclairs.
 - **La réservation de table**, comprise dans la formule à 39 € pour les restaurants.
 
 Vous pouvez voir ce qui est prévu pour votre métier, par exemple le [click and collect pour boulangerie](/solutions/boulangerie).

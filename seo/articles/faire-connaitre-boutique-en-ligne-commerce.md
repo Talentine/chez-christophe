@@ -3,7 +3,7 @@ title: "Faire connaître sa boutique en ligne : le guide du commerçant"
 titre_court: "Faire connaître sa boutique en ligne"
 description: "Faire connaître la boutique en ligne de votre commerce : QR code, fiche Google, comptoir, réseaux, coût de chaque support et ordre à suivre la première semaine."
 date: 2026-12-13
-modified: 2026-12-15
+modified: 2026-12-26
 rubrique: Guide
 emoji: 📣
 keywords:
@@ -84,9 +84,9 @@ Quelques phrases qui fonctionnent bien, à adapter à votre métier :
 
 - « La prochaine fois, commandez en ligne avec ce QR code, votre sac sera prêt à l'heure choisie. »
 - « Pour Noël, réservez votre plateau en ligne, vous n'aurez pas à faire la queue. »
-- « Vous n'avez pas besoin de créer de compte, ça prend trente secondes. »
+- « Il n'y a rien à installer, ça prend trente secondes. »
 
-Cette dernière phrase lève la première objection. Avec Marchéo, le client commande en 30 secondes sans créer de compte, ce qui rend l'argument vrai.
+Cette dernière phrase lève la première objection. Avec Marchéo, le client commande en 30 secondes sans télécharger d'application, ce qui rend l'argument vrai.
 
 ## Faut-il payer de la publicité sur Facebook ou Instagram ?
 

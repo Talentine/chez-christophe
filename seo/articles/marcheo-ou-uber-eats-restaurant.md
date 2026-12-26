@@ -3,7 +3,7 @@ title: "Marchéo ou Uber Eats pour un restaurant : lequel choisir ?"
 titre_court: "Marchéo ou Uber Eats pour un restaurant"
 description: "Marchéo ou Uber Eats pour votre restaurant : ce que fait chacun, ce qu'il coûte, qui livre, à qui appartiennent les clients, et quand utiliser les deux."
 date: 2026-11-05
-modified: 2026-12-12
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🍽️
 keywords:
@@ -88,7 +88,7 @@ Marchéo convient particulièrement quand :
 - vous voulez aussi prendre les réservations de table en ligne, avec une empreinte bancaire optionnelle contre les absences ;
 - vous livrez déjà un petit rayon, ou vous pouvez le faire aux heures calmes.
 
-Le client commande en 30 secondes, sans créer de compte. Pour une commande à emporter, vous pouvez demander une empreinte bancaire de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait : elle limite les commandes jamais récupérées sans faire payer d'avance. Notre comparatif des [applications de click and collect pour restaurant](/blog/application-click-and-collect-restaurant) détaille les autres options du marché.
+Le client commande en 30 secondes. Pour une commande à emporter, vous pouvez demander une empreinte bancaire de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait : elle limite les commandes jamais récupérées sans faire payer d'avance. Notre comparatif des [applications de click and collect pour restaurant](/blog/application-click-and-collect-restaurant) détaille les autres options du marché.
 
 ## Peut-on utiliser Marchéo et Uber Eats en même temps ?
 
