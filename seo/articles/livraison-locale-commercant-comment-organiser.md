@@ -146,7 +146,7 @@ Un logiciel de livraison pour commerçant doit faire deux choses : prendre les c
 | Site e-commerce généraliste avec modules | Commande en ligne, frais de port | Créneaux et tournée à ajouter et à régler vous-même |
 | Logiciel métier comme Marchéo | Commande, zone, créneaux, minimum, frais, paiement, tournée | Ne livre pas à votre place |
 
-Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'organiser votre propre livraison. La formule Click & Collect + Livraison contient les six réglages de ce guide : zone par rayon ou par communes, créneaux avec capacité, minimum de commande et frais avec seuil de gratuité, paiement en ligne et empreinte bancaire, tournée par créneau avec adresses et itinéraire, et SMS au client. Les commandes arrivent sur votre téléphone, sans matériel à acheter. Pour comparer avec les autres solutions, lisez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026).
+Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'organiser votre propre livraison. La formule Click & Collect + Livraison contient les six réglages de ce guide : zone par rayon ou par communes, créneaux avec capacité, minimum de commande et frais avec seuil de gratuité, paiement en ligne et empreinte bancaire, tournée par créneau avec adresses et itinéraire, et SMS au client. Les commandes arrivent sur votre téléphone, sans matériel à acheter. Pour comparer avec les autres solutions, lisez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif).
 
 ## Combien coûte un service de livraison à domicile ?
 

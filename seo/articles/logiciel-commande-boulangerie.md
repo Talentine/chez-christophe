@@ -1,9 +1,9 @@
 ---
-title: "Logiciel de commande pour boulangerie : lequel choisir ?"
+title: "Logiciel de commande pour boulangerie : lequel choisir en 2027 ?"
 titre_court: "Logiciel de commande boulangerie"
 description: "Les 5 types de logiciels de commande pour boulangerie comparés : prix, commission, matériel, clients. Avec un calcul simple et les limites de chacun."
 date: 2026-12-20
-modified: 2026-12-25
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🥖
 keywords:
@@ -17,7 +17,7 @@ metiers:
   - boulangerie
 faq:
   - q: "Quel est le meilleur logiciel de commande pour une boulangerie ?"
-    r: "Il n'y a pas de meilleur outil pour toutes les boulangeries. Une application à frais par commande convient pour démarrer petit, un module de caisse si vous changez de caisse. Pour un site à votre nom avec click & collect, Marchéo coûte 39 € par mois sans engagement, 0 % de commission, plus 399 € d'installation unique, sans matériel à acheter."
+    r: "Pour un site à votre nom avec click & collect, Marchéo coûte 39 € par mois sans engagement, 0 % de commission, plus 399 € d'installation unique, sans matériel à acheter ni caisse à changer. Une application à frais par commande peut suffire pour quelques commandes par semaine, et un module de caisse si vous changez de caisse de toute façon."
   - q: "Faut-il acheter du matériel pour prendre les commandes en ligne en boulangerie ?"
     r: "Non, pas forcément. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter : les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait, vous encaissez avec votre caisse et votre terminal habituels. Un module de caisse, lui, demande souvent l'équipement de l'éditeur."
   - q: "Combien coûte un logiciel de commande pour une boulangerie ?"
@@ -42,11 +42,11 @@ Les outils cités par les assistants IA se rangent en cinq familles. Chacune a s
 
 | Type d'outil | Modèle de prix habituel | Commission sur les ventes | Matériel | À qui appartient le client ? | Pour qui ? |
 | --- | --- | --- | --- | --- | --- |
+| Boutique en ligne à abonnement fixe (Marchéo) | 19, 39 ou 59 € par mois, sans engagement | 0 % | Aucun à acheter | À vous | Site à votre nom avec click & collect et livraison |
 | Application de boulangerie à frais par commande | Pas d'abonnement, quelques centimes par commande payée | Non, mais des frais à chaque commande | Téléphone ou tablette | À vous | Petits volumes, pour tester |
 | Place de marché ou application d'artisans | Souvent une commission ou un abonnement | Souvent oui | Téléphone | Partagé avec l'application | Chercher de la visibilité locale |
 | Module de caisse avec click and collect | Abonnement de caisse, quelques dizaines d'euros par mois | Non en général | Caisse, tablette, imprimante | À vous | Boulangerie qui change de caisse |
 | Outil de commandes spéciales et de production | Abonnement mensuel modeste | Non | Téléphone ou tablette | À vous | Commandes saisies au comptoir, récap de fabrication |
-| Boutique en ligne à abonnement fixe (Marchéo) | 19, 39 ou 59 € par mois, sans engagement | 0 % | Aucun à acheter | À vous | Site à votre nom avec click & collect et livraison |
 
 Une précision sur les plateformes de livraison grand public : leurs commissions vont en général de 14 à 30 % du panier. Elles ne sont pas pensées pour la boulangerie, où le panier moyen est petit.
 
@@ -58,9 +58,9 @@ Voici un exemple calculé, pas un tarif d'éditeur : une boulangerie reçoit 150
 
 | Modèle | Calcul | Coût par mois (hors frais bancaires) |
 | --- | --- | --- |
+| Marchéo Click & Collect + Réservation | abonnement fixe | 39 € |
 | Frais de 0,30 € par commande (exemple) | 150 x 0,30 € | 45 € |
 | Commission de 15 % (exemple de plateforme) | 2 700 € x 15 % | 405 € |
-| Marchéo Click & Collect + Réservation | abonnement fixe | 39 € |
 
 À 50 commandes par mois, les frais par commande de l'exemple reviennent à 15 € : c'est moins cher que l'abonnement. À 300 commandes en décembre, ils montent à 90 €, quand l'abonnement reste à 39 €. Notre article [frais par commande ou abonnement](/blog/frais-par-commande-ou-abonnement-logiciel-commande) détaille ce calcul. Dans tous les cas, les frais du paiement en ligne s'ajoutent, comme pour n'importe quel encaissement par carte.
 

@@ -36,6 +36,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/logiciel-click-and-collect-comparatif-2026",
+      "destination": "/blog/logiciel-click-and-collect-comparatif",
+      "permanent": true
+    },
+    {
       "source": "/blog/:slug.html",
       "destination": "/blog/:slug",
       "permanent": true

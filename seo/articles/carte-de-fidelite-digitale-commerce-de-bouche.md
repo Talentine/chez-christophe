@@ -1,9 +1,9 @@
 ---
-title: "Carte de fidélité digitale : laquelle pour un commerce de bouche ?"
+title: "Carte de fidélité digitale : laquelle choisir en 2027 ?"
 titre_court: "Carte de fidélité digitale pour commerce de bouche"
 description: "Carte de fidélité digitale pour boulangerie, boucherie ou primeur : les 4 familles de solutions, leur coût, le calcul d'une récompense et les règles à suivre."
 date: 2026-12-05
-modified: 2026-12-18
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🎟️
 keywords:

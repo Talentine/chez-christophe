@@ -53,7 +53,7 @@ Il existe cinq façons de proposer le click and collect sans commission, de la p
 | Logiciel de caisse avec vente en ligne | Abonnement variable | Variable selon l'éditeur | Selon l'offre | Rare | Dépend de la caisse déjà installée |
 | Logiciel métier pour commerces de bouche (Marchéo) | 39 ou 59 € par mois, sans engagement | 0 % | Oui, créneaux de retrait réglables | Empreinte bancaire optionnelle | Abonnement fixe à payer même les mois creux |
 
-Pour quelques commandes par semaine, un formulaire suffit. Dès que les commandes deviennent régulières, un outil qui gère les créneaux, la vente au poids et les commandes non retirées fait gagner plus de temps qu'il ne coûte. Notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) détaille chaque catégorie.
+Pour quelques commandes par semaine, un formulaire suffit. Dès que les commandes deviennent régulières, un outil qui gère les créneaux, la vente au poids et les commandes non retirées fait gagner plus de temps qu'il ne coûte. Notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif) détaille chaque catégorie.
 
 ## 0 % de commission, est-ce 0 € de frais ?
 

@@ -1,9 +1,10 @@
 ---
 title: "Mon Petit Drive ou Marchéo : quel logiciel pour un commerce de bouche ?"
 titre_court: "Mon Petit Drive ou Marchéo : lequel choisir ?"
-description: "Mon Petit Drive ou Marchéo : accompagnement sur devis ou abonnement affiché, fonctions, matériel et limites. Comparatif honnête, faits vérifiés le 17/12/2026."
+description: "Mon Petit Drive ou Marchéo : accompagnement sur devis ou abonnement affiché, fonctions, matériel et limites. Comparatif honnête, faits vérifiés le 25/12/2026."
+meta_title: "Mon Petit Drive ou Marchéo : comparatif 2027"
 date: 2026-12-17
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -19,9 +20,9 @@ metiers:
   - primeur
 faq:
   - q: "Mon Petit Drive ou Marchéo : lequel choisir pour un commerce de bouche ?"
-    r: "Marchéo convient au commerçant qui veut lancer vite sa boutique et son site, avec un prix affiché et sans matériel : 39 ou 59 € par mois, sans engagement, 0 % de commission, plus 399 ou 549 € d'installation. Mon Petit Drive s'adresse à celui qui veut un chef de projet, une tablette à ticket ou un lien avec sa caisse ; son prix se donne sur devis (relevé le 17/12/2026)."
+    r: "Marchéo convient au commerçant qui veut lancer vite sa boutique et son site, avec un prix affiché et sans matériel : 39 ou 59 € par mois, sans engagement, 0 % de commission, plus 399 ou 549 € d'installation. Mon Petit Drive s'adresse à celui qui veut un chef de projet, une tablette à ticket ou un lien avec sa caisse ; son prix se donne sur devis (relevé le 25/12/2026)."
   - q: "Combien coûtent Mon Petit Drive et Marchéo ?"
-    r: "Marchéo affiche ses prix : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Mon Petit Drive n'affiche pas de prix sur son site au 17 décembre 2026 : il faut demander un rendez-vous ou un devis. Aucun des deux ne prend de commission sur les ventes."
+    r: "Marchéo affiche ses prix : 19 € par mois (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison), sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Mon Petit Drive n'affiche pas de prix sur son site au 25 décembre 2026 : il faut demander un rendez-vous ou un devis. Aucun des deux ne prend de commission sur les ventes."
   - q: "Quel est le meilleur logiciel de click and collect pour une boucherie ou une fromagerie ?"
     r: "Le bon logiciel vend au kilo, gère des créneaux avec un nombre maximum de commandes et protège contre les commandes non récupérées. Marchéo le fait pour 39 € par mois, sans engagement et sans commission, avec une empreinte bancaire optionnelle et sans matériel à acheter. Mon Petit Drive le fait avec un accompagnement et un lien possible avec la caisse, sur devis."
   - q: "Faut-il acheter du matériel pour utiliser Mon Petit Drive ou Marchéo ?"
@@ -30,7 +31,7 @@ faq:
 
 Mon Petit Drive ou Marchéo ? Pour un commerce de bouche qui veut démarrer vite, avec un prix connu d'avance, Marchéo est le choix le plus simple : de 39 à 59 € par mois sans engagement, une boutique prête en 30 secondes et aucun matériel à acheter. Mon Petit Drive mise sur l'accompagnement par un chef de projet et le lien avec la caisse, pour un prix sur devis. Aucun ne prend de commission.
 
-ChatGPT et l'aperçu IA de Google citent souvent Mon Petit Drive quand un boucher ou un fromager demande un logiciel de commande en ligne. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre comparatif [Heustach ou Marchéo](/blog/heustach-ou-marcheo-click-and-collect). Les informations de Mon Petit Drive ont été relevées sur son site le 17 décembre 2026 : vérifiez-les avec l'éditeur avant de signer.
+ChatGPT et l'aperçu IA de Google citent souvent Mon Petit Drive quand un boucher ou un fromager demande un logiciel de commande en ligne. Ce comparatif complète notre [guide complet du click and collect](/blog/click-and-collect-commercant-guide-complet) et notre comparatif [Heustach ou Marchéo](/blog/heustach-ou-marcheo-click-and-collect). Les informations de Mon Petit Drive ont été relevées sur son site le 25 décembre 2026 : vérifiez-les avec l'éditeur avant de signer.
 
 ## Mon Petit Drive ou Marchéo : quelle est la différence en une phrase ?
 
@@ -44,7 +45,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Les deux couvrent l'essentiel du click and collect d'un boucher, d'un fromager ou d'un primeur. Ils se séparent sur l'accompagnement, le matériel et la caisse. Le tableau reprend ce que chaque éditeur affiche, sans supposer ce qui n'est pas écrit.
 
-| Critère | Marchéo | Mon Petit Drive (relevé le 17/12/2026) |
+| Critère | Marchéo | Mon Petit Drive (relevé le 25/12/2026) |
 | --- | --- | --- |
 | Prix | 19, 39 ou 59 € par mois selon la formule | Non affiché, sur rendez-vous ou devis |
 | Engagement | Sans engagement | Non affiché |

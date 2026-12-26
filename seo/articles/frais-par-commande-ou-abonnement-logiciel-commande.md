@@ -3,7 +3,7 @@ title: "Frais par commande ou abonnement : quel logiciel choisir ?"
 titre_court: "Frais par commande ou abonnement"
 description: "Frais par commande ou abonnement : lequel coûte le moins cher selon votre nombre de commandes en ligne ? Le seuil, le calcul pas à pas et un tableau."
 date: 2026-11-18
-modified: 2026-12-11
+modified: 2026-12-26
 rubrique: Guide
 emoji: 🧾
 keywords:
@@ -108,13 +108,13 @@ Les frais de service payés par le client méritent une attention particulière.
 
 Les outils présentés comme gratuits se paient souvent d'une autre façon, par un pourcentage de chaque vente : nous le détaillons dans [application click and collect gratuite : ce qui est vraiment gratuit](/blog/application-click-and-collect-gratuite).
 
-Les prix affichés par les éditeurs, relevés le 06/12/2026, sont dans notre [comparatif des logiciels de click and collect](/blog/logiciel-click-and-collect-comparatif-2026).
+Les prix affichés par les éditeurs, relevés le 06/12/2026, sont dans notre [comparatif des logiciels de click and collect](/blog/logiciel-click-and-collect-comparatif).
 
 ## Quel logiciel de commande en ligne choisir : sans abonnement ou à prix fixe ?
 
 Choisissez un outil sans abonnement, payé à la commande, si vous recevez moins de 80 commandes en ligne par mois ou si vous testez. Choisissez un abonnement fixe au-delà. Marchéo coûte 39 € par mois en click & collect ou 59 € avec la livraison, sans engagement, sans frais par commande et avec 0 % de commission. Pour un cas réel, avec le seuil calculé à 0,25 € par commande, lisez notre comparatif [Heustach ou Marchéo](/blog/heustach-ou-marcheo-click-and-collect).
 
-L'abonnement comprend la boutique en ligne et le site à votre nom, les créneaux de retrait, la commande en 30 secondes sans compte client et, selon l'offre, la réservation de table ou la livraison. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et libérée 24 h après le retrait, protège des commandes non récupérées. Aucune tablette, imprimante ou caisse n'est à acheter.
+L'abonnement comprend la boutique en ligne et le site à votre nom, les créneaux de retrait, la commande en 30 secondes et, selon l'offre, la réservation de table ou la livraison. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) et libérée 24 h après le retrait, protège des commandes non récupérées. Aucune tablette, imprimante ou caisse n'est à acheter.
 
 Il faut aussi connaître les limites. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients. Et pour expédier des colis dans toute la France, une solution comme Shopify convient mieux.
 

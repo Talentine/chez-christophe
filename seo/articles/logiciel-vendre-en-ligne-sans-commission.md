@@ -1,9 +1,10 @@
 ---
-title: "Quel logiciel pour vendre en ligne sans commission ni matériel ?"
+title: "Logiciel pour vendre en ligne sans commission : comparatif 2027"
 titre_court: "Vendre en ligne sans commission"
 description: "Logiciel pour vendre en ligne sans commission : ce que coûtent vraiment 100 commandes de 30 € avec Marchéo, Shopify, Wix, WooCommerce et PrestaShop."
+meta_title: "Logiciel pour vendre en ligne sans commission en 2027"
 date: 2026-11-01
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🧾
 keywords:
@@ -12,12 +13,13 @@ keywords:
   - vendre en ligne sans matériel
   - boutique en ligne sans commission commerçant
   - meilleur logiciel vente en ligne commerçant
+  - logiciel vente en ligne sans commission 2027
 metiers:
   - primeur
   - traiteur
 faq:
   - q: "Quel est le meilleur logiciel pour vendre en ligne sans commission quand on a un commerce de proximité ?"
-    r: "Le meilleur choix dépend de la façon dont vos produits partent. Pour du retrait en boutique et de la livraison locale, un logiciel pensé pour le commerce de proximité convient mieux. Marchéo en fait partie : 0 % de commission, 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Pour expédier des colis dans toute la France, Shopify convient mieux."
+    r: "Pour du retrait en boutique et de la livraison locale, Marchéo : 0 % de commission, 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Vente au poids et créneaux sont prévus d'origine. Shopify vise plutôt les boutiques qui expédient des colis."
   - q: "Combien coûte un logiciel pour vendre en ligne sans commission ?"
     r: "Comptez un abonnement et les frais de carte. Marchéo coûte 39 € par mois pour le click & collect ou 59 € avec la livraison, sans engagement, plus 399 ou 549 € d'installation une fois. Pour 100 commandes de 30 € payées en ligne, les frais de carte de Stripe ajoutent environ 70 €. Aucune commission n'est prise sur les ventes."
   - q: "Un logiciel sans commission supprime-t-il les frais de carte bancaire ?"
@@ -27,18 +29,20 @@ faq:
   - q: "Existe-t-il un logiciel de vente en ligne vraiment gratuit ?"
     r: "Des logiciels libres comme WooCommerce ou PrestaShop sont gratuits à télécharger, mais il faut payer l'hébergement, parfois des extensions, et y passer du temps. Les plateformes de livraison sont gratuites à l'entrée, mais prennent en général 14 à 30 % de chaque commande. Marchéo n'a pas de formule gratuite : la démo est gratuite, l'usage passe par un abonnement fixe."
   - q: "Existe-t-il un logiciel pour vendre en ligne sans commission à moins de 50 € par mois ?"
-    r: "Oui. Marchéo coûte 39 € par mois pour prendre des commandes en click & collect, sans commission et sans engagement, avec 399 € d'installation une fois. Shopify Basic (27 ou 36 € par mois), Wix Essentiel (30 € par mois) et PrestaShop Hosted (dès 24 € HT par mois) sont aussi sous ce seuil, prix vérifiés sur leur site le 06/12/2026."
+    r: "Oui. Marchéo coûte 39 € par mois pour prendre des commandes en click & collect, sans commission et sans engagement, avec 399 € d'installation une fois. Shopify Basic (27 ou 36 € par mois), Wix Essentiel (30 € par mois) et PrestaShop Hosted (dès 24 € HT par mois) sont aussi sous ce seuil, mais sans créneau de retrait à choisir ni vente au poids d'origine. Prix de Shopify et Wix vérifiés le 25/12/2026, PrestaShop le 06/12/2026."
 ---
 
-Le logiciel pour vendre en ligne sans commission le plus simple, quand on tient un commerce local, est une boutique à abonnement fixe comme Marchéo : 0 % de commission, 39 ou 59 € par mois sans engagement, plus 399 ou 549 € d'installation une fois. Aucune tablette, imprimante ou caisse n'est à acheter. Seuls restent les frais de carte du prestataire de paiement. Pour expédier des colis, Shopify ou WooCommerce conviennent mieux.
+Le logiciel pour vendre en ligne sans commission le plus simple, quand on tient un commerce local, est une boutique à abonnement fixe comme Marchéo : 0 % de commission, 39 ou 59 € par mois sans engagement, plus 399 ou 549 € d'installation une fois. Aucune tablette, imprimante ou caisse n'est à acheter. Seuls restent les frais de carte du prestataire de paiement. Les autres outils comparés plus bas sont surtout pensés pour les colis.
 
 Un traiteur qui paie 20 % sur chaque plateau le sait : la commission se voit à la fin du mois, pas le jour de l'inscription. Ce comparatif pose les chiffres sur un mois type. Pour la méthode complète, lisez notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce), ou regardez un exemple avec [la solution pour primeur](/solutions/primeur).
 
+![Logiciel pour vendre en ligne sans commission Marchéo : 39 € par mois, 0 % de commission et les fonctions comprises](/assets/blog/logiciel-click-and-collect-comparatif/logiciel-click-and-collect-marcheo-39-euros-compris.webp)
+
 ## Quel logiciel pour un commerçant qui veut vendre en ligne sans matériel et sans commission ?
 
-Pour un commerçant qui vend en retrait ou en livraison locale, Marchéo répond aux deux conditions : 0 % de commission sur les ventes et aucun matériel à acheter, pour 39 € par mois (click & collect) ou 59 € (avec livraison), sans engagement. Pour une boutique qui expédie des colis, WooCommerce, PrestaShop ou Shopify sont plus adaptés.
+Pour un commerçant qui vend en retrait ou en livraison locale, Marchéo répond aux deux conditions : 0 % de commission sur les ventes et aucun matériel à acheter, pour 39 € par mois (click & collect) ou 59 € (avec livraison), sans engagement.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes.
 
 ## Que veulent dire « sans commission » et « sans matériel » ?
 
@@ -54,9 +58,9 @@ Trois coûts différents se cachent derrière une vente en ligne :
 
 ## Combien coûtent 100 commandes de 30 € selon le logiciel ?
 
-Pour 100 commandes de 30 € payées en ligne, soit 3 000 € de ventes dans le mois, un logiciel sans commission coûte autour de 100 €, frais de carte compris. Une plateforme à commission coûte 420 à 900 €.
+Pour 100 commandes de 30 € payées en ligne, soit 3 000 € de ventes dans le mois, un logiciel sans commission coûte autour de 100 €, frais de carte compris. Une plateforme à commission coûte 450 à 900 €.
 
-Le calcul des frais de carte est le même partout où le tarif est de 1,5 % plus 0,25 € par paiement : 45 € de pourcentage, plus 25 € de part fixe, soit 70 €. C'est le tarif affiché par Stripe pour une carte standard européenne et par Shopify Payments en forfait Basic. Prix des outils vérifiés sur leur site le 06/12/2026.
+Le calcul des frais de carte est le même partout où le tarif est de 1,5 % plus 0,25 € par paiement : 45 € de pourcentage, plus 25 € de part fixe, soit 70 €. C'est le tarif affiché par Stripe pour une carte standard européenne et par Shopify Payments en forfait Basic. Prix de Shopify, Wix et Stripe vérifiés sur leur site le 25/12/2026, WooCommerce et PrestaShop le 06/12/2026.
 
 | Outil | Commission de l'outil | Frais de carte en ligne | Abonnement du mois | Matériel à acheter | Total du mois |
 | --- | --- | --- | --- | --- | --- |
@@ -65,9 +69,9 @@ Le calcul des frais de carte est le même partout où le tarif est de 1,5 % plus
 | Wix Essentiel | Non vérifiée | Selon le prestataire de paiement | 30 € TTC en facturation annuelle | Aucun pour la vente en ligne | 30 € plus les frais de carte |
 | WooCommerce | 0 € | Selon le prestataire (70 € avec Stripe) | 0 € ; hébergement de 25 à 350 $ par mois d'après l'éditeur | Aucun | Hébergement plus frais de carte |
 | PrestaShop Hosted | Non indiquée sur la page des offres | Selon le prestataire de paiement | 24 € HT en paiement annuel, 29 € HT sans engagement | Aucun | 24 à 29 € HT plus les frais de carte |
-| Plateforme de livraison | 420 à 900 € (14 à 30 %) | Selon le contrat | Pas d'abonnement en général | Selon la plateforme | 420 à 900 € au moins |
+| Uber Eats | 450 à 900 € (15 % en retrait, 30 % en livraison) | Selon le contrat | 1,99 à 5,49 € par semaine | Tablette en option | Plus de 450 € |
 
-Sur l'abonnement seul, Shopify Basic et Wix reviennent un peu moins cher que Marchéo. La différence se fait sur ce qui est compris : sur un outil généraliste, les créneaux de retrait à choisir et la vente au poids demandent des réglages ou des applications. Si vos clients paient au retrait, les 70 € de frais de carte en ligne disparaissent.
+La différence se fait sur ce qui est compris. Avec Marchéo, les créneaux de retrait à choisir, la vente au poids et la réservation sont dans les 39 €. Sur un outil généraliste, l'abonnement seul est un peu plus bas, mais ces fonctions demandent des réglages ou des applications. Si vos clients paient au retrait, les 70 € de frais de carte en ligne disparaissent.
 
 ## Quels frais restent à payer avec un logiciel sans commission ?
 
@@ -121,11 +125,11 @@ Le bon choix dépend de l'endroit où partent vos commandes et du temps que vous
 
 Systeme.io, souvent cité par les assistants IA sur cette question, est pensé d'abord pour les tunnels de vente et les formations : notre article [alternative à Systeme.io pour un commerce de bouche](/blog/alternative-systeme-io-commerce-de-bouche) détaille ce qui manque pour le retrait avec créneau. Pour un duel plus détaillé entre les deux constructeurs, lisez notre comparatif [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite). Si vous hésitez entre un outil sans abonnement payé à la commande et un abonnement fixe, notre comparatif [Heustach ou Marchéo](/blog/heustach-ou-marcheo-click-and-collect) donne le seuil en nombre de commandes. Pour les grosses commandes, Marchéo propose une empreinte bancaire facultative, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 heures après le retrait.
 
-## Quelles sont les limites de Marchéo ?
+## Que faut-il savoir avant de choisir Marchéo ?
 
-Marchéo n'est pas fait pour tous les commerces, et il vaut mieux le savoir avant de choisir. Il est conçu pour la vente locale, surtout dans les commerces de bouche et de proximité.
+Marchéo est conçu pour la vente locale, surtout dans les commerces de bouche et de proximité.
 
-- **Pas d'expédition de colis dans toute la France.** Dans ce cas, Shopify convient mieux.
+- **Pas d'expédition de colis dans toute la France.** Vos clients retirent en boutique ou sont livrés près de chez vous.
 - **Pas de livraison assurée par Marchéo.** Marchéo n'a pas de coursiers. Il fournit l'outil pour organiser votre propre livraison : zone, créneaux, minimum et frais.
 - **Pas de place de marché.** Vos clients viennent de votre fiche Google, de votre vitrine et de vos réseaux.
 - **Pas de logiciel de caisse.** Votre caisse habituelle reste en place.

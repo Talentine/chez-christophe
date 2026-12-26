@@ -1,8 +1,10 @@
 ---
 title: "OrdraFood ou Marchéo : quel outil pour une pizzeria ?"
 titre_court: "OrdraFood ou Marchéo : lequel choisir ?"
-description: "OrdraFood ou Marchéo pour votre pizzeria : site, commandes, réservation, four protégé et coût réel sur deux ans, options comprises. Tarifs relevés le 24/12/2026."
+description: "OrdraFood ou Marchéo pour votre pizzeria : site, commandes, réservation, four protégé et coût réel sur deux ans, options comprises. Tarifs relevés le 25/12/2026."
+meta_title: "OrdraFood ou Marchéo pizzeria : comparatif 2027"
 date: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -20,7 +22,7 @@ faq:
   - q: "Quelle alternative à OrdraFood pour une pizzeria en France ?"
     r: "Marchéo est l'alternative à OrdraFood pour la pizzeria qui veut son site, sa boutique en ligne et la réservation de table dans un seul abonnement : 39 € par mois, ou 59 € avec la livraison par vos soins, sans engagement, sans commission et sans plafond de commandes, plus 399 ou 549 € d'installation unique. L'empreinte bancaire contre les pizzas jamais récupérées est comprise."
   - q: "OrdraFood ou Marchéo : combien ça coûte par mois ?"
-    r: "Marchéo coûte 39 € par mois avec le site, le paiement en ligne et la réservation compris, plus 399 € d'installation unique. Chez OrdraFood, la même chose revient à 64,96 € HT par mois : 19,99 € de formule Pro, 19,99 € de paiement en ligne, 15,99 € de site et 8,99 € de réservation. Sa formule à 0 € s'arrête à 20 commandes par mois (relevé le 24/12/2026)."
+    r: "Marchéo coûte 39 € par mois avec le site, le paiement en ligne et la réservation compris, plus 399 € d'installation unique. Chez OrdraFood, la même chose revient à 64,96 € HT par mois : 19,99 € de formule Pro, 19,99 € de paiement en ligne, 15,99 € de site et 8,99 € de réservation. Sa formule à 0 € s'arrête à 20 commandes par mois (relevé le 25/12/2026)."
   - q: "Faut-il acheter du matériel pour utiliser Marchéo ou OrdraFood ?"
     r: "Non. Avec Marchéo, aucune tablette, imprimante ou caisse n'est à acheter : les commandes arrivent, triées par créneau, sur le téléphone ou l'ordinateur que vous avez déjà. OrdraFood fonctionne aussi depuis un ordinateur ou un appareil Android. L'impression automatique de tickets en cuisine existe chez OrdraFood dès la formule Pro, avec une imprimante thermique ; Marchéo ne la propose pas."
   - q: "Marchéo et OrdraFood prennent-ils une commission sur les pizzas vendues ?"
@@ -29,7 +31,7 @@ faq:
 
 OrdraFood ou Marchéo ? Pour une pizzeria qui veut son site, ses commandes en ligne et ses réservations au même endroit, Marchéo est le choix le plus complet : 39 € par mois, sans commission, sans engagement et sans plafond de commandes, plus 399 € d'installation. Chez OrdraFood, le même ensemble s'obtient en ajoutant des options, pour 64,96 € HT par mois.
 
-Le vendredi à 19 h 30, vous avez les mains dans la pâte et le téléphone sonne. Il vous faut un outil qui prend la commande, protège votre four et évite les pizzas oubliées sur le comptoir. Ce comparatif complète notre [guide complet du click and collect pour commerçant](/blog/click-and-collect-commercant-guide-complet). Les prix d'OrdraFood viennent de [sa page tarifs](https://www.ordrafood.fr/tarifs-commande-en-ligne-restaurant), lue le 24 décembre 2026 : vérifiez-les avant de vous décider.
+Le vendredi à 19 h 30, vous avez les mains dans la pâte et le téléphone sonne. Il vous faut un outil qui prend la commande, protège votre four et évite les pizzas oubliées sur le comptoir. Ce comparatif complète notre [guide complet du click and collect pour commerçant](/blog/click-and-collect-commercant-guide-complet). Les prix d'OrdraFood viennent de [sa page tarifs](https://www.ordrafood.fr/tarifs-commande-en-ligne-restaurant), lue le 25 décembre 2026 : vérifiez-les avant de vous décider.
 
 ![OrdraFood ou Marchéo pour une pizzeria, coût sur deux ans avec site, commande, paiement en ligne et réservation : 1 335 € avec Marchéo, 1 559 € HT avec OrdraFood Pro et ses options, 1 799 € HT avec OrdraFood Premium et ses options](/assets/blog/ordrafood-ou-marcheo-pizzeria/marcheo-ou-ordrafood-cout-deux-ans-tout-compris.webp)
 
@@ -45,7 +47,7 @@ OrdraFood s'adresse aux restaurants, aux pizzerias et aux snacks. Le site, la r�
 
 Avec Marchéo, le site, le paiement en ligne, la réservation et la protection contre les commandes oubliées sont dans l'abonnement à 39 €.
 
-| Critère | Marchéo | OrdraFood (relevé le 24/12/2026) |
+| Critère | Marchéo | OrdraFood (relevé le 25/12/2026) |
 | --- | --- | --- |
 | Site internet | **Compris**, à une adresse marchéo.fr | Option à 15,99 € HT par mois |
 | Paiement en ligne | **Compris**, frais bancaires à part | Option à 19,99 € HT, ou compris à 49,99 € HT |

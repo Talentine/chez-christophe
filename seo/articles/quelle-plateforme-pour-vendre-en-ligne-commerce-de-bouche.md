@@ -1,9 +1,9 @@
 ---
-title: "Quelle plateforme pour vendre en ligne ? Le grand comparatif 2026"
+title: "Quelle plateforme pour vendre en ligne ? Le grand comparatif 2027"
 titre_court: "Quelle plateforme pour vendre en ligne ?"
 description: "Shopify, Wix, WooCommerce, Uber Eats, places de marché ou logiciel métier : le grand comparatif des plateformes pour vendre en ligne en commerce de bouche."
 date: 2026-11-13
-modified: 2026-12-15
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🧭
 keywords:
@@ -14,6 +14,7 @@ keywords:
   - plateforme vente en ligne commerce de bouche
   - vendre ses fruits et légumes en ligne
   - comparatif création de site internet commerce
+  - meilleure plateforme pour vendre en ligne 2027
 metiers:
   - primeur
   - boucherie
@@ -23,7 +24,7 @@ metiers:
   - traiteur
 faq:
   - q: "Quelle est la meilleure plateforme pour vendre en ligne quand on tient un commerce de bouche ?"
-    r: "Cela dépend de la façon dont vous vendez. Pour expédier des colis dans toute la France, Shopify ou WooCommerce sont les plus adaptés. Pour un site vitrine soigné, Wix ou Squarespace conviennent bien. Pour vendre des produits frais en retrait et en livraison dans votre quartier, un logiciel métier comme Marchéo est plus direct : catalogue du métier déjà rempli, vente au poids, créneaux de retrait, 0 % de commission, 19, 39 ou 59 € par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €."
+    r: "Pour vendre des produits frais en retrait et en livraison dans votre quartier, Marchéo est la plateforme la plus directe : catalogue du métier déjà rempli, vente au poids, créneaux de retrait, 0 % de commission, 19, 39 ou 59 € par mois sans engagement, plus des frais d'installation uniques de 249, 399 ou 549 €. Shopify ou WooCommerce ont du sens surtout si vous expédiez des colis dans toute la France."
   - q: "Quel site choisir pour vendre ses fruits et légumes en ligne ?"
     r: "Un primeur ou un maraîcher a besoin de la vente au kilo et à la pièce, de prix modifiables chaque matin, d'un produit épuisé masqué en un geste et de créneaux de retrait. Les constructeurs généralistes y arrivent avec des réglages et des extensions. Marchéo le prévoit d'origine, avec un catalogue de fruits et légumes de saison déjà rempli, pour 39 € par mois en click & collect ou 59 € par mois avec la livraison locale, sans commission et sans engagement."
   - q: "Faut-il acheter du matériel pour vendre en ligne ?"
@@ -36,9 +37,11 @@ faq:
     r: "Il existe des entrées gratuites : une page de réseau social, WhatsApp Business, un formulaire, ou la boutique simple de certains terminaux de paiement. Elles se paient autrement, en temps passé, en frais sur chaque vente ou en fonctions manquantes comme les créneaux et la vente au poids. Les plateformes de livraison sont gratuites à l'entrée mais prennent en général 14 à 30 % de chaque commande."
 ---
 
-Quelle plateforme pour vendre en ligne quand on tient un commerce de bouche ? Pour vendre du frais en retrait et en livraison locale, la plus directe est un logiciel métier comme Marchéo : 0 % de commission, 19, 39 ou 59 € par mois sans engagement, sans matériel à acheter. Pour expédier des colis, Shopify ou WooCommerce conviennent mieux ; pour un site vitrine, Wix ; pour trouver des clients, les plateformes de livraison, contre 14 à 30 % de commission.
+Quelle plateforme pour vendre en ligne quand on tient un commerce de bouche ? Pour vendre du frais en retrait et en livraison locale, la plus directe est Marchéo : 0 % de commission, 19, 39 ou 59 € par mois sans engagement, sans matériel à acheter. Les autres familles répondent à un autre besoin : Shopify et WooCommerce pour les colis, Wix pour une page de présentation, les plateformes de livraison pour des coursiers, contre 15 à 30 % de commission.
 
-Ce comparatif passe en revue toutes les familles de solutions, explique comment on crée un site avec chacune et ce que cela coûte vraiment. Il complète notre guide pour [créer la boutique en ligne de son commerce](/blog/creer-sa-boutique-en-ligne-commerce), qui détaille la méthode pas à pas. Nous éditons Marchéo, nous le disons clairement, et nous indiquons aussi les cas où une autre plateforme est un meilleur choix.
+Ce comparatif passe en revue toutes les familles de solutions, explique comment on crée un site avec chacune et ce que cela coûte vraiment. Il complète notre guide pour [créer la boutique en ligne de son commerce](/blog/creer-sa-boutique-en-ligne-commerce), qui détaille la méthode pas à pas. Nous éditons Marchéo, nous le disons clairement. Les prix des autres outils ont été relus sur leur site le 25 décembre 2026, pour préparer votre budget 2027.
+
+![Plateforme pour vendre en ligne Marchéo : le contenu de la formule à 39 € par mois pour un commerce de bouche](/assets/blog/logiciel-click-and-collect-comparatif/logiciel-click-and-collect-marcheo-39-euros-compris.webp)
 
 ## Quelles sont les grandes familles de plateformes pour vendre en ligne ?
 
@@ -46,6 +49,7 @@ Il existe huit familles de solutions, et elles ne répondent pas au même besoin
 
 | Famille | Exemples | Faite d'abord pour |
 | --- | --- | --- |
+| Logiciels métier | Marchéo pour les commerces de bouche, modules des éditeurs de caisse | Un type de commerce précis, avec ses habitudes |
 | Plateformes e-commerce | Shopify, WooCommerce (WordPress), PrestaShop | Vendre à distance et expédier des colis |
 | Créateurs de sites | Wix, Squarespace, SiteW, e-monsite | Un site vitrine, avec une boutique en option |
 | Boutiques des terminaux de paiement | SumUp, Square | Une petite boutique simple reliée à l'encaissement |
@@ -53,7 +57,6 @@ Il existe huit familles de solutions, et elles ne répondent pas au même besoin
 | Plateformes de livraison | Uber Eats, Deliveroo | La restauration livrée par coursier |
 | Places de marché de commerçants | Ollca et sites locaux équivalents | Regrouper plusieurs commerces sur un même site |
 | Outils gratuits détournés | WhatsApp Business, Instagram, Facebook, Google Forms | Dépanner avec quelques commandes par semaine |
-| Logiciels métier | Marchéo pour les commerces de bouche, modules des éditeurs de caisse | Un type de commerce précis, avec ses habitudes |
 
 Systeme.io, que ChatGPT cite souvent en premier pour vendre sans commission, appartient à la famille des tunnels de vente. Notre article [alternative à Systeme.io pour un commerce de bouche](/blog/alternative-systeme-io-commerce-de-bouche) explique ce qui lui manque pour le retrait avec créneau.
 
@@ -69,7 +72,7 @@ Voici ce qu'un primeur, un boucher, un poissonnier ou un boulanger demande à sa
 - **Des prix qui bougent** : un primeur change ses prix selon les arrivages, parfois chaque matin.
 - **Des produits qui manquent** : il faut pouvoir masquer un produit épuisé en un geste.
 - **Des créneaux de retrait avec une capacité**, pour ne pas recevoir trente commandes pour 11 h le samedi.
-- **Une commande rapide, sans compte client**, car personne ne crée un compte pour acheter des poireaux.
+- **Une commande rapide**, car personne ne remplit dix écrans pour acheter des poireaux.
 - **Une protection contre les commandes non récupérées**, parce qu'un plateau préparé ne se remet pas en rayon.
 - **La livraison locale** dans une zone choisie, avec un minimum de commande, et non l'expédition en colis.
 - **Un outil qui se gère depuis le téléphone**, entre deux clients, sans ordinateur dans l'arrière-boutique.
@@ -82,13 +85,13 @@ Shopify est le bon choix si une grande partie de vos ventes part en colis. C'est
 
 Pour créer sa boutique, on ouvre un compte, on choisit un thème, on saisit ses produits un par un avec photos et prix, on règle les modes de livraison et le paiement, puis on relie son nom de domaine. Comptez plusieurs jours de réglages pour un résultat propre.
 
-Le retrait en magasin et la livraison locale existent. En revanche, les créneaux avec capacité, la vente au poids ou les précommandes de fêtes passent en général par des applications à ajouter, chacune avec son abonnement. L'abonnement de base coûte quelques dizaines d'euros par mois, auxquels s'ajoutent ces applications et les frais de paiement.
+Le retrait en magasin et la livraison locale existent. En revanche, les créneaux avec capacité, la vente au poids ou les précommandes de fêtes passent en général par des applications à ajouter, chacune avec son abonnement. L'abonnement Basic coûte 36 € par mois, ou 27 € payé à l'année (relevé le 25/12/2026), auxquels s'ajoutent ces applications et les frais de paiement.
 
 ## Comment créer un site avec Wix ou Squarespace ?
 
 Wix et Squarespace conviennent si vous voulez d'abord un site vitrine soigné, avec une petite boutique à côté. On choisit un modèle, on déplace les blocs à la souris, on écrit ses textes et on ajoute ses photos. Un site simple se monte en quelques jours.
 
-Pour vendre, il faut prendre une offre payante avec boutique, puis créer chaque produit. Wix propose aussi un module de commande pour les restaurants. Pour un commerce de bouche, l'organisation des créneaux, du poids et des préparations reste largement à construire soi-même. Les constructeurs français plus simples, comme SiteW ou e-monsite, suivent la même logique : un site facile à monter, une boutique généraliste.
+Pour vendre, il faut prendre une offre payante avec paiement en ligne, dès 30 € par mois chez Wix, payés à l'année (relevé le 25/12/2026), puis créer chaque produit. Wix propose aussi un module de commande pour les restaurants. Pour un commerce de bouche, l'organisation des créneaux, du poids et des préparations reste largement à construire soi-même. Les constructeurs français plus simples, comme SiteW ou e-monsite, suivent la même logique : un site facile à monter, une boutique généraliste.
 
 ## Comment créer un site avec WordPress et WooCommerce, ou PrestaShop ?
 
@@ -98,7 +101,7 @@ C'est la solution la plus souple : on peut tout faire, à condition d'avoir le t
 
 ## Que valent les boutiques en ligne des terminaux de paiement ?
 
-Elles dépannent bien pour vendre quelques produits à prix fixe. SumUp ou Square proposent une boutique en ligne simple, souvent sans abonnement au départ, avec des frais prélevés sur chaque paiement.
+Elles dépannent bien pour vendre quelques produits à prix fixe. SumUp propose une boutique en ligne sans abonnement, avec 2,5 % prélevés par paiement ; Square démarre aussi à 0 €, avec 1,4 % + 0,25 € par paiement (relevé le 25/12/2026).
 
 La mise en route est rapide : on ajoute ses produits depuis l'application du terminal et on partage le lien. Les limites arrivent vite pour un commerce de bouche : peu de réglages pour les créneaux, la vente au poids ou les commandes de fêtes.
 
@@ -133,7 +136,7 @@ L'application du commerçant a été conçue derrière le comptoir d'un primeur 
 | Prix modifiables depuis le téléphone | Vous suivez vos arrivages en quelques secondes |
 | Produit épuisé masqué en un geste | Plus de commande sur un produit que vous n'avez plus |
 | Créneaux de retrait avec capacité | Le samedi matin se lisse au lieu de déborder |
-| Commande en 30 secondes sans compte | Vos clients vont au bout de leur commande |
+| Commande en 30 secondes | Vos clients vont au bout de leur commande |
 | Paiement en ligne ou au retrait | L'argent des paiements en ligne arrive sur votre compte via Stripe |
 | Empreinte bancaire optionnelle | De 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, contre les commandes non récupérées |
 | Livraison locale | Zone, créneaux, minimum, frais, tournée avec les adresses et l'itinéraire |
@@ -148,36 +151,36 @@ Les éditeurs de logiciels de caisse proposent aussi des modules de commande en 
 
 ## Comment se comparent toutes ces plateformes pour un commerce de bouche ?
 
-Aucune plateforme n'est la meilleure partout : chacune gagne sur son terrain. Le tableau suivant résume les points qui comptent pour un commerce de produits frais.
+Pour des produits frais, la différence se fait sur le poids, les créneaux et la commission. Le tableau suivant résume les points qui comptent, Marchéo en première colonne.
 
-| Critère | Shopify, WooCommerce, PrestaShop | Wix, Squarespace | Plateformes de livraison | Places de marché | Marchéo |
+| Critère | Marchéo | Shopify, WooCommerce, PrestaShop | Wix, Squarespace | Plateformes de livraison | Places de marché |
 | --- | --- | --- | --- | --- | --- |
-| Conçu pour | Expédier des colis | Site vitrine | Repas livrés par coursier | Regrouper des commerces | Commerces de bouche en retrait et livraison locale |
-| Catalogue de départ | À créer | À créer | Menu à fournir | À fournir | Catalogue du métier déjà rempli |
-| Vente au poids | Par extension | Limitée | Peu adaptée | Selon le site | Prévue d'origine |
-| Créneaux de retrait avec capacité | Par extension | À construire | Non, livraison rapide | Selon le site | Prévus d'origine |
-| Commission sur les ventes | Non, hors frais de paiement | Non, hors frais de paiement | 14 à 30 % en général | Commission ou abonnement | 0 % |
-| À qui sont les clients | À vous | À vous | À la plateforme | Surtout à la plateforme | À vous |
-| Qui livre | Transporteurs | Vous | Coursiers de la plateforme | Selon le site | Vous, avec l'outil de tournée |
-| Matériel | Aucun imposé | Aucun imposé | Tablette fournie en général | Variable | Aucun, votre téléphone suffit |
-| Temps de mise en place | Plusieurs jours | Quelques jours | Quelques jours à quelques semaines | Variable | Aperçu en 30 secondes |
-| Engagement | Mensuel ou annuel selon l'offre | Souvent annuel | Contrat de partenariat | Variable | Sans engagement |
+| Conçu pour | Commerces de bouche en retrait et livraison locale | Expédier des colis | Site vitrine | Repas livrés par coursier | Regrouper des commerces |
+| Catalogue de départ | Catalogue du métier déjà rempli | À créer | À créer | Menu à fournir | À fournir |
+| Vente au poids | Prévue d'origine | Par extension | Limitée | Peu adaptée | Selon le site |
+| Créneaux de retrait avec capacité | Prévus d'origine | Par extension | À construire | Non, livraison rapide | Selon le site |
+| Commission sur les ventes | 0 % | Non, hors frais de paiement | Non, hors frais de paiement | 14 à 30 % en général | Commission ou abonnement |
+| À qui sont les clients | À vous | À vous | À vous | À la plateforme | Surtout à la plateforme |
+| Qui livre | Vous, avec l'outil de tournée | Transporteurs | Vous | Coursiers de la plateforme | Selon le site |
+| Matériel | Aucun, votre téléphone suffit | Aucun imposé | Aucun imposé | Tablette fournie en général | Variable |
+| Temps de mise en place | Aperçu en 30 secondes | Plusieurs jours | Quelques jours | Quelques jours à quelques semaines | Variable |
+| Engagement | Sans engagement | Mensuel ou annuel selon l'offre | Souvent annuel | Contrat de partenariat | Variable |
 
 Les frais du prestataire de paiement s'appliquent aux paiements par carte en ligne avec tous les outils, Marchéo compris. Ce ne sont pas des commissions de plateforme. La différence est expliquée dans notre article [commission ou frais bancaires](/blog/commission-ou-frais-bancaires-vente-en-ligne).
 
 ## Combien coûte chaque plateforme ?
 
-Le prix affiché n'est qu'une partie du coût : il faut ajouter les extensions, le temps passé et ce qui est prélevé sur vos ventes. Les fourchettes ci-dessous sont volontairement prudentes, car les offres changent souvent. Vérifiez toujours le tarif à jour sur le site de chaque éditeur.
+Le prix affiché n'est qu'une partie du coût : il faut ajouter les extensions, le temps passé et ce qui est prélevé sur vos ventes. Les prix de Shopify, Wix, SumUp, Square et Uber Eats ont été relevés sur leur site le 25 décembre 2026 ; les autres lignes sont des ordres de grandeur. Wix affiche aussi une remise de fin d'année : nous donnons son prix normal.
 
 | Solution | Ce que vous payez | À ne pas oublier |
 | --- | --- | --- |
-| Shopify | Quelques dizaines d'euros par mois | Applications payantes, frais de paiement |
-| Wix, Squarespace | Quelques dizaines d'euros par mois pour une offre avec boutique | Paiement à l'année fréquent |
-| WooCommerce, PrestaShop | Logiciel gratuit, hébergement et nom de domaine à payer | Extensions, maintenance, temps ou prestataire |
-| Boutique d'un terminal de paiement | Peu ou pas d'abonnement | Frais sur chaque paiement, fonctions limitées |
-| Uber Eats, Deliveroo | Pas d'abonnement classique | 14 à 30 % de chaque commande en général |
-| Agence ou freelance | De quelques centaines à plusieurs milliers d'euros | Chaque modification se paie |
 | Marchéo | 19, 39 ou 59 € par mois, sans engagement | Frais d'installation uniques de 249, 399 ou 549 € |
+| Shopify Basic | 36 € par mois, ou 27 € payé à l'année | Applications payantes, 1,5 % + 0,25 € par paiement, 2 % en plus avec un autre prestataire |
+| Wix Essentiel | 30 € par mois TTC, payé à l'année | Boutique simple ; créneaux et poids à organiser vous-même |
+| WooCommerce, PrestaShop | Logiciel gratuit, hébergement et nom de domaine à payer | Extensions, maintenance, temps ou prestataire |
+| Boutique SumUp ou Square | 0 € par mois au départ | 2,5 % chez SumUp, 1,4 % + 0,25 € chez Square, fonctions limitées |
+| Uber Eats | 1,99 à 5,49 € par semaine | 30 % en livraison par ses coursiers, 15 % en retrait ; davantage pour les membres Uber One |
+| Agence ou freelance | De quelques centaines à plusieurs milliers d'euros | Chaque modification se paie |
 
 Chez Marchéo, les trois offres sont : Vitrine à 19 € par mois, Click & Collect + Réservation à 39 € par mois, Click & Collect + Livraison à 59 € par mois. Les frais d'installation couvrent le paramétrage de la boutique, l'intégration de vos photos et de vos produits, une formation d'une heure en visio et un accompagnement pendant les 30 premiers jours. Pour un calcul sur un an, voyez [combien coûte un site de click and collect](/blog/combien-coute-un-site-de-click-and-collect) et notre guide du [site internet pas cher pour un commerce](/blog/site-internet-pas-cher-commerce-de-proximite).
 
@@ -196,14 +199,14 @@ Partez de votre façon de vendre, pas de la notoriété de l'outil.
 
 | Votre situation | Le choix le plus logique |
 | --- | --- |
+| Vous vendez du frais en retrait et en livraison de quartier | Un logiciel métier comme Marchéo |
 | Vous expédiez des colis dans toute la France | Shopify, ou WooCommerce si vous êtes à l'aise avec la technique |
 | Vous voulez seulement présenter votre commerce | Une fiche Google bien remplie, puis Wix, Squarespace ou une offre vitrine |
 | Vous êtes restaurateur et cherchez de nouveaux clients | Une plateforme de livraison, en plus de votre propre boutique |
 | Vous prenez trois commandes par semaine | WhatsApp Business ou un formulaire, pour commencer |
-| Vous vendez du frais en retrait et en livraison de quartier | Un logiciel métier comme Marchéo |
 | Vous changez de caisse cette année | Regardez d'abord le module de votre éditeur de caisse |
 
-Le duel le plus fréquent est détaillé dans notre article [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite), et les outils de retrait en boutique dans le [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026).
+Le duel le plus fréquent est détaillé dans notre article [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite), et les outils de retrait en boutique dans le [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif).
 
 ## Que change la spécialisation pour chaque métier ?
 

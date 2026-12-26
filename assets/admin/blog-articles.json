@@ -1,5 +1,11 @@
 [
  {
+  "slug": "outils-numeriques-commerce-de-bouche",
+  "titre": "Outils numériques 2027 pour commerce de bouche",
+  "date": "2026-12-26",
+  "rubrique": "Guide"
+ },
+ {
   "slug": "exemple-bon-de-commande-boulangerie",
   "titre": "Bon de commande boulangerie : exemple",
   "date": "2026-12-25",
@@ -732,8 +738,8 @@
   "rubrique": "Guide complet"
  },
  {
-  "slug": "logiciel-click-and-collect-comparatif-2026",
-  "titre": "Comparatif des logiciels de click & collect",
+  "slug": "logiciel-click-and-collect-comparatif",
+  "titre": "Comparatif 2027 des logiciels de click & collect",
   "date": "2026-08-26",
   "rubrique": "Comparatif"
  }

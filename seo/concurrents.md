@@ -31,6 +31,7 @@ Dernier relevé : 07/12/2026 (plans de site de Heustach et Mon Petit Drive relus
 - Une FAQ de 4 à 6 questions tirées des suggestions Google et des relevés IA.
 - Maillage : au moins 3 liens vers nos articles du même groupe de sujets (voir « Groupes de sujets ») et un lien depuis 2 articles existants vers le nouveau.
 - Marchéo toujours plus mis en avant que le concurrent (règle de Paul du 24/12/2026, détail dans `seo/regles-articles.md`, « Comparatifs : Marchéo en avant »).
+- Comparatifs et pages d'outils datés 2027, page existante mise à jour plutôt que doublée (détail dans `seo/regles-articles.md`, « Année 2027 »).
 - Jamais de dénigrement, jamais le nom d'un concurrent dans le titre sauf pour une page « alternative à » ou un comparatif dont les faits sont vérifiés le jour même sur son site.
 
 ## Groupes de sujets (comme les « clusters » de Sorank)

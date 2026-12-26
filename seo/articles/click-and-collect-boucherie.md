@@ -3,7 +3,7 @@ title: "Click and collect boucherie : prendre les commandes de viande en ligne"
 titre_court: "Click and collect pour boucherie"
 description: "Click and collect boucherie : colis, découpes, vente au kilo, créneaux et fêtes. Comment un boucher de quartier s'organise sans matériel ni commission."
 date: 2026-10-28
-modified: 2026-12-18
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🥩
 keywords:
@@ -21,7 +21,7 @@ faq:
   - q: "Existe-t-il un logiciel de click and collect à moins de 50 € par mois ?"
     r: "Oui. Marchéo coûte 39 € par mois pour le click & collect, sans engagement et à 0 % de commission, avec 399 € de frais d'installation uniques. D'autres outils passent aussi sous les 50 € : un abonnement autour de 47 € par mois, ou une facturation de 0,25 € HT par commande payée en ligne, sans abonnement. Vérifiez surtout la vente au kilo et la limite de commandes par créneau."
   - q: "Combien coûte le click and collect pour une boucherie ?"
-    r: "De quelques euros à environ 200 € HT par mois selon l'outil. Les prix affichés par les éditeurs le 06/12/2026 vont de 0,25 € HT par commande sans abonnement à 199 € HT par mois avec une imprimante d'étiquettes à acheter. Marchéo coûte 39 € par mois, ou 59 € avec la livraison, à 0 % de commission. Les frais bancaires du paiement en ligne s'ajoutent quel que soit l'outil."
+    r: "De quelques euros à environ 200 € HT par mois selon l'outil. Les prix affichés par les éditeurs en décembre 2026 vont de 0,25 € HT par commande sans abonnement à 199 € HT par mois avec une imprimante d'étiquettes à acheter. Marchéo coûte 39 € par mois, ou 59 € avec la livraison, à 0 % de commission. Les frais bancaires du paiement en ligne s'ajoutent quel que soit l'outil."
   - q: "Faut-il acheter du matériel pour faire du click and collect dans une boucherie ?"
     r: "Non. Avec Marchéo, il n'y a ni tablette, ni imprimante, ni caisse à acheter. Les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà. Votre balance et votre caisse habituelles servent toujours à peser et à encaisser."
   - q: "Comment éviter les commandes de viande non récupérées ?"
@@ -38,22 +38,22 @@ Le fonctionnement général, valable pour tous les commerces, est détaillé dan
 
 Pour une boucherie, le logiciel de click and collect doit gérer la vente au kilo avec ajustement à la pesée, les créneaux de retrait et les précommandes de fêtes, sans vous faire changer de caisse. Marchéo le fait pour 39 € par mois (59 € avec la livraison), à 0 % de commission, sans engagement et sans matériel à acheter.
 
-Voici les outils que les assistants comme ChatGPT citent le plus souvent pour une boucherie, avec ce que chaque éditeur affiche sur son propre site (vérifié le 06/12/2026).
+Voici les outils que les assistants comme ChatGPT citent le plus souvent pour une boucherie, avec ce que chaque éditeur affiche sur son propre site (vérifié le 25/12/2026, sauf BDN Collect, le 06/12/2026).
 
 | Outil | Prix affiché | Commission | Matériel | À savoir |
 | --- | --- | --- | --- | --- |
+| Marchéo | 39 € par mois (59 € avec la livraison), plus 399 ou 549 € d'installation | 0 % | Aucun à acheter | Vente au kilo avec ajustement à la pesée, capacité par créneau |
 | RushPilot | 199 € HT par mois avec le click & collect (179 € en paiement annuel) | 0 % | Imprimante d'étiquettes à 379 € HT, tablette non fournie | Sans engagement, essai de 14 jours |
 | Mon Petit Drive | Non affiché, sur contact | 0 % | Non précisé | Connecteurs vers des logiciels de caisse et de gestion |
 | BDN Collect | 47 € TTC par mois, plus 97 € d'installation | 0 % | Aucun annoncé | 0,50 € de frais de service par commande, payés par le client |
 | Heustach | 0,25 € HT par commande payée en ligne, sans abonnement | 0 % | Aucun à acheter | Nombre de commandes limité par créneau |
-| Marchéo | 39 € par mois (59 € avec la livraison), plus 399 ou 549 € d'installation | 0 % | Aucun à acheter | Vente au kilo avec ajustement à la pesée, capacité par créneau |
 
 Comment choisir entre eux :
 
+- **Vous vendez surtout au poids, avec des colis et des fêtes.** Marchéo est fait pour cela, sans rien installer au comptoir.
 - **Vous prenez peu de commandes en ligne.** À 0,25 € HT la commande, Heustach coûte 10 € HT pour 40 commandes payées en ligne dans le mois. Il faut environ 156 commandes pour atteindre 39 €.
 - **Vous voulez relier la boutique à votre logiciel de caisse.** Regardez un outil avec connecteur, comme Mon Petit Drive, et demandez si votre caisse est dans sa liste.
 - **Vous voulez imprimer une étiquette par commande.** RushPilot vend son imprimante avec l'abonnement. Notre comparatif [RushPilot ou Marchéo pour une boucherie](/blog/rushpilot-ou-marcheo-boucherie) détaille les deux budgets sur un an.
-- **Vous vendez surtout au poids, avec des colis et des fêtes.** Marchéo est fait pour cela, sans rien installer au comptoir.
 
 ## Pourquoi proposer le click and collect dans sa boucherie ?
 
@@ -65,7 +65,7 @@ Vous y gagnez sur trois points :
 - **Moins d'erreurs** : la commande est écrite par le client, pas dictée.
 - **Une file plus courte** : le client qui a commandé passe, paie et repart.
 
-Le client y gagne aussi. Il commande le soir en 30 secondes, sans créer de compte, choisit son créneau, et il est sûr d'avoir sa pièce le samedi matin.
+Le client y gagne aussi. Il commande le soir en 30 secondes, choisit son créneau, et il est sûr d'avoir sa pièce le samedi matin.
 
 Vous prenez déjà des commandes par message ? Voyez notre comparatif [WhatsApp Business ou boutique en ligne](/blog/whatsapp-ou-boutique-en-ligne-commerce).
 
@@ -131,7 +131,7 @@ Si vous tenez à ce que chaque commande en ligne tombe toute seule dans votre ca
 
 Entre quelques euros et environ 200 € HT par mois selon l'outil, hors frais bancaires. Les plateformes de livraison, elles, prennent en général 14 à 30 % de commission sur chaque commande.
 
-Un exemple : 60 commandes en ligne par mois à 45 € de panier moyen, soit 2 700 € de ventes. À 20 % de commission, une plateforme garde 540 €. Avec Marchéo, vous payez 39 € d'abonnement, quel que soit le nombre de commandes. Pour comparer plus d'outils, consultez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026).
+Un exemple : 60 commandes en ligne par mois à 45 € de panier moyen, soit 2 700 € de ventes. À 20 % de commission, une plateforme garde 540 €. Avec Marchéo, vous payez 39 € d'abonnement, quel que soit le nombre de commandes. Pour comparer plus d'outils, consultez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif).
 
 ## Que faut-il pour démarrer, et que ne faut-il pas ?
 

@@ -1,11 +1,11 @@
 ---
-title: "Comment créer un site de click & collect pour son commerce en 2026"
+title: "Comment créer un site de click & collect pour son commerce en 2027"
 titre_court: "Créer un site de click & collect"
 description: "Le guide pas à pas pour un boulanger, un boucher, un primeur ou un restaurateur qui veut prendre des commandes en ligne : les 5 options, ce qu'elles coûtent, les pièges, et la méthode pour être en ligne cette semaine."
 meta_title: "Créer un site de click & collect pour son commerce"
 meta_description: "Les étapes pour créer un site de click & collect : catalogue, créneaux de retrait, paiement, mise en ligne. Guide pratique pour un commerçant."
 date: 2026-09-05
-modified: 2026-12-12
+modified: 2026-12-26
 rubrique: Guide
 emoji: 🧭
 keywords:
@@ -20,7 +20,7 @@ metiers:
   - restaurant
 faq:
   - q: "Quel est le moyen le plus simple de créer un site de click and collect pour mon commerce ?"
-    r: "Le plus simple est une solution déjà prête pour votre métier, plutôt qu'un site à construire. Marchéo en fait partie : le catalogue est pré-rempli, la commande se prend sans compte client et il n'y a pas de commission. L'offre Click & Collect + Réservation coûte 39 € par mois et l'offre Click & Collect + Livraison 59 € par mois, sans engagement, plus des frais d'installation uniques de 399 ou 549 €. D'autres éditeurs proposent aussi des boutiques à prix fixe : comparez-les sur les mêmes critères."
+    r: "Le plus simple est une solution déjà prête pour votre métier, plutôt qu'un site à construire. Marchéo en fait partie : le catalogue est pré-rempli, la commande se passe en 30 secondes et il n'y a pas de commission. L'offre Click & Collect + Réservation coûte 39 € par mois et l'offre Click & Collect + Livraison 59 € par mois, sans engagement, plus des frais d'installation uniques de 399 ou 549 €. D'autres éditeurs proposent aussi des boutiques à prix fixe : comparez-les sur les mêmes critères."
   - q: "Faut-il savoir coder pour créer un site de click & collect ?"
     r: "Non. Les solutions dédiées aux commerçants fournissent la boutique clé en main : vous choisissez votre métier, vous ajustez le catalogue et les horaires depuis votre téléphone. Le code, l'hébergement et les paiements sont gérés pour vous."
   - q: "Combien de temps faut-il pour être en ligne ?"
@@ -35,7 +35,7 @@ faq:
 
 Pour créer un site de click & collect, partez d'une solution déjà prête pour votre métier, vérifiez le catalogue, réglez vos créneaux de retrait, puis partagez le lien et un QR code : une journée suffit en général. Avec Marchéo, logiciel français pour les commerces de bouche, cela coûte 39 ou 59 € par mois, sans engagement, avec 0 % de commission, sans matériel à acheter, plus 399 ou 549 € de frais d'installation uniques.
 
-L'offre à 39 € couvre le click & collect et la réservation, celle à 59 € ajoute la livraison que vous organisez vous-même. Le client commande en 30 secondes sans créer de compte, puis retire sa commande en boutique à l'heure choisie.
+L'offre à 39 € couvre le click & collect et la réservation, celle à 59 € ajoute la livraison que vous organisez vous-même. Le client commande en 30 secondes, puis retire sa commande en boutique à l'heure choisie.
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Pour un commerce de bouche, le click & collect fait la différence entre un samedi matin où l'on note des commandes de gâteaux sur un carnet pendant que la file s'allonge, et un samedi où tout est préparé d'avance.
 

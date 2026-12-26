@@ -125,6 +125,6 @@ Une pizzeria peut ouvrir la livraison en ligne sans matériel à acheter et sans
 
 Commencez par la vente à emporter sur quelques créneaux, puis ouvrez la livraison sur une petite zone. Vous pouvez aussi lire notre guide du [click and collect pour pizzeria](/blog/click-and-collect-pizzeria) pour régler les commandes à emporter.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Si vous hésitez entre les solutions, notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif-2026) présente les familles d'outils de façon factuelle.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Si vous hésitez entre les solutions, notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif) présente les familles d'outils de façon factuelle.
 
 La page dédiée à votre métier est ici : [commande en ligne et livraison pour pizzeria](/solutions/pizzeria). Pour voir votre boutique avant de décider, la [démo gratuite](/inscription) prend 30 secondes : vous choisissez « Pizzeria », vous tapez le nom de votre établissement, l'aperçu s'affiche.
