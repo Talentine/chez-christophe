@@ -768,8 +768,10 @@ def build_llms(arts: list[dict], metiers: list[dict]) -> None:
     (ROOT / "llms-full.txt").write_text("\n".join(full), encoding="utf-8")
 
 
-def build_urls_js(urls: list[str]) -> None:
-    (SEO / "urls.js").write_text("// Généré par seo/build.py, ne pas éditer à la main\nexport default " + json.dumps(urls, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+def build_urls_js(urls: list[str], arts: list[dict]) -> None:
+    """Adresses du sitemap, et vraie date de dernière mise à jour de chaque article."""
+    dates = {f"/blog/{a['slug']}": str(a.get("modified") or a["date"]) for a in arts}
+    (SEO / "urls.js").write_text("// Généré par seo/build.py, ne pas éditer à la main\nexport default " + json.dumps(urls, ensure_ascii=False, indent=2) + ";\n\nexport const dates = " + json.dumps(dates, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 
 
 def build_admin_articles(arts: list[dict]) -> None:
@@ -786,7 +788,7 @@ def main() -> None:
     urls = build_articles(arts, metiers) + build_metiers(metiers, arts) + build_pages(arts)
     build_blog_index(arts)
     build_llms(arts, metiers)
-    build_urls_js(urls)
+    build_urls_js(urls, arts)
     build_admin_articles(arts)
     print(f"{len(arts)} articles, {len(metiers)} pages métier, {len(urls)} URL(s) générées")
 

@@ -24,6 +24,19 @@ Chaque dimanche, la routine SEO (navigateur intégré, sans compte, une seule te
 | 2026-12-13 | non obtenu | non obtenu | non mesuré | non mesuré | navigateur intégré, cookies refusés : l'outil gratuit d'Ahrefs n'affiche aucun résultat après la demande (une seule tentative, rien contourné) ; Search Console non lisible |
 | 2026-12-20 | non obtenu | non obtenu | non mesuré | non mesuré | navigateur intégré : l'outil gratuit d'Ahrefs affiche une vérification Cloudflare « humain » (non faite, une seule tentative) ; Search Console non lue. Proposé à Paul : relever le score lui-même une fois |
 
+| 2026-12-26 | 0 (OpenRush) | 1 (marcheo.pro, à Paul) | 226/1000, 140 domaines | 235/1000, 58 domaines | première vraie mesure, avec le connecteur OpenRush (`inspect_backlinks`). Échelle sur 1000, à ne pas comparer au DR d'Ahrefs. Chaque dimanche : refaire ce relevé avec OpenRush plutôt qu'avec l'outil gratuit d'Ahrefs, toujours pour `xn--marcho-fva.fr` (marcheo.fr est un autre domaine) |
+
+### D'où viennent les liens des concurrents (relevé OpenRush du 26/12/2026)
+
+| Source | Qui l'a déjà | Pour Marchéo | Qui |
+| --- | --- | --- | --- |
+| Annuaire public France Num (réseau « Activateurs ») | Heustach (francenum.gouv.fr/activateurs/heustach) | [S'inscrire comme activateur](https://www.francenum.gouv.fr/experts-du-numerique/experts-du-numerique-rejoignez-le-reseau-des-activateurs-france-num). D'après un tutoriel public : SIRET, charte et lettre d'engagement signée. Conditions exactes à lire sur place | Paul (compte et signature) |
+| Fiches des commerçants clients : mairie, office de tourisme, site du métier, presse locale | Casamiam (principale source de ses liens) | Demander à Arnaud Givry et à la Boucherie Pantalacci d'indiquer leur boutique Marchéo dans ces fiches, puis à chaque nouveau client | Paul demande, Claude rédige |
+| Pages « solutions numériques » des CCI | Mon Petit Drive (cote-azur.cci.fr), Casamiam (CCI Hauts-de-France) | Voir action 7 ci-dessous | Paul |
+| Presse professionnelle | Mon Petit Drive (lemagit.fr, lechommerces.fr) | Article invité déjà proposé le 12/12 à L'Écho des Commerces | en attente |
+
+À ne pas copier : les articles d'allure sponsorisée qui citent Heustach et les annuaires de masse.
+
 ### Ce que les routines construisent seules pour attirer des liens (un chantier le samedi, routine SEO)
 
 Les sites d'information, les CCI, les CMA et les blogs de commerçants font des liens vers des **outils gratuits et des chiffres utiles**, pas vers des pages commerciales. Ordre de construction, une page à la fois, publiée seulement si elle fonctionne parfaitement sur mobile (vérifier dans le navigateur) :

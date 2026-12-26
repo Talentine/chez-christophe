@@ -124,7 +124,7 @@ L'erreur la plus fréquente est de mettre toute la carte à emporter à un seul 
 
 Au comptoir, en plein service, personne ne réfléchit à un taux. C'est pourquoi le réglage se fait une fois, au calme, produit par produit.
 
-Si vous êtes en franchise en base de TVA, vous ne facturez pas de TVA et ces taux ne s'appliquent pas à vos ventes. Surveillez seulement les seuils de chiffre d'affaires avec votre comptable.
+Si vous êtes en franchise en base de TVA, vous ne facturez pas de TVA et ces taux ne s'appliquent pas à vos ventes. Surveillez seulement les seuils de chiffre d'affaires avec votre comptable. Vous vendez surtout du pain et de la pâtisserie ? Lisez notre guide de la [TVA en boulangerie](/blog/tva-boulangerie).
 
 ## Les taux de TVA changent-ils en 2027 ?
 

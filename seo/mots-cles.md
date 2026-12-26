@@ -34,6 +34,36 @@ S'applique en plus du plan ci-dessous. Trois fichiers nouveaux à lire au début
 
 **Faits produit vérifiés le 04/12/2026** : empreinte bancaire réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait ; carte de fidélité à tampons ; SMS aux clients ; poissonnerie : préparation du poisson et plateaux composés avec suppléments ; fromagerie : coupe, plateau à composer, raclette pour X personnes. Jamais : réception des commandes séparée par boutique, prêt de matériel, emballage cadeau, coursiers.
 
+## Volumes réels (26/12/2026, connecteur OpenSEO, France, recherches par mois)
+
+**Règle : avant de choisir un sujet, vérifier son volume** (`get_keyword_metrics`, France, français). Un mot-clé sans volume mesurable ne justifie plus un nouvel article : on enrichit une page existante. Les suggestions Google (GS) prouvent qu'une requête existe, pas qu'elle est tapée souvent. Un volume est un ordre de grandeur, pas une promesse de visites.
+
+| Mot-clé | Volume | Difficulté (0 à 100) | Page Marchéo |
+| --- | --- | --- | --- |
+| click and collect | 9 900 | 8 | click-and-collect-commercant-guide-complet |
+| empreinte bancaire | 2 900 | 0 | empreinte-bancaire-no-show-commerce-restaurant (élargie le 26/12) |
+| fiche google business | 1 600 | 17 | fiche-google-business-commerce-bouche |
+| saint valentin fleuriste | 1 600 | 1 | saint-valentin-fleuriste-commandes-bouquets |
+| site vitrine | 1 300 | 9 | site-vitrine-ou-site-marchand-commerce : à élargir |
+| fichier client | 1 000 | 0 | constituer-fichier-client-commerce (élargie le 26/12, modèle Excel) |
+| lien de paiement | 720 | 4 | lien-de-paiement-ou-boutique-en-ligne-commerce (élargie le 26/12) |
+| gloriafood | 720 | 10 | alternative-gloriafood-restaurant |
+| borne de commande restaurant | 390 | 2 | aucune page : sujet à traiter (Marchéo ne vend pas de borne, le dire) |
+| tva boulangerie | 390 | 0 | tva-boulangerie (écrit le 26/12) |
+| prix site vitrine | 390 | 19 | à couvrir dans la page « site vitrine » |
+| boulangerie livraison à domicile | 320 | 0 | boulangerie-livraison-a-domicile |
+| carte de fidélité digitale | 320 | 6 | carte-de-fidelite-digitale-commerce-de-bouche |
+| corbeille de fruits livraison | 320 | 0 | corbeille-de-fruits-noel-primeur-commande : à élargir hors Noël |
+| tva vente à emporter | 260 | 0 | tva-vente-a-emporter-restaurant |
+| click and collect restaurant | 170 | 0 | application-click-and-collect-restaurant |
+| qr code menu restaurant | 170 | 8 | qr-code-commande-en-ligne-commerce : à élargir |
+| devenir partenaire uber eats | 140 | 5 | aucune page |
+| logiciel boulangerie | 110 | 0 | logiciel-commande-boulangerie |
+| devis traiteur exemple | 110 | 0 | aucune page : modèle à télécharger |
+| ouvrir une boucherie, ouvrir une fromagerie | 70 | 0 | aucune page |
+
+Autour de 10 recherches par mois ou non mesurable : click and collect fromagerie, primeur, poissonnerie, épicerie ; site internet primeur, poissonnerie, pizzeria, traiteur ; logiciel click and collect. Ces pages restent utiles aux IA et aux prospects, mais n'en créer aucune autre du même genre.
+
 ## Plan d'optimisation du 04/12/2026 (demandé par Paul : « optimise à fond »), à appliquer à chaque passage
 
 1. **Saison des fêtes d'abord, jusqu'au 20/12.** Un article publié moins de 10 jours avant l'événement arrive trop tard pour Google et les IA. Ordre de passage : (a) plateaux de fromage et de charcuterie à commander pour Noël (fromagerie, ligne « plateau charcuterie fromage à commander », déjà ciblée pour le 05/12) ; (b) « prix plateau fromage fromagerie » (fixer son prix par personne, sans chiffre inventé) ; (c) huîtres et plateaux du réveillon du 31 en poissonnerie, en enrichissant `click-and-collect-poissonnerie` ou `commande-plateau-de-fruits-de-mer-poissonnerie` plutôt qu'un doublon ; (d) corbeilles de fruits et paniers garnis de Noël chez le primeur (à vérifier dans les suggestions Google) ; (e) précommandes du Nouvel An (31/12) en rafraîchissant `precommandes-fetes-noel-commerce-bouche`. À partir du 21/12 : préparer janvier et février (Saint-Valentin pour fleuristes et pâtisseries dès le 10/01, Chandeleur, puis Pâques en mars).

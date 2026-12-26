@@ -1,12 +1,15 @@
 ---
-title: "Lien de paiement ou boutique en ligne : que choisir ?"
+title: "Lien de paiement : comment faire, et quand passer à la boutique en ligne"
 titre_court: "Lien de paiement ou boutique en ligne ?"
-description: "Lien de paiement ou boutique en ligne pour encaisser les commandes de votre commerce ? Comparatif honnête : coût, frais, temps passé, retrait et no-show."
+meta_title: "Lien de paiement ou boutique en ligne : le guide"
+description: "Lien de paiement pour un commerce : comment le créer en 5 étapes, le sécuriser, ce qu'il coûte, et quand une boutique en ligne vous fait gagner du temps."
 date: 2026-11-21
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 💳
 keywords:
+  - lien de paiement
+  - comment faire un lien de paiement
   - lien de paiement ou boutique en ligne
   - lien de paiement commerçant
   - lien de paiement click and collect
@@ -42,7 +45,30 @@ Un lien de paiement est une adresse internet que vous envoyez au client pour qu'
 
 Le client ouvre le lien, tape sa carte, et l'argent arrive sur votre compte, moins les frais du prestataire. Il n'y a ni panier, ni catalogue, ni créneau : le lien encaisse un montant, et rien d'autre. C'est vous qui avez noté la commande, calculé le total et convenu de l'heure de retrait.
 
+## Comment faire un lien de paiement ?
+
+Créez-le depuis l'application de votre prestataire de paiement, puis envoyez-le au client. Stripe, PayPal, Square, SumUp et beaucoup de banques le proposent. Les écrans changent, les étapes restent les mêmes :
+
+1. **Ouvrez un compte professionnel** chez le prestataire et faites vérifier votre identité et votre compte bancaire. Comptez un délai avant le premier encaissement.
+2. **Choisissez l'option du lien** (parfois appelée « demande de paiement ») dans l'application.
+3. **Tapez le montant et un libellé clair** : « Plateau de fromages 6 personnes, retrait samedi 11 h ».
+4. **Envoyez le lien** par SMS, par e-mail ou par message, depuis votre numéro habituel.
+5. **Vérifiez que le paiement est arrivé** avant de préparer la commande.
+
+Lisez les frais affichés par le prestataire avant de commencer : un pourcentage, souvent avec quelques centimes fixes par paiement. Sur les petits paniers, ces centimes pèsent plus que le pourcentage.
+
+## Comment rassurer un client qui reçoit votre lien ?
+
+Prévenez-le avant d'envoyer le lien, car les faux SMS de paiement ont rendu tout le monde méfiant. Un client prudent n'ouvrira pas un lien inattendu, et il aura raison.
+
+- Annoncez le lien au téléphone ou au comptoir : « Je vous l'envoie dans cinq minutes ».
+- Signez avec le nom de votre commerce et rappelez la commande et le montant.
+- Ne demandez jamais un numéro de carte par téléphone ou par message.
+- Proposez toujours une autre solution, comme payer au retrait.
+
 ## Quelle différence entre un lien de paiement et une boutique en ligne ?
+
+![Lien de paiement ou boutique en ligne : sept étapes à la main avec un lien, deux avec une boutique où le client choisit et paie lui-même](/assets/blog/lien-de-paiement-ou-boutique-en-ligne-commerce/lien-de-paiement-ou-boutique-en-ligne-etapes.webp)
 
 La différence tient à qui fait le travail. Avec un lien de paiement, vous prenez la commande, vous calculez le prix, puis vous envoyez le lien. Avec une boutique en ligne, le client compose seul sa commande, le total se calcule tout seul, et la commande vous arrive complète, déjà payée ou à payer au retrait.
 
