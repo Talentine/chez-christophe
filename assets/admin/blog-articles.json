@@ -6,6 +6,12 @@
   "rubrique": "Guide"
  },
  {
+  "slug": "tva-boulangerie",
+  "titre": "La TVA en boulangerie",
+  "date": "2026-12-26",
+  "rubrique": "Guide"
+ },
+ {
   "slug": "exemple-bon-de-commande-boulangerie",
   "titre": "Bon de commande boulangerie : exemple",
   "date": "2026-12-25",
@@ -85,7 +91,7 @@
  },
  {
   "slug": "constituer-fichier-client-commerce",
-  "titre": "Constituer un fichier client",
+  "titre": "Fichier client : modèle et règles",
   "date": "2026-12-18",
   "rubrique": "Guide"
  },
@@ -709,7 +715,7 @@
  },
  {
   "slug": "empreinte-bancaire-no-show-commerce-restaurant",
-  "titre": "Empreinte bancaire contre les no-shows",
+  "titre": "Empreinte bancaire : le guide du commerçant",
   "date": "2026-09-03",
   "rubrique": "Guide"
  },

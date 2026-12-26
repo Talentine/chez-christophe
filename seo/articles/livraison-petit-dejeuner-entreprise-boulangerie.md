@@ -67,7 +67,7 @@ Comptez environ deux pièces par personne pour un petit déjeuner complet, une p
 | 30 | 45 | 60 |
 | 50 | 75 | 100 |
 
-Ces chiffres sont des repères à ajuster à la taille de vos viennoiseries. Les mini-viennoiseries se comptent plutôt par trois par personne.
+Ces chiffres sont des repères à ajuster à la taille de vos viennoiseries. Les mini-viennoiseries se comptent plutôt par trois par personne. Pour la facture, le taux dépend du produit : voyez [la TVA en boulangerie](/blog/tva-boulangerie).
 
 ## Quel minimum, quels frais et quel horaire de livraison ?
 
