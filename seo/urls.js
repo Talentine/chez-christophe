@@ -264,6 +264,6 @@ export const dates = {
   "/blog/combien-coute-un-site-de-click-and-collect": "2026-12-26",
   "/blog/digitaliser-commerce-bouche": "2026-12-26",
   "/blog/site-internet-boulangerie-commandes-en-ligne": "2026-12-26",
-  "/blog/livraison-locale-commercant-comment-organiser": "2026-12-23",
+  "/blog/livraison-locale-commercant-comment-organiser": "2026-12-26",
   "/blog/logiciel-click-and-collect-comparatif": "2026-12-26"
 };

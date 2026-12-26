@@ -1,11 +1,11 @@
 ---
-title: "Livraison à domicile pour commerçant : le guide complet"
+title: "Mettre en place un service de livraison à domicile : le guide"
 titre_court: "Livraison à domicile : le guide complet"
 description: "Mettre en place un service de livraison à domicile : zone, créneaux, minimum, frais, paiement, tournée et froid, sans plateforme ni commission."
 meta_title: "Mettre en place la livraison à domicile : le guide"
 meta_description: "Comment mettre en place un service de livraison à domicile dans votre commerce : zone, créneaux, frais, paiement, tournée, sans plateforme et sans commission."
 date: 2026-08-28
-modified: 2026-12-23
+modified: 2026-12-26
 rubrique: Guide complet
 emoji: 🚚
 keywords:
@@ -34,7 +34,9 @@ faq:
   - q: "Quel logiciel pour livrer mes clients moi-même ?"
     r: "Les optimiseurs de tournée (Routific, Shipday, OptimoRoute) calculent l'itinéraire mais ne prennent pas les commandes. Pour un commerce de bouche, il faut aussi la boutique en ligne, la zone, les créneaux et le paiement. Marchéo réunit tout cela dans la formule Click & Collect + Livraison à 59 € par mois, sans engagement, 0 % de commission et 549 € de frais d'installation uniques. Marchéo ne livre pas : c'est vous qui livrez."
   - q: "Combien faire payer la livraison à domicile ?"
-    r: "La plupart des commerces de bouche demandent entre 3 et 10 € selon le métier et la distance, avec un minimum de commande et la gratuité au-dessus d'un seuil. Les frais doivent couvrir votre temps et le carburant, pas faire une marge."
+    r: "Partez sur 3 à 10 € selon le métier et la distance, avec un minimum de commande et la gratuité au-dessus d'un seuil. Les frais doivent couvrir votre temps et le carburant, pas faire une marge."
+  - q: "Quels sont les inconvénients de la livraison à domicile pour un commerçant ?"
+    r: "Elle prend du temps, elle immobilise un véhicule et elle oblige à tenir le froid jusqu'à la porte. Les absences et les petites commandes éloignées la rendent vite déficitaire. Des créneaux fixes, une zone courte, un minimum de commande et un paiement à la commande limitent ces quatre problèmes."
 ---
 
 Pour mettre en place un service de livraison à domicile dans votre commerce, il faut six réglages : une zone courte, quelques créneaux par semaine, un minimum de commande, des frais lisibles, une garantie de paiement et une tournée par créneau. Vous livrez vous-même vos clients, à vos conditions, sans plateforme et sans commission. Avec un logiciel métier, la prise de commande en ligne et la tournée se gèrent depuis votre téléphone.
@@ -42,6 +44,8 @@ Pour mettre en place un service de livraison à domicile dans votre commerce, il
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
 Ce guide complète nos guides pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce) et pour le [click & collect](/blog/click-and-collect-commercant-guide-complet). Il s'adresse aux primeurs, bouchers, poissonniers, fromagers, traiteurs, boulangers, fleuristes, pizzaiolos et restaurateurs qui veulent livrer leurs clients du quartier sans se faire déborder.
+
+![Mettre en place un service de livraison à domicile en six étapes : la zone, les créneaux, le minimum et les frais, le paiement, la tournée et la confirmation](/assets/blog/livraison-locale-commercant-comment-organiser/service-livraison-domicile-six-etapes.webp)
 
 ## Pourquoi proposer la livraison à domicile dans un commerce de proximité ?
 
@@ -61,7 +65,22 @@ Livrer soi-même revient moins cher dès que les commandes sont régulières, al
 | Coût d'une tournée | Votre temps et le carburant | Inclus, mais payé par la commission |
 | Adapté à | Habitués, quartier, produits préparés à la commande | Découverte, restauration rapide le soir |
 
-Beaucoup de restaurants gardent une plateforme pour être découverts et livrent eux-mêmes leurs habitués. Pour une boucherie, un primeur ou un fromager, dont les clients reviennent chaque semaine, la livraison en propre est souvent le bon choix. Reste à décider qui fait la tournée : notre comparatif [coursier ou livreur maison](/blog/coursier-ou-livreur-maison-commerce) compare le coursier payé à la course, le salarié et l'indépendant. Le calcul détaillé est dans notre article sur le [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo). Pour un restaurant qui hésite entre les deux outils, notre comparatif [Marchéo ou Uber Eats pour un restaurant](/blog/marcheo-ou-uber-eats-restaurant) chiffre l'écart sur un exemple. Si vous hésitez encore entre retrait et livraison, notre comparatif [click and collect ou livraison à domicile](/blog/click-and-collect-ou-livraison-a-domicile) vous aide à choisir par quoi commencer.
+Beaucoup de restaurants gardent une plateforme pour être découverts et livrent eux-mêmes leurs habitués. Pour une boucherie, un primeur ou un fromager, dont les clients reviennent chaque semaine, la livraison en propre est souvent le bon choix.
+
+Entre les deux, il existe deux solutions d'appoint : un coursier payé à la course, et le transporteur de colis. Voici à quoi sert chacune.
+
+| Qui livre | Pour quels produits | À vérifier avant de commencer |
+|---|---|---|
+| Vous ou un salarié | Produits frais, fragiles, clients du quartier | Votre temps, le véhicule, l'assurance |
+| Un coursier ou un service de livraison local | Pics de commandes, manque de bras | Le prix de chaque course, le transport au froid |
+| Un transporteur de colis | Épicerie sèche, clients hors de votre zone | L'emballage, le délai, rarement adapté au frais |
+
+Pour choisir, aidez-vous de ces comparatifs :
+
+- [coursier ou livreur maison](/blog/coursier-ou-livreur-maison-commerce), pour savoir qui fait la tournée ;
+- [click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo), pour le détail des coûts ;
+- [Marchéo ou Uber Eats pour un restaurant](/blog/marcheo-ou-uber-eats-restaurant), avec un exemple chiffré ;
+- [click and collect ou livraison à domicile](/blog/click-and-collect-ou-livraison-a-domicile), si vous hésitez encore entre les deux.
 
 ## Comment mettre en place un service de livraison à domicile, étape par étape ?
 
@@ -90,7 +109,11 @@ Un minimum de commande et des frais lisibles rendent chaque livraison rentable. 
 | Fleuriste | 30 € | 5 à 8 € | 60 € |
 | Pizzeria | 15 à 20 € | 2 à 3 € | 30 € |
 
-Les frais couvrent votre temps et votre carburant. La gratuité au-dessus d'un seuil pousse le panier vers le haut, ce qui est souvent plus rentable que des frais élevés. Pour adapter ces chiffres à votre commerce, voyez [comment calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant) à partir du coût réel d'une tournée.
+Les frais couvrent votre temps et votre carburant. La gratuité au-dessus d'un seuil pousse le panier vers le haut, ce qui est souvent plus rentable que des frais élevés.
+
+Prenons un exemple : une tournée d'une heure avec cinq arrêts, à 5 € de frais chacun, rapporte 25 € de frais. Avec deux arrêts, elle n'en rapporte que 10, pour presque le même temps passé. C'est le nombre d'arrêts par tournée qui fait la différence.
+
+Pour adapter ces chiffres à votre commerce, voyez [comment calculer ses frais de livraison](/blog/comment-calculer-ses-frais-de-livraison-commercant) à partir du coût réel d'une tournée.
 
 ### 4. Sécuriser le paiement
 
@@ -107,6 +130,16 @@ Si vous êtes en retard, écrivez avant l'heure prévue. Nos huit modèles de [m
 ### 6. Confirmer la livraison
 
 Après chaque arrêt, un geste sur le téléphone marque la commande livrée. Vous savez à la fin de la tournée ce qui a été fait, et le client sait que sa commande est arrivée.
+
+## Que faut-il prévoir avant la première tournée ?
+
+Avant la première tournée, vérifiez trois choses : votre assurance, votre place de préparation et le temps réel d'un trajet.
+
+- **L'assurance.** Demandez à votre assureur si votre contrat couvre les livraisons, la marchandise transportée et le véhicule utilisé pour le travail, surtout si c'est votre voiture personnelle ou celle d'un salarié.
+- **La préparation.** Réservez un coin pour les commandes à livrer, loin de la caisse. Le samedi matin, un sac prêt posé sur le comptoir finit vite entre les mains du mauvais client.
+- **Le temps réel.** Faites le trajet une fois à l'heure du créneau, avec la circulation et le stationnement.
+
+Lancez ensuite un essai de deux à quatre semaines avec vos habitués. Notez pour chaque tournée le nombre d'arrêts, la durée et les absences. Vous saurez alors s'il faut réduire la zone, relever le minimum ou ouvrir un deuxième créneau.
 
 ## Ce qu'il vous faut, et ce qu'il ne vous faut pas
 
@@ -133,7 +166,9 @@ Quelques réflexes simples aident beaucoup :
 - ne pas laisser une commande sur un palier en l'absence du client ;
 - limiter la durée de la tournée à une heure environ.
 
-Les règles précises dépendent de vos produits : renseignez-vous auprès de la direction départementale de la protection des populations (DDPP) de votre département ou de votre chambre de métiers. Les textes, les températures et la règle des 80 km sont expliqués dans notre guide de la [réglementation de la livraison alimentaire](/blog/reglementation-livraison-alimentaire-commercant). Pour les produits de la mer, notre guide de la [livraison à domicile en poissonnerie](/blog/poissonnerie-livraison-a-domicile) détaille l'organisation.
+Les températures à respecter sont fixées par l'[arrêté du 21 décembre 2009](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000021573483). Les règles précises dépendent de vos produits : renseignez-vous auprès de la direction départementale de la protection des populations (DDPP) de votre département ou de votre chambre de métiers.
+
+Les textes, les températures et la règle des 80 km sont expliqués dans notre guide de la [réglementation de la livraison alimentaire](/blog/reglementation-livraison-alimentaire-commercant). Pour les produits de la mer, notre guide de la [livraison à domicile en poissonnerie](/blog/poissonnerie-livraison-a-domicile) détaille l'organisation.
 
 ## Quel logiciel pour gérer la livraison à domicile ?
 
@@ -146,7 +181,9 @@ Un logiciel de livraison pour commerçant doit faire deux choses : prendre les c
 | Site e-commerce généraliste avec modules | Commande en ligne, frais de port | Créneaux et tournée à ajouter et à régler vous-même |
 | Logiciel métier comme Marchéo | Commande, zone, créneaux, minimum, frais, paiement, tournée | Ne livre pas à votre place |
 
-Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'organiser votre propre livraison. La formule Click & Collect + Livraison contient les six réglages de ce guide : zone par rayon ou par communes, créneaux avec capacité, minimum de commande et frais avec seuil de gratuité, paiement en ligne et empreinte bancaire, tournée par créneau avec adresses et itinéraire, et SMS au client. Les commandes arrivent sur votre téléphone, sans matériel à acheter. Pour comparer avec les autres solutions, lisez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif).
+Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'organiser votre propre livraison. La formule Click & Collect + Livraison contient les six réglages de ce guide : zone par rayon ou par communes, créneaux avec capacité, minimum de commande et frais avec seuil de gratuité, paiement en ligne et empreinte bancaire, tournée par créneau avec adresses et itinéraire, et SMS au client.
+
+Les commandes arrivent sur votre téléphone, sans matériel à acheter. Pour comparer avec les autres solutions, lisez notre [comparatif des logiciels de click & collect](/blog/logiciel-click-and-collect-comparatif).
 
 ## Combien coûte un service de livraison à domicile ?
 
@@ -177,7 +214,7 @@ Chaque métier livre des produits différents, avec ses contraintes. Voici les p
 - **Restaurant.** Livraison des habitués en direct, plateforme pour la découverte si besoin. Le choix du livreur, les plats qui voyagent bien et les créneaux par service sont détaillés dans notre guide pour [mettre en place un service de livraison au restaurant](/blog/service-livraison-restaurant). Voir [la solution pour restaurant](/solutions/restaurant).
 - **Fast-food et food-truck.** Livraison autour de l'emplacement du jour. Pour un snack, un kebab ou un burger, le minimum, les créneaux tardifs et le transport des frites sont détaillés dans notre guide de la [livraison fast food à domicile](/blog/fast-food-livraison-a-domicile). Voir aussi [la solution pour fast-food](/solutions/fastfood) et le [click & collect pour food-truck](/blog/click-and-collect-food-truck).
 
-Pour les fêtes de fin d'année, les livraisons du 24 et du 31 décembre se préparent dès novembre : notre guide des [précommandes de Noël](/blog/precommandes-fetes-noel-commerce-bouche) donne le calendrier, et l'article [traiteur Noël livraison à domicile](/blog/traiteur-noel-livraison-a-domicile) détaille les tournées de ces deux jours.
+Certaines dates remplissent une tournée à elles seules. La prochaine est la Saint-Valentin : notre guide des [commandes de bouquets de la Saint-Valentin](/blog/saint-valentin-fleuriste-commandes-bouquets) aide les fleuristes à la préparer. Pour décembre, le calendrier est dans notre guide des [précommandes de Noël](/blog/precommandes-fetes-noel-commerce-bouche).
 
 ## Par où commencer cette semaine ?
 
@@ -185,16 +222,4 @@ Commencez petit : un créneau par semaine, une zone de 3 kilomètres, un minimum
 
 Pour voir à quoi ressemblerait votre boutique avec la livraison, rendez-vous sur [marchéo.fr/inscription](/inscription) : vous choisissez votre métier, vous tapez le nom de votre commerce et l'aperçu s'affiche en 30 secondes. C'est gratuit et sans engagement.
 
-Les autres guides du blog sur la livraison et la vente en ligne :
-
-- [Poissonnerie livraison à domicile : livrer sans casser le froid](/blog/poissonnerie-livraison-a-domicile)
-- [Boucherie livraison à domicile : livrer vos clients vous-même](/blog/boucherie-livraison-a-domicile)
-- [Fleuriste livraison à domicile : livrer vos bouquets vous-même](/blog/fleuriste-livraison-a-domicile)
-- [Réglementation livraison alimentaire : le guide du commerçant](/blog/reglementation-livraison-alimentaire-commercant)
-- [Comment organiser une tournée de livraison quand on est commerçant](/blog/comment-organiser-une-tournee-de-livraison-commercant)
-- [Click and collect sans commission](/blog/click-and-collect-sans-commission-alternative-uber-eats-deliveroo)
-- [Empreinte bancaire et no-show](/blog/empreinte-bancaire-no-show-commerce-restaurant)
-- [Vendre au poids en ligne](/blog/vendre-au-poids-en-ligne)
-- [Précommandes des fêtes de fin d'année](/blog/precommandes-fetes-noel-commerce-bouche)
-- [Création site internet commerce : le guide complet](/blog/creation-site-internet-commerce)
-- [Digitaliser son commerce de bouche](/blog/digitaliser-commerce-bouche)
+Pour aller plus loin, lisez aussi notre guide de la [création d'un site internet de commerce](/blog/creation-site-internet-commerce) et nos conseils pour [digitaliser son commerce de bouche](/blog/digitaliser-commerce-bouche).
