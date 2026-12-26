@@ -244,7 +244,7 @@ function preparer(d){
   const rang=Object.fromEntries(D.lieux.map((l,i)=>[l.id,i]));
   const sc=(t,genre,code,nom,txt)=>{const s={id:t.id+'-'+code,theme:t,genre,code,nom,origine:txt};parId[s.id]=s;scenes[genre].push(s)};
   [...D.themes].sort((a,b)=>(rang[a.lieu]??99)-(rang[b.lieu]??99)).forEach(t=>t.cam.forEach((x,i)=>sc(t,'cam','A'+(i+1),t.noms?t.noms[i]:'Accroche '+(i+1),x)));
-  D.themes.forEach(t=>{t.voixAccroches.forEach((x,i)=>sc(t,'voix','A'+(i+1),'Accroche '+(i+1),x));t.voix.forEach((x,i)=>sc(t,'voix','C'+'ABC'[i],'Corps '+'ABC'[i],x))});
+  D.themes.forEach(t=>{t.voixAccroches.forEach((x,i)=>x&&sc(t,'voix','A'+(i+1),'Accroche '+(i+1),x));t.voix.forEach((x,i)=>sc(t,'voix','C'+'ABC'[i],'Corps '+'ABC'[i],x))});
 }
 const texte=s=>textes[s.id]||s.origine;
 
@@ -599,8 +599,8 @@ const bonne=p=>{const l=prises.filter(x=>x.scene===p.scene);return (l.find(x=>x.
 
 /* ---------- Accueil ---------- */
 /* « Reste à filmer » : les phrases face cam pas encore faites, par urgence et non par lieu (choix du 24/12, le fond est changé au montage). */
-/* La galette, puis R94 à R96, puis les réels de conseils (R64 à R73, dans l'ordre choisi le 25/12), les nouveaux appels (R74), les réels d'essai (R75 à R82), puis le reste, et les restaurants (R83 à R93) à la fin. */
-const URGENCE=[55,94,95,96,69,64,70,71,66,72,67,65,68,73,74,75,76,77,78,79,80,81,82,56,60,57,58,50,3,10,15,4,40,63,36,37,38,41,42,49,52,53,62,14,16,19,21,22,24,26,27,34,83,84,85,86,87,88,89,90,91,92,93].map(n=>'R'+n);
+/* La galette, puis R29, R28, R54, R31 et R46 (accroche 1 seulement, le reste en voix off), puis R94 à R96, puis les réels de conseils (R64 à R73, dans l'ordre choisi le 25/12), les nouveaux appels (R74), les réels d'essai (R75 à R82), puis le reste, et les restaurants (R83 à R93) à la fin. */
+const URGENCE=[55,29,28,54,31,46,94,95,96,69,64,70,71,66,72,67,65,68,73,74,75,76,77,78,79,80,81,82,56,60,57,58,50,3,10,15,4,40,63,36,37,38,41,42,49,52,53,62,14,16,19,21,22,24,26,27,34,83,84,85,86,87,88,89,90,91,92,93].map(n=>'R'+n);
 const rangUrgence=s=>(URGENCE.indexOf(s.theme.id)+1)||99;
 /* Une phrase filmée depuis l'ouverture garde sa place dans la file : sinon « Suivante » perdrait l'ordre juste après chaque prise. */
 const vues=new Set();
@@ -650,7 +650,7 @@ const SONS={brut:son_(false,false,false),stereo:son_(false,false,false,2),fort:s
 const NOMS_SONS={brut:'Son 1, naturel',stereo:'Son 2, stéréo',fort:'Son 3, volume remonté',voix:'Son 4, voix nettoyée'};
 let flux=null, enreg=null, etat='pret', debut=0, tic=0, son=null, pic=0, ouverture=0;
 const voix=()=>S.onglet==='voix';
-const scene=()=>parId[S.scene[S.onglet]]||file()[0]||scenes[S.onglet][0];
+const scene=()=>{const s=parId[S.scene[S.onglet]];return s?.genre===S.onglet?s:file()[0]||scenes[S.onglet][0]};
 function peindre(){
   const s=scene(); if(!s)return;
   const l=file().includes(s)?file():scenes[S.onglet], i=l.indexOf(s), sous=scenes[S.onglet].filter(x=>x.theme===s.theme), n=nb(s.id);
