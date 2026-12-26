@@ -4,6 +4,7 @@ titre_court: "Lien de commande Instagram"
 meta_title: "Lien de commande Instagram : où le mettre"
 description: "Lien en bio, autocollant de story, stories à la une : où placer le lien de commande Instagram de votre commerce pour que vos abonnés commandent vraiment."
 date: 2026-12-15
+modified: 2026-12-26
 rubrique: Guide
 emoji: 🔗
 keywords:
@@ -89,7 +90,7 @@ Si les abonnés ne commandent pas, c'est souvent que la page ouverte par le lien
 
 Vérifiez ces cinq points :
 
-- **Pas de compte à créer.** Sur Marchéo, le client commande en 30 secondes sans créer de compte.
+- **Pas d'application à installer.** Sur Marchéo, le client commande en 30 secondes, dans son navigateur.
 - **Le bon produit en vue.** Si votre story montre le pain du dimanche, le lien doit mener à une boutique où il apparaît tout de suite. Mettez-le en avant dans votre catalogue.
 - **Un créneau clair.** Le client choisit son heure de retrait ou de livraison au lieu de vous écrire pour la demander.
 - **Le paiement réglé d'avance ou garanti.** Paiement en ligne, au retrait, ou empreinte bancaire optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 heures après le retrait.

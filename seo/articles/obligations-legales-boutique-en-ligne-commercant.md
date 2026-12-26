@@ -3,7 +3,7 @@ title: "Ouvrir sa boutique en ligne : les obligations légales du commerçant"
 titre_court: "Obligations légales d'une boutique en ligne"
 description: "Mentions légales, CGV, rétractation, allergènes, médiateur, données clients : ce qu'un commerçant doit prévoir pour vendre en ligne, sans jargon."
 date: 2026-10-28
-modified: 2026-12-13
+modified: 2026-12-26
 rubrique: Guide
 emoji: ⚖️
 keywords:
@@ -116,7 +116,7 @@ Un bon outil vous donne la place et les modèles. Le contenu et certaines démar
 | L'affichage des coordonnées de votre médiateur | Adhérer à un médiateur agréé |
 | Des fiches produits où écrire les allergènes | Renseigner les allergènes de chaque produit |
 | L'hébergement des données dans l'Union européenne, exportables à tout moment | Ne pas utiliser les contacts sans accord pour la publicité |
-| La commande sans compte client, prix TTC affichés | Vérifier vos prix et vos prix au kilo |
+| La commande en ligne, prix TTC affichés | Vérifier vos prix et vos prix au kilo |
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. L'abonnement coûte 19 € (Vitrine), 39 € (Click & Collect + Réservation) ou 59 € (Click & Collect + Livraison) par mois, sans engagement, avec 0 % de commission. Les frais d'installation, payés une seule fois, sont de 249, 399 ou 549 € selon l'offre.
 

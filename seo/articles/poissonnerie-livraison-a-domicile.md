@@ -5,7 +5,7 @@ description: "Poissonnerie et livraison à domicile : zone, créneaux, glace et 
 meta_title: "Poissonnerie livraison à domicile : le guide pratique"
 meta_description: "Lancer la livraison à domicile dans votre poissonnerie : chaîne du froid, zone, créneaux, frais, poids variable et paiement. Sans plateforme ni commission."
 date: 2026-10-18
-modified: 2026-12-17
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🐟
 keywords:
@@ -142,7 +142,7 @@ Marchéo ne livre pas et n'a pas de coursiers. Il vous donne l'outil pour organi
 - la liste des commandes à livrer par créneau, pour préparer votre tournée ;
 - un catalogue poissonnerie déjà rempli, que vous ajustez selon l'arrivage.
 
-Le client commande en 30 secondes, sans créer de compte. Le retrait en boutique reste disponible pour ceux qui préfèrent passer.
+Le client commande en 30 secondes. Le retrait en boutique reste disponible pour ceux qui préfèrent passer.
 
 | Offre Marchéo | Prix par mois | Installation unique | Ce qu'elle comprend |
 | --- | --- | --- | --- |

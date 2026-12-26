@@ -3,7 +3,7 @@ title: "Lien de paiement ou boutique en ligne : que choisir ?"
 titre_court: "Lien de paiement ou boutique en ligne ?"
 description: "Lien de paiement ou boutique en ligne pour encaisser les commandes de votre commerce ? Comparatif honnête : coût, frais, temps passé, retrait et no-show."
 date: 2026-11-21
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 💳
 keywords:
@@ -51,7 +51,7 @@ La différence tient à qui fait le travail. Avec un lien de paiement, vous pren
 | Prix de l'outil | Création en général gratuite | 19 à 59 € par mois, sans engagement, plus des frais d'installation uniques |
 | Commission sur les ventes | Aucune | 0 % de commission |
 | Frais de paiement par carte | Prélevés sur chaque paiement | Prélevés sur chaque paiement en ligne, rien si le client paie au retrait |
-| Qui saisit la commande | Vous, au téléphone ou par message | Le client, seul, en 30 secondes sans compte |
+| Qui saisit la commande | Vous, au téléphone ou par message | Le client, seul, en 30 secondes |
 | Calcul du total | À la main, produit par produit | Automatique, y compris au kilo avec un poids indicatif |
 | Créneau de retrait | À convenir à part | Choisi par le client, avec un nombre maximum par créneau |
 | Paiement au retrait | Impossible, le lien sert à payer avant | Possible, selon vos réglages |

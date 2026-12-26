@@ -3,6 +3,7 @@ title: "Vente en ligne alimentaire : la réglementation pour un commerçant"
 titre_court: "Vente en ligne alimentaire : réglementation"
 description: "Vente en ligne alimentaire : allergènes, origine, prix au kilo, poids variable, chaîne du froid. Ce que la réglementation impose à un commerce de bouche."
 date: 2026-12-13
+modified: 2026-12-26
 rubrique: Guide
 emoji: 📋
 keywords:
@@ -120,6 +121,6 @@ Pour les autres obligations d'une boutique en ligne (mentions légales, conditio
 
 Avec Marchéo, la boutique en ligne coûte 39 € par mois avec le click and collect et la réservation, ou 59 € par mois avec la livraison, sans engagement et avec 0 % de commission. Les frais d'installation sont uniques : 399 € ou 549 €. Une formule Vitrine existe à 19 € par mois (installation 249 €) si vous voulez seulement présenter vos produits.
 
-Il n'y a aucun matériel à acheter : tout se gère depuis votre téléphone ou votre ordinateur. Le client commande en 30 secondes, sans créer de compte.
+Il n'y a aucun matériel à acheter : tout se gère depuis votre téléphone ou votre ordinateur. Le client commande en 30 secondes.
 
 Chaque métier a sa page avec des exemples de fiches : [boucherie](/solutions/boucherie), [poissonnerie](/solutions/poissonnerie), [primeur](/solutions/primeur) et [fromagerie](/solutions/fromagerie). Pour voir à quoi ressemblerait la vôtre, [créez votre démo gratuite en 30 secondes](/inscription) : choisissez votre métier, tapez le nom de votre boutique, et l'aperçu s'affiche.

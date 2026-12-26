@@ -5,7 +5,7 @@ description: "Réglementation de la livraison alimentaire pour un commerçant : 
 meta_title: "Réglementation livraison alimentaire : ce que dit la loi"
 meta_description: "Réglementation livraison alimentaire pour commerçant : textes, températures, véhicule isotherme, règle des 80 km, allergènes, assurance, rétractation."
 date: 2026-11-22
-modified: 2026-12-13
+modified: 2026-12-26
 rubrique: Guide
 emoji: 🧊
 keywords:
@@ -121,7 +121,7 @@ Marchéo est le logiciel français qui permet à un commerçant indépendant de 
 
 Les réglages qui aident à respecter les règles sont simples : une zone de livraison limitée, des créneaux courts, un nombre maximum de commandes par créneau pour ne pas allonger la tournée, et un minimum de commande. Les commandes apparaissent par créneau, avec les adresses, ce qui permet de préparer au dernier moment.
 
-Le client commande en 30 secondes, sans créer de compte. L'empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans le débiter et se libère 24 heures après la remise : elle limite les absences, et donc les produits frais qui reviennent en boutique.
+Le client commande en 30 secondes. L'empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans le débiter et se libère 24 heures après la remise : elle limite les absences, et donc les produits frais qui reviennent en boutique.
 
 La formule qui couvre la livraison est Click & Collect + Livraison : 59 € par mois, sans engagement, 0 % de commission, 549 € de frais d'installation uniques. Les fonctions prévues pour votre métier sont sur [la solution pour boucherie](/solutions/boucherie) et [la solution pour poissonnerie](/solutions/poissonnerie).
 

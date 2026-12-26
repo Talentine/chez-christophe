@@ -5,7 +5,7 @@ description: "Service de livraison restaurant : qui livre, quelle zone, quels cr
 meta_title: "Service de livraison restaurant : le guide du restaurateur"
 meta_description: "Mettre en place un service de livraison dans votre restaurant : livreur, zone, créneaux, frais, plats qui voyagent bien. Sans plateforme ni commission."
 date: 2026-11-19
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🛵
 keywords:
@@ -126,7 +126,7 @@ Pour livrer vos clients, il vous faut quelqu'un pour livrer et un outil de comma
 
 Marchéo ne livre pas et n'a pas de coursiers : c'est l'outil qui vous permet d'organiser votre propre service de livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission.
 
-Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes.
 
 | Formule | Prix par mois | Installation unique | Ce qu'elle couvre |
 | --- | --- | --- | --- |

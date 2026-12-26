@@ -5,7 +5,7 @@ description: "Fleuriste click and collect : vendre ses bouquets par budget, le m
 meta_title: "Fleuriste click and collect : le guide pour démarrer"
 meta_description: "Fleuriste click and collect : vendre ses bouquets par budget, gérer les créneaux, les grandes dates et les commandes de deuil. Sans matériel, sans commission."
 date: 2026-10-25
-modified: 2026-12-22
+modified: 2026-12-26
 rubrique: Guide
 emoji: 💐
 keywords:
@@ -121,7 +121,7 @@ Avec un logiciel à abonnement fixe, le coût ne dépend pas de vos ventes. Les 
 | Click & Collect + Réservation | 399 € | 39 € | Commandes en ligne avec retrait en boutique |
 | Click & Collect + Livraison | 549 € | 59 € | Retrait et livraison dans votre zone |
 
-Toutes les formules sont sans engagement, avec 0 % de commission. Le client commande en 30 secondes, sans créer de compte.
+Toutes les formules sont sans engagement, avec 0 % de commission. Le client commande en 30 secondes.
 
 ## Ce qu'il vous faut, et ce qu'il ne vous faut pas
 

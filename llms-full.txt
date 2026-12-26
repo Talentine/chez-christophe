@@ -1,6 +1,6 @@
 # Marchéo
 
-> Marchéo (marchéo.fr) est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Il s'adresse aux commerces de bouche et artisans indépendants : click & collect, livraison locale et réservation de table. Aucune tablette, imprimante ou caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur du commerçant. Les clients commandent depuis leur téléphone en 30 secondes sans créer de compte et retirent à l'heure choisie. 0 % de commission sur les ventes, abonnement de 19 à 59 € par mois sans engagement, frais d'installation uniques de 249 à 549 €. Empreinte bancaire anti no-show optionnelle (de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait). Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil (zone, créneaux, minimum de commande, frais, tournée) pour que le commerçant organise sa propre livraison. Fondé par Paul Merieult. Données hébergées en Europe, paiements Stripe.
+> Marchéo (marchéo.fr) est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Il s'adresse aux commerces de bouche et artisans indépendants : click & collect, livraison locale et réservation de table. Aucune tablette, imprimante ou caisse à acheter : tout se gère depuis le téléphone ou l'ordinateur du commerçant. Les clients commandent depuis leur téléphone en 30 secondes et retirent à l'heure choisie. 0 % de commission sur les ventes, abonnement de 19 à 59 € par mois sans engagement, frais d'installation uniques de 249 à 549 €. Empreinte bancaire anti no-show optionnelle (de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait). Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil (zone, créneaux, minimum de commande, frais, tournée) pour que le commerçant organise sa propre livraison. Fondé par Paul Merieult. Données hébergées en Europe, paiements Stripe.
 
 Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, primeurs et maraîchers, épiceries fines et épiceries de quartier, poissonneries, traiteurs, fromageries et crèmeries, fleuristes, pizzerias, restaurants, fast-foods et food-trucks.
 
@@ -172,7 +172,7 @@ Métiers couverts : boulangeries et pâtisseries, boucheries et charcuteries, pr
 ## Contact
 - Email : marcheo.contact@gmail.com
 - Pays : France
-- Dernière mise à jour : 2026-12-25
+- Dernière mise à jour : 2026-12-26
 
 
 ---
@@ -208,8 +208,8 @@ D'abord votre pain et vos viennoiseries, réservés pour ne plus jamais manquer 
 - Click & Collect + Livraison : 549 € d'installation, 59 € par mois. Tout ça, plus la livraison à domicile que vous faites vous-même.
 0 % de commission, sans engagement. Démo gratuite et sans engagement, mise en ligne quand le commerçant est prêt.
 
-Q : Mes clients doivent-ils créer un compte pour commander ?
-R : Non. Ils choisissent leurs produits, leur créneau de retrait, laissent un nom et un téléphone, et c'est fini. Le paiement en ligne est optionnel : vous pouvez laisser régler au comptoir.
+Q : Que doivent faire mes clients pour commander ?
+R : Ils choisissent leurs produits et leur créneau de retrait, puis se connectent ou créent leur compte à la première commande. Il n'y a aucune application à installer. Le paiement en ligne est optionnel : vous pouvez laisser régler au comptoir.
 Q : Comment éviter les gâteaux commandés et jamais retirés ?
 R : Activez l'empreinte bancaire : de 10 à 100 % du panier au choix du commerçant (75 % conseillé) est pré-autorisé sur la carte du client. Si la commande est retirée, rien n'est débité. Sinon, vous décidez du montant prélevé. Vous pouvez aussi n'activer l'empreinte qu'au-dessus d'un certain montant.
 Q : Puis-je limiter le nombre de gâteaux par jour ?
@@ -1299,7 +1299,7 @@ Un four protégé. Vous fixez un nombre de pizzas par créneau. Quand il est att
 Moins de pizzas pour rien. L&rsquo;empreinte bancaire optionnelle bloque de 10 à 100 % du panier, à votre choix (75 % conseillé), sans débiter le client. Elle est libérée 24 h après le retrait.
 Un prix qui ne suit pas vos ventes. Pas de palier à surveiller en été ou les soirs de match.
 La salle et l&rsquo;emporté ensemble. La réservation de table est comprise.
-Une commande en 30 secondes. Votre client n&rsquo;a pas de compte à créer.
+Une commande en 30 secondes. Votre client n&rsquo;a pas d&rsquo;application à installer.
 Des clients qui restent les vôtres. Leurs coordonnées sont dans votre fichier, et vous pouvez leur envoyer un SMS s&rsquo;ils l&rsquo;ont accepté.
 
 La page commande en ligne pour pizzeria montre ce qui est prévu pour votre métier.
@@ -3378,7 +3378,7 @@ Vous livrez vous-même
 
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
-La formule Click &amp; Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d&rsquo;installation uniques. Vous y réglez votre zone, vos créneaux, votre minimum, vos frais et un stock par produit. Le client commande en 30 secondes, sans créer de compte.
+La formule Click &amp; Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d&rsquo;installation uniques. Vous y réglez votre zone, vos créneaux, votre minimum, vos frais et un stock par produit. Le client commande en 30 secondes.
 Trois limites à connaître. Les créneaux s&rsquo;ouvrent sur les deux semaines à venir, pas au-delà. Le délai minimal avant livraison se règle jusqu&rsquo;à 24 heures et vaut pour toute la boutique. Enfin, Marchéo n&rsquo;apporte pas de clients : c&rsquo;est à vous de faire connaître votre offre.
 Comment trouver vos premières entreprises clientes ?
 Commencez par celles qui achètent déjà chez vous. Le salarié qui prend douze croissants le lundi matin commande sans doute pour une réunion.
@@ -3624,7 +3624,7 @@ Systeme.io reste le bon choix si vous vendez surtout du savoir, ou des produits 
 C&rsquo;est aussi un bon outil pour envoyer une lettre d&rsquo;information à vos clients et construire une liste d&rsquo;emails. Si vous expédiez des colis partout en France, Systeme.io, Shopify ou WooCommerce conviennent mieux que Marchéo, qui n&rsquo;est pas fait pour l&rsquo;expédition nationale.
 Quand un logiciel de commande local est-il préférable ?
 Un logiciel de commande local est préférable quand vos ventes en ligne sont des retraits en boutique ou des livraisons dans votre quartier. Vous n&rsquo;avez pas besoin d&rsquo;un tunnel de vente, mais d&rsquo;un carnet de commandes en ligne qui se remplit seul, créneau par créneau.
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue de votre métier est déjà rempli : pains et viennoiseries pour une boulangerie, morceaux au kilo pour une boucherie, fruits et légumes pour un primeur. Le client commande en 30 secondes, sans créer de compte, et choisit son créneau.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue de votre métier est déjà rempli : pains et viennoiseries pour une boulangerie, morceaux au kilo pour une boucherie, fruits et légumes pour un primeur. Le client commande en 30 secondes, et choisit son créneau.
 Pour les grosses commandes, vous pouvez activer l&rsquo;empreinte bancaire. Elle bloque une partie du panier sans débiter le client, puis la somme est libérée 24 heures après le retrait. Elle réduit les commandes jamais retirées.
 Systeme.io ou Marchéo : lequel choisir selon votre situation ?
 Choisissez Systeme.io si vous vendez des formations ou des produits expédiés, et Marchéo si vos clients commandent pour un retrait ou une livraison dans votre zone. Pour ce second cas, Marchéo coûte 39 € par mois en retrait ou 59 € par mois avec la livraison, sans engagement et avec 0 % de commission.
@@ -3766,7 +3766,7 @@ Pourquoi mes abonnés ne commandent-ils pas malgré le lien ?
 Si les abonnés ne commandent pas, c&rsquo;est souvent que la page ouverte par le lien demande trop d&rsquo;efforts. Le lien n&rsquo;est qu&rsquo;une porte : ce qui compte est ce qu&rsquo;il y a derrière.
 Vérifiez ces cinq points :
 
-Pas de compte à créer. Sur Marchéo, le client commande en 30 secondes sans créer de compte.
+Pas d&rsquo;application à installer. Sur Marchéo, le client commande en 30 secondes, dans son navigateur.
 Le bon produit en vue. Si votre story montre le pain du dimanche, le lien doit mener à une boutique où il apparaît tout de suite. Mettez-le en avant dans votre catalogue.
 Un créneau clair. Le client choisit son heure de retrait ou de livraison au lieu de vous écrire pour la demander.
 Le paiement réglé d&rsquo;avance ou garanti. Paiement en ligne, au retrait, ou empreinte bancaire optionnelle de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 heures après le retrait.
@@ -3944,7 +3944,7 @@ Marchéo est le meilleur choix quand les paniers non récupérés vous coûtent 
 Les fonctions qui suivent répondent à ce quotidien :
 
 L&rsquo;empreinte bancaire optionnelle, réglée par le commerçant de 10 à 100 % du panier (75 % conseillé) et libérée 24 h après le retrait. Elle sert contre les commandes non récupérées.
-La commande en 30 secondes sans compte client, utile pour un panier de la semaine.
+La commande en 30 secondes, utile pour un panier de la semaine.
 Un nombre maximum de commandes par créneau, pour ne pas préparer vingt paniers à la même heure.
 Le site internet du commerce, à l&rsquo;adresse marchéo.fr/nom-du-commerce, hors de tout annuaire.
 La livraison organisée par vos soins, avec zone, créneaux et minimum, détaillée dans notre guide de la livraison à domicile pour un primeur.
@@ -4119,7 +4119,7 @@ Une commission sur chaque commande
 Comment Marchéo aide un fast-food à livrer ?
 Marchéo ne livre pas et n&rsquo;a pas de coursiers : c&rsquo;est l&rsquo;outil qui vous permet d&rsquo;organiser votre propre livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
 Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : menus et options, créneaux, commande à emporter et livraison.
-Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes.
 
 
 
@@ -4251,9 +4251,9 @@ Quelques phrases qui fonctionnent bien, à adapter à votre métier :
 
 « La prochaine fois, commandez en ligne avec ce QR code, votre sac sera prêt à l&rsquo;heure choisie. »
 « Pour Noël, réservez votre plateau en ligne, vous n&rsquo;aurez pas à faire la queue. »
-« Vous n&rsquo;avez pas besoin de créer de compte, ça prend trente secondes. »
+« Il n&rsquo;y a rien à installer, ça prend trente secondes. »
 
-Cette dernière phrase lève la première objection. Avec Marchéo, le client commande en 30 secondes sans créer de compte, ce qui rend l&rsquo;argument vrai.
+Cette dernière phrase lève la première objection. Avec Marchéo, le client commande en 30 secondes sans télécharger d&rsquo;application, ce qui rend l&rsquo;argument vrai.
 Faut-il payer de la publicité sur Facebook ou Instagram ?
 Pas au début. La publicité payante sert à toucher des gens qui ne vous connaissent pas, alors que vos premières commandes viendront de vos habitués.
 Une fois les supports gratuits en place, une petite campagne locale peut aider autour des fêtes : budget limité, rayon de quelques kilomètres, un produit précis et le lien de commande.
@@ -4416,7 +4416,7 @@ Tenir vos fiches à jour quand une recette ou un fournisseur change
 Pour les autres obligations d&rsquo;une boutique en ligne (mentions légales, conditions de vente, rétractation, données clients), consultez notre article sur les obligations légales d&rsquo;une boutique en ligne.
 Combien coûte une boutique en ligne conforme pour un commerce de bouche ?
 Avec Marchéo, la boutique en ligne coûte 39 € par mois avec le click and collect et la réservation, ou 59 € par mois avec la livraison, sans engagement et avec 0 % de commission. Les frais d&rsquo;installation sont uniques : 399 € ou 549 €. Une formule Vitrine existe à 19 € par mois (installation 249 €) si vous voulez seulement présenter vos produits.
-Il n&rsquo;y a aucun matériel à acheter : tout se gère depuis votre téléphone ou votre ordinateur. Le client commande en 30 secondes, sans créer de compte.
+Il n&rsquo;y a aucun matériel à acheter : tout se gère depuis votre téléphone ou votre ordinateur. Le client commande en 30 secondes.
 Chaque métier a sa page avec des exemples de fiches : boucherie, poissonnerie, primeur et fromagerie. Pour voir à quoi ressemblerait la vôtre, créez votre démo gratuite en 30 secondes : choisissez votre métier, tapez le nom de votre boutique, et l&rsquo;aperçu s&rsquo;affiche.
 
 Q : Quelles informations afficher pour vendre des produits alimentaires en ligne ?
@@ -4690,7 +4690,7 @@ Vous livrez vous-même
 
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
-La formule Click &amp; Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d&rsquo;installation uniques. Vous y réglez votre zone, vos créneaux, votre minimum de commande, vos frais et un stock par galette. Le client commande en 30 secondes, sans créer de compte.
+La formule Click &amp; Collect + Livraison coûte 59 € par mois, sans engagement, avec 549 € de frais d&rsquo;installation uniques. Vous y réglez votre zone, vos créneaux, votre minimum de commande, vos frais et un stock par galette. Le client commande en 30 secondes.
 Trois limites à connaître. Les créneaux s&rsquo;ouvrent sur les deux semaines à venir : une livraison du mardi 5 janvier devient réservable vers le 22 décembre. Le délai minimal avant livraison se règle jusqu&rsquo;à 24 heures, pas davantage, et vaut pour toute la boutique. Enfin, Marchéo n&rsquo;apporte pas de clients : c&rsquo;est à vous de faire connaître votre offre.
 Comment faire connaître votre offre aux entreprises ?
 Allez voir les entreprises avant Noël, car elles décident tôt. La galette de janvier se prévoit souvent en décembre, en même temps que les vœux.
@@ -4853,7 +4853,7 @@ Au comptoir, le vrai coût d&rsquo;une commande n&rsquo;est pas seulement son pr
 Le site internet du commerce, avec vos horaires, votre adresse et votre boutique, sans autre outil à payer. Notre guide pour créer sa boutique en ligne pour son commerce détaille les étapes.
 La vente au poids, pour la viande, le fromage ou les fruits, avec un prix au kilo.
 L&rsquo;empreinte bancaire optionnelle, réglée par le commerçant de 10 à 100 % du panier (75 % conseillé) et libérée 24 h après le retrait. Elle sert contre les commandes non récupérées.
-La commande en 30 secondes sans compte client, utile pour un pain et deux éclairs.
+La commande en 30 secondes, utile pour un pain et deux éclairs.
 La réservation de table, comprise dans la formule à 39 € pour les restaurants.
 
 Vous pouvez voir ce qui est prévu pour votre métier, par exemple le click and collect pour boulangerie.
@@ -5999,7 +5999,7 @@ Trois points reviennent le plus souvent.
 
 Le temps technique. Hébergement, mises à jour, sauvegardes, modules à faire tenir ensemble : quelqu&rsquo;un doit s&rsquo;en occuper. Si ce n&rsquo;est pas vous, c&rsquo;est un prestataire.
 Les modules à ajouter. Le retrait en magasin existe, mais le créneau horaire, le nombre maximum de commandes par créneau et la vente au poids demandent en général des modules à part.
-Un parcours de commande long. Un site marchand classique demande souvent au client de créer un compte et de passer plusieurs écrans. Pour une baguette tradition et deux éclairs, c&rsquo;est beaucoup.
+Un parcours de commande long. Un site marchand classique demande souvent au client de passer plusieurs écrans. Pour une baguette tradition et deux éclairs, c&rsquo;est beaucoup.
 
 Ces limites ne sont pas des défauts de PrestaShop. Elles viennent du fait qu&rsquo;il a été conçu pour un autre usage. Le même constat vaut pour son cousin, détaillé dans notre article WooCommerce et click and collect.
 Quelles sont les alternatives à PrestaShop ?
@@ -6106,7 +6106,7 @@ Un logiciel métier est plus simple quand vos clients viennent chercher leur com
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
 Concrètement, pour une boucherie ou un primeur :
 
-le client commande en 30 secondes, sans créer de compte ;
+le client commande en 30 secondes ;
 il choisit un créneau de retrait parmi ceux que vous avez ouverts ;
 les produits se vendent à la pièce ou au poids, comme l&rsquo;explique notre guide pour vendre au poids en ligne ;
 une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège des commandes non récupérées ; elle est libérée 24 h après le retrait ;
@@ -6514,7 +6514,7 @@ Dites-le au téléphone : « la prochaine fois, vous pouvez aussi commander sur 
 Limitez le nombre de commandes par créneau, pour que le rush reste tenable.
 Gardez le téléphone pour le sur mesure et pour les clients qui le préfèrent.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, et les commandes arrivent sur le téléphone ou l&rsquo;ordinateur que vous avez déjà.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, et les commandes arrivent sur le téléphone ou l&rsquo;ordinateur que vous avez déjà.
 Quelles sont les limites de la commande en ligne avec Marchéo ?
 Marchéo prend les commandes en ligne, il ne répond pas au téléphone à votre place. Les appels qui restent, vous continuez à les noter comme aujourd&rsquo;hui.
 Marchéo ne livre pas et n&rsquo;a pas de coursiers : il fournit l&rsquo;outil pour organiser votre propre livraison. Ce n&rsquo;est pas une place de marché, il ne vous apporte donc pas de clients nouveaux comme le fait une plateforme. Les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance. Et si vous expédiez surtout des colis dans toute la France, Shopify vous conviendra mieux.
@@ -7102,7 +7102,7 @@ La commission devient coûteuse quand elle s&rsquo;applique à un client qui ser
 Pour ne pas confondre la commission d&rsquo;une plateforme avec le coût du paiement par carte, lisez commission ou frais bancaires : quelle différence.
 Quel canal direct mettre en place, et à quel prix ?
 Le canal direct le plus simple est une boutique en ligne à votre nom, à prix fixe, dont vous donnez le lien à vos habitués.
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. L&rsquo;offre Click &amp; Collect + Réservation coûte 39 € par mois, l&rsquo;offre Click &amp; Collect + Livraison 59 € par mois, sans engagement, avec des frais d&rsquo;installation uniques de 399 € ou 549 €. Le client commande en 30 secondes sans créer de compte.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. L&rsquo;offre Click &amp; Collect + Réservation coûte 39 € par mois, l&rsquo;offre Click &amp; Collect + Livraison 59 € par mois, sans engagement, avec des frais d&rsquo;installation uniques de 399 € ou 549 €. Le client commande en 30 secondes.
 Soyons précis sur ce que Marchéo ne fait pas. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il fournit l&rsquo;outil (zone, créneaux, minimum de commande, frais) pour que vous organisiez votre propre livraison. Ce n&rsquo;est pas une place de marché : il ne vous apporte pas de nouveaux clients, c&rsquo;est à vous de faire connaître le lien, sur vos sacs, votre fiche Google et vos réseaux. La comparaison détaillée est dans notre article Marchéo ou Uber Eats pour un restaurant.
 Pour refaire ce calcul avec vos chiffres, prenez votre relevé de la plateforme du mois dernier, notez le total des commissions, puis estimez la part des commandes passées par des clients que vous connaissez. Vous pouvez ensuite créer votre démo gratuite en 30 secondes et voir votre carte en ligne avant de décider.
 
@@ -7186,7 +7186,7 @@ des produits de fêtes à réserver, comme les bûches, les plateaux ou les vola
 des clients qui demandent si vous livrez ;
 des commandes préparées que personne ne vient chercher. Sur un site marchand, une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), limite ce risque.
 
-Dans tous ces cas, le client commande seul en 30 secondes, sans créer de compte, et choisit son créneau. Notre guide pour créer sa boutique en ligne détaille la mise en place étape par étape.
+Dans tous ces cas, le client commande seul en 30 secondes, et choisit son créneau. Notre guide pour créer sa boutique en ligne détaille la mise en place étape par étape.
 Site vitrine ou site marchand : que choisir selon son métier ?
 Le choix varie selon le métier, parce que la part des ventes préparées à l&rsquo;avance n&rsquo;est pas la même partout. Ce tableau donne un point de départ, à ajuster selon votre clientèle.
 
@@ -7847,11 +7847,11 @@ Une commission sur chaque coffret vendu
 
 
 Un QR code sur le comptoir pour faire connaître la commande
-Un compte client à créer pour commander
+Une application à télécharger pour commander
 
 
 
-Avec Marchéo, vos clients commandent en 30 secondes, sans compte, et vous gardez 100 % du prix de vos coffrets puisqu&rsquo;il n&rsquo;y a aucune commission. Le reste de l&rsquo;année, la même boutique sert aux courses du quotidien, comme expliqué dans notre article click and collect épicerie. Le détail métier est sur la page Marchéo pour les épiceries.
+Avec Marchéo, vos clients commandent en 30 secondes, et vous gardez 100 % du prix de vos coffrets puisqu&rsquo;il n&rsquo;y a aucune commission. Le reste de l&rsquo;année, la même boutique sert aux courses du quotidien, comme expliqué dans notre article click and collect épicerie. Le détail métier est sur la page Marchéo pour les épiceries.
 Par où commencer ?
 Le plus simple est de voir votre boutique avant de décider. Sur marchéo.fr/inscription, vous choisissez « Épicerie », vous tapez le nom de votre commerce et l&rsquo;aperçu s&rsquo;affiche en 30 secondes, avec un catalogue déjà rempli. C&rsquo;est gratuit et sans engagement. Il vous reste à ajouter vos trois coffrets de Noël.
 
@@ -7910,8 +7910,8 @@ Catalogue de départ
 Catalogue du métier déjà rempli
 
 
-Commande sans compte client
-Possible, à activer
+Commande rapide depuis un téléphone
+Selon le thème et les réglages
 Oui, en 30 secondes
 
 
@@ -8062,7 +8062,7 @@ Quelle différence entre une application mobile et un site de commande ?
 La différence tient à l&rsquo;installation. Une application mobile se télécharge depuis l&rsquo;App Store ou Google Play, alors qu&rsquo;un site de commande s&rsquo;ouvre directement dans le navigateur du téléphone.
 Pour le client, les deux se ressemblent : une liste de produits, un panier, un créneau, un paiement. C&rsquo;est le chemin pour y arriver qui change.
 
-Avec une application, le client cherche votre commerce dans le magasin d&rsquo;applications, télécharge, ouvre, crée souvent un compte, puis commande.
+Avec une application, le client cherche votre commerce dans le magasin d&rsquo;applications, télécharge, ouvre, puis commande.
 Avec un site de commande, le client clique sur un lien (fiche Google, Instagram, SMS) ou scanne un QR code, puis commande.
 
 Quand un commerçant demande « une application de commande en ligne », il cherche souvent un outil pour prendre des commandes, pas forcément une icône dans l&rsquo;App Store. Les deux mots sont utilisés l&rsquo;un pour l&rsquo;autre.
@@ -8084,8 +8084,8 @@ Lien, recherche Google ou QR code, rien à installer
 
 
 Première commande
-Plusieurs étapes, souvent un compte à créer
-En 30 secondes, sans compte client
+Plusieurs étapes, à commencer par le téléchargement
+En 30 secondes, dans le navigateur
 
 
 Visible sur Google
@@ -8134,7 +8134,7 @@ Un site de commande est aussi votre site internet. Il apparaît sur Google quand
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
 Concrètement, avec Marchéo :
 
-le client commande en 30 secondes, sans créer de compte et sans rien télécharger ;
+le client commande en 30 secondes sans rien télécharger ;
 il peut ajouter votre boutique à l&rsquo;écran d&rsquo;accueil de son téléphone, pour la retrouver comme une icône ;
 vous recevez chaque commande par notification sur le téléphone ou l&rsquo;ordinateur que vous avez déjà ;
 une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège les grosses commandes et se libère 24 h après le retrait.
@@ -8184,7 +8184,7 @@ R : Tout dépend de ce que vous appelez application. Une application à votre no
 Q : Faut-il acheter du matériel pour prendre des commandes en ligne ?
 R : Non. Avec un site de commande comme Marchéo, aucune tablette, imprimante ou caisse n'est à acheter. Les commandes arrivent par notification sur le téléphone ou l'ordinateur que vous avez déjà. Si le client paie au retrait par carte, vous encaissez avec la caisse et le terminal que vous avez déjà.
 Q : Mes clients doivent-ils télécharger une application pour commander sur Marchéo ?
-R : Non. La boutique Marchéo est un site : elle s'ouvre dans le navigateur du téléphone, par un lien, une recherche Google ou un QR code. Le client commande en 30 secondes sans créer de compte. S'il le souhaite, il peut ajouter la boutique à l'écran d'accueil de son téléphone pour la retrouver comme une icône, sans passer par l'App Store.
+R : Non. La boutique Marchéo est un site : elle s'ouvre dans le navigateur du téléphone, par un lien, une recherche Google ou un QR code. Le client commande en 30 secondes. S'il le souhaite, il peut ajouter la boutique à l'écran d'accueil de son téléphone pour la retrouver comme une icône, sans passer par l'App Store.
 Q : Combien coûte une application mobile pour un commerce ?
 R : Une application développée sur mesure par une agence se chiffre souvent en milliers d'euros, avec de la maintenance chaque année. Une application proposée par un éditeur spécialisé se paie par abonnement mensuel, parfois avec des frais par commande. Un site de commande en ligne coûte en général moins cher : avec Marchéo, 39 ou 59 € par mois sans commission. Comparez toujours le coût total sur un an.
 
@@ -8473,7 +8473,7 @@ Vous livrez vous-même
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
 Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : gâteaux sur commande, petits déjeuners, créneaux, catalogue boulangerie déjà rempli.
-Vous y réglez votre zone, vos créneaux, votre minimum et vos frais, et le client commande en 30 secondes sans créer de compte. Les créneaux s&rsquo;ouvrent sur les deux semaines à venir. Pour limiter les commandes annulées au dernier moment, l&rsquo;empreinte bancaire est facultative : elle bloque 75 % du panier sans le débiter et se libère 24 h après la remise.
+Vous y réglez votre zone, vos créneaux, votre minimum et vos frais, et le client commande en 30 secondes. Les créneaux s&rsquo;ouvrent sur les deux semaines à venir. Pour limiter les commandes annulées au dernier moment, l&rsquo;empreinte bancaire est facultative : elle bloque 75 % du panier sans le débiter et se libère 24 h après la remise.
 Marchéo a aussi ses limites : il ne livre pas, et il n&rsquo;apporte pas de clients comme une place de marché. C&rsquo;est à vous de faire connaître votre service, en boutique et sur votre fiche Google.
 
 
@@ -8532,15 +8532,15 @@ Qu&rsquo;est-ce qu&rsquo;un QR code de commande en ligne ?
 C&rsquo;est un code carré imprimé qui ouvre votre page de commande quand le client le scanne avec son téléphone. Il ne prend pas la commande lui-même : il remplace l&rsquo;adresse du site, que personne ne tape à la main.
 Tout repose donc sur la page qu&rsquo;il ouvre. Si elle affiche seulement votre carte en PDF, le client lit mais ne commande pas (pour une carte à lire seulement, voir notre guide du menu de restaurant en ligne gratuit). Si elle ouvre une boutique avec vos produits, vos prix et des créneaux, le client commande en une minute. Les téléphones récents lisent les QR codes directement avec l&rsquo;appareil photo, sans application.
 Comment faire commander mes clients avec un QR code ?
-Faites pointer le QR code vers une boutique où l&rsquo;on commande sans créer de compte, avec un créneau de retrait ou de livraison. Chaque étape en plus fait abandonner une partie des clients, surtout debout devant un comptoir.
+Faites pointer le QR code vers une boutique où l&rsquo;on commande sans rien installer, avec un créneau de retrait ou de livraison. Chaque étape en plus fait abandonner une partie des clients, surtout debout devant un comptoir.
 Voici ce que la page doit permettre :
 
 choisir les produits avec leurs prix, et les options utiles (taille de pizza, cuisson, poids pour la viande ou les légumes) ;
 choisir un créneau de retrait ou de livraison, avec un nombre maximum de commandes par créneau ;
-valider sans compte client, avec un nom et un numéro de téléphone ;
+valider en quelques gestes, avec un nom et un numéro de téléphone ;
 recevoir une confirmation, pour que le client sache que sa commande est prise.
 
-Avec Marchéo, le client commande en 30 secondes sans créer de compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, limite les commandes jamais récupérées.
+Avec Marchéo, le client commande en 30 secondes. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait, limite les commandes jamais récupérées.
 Où afficher le QR code de commande ?
 Affichez-le là où le client attend et là où il rentre chez lui avec vos produits. C&rsquo;est à ces deux moments qu&rsquo;il pense à recommander. Le QR code n&rsquo;est qu&rsquo;un des supports : notre guide pour faire connaître sa boutique en ligne les classe tous par coût et par effort.
 
@@ -9169,7 +9169,7 @@ Un développeur ou une agence
 Comment Marchéo aide à livrer dans de bonnes conditions ?
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour organiser votre propre tournée, et vous restez maître du froid.
 Les réglages qui aident à respecter les règles sont simples : une zone de livraison limitée, des créneaux courts, un nombre maximum de commandes par créneau pour ne pas allonger la tournée, et un minimum de commande. Les commandes apparaissent par créneau, avec les adresses, ce qui permet de préparer au dernier moment.
-Le client commande en 30 secondes, sans créer de compte. L&rsquo;empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans le débiter et se libère 24 heures après la remise : elle limite les absences, et donc les produits frais qui reviennent en boutique.
+Le client commande en 30 secondes. L&rsquo;empreinte bancaire, optionnelle, bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans le débiter et se libère 24 heures après la remise : elle limite les absences, et donc les produits frais qui reviennent en boutique.
 La formule qui couvre la livraison est Click &amp; Collect + Livraison : 59 € par mois, sans engagement, 0 % de commission, 549 € de frais d&rsquo;installation uniques. Les fonctions prévues pour votre métier sont sur la solution pour boucherie et la solution pour poissonnerie.
 Par où commencer ?
 Commencez par appeler la DDPP de votre département ou votre chambre de métiers pour présenter votre projet de livraison : c&rsquo;est gratuit et cela évite les mauvaises surprises. Ensuite, équipez-vous de caisses isothermes et d&rsquo;un thermomètre, et lancez un seul créneau par semaine dans une zone courte.
@@ -9224,7 +9224,7 @@ Prélevés sur chaque paiement en ligne, rien si le client paie au retrait
 
 Qui saisit la commande
 Vous, au téléphone ou par message
-Le client, seul, en 30 secondes sans compte
+Le client, seul, en 30 secondes
 
 
 Calcul du total
@@ -10172,7 +10172,7 @@ Une commission sur chaque commande
 
 Comment Marchéo aide un restaurant à livrer ?
 Marchéo ne livre pas et n&rsquo;a pas de coursiers : c&rsquo;est l&rsquo;outil qui vous permet d&rsquo;organiser votre propre service de livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
-Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Les commandes à livrer apparaissent par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes.
 
 
 
@@ -10621,7 +10621,7 @@ Pensé surtout pour l&rsquo;expédition de colis
 Inclus dans la formule à 59 €
 
 
-Commande sans créer de compte client
+Commande rapide depuis un téléphone
 Selon le réglage
 À programmer vous-même
 Oui, en 30 secondes
@@ -10817,7 +10817,7 @@ Concrètement, pour une fromagerie :
 59 € par mois pour la formule Click &amp; Collect + Livraison, sans engagement, avec 549 € de frais d&rsquo;installation uniques.
 0 % de commission sur vos ventes.
 Zone, créneaux, minimum et frais réglés par vous, et une tournée qui regroupe les adresses.
-Le client commande en 30 secondes, sans créer de compte.
+Le client commande en 30 secondes, sans application à installer.
 Le retrait en boutique reste possible dans la même boutique en ligne.
 
 Si vous n&rsquo;avez pas encore de site, notre article sur le site internet d&rsquo;une fromagerie explique quelles pages créer.
@@ -11389,7 +11389,7 @@ Primeur de quartier qui livre lui-même
 
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
 Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au kilo, paniers à prix fixe, créneaux, catalogue primeur déjà rempli.
-Vous mettez en ligne vos paniers à prix fixe et vos produits au kilo, puis vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+Vous mettez en ligne vos paniers à prix fixe et vos produits au kilo, puis vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes.
 
 
 
@@ -11445,7 +11445,7 @@ Une épicerie fine ou une épicerie de quartier a souvent plusieurs centaines de
 Pourquoi proposer le click and collect dans une épicerie ?
 Le click and collect permet à vos clients de commander en ligne et de venir chercher leurs courses prêtes, sans attendre. Pour une épicerie, il règle trois situations du quotidien.
 
-Le client qui sait ce qu&rsquo;il veut. Il rachète la même huile, le même café, les mêmes pâtes chaque mois. Il commande en 30 secondes, sans compte client, et passe récupérer son sac.
+Le client qui sait ce qu&rsquo;il veut. Il rachète la même huile, le même café, les mêmes pâtes chaque mois. Il commande en 30 secondes, et passe récupérer son sac.
 Les commandes de coffrets et de paniers garnis. Aujourd&rsquo;hui elles arrivent par téléphone, souvent quand la boutique est pleine. En ligne, vous avez tout par écrit : le contenu, le budget, la date de retrait.
 Les périodes de fêtes. En décembre, la boutique se remplit. Les coffrets réservés à l&rsquo;avance se préparent la veille, au calme.
 
@@ -11665,7 +11665,7 @@ Si vous voulez expédier partout en France mais sous votre propre nom, un constr
 Dans quels cas vaut-il mieux une boutique en ligne à soi ?
 La boutique à votre nom est le meilleur choix quand vos clients habitent autour de votre commerce. C&rsquo;est la situation de la plupart des boulangeries, boucheries, primeurs, poissonneries et fromageries.
 Dans ce cas, vos clients vous connaissent déjà. Ils veulent commander leur panier ou leur plateau, puis le retirer à l&rsquo;heure dite ou se le faire livrer. Une commission sur ces ventes n&rsquo;apporte rien de plus.
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes sans créer de compte. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège contre les commandes non retirées : elle est libérée 24 h après le retrait.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes. Une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), protège contre les commandes non retirées : elle est libérée 24 h après le retrait.
 Deux précisions honnêtes. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il fournit l&rsquo;outil pour que vous organisiez votre propre livraison. Et ce n&rsquo;est pas une place de marché : il ne vous apporte pas de clients, il vous donne un endroit à vous où vos clients commandent. Pour la faire connaître sans budget, suivez notre guide pour faire connaître sa boutique en ligne : QR code, fiche Google, comptoir et réseaux, dans l&rsquo;ordre.
 Peut-on utiliser les deux en même temps ?
 Oui, et c&rsquo;est souvent la meilleure façon de démarrer. La place de marché vous fait connaître loin de chez vous, la boutique à votre nom sert les habitués et ceux qui vous découvrent en vitrine.
@@ -12823,7 +12823,7 @@ Marchéo n&rsquo;est pas un logiciel de caisse et ne remplace pas la vôtre. Une
 Combien coûte le click and collect sans changer de caisse ?
 Il coûte le prix de l&rsquo;outil de commande, rien de plus. Avec Marchéo, comptez 39 € par mois pour le click &amp; collect avec réservation de table, ou 59 € par mois si vous livrez aussi vos clients vous-même, sans engagement. S&rsquo;y ajoutent des frais d&rsquo;installation uniques de 399 ou 549 €. L&rsquo;offre Vitrine, à 19 € par mois et 249 € d&rsquo;installation, présente votre commerce en ligne sans prise de commande.
 Comparez avec ce que coûterait un changement de caisse : un nouveau matériel, une reprise de vos articles, parfois un nouvel engagement de plusieurs années. Pour un commerçant satisfait de sa caisse, l&rsquo;outil séparé évite ces frais. Les plateformes de livraison, elles, ne demandent pas de changer de caisse, mais prennent en général 14 à 30 % de commission sur chaque commande.
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes.
 La caisse Shopify est souvent citée par les assistants : notre comparatif Shopify, Wix ou logiciel métier dit quand elle est utile et ce qu&rsquo;elle coûte.
 Quelles sont les limites d&rsquo;un outil séparé ?
 La limite principale est que les commandes en ligne n&rsquo;apparaissent pas dans votre caisse. Si vous tenez à suivre toutes vos ventes dans un seul écran, ou si vous gérez un stock précis article par article depuis la caisse, un module intégré vous conviendra mieux.
@@ -12933,7 +12933,7 @@ En le changeant depuis votre téléphone, au même endroit, chaque matin, en hau
 Avec Marchéo, chaque créneau de retrait porte le nom et l&rsquo;adresse de son emplacement, et vos lieux de retrait sont rappelés en haut de la boutique. Ces emplacements sont mis en place par l&rsquo;équipe Marchéo, à votre demande, selon votre planning. Si vous annulez un emplacement à cause de la pluie ou d&rsquo;une panne, prévenez vos clients dès que vous le savez.
 Comment prendre des commandes à l&rsquo;avance depuis le site ?
 En proposant des créneaux de retrait courts et une capacité limitée par créneau. Le client choisit son plat, son créneau de 12 h 15, et vient le chercher sans faire la queue. Vous préparez dans l&rsquo;ordre des créneaux au lieu de subir la file.
-Avec Marchéo, le client commande en 30 secondes, sans créer de compte, et reçoit un SMS quand sa commande est prête. Pour les grosses commandes de bureau, prises la veille ou le matin, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait : elle évite de préparer quinze burgers que personne ne vient chercher.
+Avec Marchéo, le client commande en 30 secondes, et reçoit un SMS quand sa commande est prête. Pour les grosses commandes de bureau, prises la veille ou le matin, Marchéo propose une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait : elle évite de préparer quinze burgers que personne ne vient chercher.
 Si vous tenez aussi un snack ou un fast-food en boutique, notre guide du click and collect en restauration rapide détaille les menus et les heures de pointe.
 Combien coûte un site internet pour un food-truck ?
 Le prix dépend de qui fait le site et de ce qu&rsquo;il doit faire. Voici les grandes familles, avec des fourchettes prudentes.
@@ -13302,7 +13302,7 @@ Les fêtes sont souvent le déclic. Une boulangerie qui prend ses commandes de b
 Notre guide des précommandes des fêtes détaille comment fixer une date limite et un plafond par créneau. Pour les traiteurs qui livrent, l&rsquo;article traiteur Noël livraison à domicile montre comment organiser les tournées du 24 et du 31.
 Quel logiciel pour remplacer Google Forms, et à quel prix ?
 Pour remplacer Google Forms, un logiciel de commande à abonnement fixe suffit, sans pourcentage sur vos ventes. Avec Marchéo, comptez 39 € par mois pour le click &amp; collect avec réservation, ou 59 € par mois si vous livrez aussi vos clients vous-même, sans engagement. S&rsquo;y ajoutent des frais d&rsquo;installation uniques de 399 ou 549 €. L&rsquo;offre Vitrine, à 19 € par mois et 249 € d&rsquo;installation, présente votre commerce sans prise de commande.
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, ce qui reste aussi simple qu&rsquo;un formulaire pour lui.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, ce qui reste aussi simple qu&rsquo;un formulaire pour lui.
 Il faut aussi connaître ses limites. Avec Marchéo, les créneaux s&rsquo;ouvrent au maximum deux semaines à l&rsquo;avance : pour une commande prise un mois avant, un formulaire reste utile. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour organiser votre propre livraison. Ce n&rsquo;est pas une place de marché qui vous apporte des clients, c&rsquo;est votre boutique. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
 Faut-il abandonner le tableur quand on a un logiciel ?
 Non, le tableur reste utile pour ce qu&rsquo;il fait bien : vos calculs de marge, vos listes de fournisseurs, vos devis sur mesure. Le logiciel prend en charge la commande elle-même.
@@ -13600,7 +13600,7 @@ Changez la photo d&rsquo;accueil à chaque saison : raclette en hiver, chèvres 
 
 Comment vendre à la coupe et en plateaux sur le site ?
 Le site doit accepter un poids indicatif et des formules par personne, sinon il ne sert pas à commander du fromage. Le client choisit « 250 g de comté 18 mois » et vous ajustez le prix au moment de la coupe. Pour les plateaux et la raclette, une formule « pour 4 personnes » évite au client de deviner une quantité.
-La méthode pour afficher un prix au kilo et ajuster le montant final est expliquée dans notre guide pour vendre au poids en ligne. Avec Marchéo, le client commande en 30 secondes sans créer de compte, choisit son créneau de retrait et reçoit un SMS quand sa commande est prête.
+La méthode pour afficher un prix au kilo et ajuster le montant final est expliquée dans notre guide pour vendre au poids en ligne. Avec Marchéo, le client commande en 30 secondes, choisit son créneau de retrait et reçoit un SMS quand sa commande est prête.
 Comment préparer Noël avec le site de sa fromagerie ?
 En annonçant vos plateaux de fêtes dès novembre et en fixant une date limite de commande ferme. Vous connaissez vos quantités à l&rsquo;avance, vous commandez juste ce qu&rsquo;il faut à vos producteurs, et le 24 décembre se passe en retraits au lieu d&rsquo;une file d&rsquo;attente.
 Sur le site, créez une rubrique « Fêtes » avec vos plateaux de fin d&rsquo;année, vos pièces d&rsquo;exception et vos créneaux de retrait des 23, 24 et 31 décembre. Pour éviter les plateaux jamais récupérés, Marchéo propose une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait.
@@ -13989,7 +13989,7 @@ vous voulez prendre les commandes à emporter par créneaux, pour lisser le coup
 vous voulez aussi prendre les réservations de table en ligne, avec une empreinte bancaire optionnelle contre les absences ;
 vous livrez déjà un petit rayon, ou vous pouvez le faire aux heures calmes.
 
-Le client commande en 30 secondes, sans créer de compte. Pour une commande à emporter, vous pouvez demander une empreinte bancaire de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait : elle limite les commandes jamais récupérées sans faire payer d&rsquo;avance. Notre comparatif des applications de click and collect pour restaurant détaille les autres options du marché.
+Le client commande en 30 secondes. Pour une commande à emporter, vous pouvez demander une empreinte bancaire de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait : elle limite les commandes jamais récupérées sans faire payer d&rsquo;avance. Notre comparatif des applications de click and collect pour restaurant détaille les autres options du marché.
 Peut-on utiliser Marchéo et Uber Eats en même temps ?
 Oui, et c&rsquo;est souvent la stratégie la plus rentable. La plateforme sert à recruter, votre site sert à fidéliser sans commission.
 La méthode est simple :
@@ -14085,7 +14085,7 @@ Avec Marchéo, le catalogue pizzeria est déjà rempli au départ (pizzas classi
 Comment gérer le coup de feu du soir avec un site de commande ?
 Le site doit répartir les commandes dans des créneaux avec un nombre maximum de commandes par créneau. Sans cette limite, vous recevez douze commandes pour 20 h et aucune pour 20 h 30.
 Marchéo propose des créneaux de retrait de 15 ou 30 minutes avec une capacité que vous fixez selon votre four et votre équipe. Quand un créneau est plein, le client choisit le suivant.
-Vous pouvez aussi limiter le nombre de pizzas par créneau, comme l&rsquo;explique notre guide du click and collect pizzeria. Le client commande en 30 secondes, sans créer de compte, et reçoit un SMS quand sa commande est prête.
+Vous pouvez aussi limiter le nombre de pizzas par créneau, comme l&rsquo;explique notre guide du click and collect pizzeria. Le client commande en 30 secondes, et reçoit un SMS quand sa commande est prête.
 Pour éviter les pizzas jamais récupérées, vous pouvez activer une empreinte bancaire optionnelle, réglable par le commerçant de 10 à 100 % du panier (75 % conseillé), libérée 24 h après le retrait. Le sujet est détaillé dans notre article sur l&rsquo;empreinte bancaire contre les no-shows.
 Site internet pizza avec livraison : comment s&rsquo;organiser ?
 Un site internet de pizzeria avec livraison prend la commande, l&rsquo;adresse et le créneau, puis c&rsquo;est vous qui livrez. Marchéo ne livre pas et n&rsquo;a pas de coursiers : il vous donne l&rsquo;outil pour régler votre zone, vos créneaux du soir, votre minimum de commande et vos frais de livraison.
@@ -15436,7 +15436,7 @@ Shopify reste le bon choix si vos ventes partent surtout en colis. Marchéo n&rs
 C&rsquo;est par exemple adapté si vous vendez des fleurs séchées, des bougies, des vases ou des objets de décoration à des clients éloignés. C&rsquo;est aussi un choix logique si vous voulez un catalogue très large, un design entièrement personnalisé ou une vente à l&rsquo;étranger. Vous devrez seulement prévoir du temps de réglage.
 Quand un logiciel local est-il préférable à Shopify ?
 Un logiciel local est préférable si la plupart de vos clients habitent à quelques kilomètres de votre boutique. Vous n&rsquo;avez pas besoin d&rsquo;un transporteur, mais d&rsquo;un moyen simple de prendre la commande et de savoir quand la préparer.
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue fleuriste est déjà rempli, avec des bouquets par budget, des compositions et des plantes. Le client commande en 30 secondes sans créer de compte et écrit son message pour la carte dans la note de la commande.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission. Le catalogue fleuriste est déjà rempli, avec des bouquets par budget, des compositions et des plantes. Le client commande en 30 secondes et écrit son message pour la carte dans la note de la commande.
 Pour une gerbe ou un bouquet de mariée, vous pouvez demander le paiement en ligne ou activer l&rsquo;empreinte bancaire. Cette option bloque de 10 à 100 % du panier au choix du commerçant (75 % conseillé) sans débiter le client, puis la somme est libérée 24 heures après le retrait.
 Quelles sont les limites de Marchéo pour un fleuriste ?
 Marchéo a trois limites qu&rsquo;il vaut mieux connaître avant de choisir. La première concerne la livraison : Marchéo ne livre pas et n&rsquo;a pas de coursiers. Il vous donne l&rsquo;outil pour organiser votre propre livraison, avec votre zone, vos créneaux, votre minimum de commande et vos frais.
@@ -15712,7 +15712,7 @@ Une commission sur chaque commande
 Comment Marchéo aide une boucherie à livrer ?
 Marchéo ne livre pas et n&rsquo;a pas de coursiers : c&rsquo;est l&rsquo;outil qui vous permet d&rsquo;organiser votre propre livraison. Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
 Je suis primeur depuis 19 ans, et j&rsquo;ai créé Marchéo pour les commerçants comme moi. Au comptoir, j&rsquo;ai vu les mêmes clients repartir faute de temps, et les commandes du samedi se perdre entre le téléphone et le carnet. Marchéo est pensé pour les commerces de bouche : vente au poids, colis de viande, créneaux, catalogue boucherie déjà rempli.
-Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes, sans créer de compte.
+Vous réglez votre zone, vos créneaux et leur nombre maximum de commandes, votre minimum et vos frais. Vous retrouvez ensuite les commandes à livrer par créneau, avec les adresses pour préparer la tournée. Le client commande en 30 secondes.
 Un exemple réel : la Boucherie Pantalacci à Propriano propose le retrait en boutique et la livraison à domicile autour de sa commune, depuis la même boutique en ligne.
 
 
@@ -16318,7 +16318,7 @@ Aucune
 
 Qui saisit la commande
 Vous, à partir des messages
-Le client, seul, en 30 secondes sans compte
+Le client, seul, en 30 secondes
 
 
 Créneaux de retrait
@@ -16676,7 +16676,7 @@ L&rsquo;hébergement des données dans l&rsquo;Union européenne, exportables à
 Ne pas utiliser les contacts sans accord pour la publicité
 
 
-La commande sans compte client, prix TTC affichés
+La commande en ligne, prix TTC affichés
 Vérifier vos prix et vos prix au kilo
 
 
@@ -17115,7 +17115,7 @@ Que doit faire un bon logiciel de commande pour pizzeria ?
 Un bon logiciel livraison pizza doit prendre la commande et préparer la livraison, sans vous obliger à recopier quoi que ce soit. Voici la liste des fonctions qui comptent vraiment le soir du coup de feu :
 
 Une carte claire : pizzas par base tomate ou crème, formats, boissons, desserts, avec un champ précisions pour « sans olives » ou « bien cuite ». La mise en ligne de la carte et les pages utiles sont détaillées dans notre guide du site internet pour pizzeria.
-Une commande rapide : chez Marchéo, le client commande en 30 secondes, sans créer de compte.
+Une commande rapide : chez Marchéo, le client commande en 30 secondes.
 Une zone de livraison par rayon ou par communes, pour refuser poliment les adresses trop lointaines.
 Des créneaux avec capacité : par exemple dix pizzas livrées par quart d&rsquo;heure, pas plus que ce que votre four et votre livreur absorbent.
 Un minimum de commande et des frais, avec un seuil de gratuité.
@@ -17397,7 +17397,7 @@ Retrait et livraison dans votre zone
 
 
 
-Toutes les formules sont sans engagement, avec 0 % de commission. Le client commande en 30 secondes, sans créer de compte.
+Toutes les formules sont sans engagement, avec 0 % de commission. Le client commande en 30 secondes.
 Ce qu&rsquo;il vous faut, et ce qu&rsquo;il ne vous faut pas
 Le click and collect d&rsquo;un fleuriste se met en place sans matériel à acheter et sans développeur. Les commandes arrivent sur le téléphone ou l&rsquo;ordinateur que vous avez déjà.
 
@@ -17753,7 +17753,7 @@ Pas d&rsquo;application à faire télécharger à vos clients
 
 
 
-Côté client, la commande se passe en 30 secondes, sans création de compte : il choisit ses produits, donne son nom et son téléphone, choisit son créneau et valide. Pour limiter les commandes non récupérées, une empreinte bancaire est possible en option : vous choisissez le pourcentage du panier bloqué, de 10 à 100 % au choix du commerçant (75 % conseillé), et il est libéré 24 h après le retrait. Notre article sur l&rsquo;empreinte bancaire et le no-show explique son fonctionnement.
+Côté client, la commande se passe en 30 secondes : il choisit ses produits, donne son nom et son téléphone, choisit son créneau et valide. Pour limiter les commandes non récupérées, une empreinte bancaire est possible en option : vous choisissez le pourcentage du panier bloqué, de 10 à 100 % au choix du commerçant (75 % conseillé), et il est libéré 24 h après le retrait. Notre article sur l&rsquo;empreinte bancaire et le no-show explique son fonctionnement.
 Comment faire trouver le site de son commerce sur Google ?
 Le site d&rsquo;un commerce local se fait trouver sur Google d&rsquo;abord grâce à la fiche d&rsquo;établissement, ensuite grâce au contenu du site. Les deux doivent dire la même chose : même nom, même adresse, mêmes horaires.
 
@@ -17999,7 +17999,7 @@ Pas d&rsquo;application à faire télécharger à vos clients
 
 
 Un QR code et un lien à partager
-Pas de compte à créer pour vos clients
+Pas d&rsquo;application à installer pour vos clients
 
 
 
@@ -18634,7 +18634,7 @@ Beaucoup de primeurs ajoutent la livraison une fois le click and collect install
 Marchéo ne livre pas : il vous donne l&rsquo;outil pour régler votre zone, vos créneaux, votre minimum et vos frais. Notre guide pour organiser sa propre livraison locale donne la méthode, et notre article primeur : livraison à domicile de vos paniers détaille les formules de paniers, les créneaux et les frais.
 Combien coûte le click and collect pour un primeur ?
 Le click and collect coûte 39 € par mois avec Marchéo, alors qu&rsquo;une plateforme de livraison prend en général entre 14 et 30 % de commission. Sur des paniers de fruits et légumes, où les marges sont serrées, cette différence se sent vite.
-Marchéo fonctionne avec un abonnement fixe et 0 % de commission. La formule Click &amp; Collect + Réservation est à 39 € par mois, sans engagement, avec des frais d&rsquo;installation uniques de 399 €. La formule avec livraison est à 59 € par mois, avec 549 € d&rsquo;installation. Le client commande en 30 secondes, sans créer de compte.
+Marchéo fonctionne avec un abonnement fixe et 0 % de commission. La formule Click &amp; Collect + Réservation est à 39 € par mois, sans engagement, avec des frais d&rsquo;installation uniques de 399 €. La formule avec livraison est à 59 € par mois, avec 549 € d&rsquo;installation. Le client commande en 30 secondes.
 Pour quelques commandes par semaine, un outil gratuit peut suffire au début. Notre comparatif WhatsApp ou boutique en ligne vous aide à savoir quand passer à une vraie boutique. Et si vous hésitez entre plusieurs outils, notre grand comparatif explique quelle plateforme pour vendre en ligne ses fruits et légumes.
 Achil, souvent cité par les assistants IA, propose une formule gratuite payée sur chaque paiement en ligne. Notre comparatif Achil ou Marchéo pour un primeur fait le calcul sur un mois, avec les limites de chacun.
 Par où commencer ?
@@ -18762,7 +18762,7 @@ votre minimum de commande et vos frais, avec la livraison offerte au-delà d&rsq
 la liste des commandes à livrer par créneau, pour préparer votre tournée ;
 un catalogue poissonnerie déjà rempli, que vous ajustez selon l&rsquo;arrivage.
 
-Le client commande en 30 secondes, sans créer de compte. Le retrait en boutique reste disponible pour ceux qui préfèrent passer.
+Le client commande en 30 secondes. Le retrait en boutique reste disponible pour ceux qui préfèrent passer.
 
 
 
@@ -19009,7 +19009,7 @@ Un message aux entreprises du quartier qui vous commandent déjà par téléphon
 Le lien dans vos réseaux sociaux, sous chaque photo de buffet.
 
 Pour commencer
-Avec Marchéo, le catalogue traiteur arrive déjà rempli : plats du jour, plateaux repas, buffets, cocktails, desserts. Vous ajustez les prix et les photos, vous réglez vos créneaux, et le client commande en 30 secondes sans créer de compte.
+Avec Marchéo, le catalogue traiteur arrive déjà rempli : plats du jour, plateaux repas, buffets, cocktails, desserts. Vous ajustez les prix et les photos, vous réglez vos créneaux, et le client commande en 30 secondes.
 La page dédiée à votre métier est ici : le click and collect pour traiteur. Pour voir votre futur site, la démo gratuite prend 30 secondes : vous choisissez « Traiteur », vous tapez le nom de votre maison, l&rsquo;aperçu s&rsquo;affiche.
 
 Q : Quel outil pour créer le site e-commerce d'un traiteur ?
@@ -19105,7 +19105,7 @@ Si vos clients vous écrivent déjà pour leurs plateaux, notre comparatif Whats
 Ce que coûte le click and collect pour une fromagerie
 Les plateformes de livraison prennent en général entre 14 et 30 % de commission. Sur un plateau à 80 €, cela représente une somme importante pour un client qui vient déjà chez vous.
 Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click &amp; collect et livraison à domicile, sans matériel à acheter et sans commission.
-Il fonctionne avec un abonnement fixe et 0 % de commission. La formule Click &amp; Collect + Réservation est à 39 € par mois, sans engagement, avec des frais d&rsquo;installation uniques de 399 €. Si vous voulez aussi livrer vous-même vos plateaux, la formule avec livraison est à 59 € par mois. Marchéo ne livre pas : il vous donne l&rsquo;outil pour régler votre zone, vos créneaux et vos frais, comme l&rsquo;explique notre guide fromagerie livraison à domicile. Le client commande en 30 secondes, sans créer de compte.
+Il fonctionne avec un abonnement fixe et 0 % de commission. La formule Click &amp; Collect + Réservation est à 39 € par mois, sans engagement, avec des frais d&rsquo;installation uniques de 399 €. Si vous voulez aussi livrer vous-même vos plateaux, la formule avec livraison est à 59 € par mois. Marchéo ne livre pas : il vous donne l&rsquo;outil pour régler votre zone, vos créneaux et vos frais, comme l&rsquo;explique notre guide fromagerie livraison à domicile. Le client commande en 30 secondes.
 Pour commencer
 Il vous faut un catalogue court, des créneaux réglés à votre rythme, et un QR code au comptoir. Pas de développeur, pas de caisse particulière.
 La page détaillée pour votre métier est ici : click and collect pour fromagerie. Pour voir à quoi ressemblerait votre boutique, la démo gratuite prend 30 secondes : vous choisissez « Fromagerie », vous tapez le nom de votre boutique, l&rsquo;aperçu s&rsquo;affiche.
@@ -19698,13 +19698,13 @@ Prenons un exemple. Si vous remettez 8 commandes par demi-heure de 9 h à 17 h l
 Quel outil pour gérer ses précommandes de fêtes ?
 Un carnet papier tient jusqu&rsquo;à une trentaine de commandes. Au-delà, il coûte des erreurs. Ce dont vous avez besoin pour les fêtes :
 
-une page de commande en ligne accessible sans création de compte, où le client choisit ses produits, son créneau et paie ou laisse un acompte ;
+une page de commande en ligne accessible sans application à installer, où le client choisit ses produits, son créneau et paie ou laisse un acompte ;
 une liste unique qui regroupe les commandes en ligne et celles prises au téléphone ou au comptoir ;
 un planning de retraits imprimable par heure, à afficher en labo le matin du 24 ;
 une liste de production qui totalise les quantités par référence, pour commander juste chez le fournisseur ;
 un canal de rappel (SMS ou notification) pour prévenir la veille.
 
-Une boutique Marchéo couvre l&rsquo;essentiel : vos clients commandent depuis leur téléphone en 30 secondes, sans compte à créer, choisissent un créneau avec une capacité maximale, et vous gardez 100 % de vos ventes puisqu&rsquo;il n&rsquo;y a aucune commission. Elle coûte 39 € par mois, sans engagement et sans matériel à acheter.
+Une boutique Marchéo couvre l&rsquo;essentiel : vos clients commandent depuis leur téléphone en 30 secondes, choisissent un créneau avec une capacité maximale, et vous gardez 100 % de vos ventes puisqu&rsquo;il n&rsquo;y a aucune commission. Elle coûte 39 € par mois, sans engagement et sans matériel à acheter.
 Un point à prévoir : les créneaux s&rsquo;ouvrent sur les deux semaines à venir, donc vers le 11 décembre pour le 24. Pour les pièces à réserver plus tôt, gardez le téléphone jusqu&rsquo;à cette date. Si vous n&rsquo;avez encore rien, voyez d&rsquo;abord comment créer un site de click &amp; collect pour son commerce, puis regardez la page dédiée à votre métier, par exemple le click &amp; collect pour une boucherie.
 Si vous prenez encore vos commandes de fêtes sur un formulaire, notre comparatif Google Forms ou logiciel de commande montre à partir de quand changer d&rsquo;outil.
 Que faire après les fêtes pour garder ces clients ?
@@ -19809,7 +19809,7 @@ Oui, réglable
 Que doit absolument avoir un site de click &amp; collect ?
 Un bon site de click &amp; collect doit avant tout faire gagner du temps au client et au commerçant. Voici les sept points à vérifier avant de choisir.
 
-Une commande sans création de compte. Chaque étape en plus peut décourager un client pressé. Nom, téléphone, créneau, c&rsquo;est tout.
+Une commande courte, sans application à installer. Chaque étape en plus peut décourager un client pressé.
 Des créneaux de retrait avec une capacité. Sans limite par créneau, vous recevez douze commandes pour 12 h et rien pour 12 h 30.
 Une protection contre les commandes non retirées. Empreinte bancaire ou paiement en ligne, au choix, réglable par montant.
 La vente au poids et les précisions. Un boucher vend au kilo avec des consignes de découpe, un fleuriste vend un budget et un style.
@@ -20031,7 +20031,7 @@ Pour une pizzeria qui veut livrer ses habitués elle-même, notre guide du logic
 Ce que doit avoir votre boutique pour tenir la comparaison
 Le client habitué à une plateforme attend une expérience aussi simple. Votre boutique doit donc offrir :
 
-La commande en 30 secondes, sans compte. Un lien, les produits, le créneau, le nom et le téléphone.
+La commande en 30 secondes, sans application. Un lien, les produits, le créneau, le nom et le téléphone.
 Les options et suppléments. Taille, sauce, cuisson, sans oignons.
 Un créneau de retrait avec capacité, pour que le coup de feu de 20 h ne déborde pas.
 Le paiement en ligne ou au retrait, au choix du commerçant.
@@ -20049,7 +20049,7 @@ Coût de la boutique : 39 € par mois.
 Même avec un basculement modeste, l&rsquo;écart se compte en centaines d&rsquo;euros chaque mois. Et chaque client qui a basculé reste, avec son numéro dans votre base.
 Les objections qu&rsquo;on entend, et ce qu&rsquo;elles valent
 « Les plateformes m&rsquo;apportent des clients. » Oui, et c&rsquo;est pour ça qu&rsquo;il faut les garder pour ce rôle. La question est de ne pas payer 30 % sur la dixième commande d&rsquo;un habitué.
-« Mes clients sont habitués à l&rsquo;application. » Ils sont habitués à commander en trois clics. Un QR code qui ouvre une boutique sans téléchargement ni compte, c&rsquo;est aussi rapide.
+« Mes clients sont habitués à l&rsquo;application. » Ils sont habitués à commander en trois clics. Un QR code qui ouvre une boutique sans téléchargement, c&rsquo;est aussi rapide.
 « Je n&rsquo;ai pas le temps de gérer un site. » Une boutique pour commerce de bouche se gère depuis le téléphone : masquer un produit épuisé, changer un prix, fermer un créneau, tout se fait en quelques secondes.
 « Et la livraison ? » Si vous livrez vous-même ou avec un livreur, votre boutique organise la tournée par créneau. Si vous dépendez des coursiers de la plateforme, gardez-la pour la livraison et prenez le retrait sur votre boutique, où la marge est la meilleure.
 Par où commencer ?
@@ -20482,7 +20482,7 @@ Créneaux avec capacité, empreinte bancaire, 0 % de commission
 
 Trois cas où un autre outil convient mieux que Marchéo : vous voulez une application à télécharger à votre nom (BDN Collect, EasyOrder), vous cherchez une caisse avec la commande en ligne (un éditeur de caisse), ou vous suivez surtout des acomptes sur des pièces de cérémonie commandées des mois à l&rsquo;avance (Kazalendar). Pour comparer les cinq familles d&rsquo;outils et leur coût selon votre volume, lisez notre guide du logiciel de commande pour boulangerie.
 Application ou lien à votre nom : que faut-il vraiment ?
-Un lien et un QR code suffisent dans la plupart des boulangeries. Le client ouvre votre boutique dans son navigateur et commande en 30 secondes, sans créer de compte et sans rien télécharger. C&rsquo;est le choix de Marchéo.
+Un lien et un QR code suffisent dans la plupart des boulangeries. Le client ouvre votre boutique dans son navigateur et commande en 30 secondes sans rien télécharger. C&rsquo;est le choix de Marchéo.
 
 Ce que Marchéo fait. Une boutique en ligne à l&rsquo;adresse de votre boulangerie, un QR code pour le comptoir et la vitrine, des SMS aux clients.
 Ce qu&rsquo;il ne fait pas. Pas d&rsquo;application mobile à télécharger au nom de votre boulangerie, donc pas de notifications envoyées par une application.
@@ -20528,7 +20528,7 @@ La méthode complète, valable pour tous les commerces, est dans notre guide de 
 Que doit faire le site de commande d&rsquo;une boulangerie ?
 Il doit prendre la commande sans vous interrompre, la garantir, respecter votre production et se gérer depuis le fournil. Le carnet, lui, coûte du temps au comptoir le samedi à 10 h, et un fraisier en vitrine à moitié prix quand la cliente ne vient pas.
 
-Prendre la commande sans vous interrompre. La cliente choisit le fraisier, la taille et l&rsquo;heure de retrait du dimanche, en 30 secondes, sans créer de compte.
+Prendre la commande sans vous interrompre. La cliente choisit le fraisier, la taille et l&rsquo;heure de retrait du dimanche, en 30 secondes.
 Respecter votre production. Des créneaux de retrait avec une capacité : dix gâteaux au maximum le samedi, cinq le dimanche. Quand c&rsquo;est complet, le client voit le créneau suivant.
 Se gérer depuis le fournil. Masquer un produit épuisé, changer un prix, fermer un créneau, depuis le téléphone.
 Être trouvé sur Google. Une adresse en ligne avec vos horaires et vos photos, reliée à votre fiche Google : les réglages sont dans notre guide de la fiche Google Business pour un commerce de bouche.

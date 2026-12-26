@@ -3,7 +3,7 @@ title: "Créer un site de vente en ligne avec une IA : est-ce adapté ?"
 titre_court: "Site de vente en ligne avec une IA"
 description: "Créer son site de vente en ligne avec une IA, en quelques minutes : ce que l'IA fait bien, ce qu'elle oublie pour un commerce de bouche, et quoi choisir."
 date: 2026-11-17
-modified: 2026-12-18
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🤖
 keywords:
@@ -66,7 +66,7 @@ Un générateur de site produit une vitrine, pas un système de commande adapté
 | Vente au poids (viande, fromage, fruits et légumes) | Souvent via une extension | À programmer vous-même | Inclus |
 | Protection contre les commandes non récupérées | Rarement prévue | À programmer vous-même | Empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé) |
 | Zone et frais de livraison locale | Pensé surtout pour l'expédition de colis | À programmer vous-même | Inclus dans la formule à 59 € |
-| Commande sans créer de compte client | Selon le réglage | À programmer vous-même | Oui, en 30 secondes |
+| Commande rapide depuis un téléphone | Selon le réglage | À programmer vous-même | Oui, en 30 secondes |
 | Hébergement, sécurité, mises à jour | Inclus dans l'abonnement | À votre charge | Inclus |
 | Commission sur les ventes | Selon l'offre, parfois des frais de transaction | Aucune, mais frais bancaires à prévoir | 0 % |
 

@@ -3,7 +3,7 @@ title: "Site internet fromagerie : pages, plateaux, commandes et prix"
 titre_court: "Créer le site internet de sa fromagerie"
 description: "Site internet pour fromagerie : quelles pages créer, comment montrer affinages et plateaux, prendre les commandes de fêtes en ligne et combien ça coûte."
 date: 2026-11-06
-modified: 2026-12-05
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🧀
 keywords:
@@ -80,7 +80,7 @@ Quelques conseils simples :
 
 Le site doit accepter un poids indicatif et des formules par personne, sinon il ne sert pas à commander du fromage. Le client choisit « 250 g de comté 18 mois » et vous ajustez le prix au moment de la coupe. Pour les plateaux et la raclette, une formule « pour 4 personnes » évite au client de deviner une quantité.
 
-La méthode pour afficher un prix au kilo et ajuster le montant final est expliquée dans notre guide pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne). Avec Marchéo, le client commande en 30 secondes sans créer de compte, choisit son créneau de retrait et reçoit un SMS quand sa commande est prête.
+La méthode pour afficher un prix au kilo et ajuster le montant final est expliquée dans notre guide pour [vendre au poids en ligne](/blog/vendre-au-poids-en-ligne). Avec Marchéo, le client commande en 30 secondes, choisit son créneau de retrait et reçoit un SMS quand sa commande est prête.
 
 ## Comment préparer Noël avec le site de sa fromagerie ?
 

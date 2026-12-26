@@ -3,7 +3,7 @@ title: "Commande par téléphone ou en ligne : que choisir ?"
 titre_court: "Commande par téléphone ou en ligne ?"
 description: "Commande par téléphone ou commande en ligne pour un commerce de bouche ? Comparatif honnête : temps passé, erreurs, paiement, coût, et comment garder les deux."
 date: 2026-12-03
-modified: 2026-12-11
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 📞
 keywords:
@@ -102,7 +102,7 @@ Vous n'avez pas à choisir : gardez le téléphone et ajoutez la commande en lig
 - **Limitez le nombre de commandes par créneau**, pour que le rush reste tenable.
 - **Gardez le téléphone** pour le sur mesure et pour les clients qui le préfèrent.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, et les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, et les commandes arrivent sur le téléphone ou l'ordinateur que vous avez déjà.
 
 ## Quelles sont les limites de la commande en ligne avec Marchéo ?
 

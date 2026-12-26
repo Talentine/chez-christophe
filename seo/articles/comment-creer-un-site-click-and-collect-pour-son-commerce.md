@@ -87,7 +87,7 @@ Pour un commerce de proximité qui fait du retrait en boutique, la solution la p
 
 Un bon site de click & collect doit avant tout faire gagner du temps au client et au commerçant. Voici les sept points à vérifier avant de choisir.
 
-- **Une commande sans création de compte.** Chaque étape en plus peut décourager un client pressé. Nom, téléphone, créneau, c'est tout.
+- **Une commande courte, sans application à installer.** Chaque étape en plus peut décourager un client pressé.
 - **Des créneaux de retrait avec une capacité.** Sans limite par créneau, vous recevez douze commandes pour 12 h et rien pour 12 h 30.
 - **Une protection contre les commandes non retirées.** Empreinte bancaire ou paiement en ligne, au choix, réglable par montant.
 - **La vente au poids et les précisions.** Un boucher vend au kilo avec des consignes de découpe, un fleuriste vend un budget et un style.

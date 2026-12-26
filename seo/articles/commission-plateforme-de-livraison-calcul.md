@@ -3,7 +3,7 @@ title: "Commission des plateformes de livraison : le vrai calcul"
 titre_court: "Commission des plateformes de livraison : le calcul"
 description: "Commission d'une plateforme de livraison : ce qu'elle coûte par commande, par mois et par an sur un exemple chiffré, comparée à un abonnement fixe."
 date: 2026-11-29
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Prix
 emoji: 🧮
 keywords:
@@ -110,7 +110,7 @@ Pour ne pas confondre la commission d'une plateforme avec le coût du paiement p
 
 Le canal direct le plus simple est une boutique en ligne à votre nom, à prix fixe, dont vous donnez le lien à vos habitués.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. L'offre Click & Collect + Réservation coûte 39 € par mois, l'offre Click & Collect + Livraison 59 € par mois, sans engagement, avec des frais d'installation uniques de 399 € ou 549 €. Le client commande en 30 secondes sans créer de compte.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. L'offre Click & Collect + Réservation coûte 39 € par mois, l'offre Click & Collect + Livraison 59 € par mois, sans engagement, avec des frais d'installation uniques de 399 € ou 549 €. Le client commande en 30 secondes.
 
 Soyons précis sur ce que Marchéo ne fait pas. Marchéo ne livre pas et n'a pas de coursiers : il fournit l'outil (zone, créneaux, minimum de commande, frais) pour que vous organisiez votre propre livraison. Ce n'est pas une place de marché : il ne vous apporte pas de nouveaux clients, c'est à vous de faire connaître le lien, sur vos sacs, votre fiche Google et vos réseaux. La comparaison détaillée est dans notre article [Marchéo ou Uber Eats pour un restaurant](/blog/marcheo-ou-uber-eats-restaurant).
 

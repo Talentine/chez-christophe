@@ -3,6 +3,7 @@ title: "Site vitrine ou site marchand : que choisir pour son commerce ?"
 titre_court: "Site vitrine ou site marchand ?"
 description: "Site vitrine ou site marchand pour un commerce de proximité ? Différences, prix, exemples par métier et les signes qui montrent qu'il faut passer à la commande."
 date: 2026-11-28
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🪟
 keywords:
@@ -75,7 +76,7 @@ D'autres signes vont dans le même sens :
 - des clients qui demandent si vous livrez ;
 - des commandes préparées que personne ne vient chercher. Sur un site marchand, une empreinte bancaire optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), limite ce risque.
 
-Dans tous ces cas, le client commande seul en 30 secondes, sans créer de compte, et choisit son créneau. Notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce) détaille la mise en place étape par étape.
+Dans tous ces cas, le client commande seul en 30 secondes, et choisit son créneau. Notre guide pour [créer sa boutique en ligne](/blog/creer-sa-boutique-en-ligne-commerce) détaille la mise en place étape par étape.
 
 ## Site vitrine ou site marchand : que choisir selon son métier ?
 

@@ -3,7 +3,7 @@ title: "WooCommerce click and collect : adapté à un commerce de bouche ?"
 titre_court: "WooCommerce ou logiciel métier ?"
 description: "WooCommerce pour le click and collect d'un commerce de bouche : ce qui est inclus, ce qu'il faut ajouter, le coût réel et quand préférer un logiciel métier."
 date: 2026-11-26
-modified: 2026-12-04
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 🧩
 keywords:
@@ -60,7 +60,7 @@ Il faut ajouter ce qui touche aux produits frais : les créneaux, le poids et la
 | Créneaux de retrait avec capacité | Extension à ajouter et à régler | Prévus d'origine |
 | Vente au poids (prix au kilo, poids ajusté) | Extension ou réglages spécifiques | Prévue d'origine |
 | Catalogue de départ | À créer produit par produit | Catalogue du métier déjà rempli |
-| Commande sans compte client | Possible, à activer | Oui, en 30 secondes |
+| Commande rapide depuis un téléphone | Selon le thème et les réglages | Oui, en 30 secondes |
 | Empreinte bancaire contre les commandes non retirées | Dépend du module de paiement et d'extensions | Optionnelle, de 10 à 100 % du panier au choix du commerçant (75 % conseillé), libérée 24 h après le retrait |
 | Livraison locale (zone, minimum, créneaux) | Extensions à ajouter | Incluse dans l'offre à 59 € |
 | Mises à jour et sécurité | À votre charge | Faites par l'éditeur |

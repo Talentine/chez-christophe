@@ -92,7 +92,7 @@ Marchéo réunit ce qui fait tourner une pizzeria en ligne : être trouvé, pren
 3. **Moins de pizzas pour rien.** L'empreinte bancaire optionnelle bloque de 10 à 100 % du panier, à votre choix (75 % conseillé), sans débiter le client. Elle est libérée 24 h après le retrait.
 4. **Un prix qui ne suit pas vos ventes.** Pas de palier à surveiller en été ou les soirs de match.
 5. **La salle et l'emporté ensemble.** La réservation de table est comprise.
-6. **Une commande en 30 secondes.** Votre client n'a pas de compte à créer.
+6. **Une commande en 30 secondes.** Votre client n'a pas d'application à installer.
 7. **Des clients qui restent les vôtres.** Leurs coordonnées sont dans votre fichier, et vous pouvez leur envoyer un SMS s'ils l'ont accepté.
 
 La page [commande en ligne pour pizzeria](/solutions/pizzeria) montre ce qui est prévu pour votre métier.

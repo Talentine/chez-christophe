@@ -3,7 +3,7 @@ title: "Click and collect épicerie : vendre en ligne, retrait en boutique"
 titre_court: "Le click & collect pour une épicerie"
 description: "Click and collect épicerie : quels produits mettre en ligne, vrac au poids, paniers garnis et coffrets de Noël, créneaux de retrait et prix. Sans commission."
 date: 2026-11-14
-modified: 2026-11-26
+modified: 2026-12-26
 rubrique: Métier
 emoji: 🫒
 keywords:
@@ -34,7 +34,7 @@ Une épicerie fine ou une épicerie de quartier a souvent plusieurs centaines de
 
 Le click and collect permet à vos clients de commander en ligne et de venir chercher leurs courses prêtes, sans attendre. Pour une épicerie, il règle trois situations du quotidien.
 
-- **Le client qui sait ce qu'il veut.** Il rachète la même huile, le même café, les mêmes pâtes chaque mois. Il commande en 30 secondes, sans compte client, et passe récupérer son sac.
+- **Le client qui sait ce qu'il veut.** Il rachète la même huile, le même café, les mêmes pâtes chaque mois. Il commande en 30 secondes, et passe récupérer son sac.
 - **Les commandes de coffrets et de paniers garnis.** Aujourd'hui elles arrivent par téléphone, souvent quand la boutique est pleine. En ligne, vous avez tout par écrit : le contenu, le budget, la date de retrait.
 - **Les périodes de fêtes.** En décembre, la boutique se remplit. Les coffrets réservés à l'avance se préparent la veille, au calme.
 

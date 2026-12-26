@@ -3,7 +3,7 @@ title: "Google Forms ou logiciel de commande : que choisir pour un commerce ?"
 titre_court: "Google Forms ou logiciel de commande ?"
 description: "Google Forms ou logiciel de commande pour votre commerce ? Comparatif honnête : coût, créneaux, paiement, acompte, et à partir de quand changer d'outil."
 date: 2026-11-07
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 📝
 keywords:
@@ -93,7 +93,7 @@ Notre guide des [précommandes des fêtes](/blog/precommandes-fetes-noel-commerc
 
 Pour remplacer Google Forms, un logiciel de commande à abonnement fixe suffit, sans pourcentage sur vos ventes. Avec Marchéo, comptez 39 € par mois pour le click & collect avec réservation, ou 59 € par mois si vous livrez aussi vos clients vous-même, sans engagement. S'y ajoutent des frais d'installation uniques de 399 ou 549 €. L'offre Vitrine, à 19 € par mois et 249 € d'installation, présente votre commerce sans prise de commande.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte, ce qui reste aussi simple qu'un formulaire pour lui.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, ce qui reste aussi simple qu'un formulaire pour lui.
 
 Il faut aussi connaître ses limites. Avec Marchéo, les créneaux s'ouvrent au maximum deux semaines à l'avance : pour une commande prise un mois avant, un formulaire reste utile. Marchéo ne livre pas et n'a pas de coursiers : il vous donne l'outil pour organiser votre propre livraison. Ce n'est pas une place de marché qui vous apporte des clients, c'est votre boutique. Et si vous expédiez surtout des colis dans toute la France, une plateforme comme Shopify vous conviendra mieux.
 

@@ -5,7 +5,7 @@ description: "Ce que coûtent vraiment les plateformes de livraison à une pizze
 meta_title: "Click and collect sans commission : comment le proposer"
 meta_description: "Proposer le click and collect sans commission : les 5 solutions comparées, leurs prix réels, et comment garder 100 % de vos ventes face à Uber Eats."
 date: 2026-09-04
-modified: 2026-12-24
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: ⚖️
 keywords:
@@ -120,7 +120,7 @@ Pour une pizzeria qui veut livrer ses habitués elle-même, notre guide du [logi
 
 Le client habitué à une plateforme attend une expérience aussi simple. Votre boutique doit donc offrir :
 
-1. **La commande en 30 secondes, sans compte.** Un lien, les produits, le créneau, le nom et le téléphone.
+1. **La commande en 30 secondes, sans application.** Un lien, les produits, le créneau, le nom et le téléphone.
 2. **Les options et suppléments.** Taille, sauce, cuisson, sans oignons.
 3. **Un créneau de retrait avec capacité**, pour que le coup de feu de 20 h ne déborde pas.
 4. **Le paiement en ligne ou au retrait**, au choix du commerçant.
@@ -143,7 +143,7 @@ Même avec un basculement modeste, l'écart se compte en centaines d'euros chaqu
 
 **« Les plateformes m'apportent des clients. »** Oui, et c'est pour ça qu'il faut les garder pour ce rôle. La question est de ne pas payer 30 % sur la dixième commande d'un habitué.
 
-**« Mes clients sont habitués à l'application. »** Ils sont habitués à commander en trois clics. Un QR code qui ouvre une boutique sans téléchargement ni compte, c'est aussi rapide.
+**« Mes clients sont habitués à l'application. »** Ils sont habitués à commander en trois clics. Un QR code qui ouvre une boutique sans téléchargement, c'est aussi rapide.
 
 **« Je n'ai pas le temps de gérer un site. »** Une boutique pour commerce de bouche se gère depuis le téléphone : masquer un produit épuisé, changer un prix, fermer un créneau, tout se fait en quelques secondes.
 

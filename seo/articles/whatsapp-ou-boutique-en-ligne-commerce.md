@@ -3,7 +3,7 @@ title: "WhatsApp ou boutique en ligne : que choisir pour son commerce ?"
 titre_court: "WhatsApp ou boutique en ligne ?"
 description: "WhatsApp Business ou boutique en ligne pour vos commandes ? Comparatif honnête : coût, temps passé, erreurs, paiement, et quand passer de l'un à l'autre."
 date: 2026-10-29
-modified: 2026-12-03
+modified: 2026-12-26
 rubrique: Comparatif
 emoji: 💬
 keywords:
@@ -48,7 +48,7 @@ La différence tient à qui fait le travail. Sur WhatsApp, vous répondez à cha
 | --- | --- | --- |
 | Prix | Application gratuite | 19 à 59 € par mois, sans engagement, plus des frais d'installation uniques |
 | Commission sur les ventes | Aucune | 0 % de commission |
-| Qui saisit la commande | Vous, à partir des messages | Le client, seul, en 30 secondes sans compte |
+| Qui saisit la commande | Vous, à partir des messages | Le client, seul, en 30 secondes |
 | Créneaux de retrait | À négocier par message | Choisis par le client, avec un nombre maximum par créneau |
 | Vente au poids | Prix à calculer et annoncer à la main | Prix au kilo et poids indicatif affichés |
 | Paiement | En boutique, ou par un lien de paiement envoyé à part | En ligne ou au retrait, selon vos réglages |

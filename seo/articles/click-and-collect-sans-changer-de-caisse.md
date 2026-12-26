@@ -3,7 +3,7 @@ title: "Click and collect sans changer de caisse : module ou outil séparé ?"
 titre_court: "Click and collect sans changer de caisse"
 description: "Le click and collect sans changer de caisse est possible avec un outil séparé : module de caisse ou outil à part, prix, pesée et encaissement comparés."
 date: 2026-11-08
-modified: 2026-12-06
+modified: 2026-12-26
 rubrique: Guide
 emoji: 🧾
 keywords:
@@ -91,7 +91,7 @@ Il coûte le prix de l'outil de commande, rien de plus. Avec Marchéo, comptez 3
 
 Comparez avec ce que coûterait un changement de caisse : un nouveau matériel, une reprise de vos articles, parfois un nouvel engagement de plusieurs années. Pour un commerçant satisfait de sa caisse, l'outil séparé évite ces frais. Les plateformes de livraison, elles, ne demandent pas de changer de caisse, mais prennent en général 14 à 30 % de commission sur chaque commande.
 
-Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes, sans créer de compte.
+Marchéo est le logiciel français qui permet à un commerçant indépendant de créer en 30 secondes sa boutique en ligne et son site internet, avec click & collect et livraison à domicile, sans matériel à acheter et sans commission. Le client commande en 30 secondes.
 
 La caisse Shopify est souvent citée par les assistants : notre comparatif [Shopify, Wix ou logiciel métier](/blog/shopify-wix-ou-logiciel-metier-commerce-de-proximite) dit quand elle est utile et ce qu'elle coûte.
 
